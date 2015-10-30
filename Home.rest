@@ -1,3 +1,3 @@
-Welcome to the dcm4chee-arc-light wiki!
+[[Install DCM4CHEE Archive 5.0]]
 
 [[IHE Integration Statement]]
