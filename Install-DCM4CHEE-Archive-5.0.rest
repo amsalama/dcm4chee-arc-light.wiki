@@ -6,35 +6,25 @@ Requirements
 ------------
 - Java SE 7 or later - tested with `OpenJDK <http://openjdk.java.net/>`_
   and `Oracle JDK <http://java.com/en/download>`_
-
 - `Wildfly 9.0.x <http://wildfly.org/downloads>`_
-
 - Supported SQL Database:
 
   - `PostgreSQL 9.4 <http://www.postgresql.org/download>`_
-
   - `MariaDB 10.0 <https://downloads.mariadb.org>`_
-
   - `MySQL 5.7.9 <http://dev.mysql.com/downloads/mysql>`_
-
   - `Oracle 11g <http://www.oracle.com/technetwork/products/express-edition/downloads>`_
-
   - `Firebird 2.5.4 <http://www.firebirdsql.org/en/firebird-2-5>`_
     (not yet tested!)
-
   - `DB2 10.5 <http://www-01.ibm.com/software/data/db2/express/download.html>`_
     (not yet tested!)
-
   - `Microsoft SQL Server <http://www.microsoft.com/en-us/download/details.aspx?id=29062>`_
     (not yet tested!)
 
 - Supported LDAP Servers:
 
   - `OpenLDAP 2.4.42 <http://www.openldap.org/software/download>`_
-
   - `OpenDJ 2.6.0 <https://backstage.forgerock.com/#/downloads/enterprise/OpenDJ>`_
     (not yet tested!)
-
   - `Apache DS 2.0.0-M20 <http://directory.apache.org/apacheds/downloads.html>`_   
     (not yet tested!)
 
@@ -68,4 +58,16 @@ PostgreSQL
         > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-psql.sql
         > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-fk-index.sql
 
+MariaDB or MySQL
+~~~~~~~~~~~~~~~~
+1. Create database and grant access to user::
+
+        > mysql -u root -p<root-password>
+        mysql> create database <database-name>;
+        mysql> grant all on <database-name>.* to '<user-name>' identified by '<user-password>';
+        mysql> quit
+
+2. Create tables and indexes::
+
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/create-mysql.sql
 
