@@ -1,3 +1,3 @@
-[[Install DCM4CHEE Archive 5.0]]
+[[Install DCM4CHEE Archive light 5.0]]
 
 [[IHE Integration Statement]]
