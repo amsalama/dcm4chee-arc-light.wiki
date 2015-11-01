@@ -274,7 +274,6 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
         $DCM4CHEE_ARC/ldap/apacheds/dicom.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4che.ldif
-        $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-storage.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive.ldif
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
