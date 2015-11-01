@@ -315,6 +315,7 @@ Import sample configuration into LDAP Server
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
         $DCM4CHEE_ARC/ldap/sample-config.ldif
+        $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
     by your Directory Base DN, e.g.:
 
