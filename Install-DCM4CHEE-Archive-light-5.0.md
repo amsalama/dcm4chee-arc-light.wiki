@@ -378,34 +378,29 @@ Setup WildFly
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
     
-3.  Some parts of DCM4CHEE Archive 4.5.0-SNAPSHOT need to be installed as JBoss modules:
-
-        > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/dcm4chee-arc-jboss-modules-4.5.0-SNAPSHOT.zip
-
-5.  Install DCM4CHE dcm4chee-arc-light libraries as Jboss module:
+3.  Install DCM4CHE dcm4chee-arc-light libraries as Jboss module:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-<version>-dcm4chee-arc-light.zip
 
-6.  Install JAI Image IO 1.2 libraries as JBoss module
+4.  Install JAI Image IO 1.2 libraries as JBoss module
     (needed for compression/decompression, does not work on Windows 64 bit
     and Mac OS X caused by missing native components for these platforms):
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-7.  Install QueryDSL 3.2.3 libraries as JBoss module:
+5.  Install QueryDSL 3.2.3 libraries as JBoss module:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.0.3-noguava.zip
 
-8.  Install Jclouds 1.8.1 libraries as JBoss module:
+6.  Install Jclouds 1.8.1 libraries as JBoss module:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.1-noguava.zip
 
-9.  Install JDBC Driver. DCM4CHEE Archive light 5.x binary distributions do not include
+7.  Install JDBC Driver. DCM4CHEE Archive light 5.x binary distributions do not include
     a JDBC driver for the database for license issues. You may download it from:
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL]( http://jdbc.postgresql.org/)
@@ -446,7 +441,7 @@ Setup WildFly
          </module>
 
 
-10.  Start WildFly in standalone mode with the correct configuration file:
+8.  Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
@@ -474,7 +469,7 @@ Setup WildFly
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
-15.  Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
+9.  Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
@@ -489,7 +484,7 @@ Setup WildFly
 
         [standalone@localhost:9999 /] /subsystem=datasources/jdbc-driver=mysql:add(driver-name=mysql,driver-module-name=com.mysql,driver-class-name=com.mysql.jdbc.Driver)    
 
-16.  Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
+10. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
 
         [standalone@localhost:9999 /] data-source add --name=PacsDS \
         >     --driver-name=<driver-name> \
@@ -507,7 +502,7 @@ Setup WildFly
     -  Oracle: `jdbc:oracle:thin:@localhost:1521:<database-name>`
     -  Microsoft SQL Server: `jdbc:sqlserver://localhost:1433;databaseName=<database-name>`
 
-17. Create JMS Queues using JBoss CLI:
+11. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9999 /] jms-queue add --queue-address=mppsscu --entries=queue/mppsscu
         [standalone@localhost:9999 /] jms-queue add --queue-address=stgcmtscp --entries=queue/stgcmtscp
@@ -515,13 +510,13 @@ Setup WildFly
         [standalone@localhost:9999 /] jms-queue add --queue-address=export2 --entries=queue/export2
         [standalone@localhost:9999 /] jms-queue add --queue-address=export3 --entries=queue/export3
 
-18. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+12. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
     configuration in the LDAP Server. You may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9999 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 
-19. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+13. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.0.0-mysql.ear
 
@@ -535,13 +530,13 @@ Setup WildFly
         13:52:34,612 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on localhost/127.0.0.1:2762
         13:52:34,613 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on localhost/127.0.0.1:12575
         13:52:34,775 INFO  [org.JBoss.extension.undertow] (MSC service thread 1-11) JBAS017534: Registered web context: /dcm4chee-arc
-        13:52:34,814 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 32) JBAS018559: Deployed "dcm4chee-arc-war-4.5.0-SNAPSHOT-mysql.war" (runtime-name : "dcm4chee-arc-war-4.5.0-SNAPSHOT-mysql.war")
+        13:52:34,814 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 32) JBAS018559: Deployed "dcm4chee-arc-ear-5.0.0-SNAPSHOT-mysql.ear" (runtime-name : "dcm4chee-arc-ear-5.0.0-mysql.ear")
 
-20. You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
+14. You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
         [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.0.0-mysql.ear
 
-        13:59:14,861 INFO  [org.jboss.weld.deployer] (MSC service thread 1-2) JBAS016009: Stopping weld service for deployment dcm4chee-arc-war-4.5.0-SNAPSHOT-mysql.war
+        13:59:14,861 INFO  [org.jboss.weld.deployer] (MSC service thread 1-2) JBAS016009: Stopping weld service for deployment dcm4chee-arc-ear-5.0.0-mysql.ear
         13:59:14,863 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Stop TCP Listener on localhost/127.0.0.1:11112
         13:59:14,864 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on localhost/127.0.0.1:12575
         13:59:14,864 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on localhost/127.0.0.1:2762
