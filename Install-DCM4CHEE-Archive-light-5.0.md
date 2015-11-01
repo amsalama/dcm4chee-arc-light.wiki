@@ -16,6 +16,7 @@ Content
   - [OpenDJ](#opendj)
   - [Apache DS 2.0.0](#apache-ds-200)
 - [Import sample configuration into LDAP Server](#import-sample-configuration-into-ldap-server)
+- [Setup WildFly](#setup-wildfly)
 
 Requirements
 ------------
@@ -260,7 +261,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 1.  Install [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
     on your system and start Apache DS.
 
-2.  Install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/) and
+2.  Install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html) and
     create a new LDAP Connection with:
 
         Network Parameter:
@@ -547,5 +548,5 @@ Setup WildFly
         13:59:14,864 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Stop TCP Listener on localhost/127.0.0.1:2575
         ..
         13:59:14,895 INFO  [org.jboss.as.jpa] (ServerService Thread Pool -- 74) JBAS011410: Stopping Persistence Unit (phase 1 of 2) Service 'dcm4chee-arc-ear-5.0.0-mysql.ear#dcm4chee-arc'
-        13:59:14,927 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-14) JBAS015877: Stopped deployment dcm4chee-arc-war-4.5.0-SNAPSHOT-mysql.war (runtime-name: dcm4chee-arc-ear-5.0.0-mysql.ear) in 110ms
-        13:59:14,983 INFO  [org.jboss.as.server] (management-handler-thread - 2) JBAS018558: Undeployed "dcm4chee-arc-war-4.5.0-SNAPSHOT-mysql.war" (runtime-name: "dcm4chee-arc-ear-5.0.0-mysql.ear")
+        13:59:14,927 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-14) JBAS015877: Stopped deployment dcm4chee-arc-ear-5.0.0-SNAPSHOT-mysql.ear (runtime-name: dcm4chee-arc-ear-5.0.0-mysql.ear) in 110ms
+        13:59:14,983 INFO  [org.jboss.as.server] (management-handler-thread - 2) JBAS018558: Undeployed "dcm4chee-arc-ear-5.0.0-mysql.ear" (runtime-name: "dcm4chee-arc-ear-5.0.0-mysql.ear")
