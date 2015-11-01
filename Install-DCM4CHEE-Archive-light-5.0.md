@@ -397,12 +397,12 @@ Setup WildFly
 
 7.  Install QueryDSL 3.2.3 libraries as JBoss module:
 
-        > cd  $JBOSS_HOME
+        > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.0.3-noguava.zip
 
 8.  Install Jclouds 1.8.1 libraries as JBoss module:
 
-        > cd  $JBOSS_HOME
+        > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.1-noguava.zip
 
 9.  Install JDBC Driver. DCM4CHEE Archive light 5.x binary distributions do not include
@@ -422,12 +422,12 @@ Setup WildFly
 
     For installation as a core module, `$DCM4CHEE_ARC/jboss-module/jdbc-jboss-modules-1.0.0-<database>.zip`
     already provides a module definition file `module.xml`. You just need to extract the ZIP file into
-    $JBOSS_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
+    $WILDFLY_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
 
-        > cd $JBOSS_HOME
+        > cd $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jdbc-jboss-modules-1.0.0-db2.zip
         > cd $DB2_HOME/java
-        > cp db2jcc4.jar db2jcc_license_cu.jar $JBOSS_HOME/modules/com/ibm/db2/main/
+        > cp db2jcc4.jar db2jcc_license_cu.jar $WILDFLY_HOME/modules/com/ibm/db2/main/
 
     Verify, that the actual JDBC Driver file(s) name matches the path(s) in the provided
     `module.xml`, e.g.:
@@ -446,10 +446,10 @@ Setup WildFly
          </module>
 
 
-10.  Start JBoss in standalone mode with the correct configuration file:
+10.  Start WildFly in standalone mode with the correct configuration file:
         
-        > $JBOSS_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
-        > %JBOSS_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
+        > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
+        > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
    
     Verify, that JBoss started successfully, e.g.:
 
@@ -476,8 +476,8 @@ Setup WildFly
 
 15.  Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
 
-        > $JBOSS_HOME/bin/jboss-cli.sh -c [UNIX]
-        > %JBOSS_HOME%\bin\jboss-cli.bat -c [Windows]
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9999 /] /subsystem=datasources/jdbc-driver=<driver-name>:add(driver-name=<driver-name>,driver-module-name=<module-name>)
 
     You may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
