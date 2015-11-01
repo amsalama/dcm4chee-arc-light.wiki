@@ -296,8 +296,8 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 Import sample configuration into LDAP Server
 --------------------------------------------  
 1.  If not already done, install
-    [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/) and create
-    a new LDAP Connection corresponding to your LDAP Server configuration, e.g:
+    [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html)
+    and create a new LDAP Connection corresponding to your LDAP Server configuration, e.g:
 
         Network Parameter:
             Hostname: localhost
