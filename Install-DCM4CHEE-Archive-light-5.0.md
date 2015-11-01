@@ -11,10 +11,10 @@ Content
   - [Oracle](#oracle)
 - [Setup LDAP Server](#setup-ldap-server)
   - [OpenLDAP](#openldap)
-    - [OpenLDAP with slapd.conf configuration file](#openldap-with-slapd.conf-configuration-file)
+    - [OpenLDAP with slapd.conf configuration file](#openldap-with-slapdconf-configuration-file)
     - [OpenLDAP with dynamic runtime configuration](#openldap-with-dynamic-runtime-configuration)
   - [OpenDJ](#opendj)
-  - [Apache DS 2.0.0](#apache-ds-2.0.0)
+  - [Apache DS 2.0.0](#apache-ds-200)
 - [Import sample configuration into LDAP Server](#import-sample-configuration-into-ldap-server)
 
 Requirements
