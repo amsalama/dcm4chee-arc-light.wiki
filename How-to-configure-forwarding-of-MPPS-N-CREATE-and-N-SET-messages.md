@@ -27,7 +27,7 @@ You may either
         dcmFwdMppsDestination: MPPSSCP2
         -
 
-    and import it to the LDAP Server by using the _ldapadd_ command line utility.
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add Attribute `dcmFwdMppsDestination` to the
 Device Entry (e.g.: `dicomDeviceName=dcm4chee-arc`) or an Application Entity Entry
@@ -41,7 +41,7 @@ You may also modify the default configuration for retries of failed attempts to 
 
         dn: dcmQueueName=MPPSSCU,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
         changetype: modify
-        # Specifies initial interval between retries in ISO-8601 duration format PnDTnHnMn.nS
+        # Specifies initial interval between retries in ISO-8601 Duration format PnDTnHnMn.nS
         replace: dcmRetryDelay
         dcmRetryDelay: PT30S
         -
@@ -49,7 +49,7 @@ You may also modify the default configuration for retries of failed attempts to 
         replace: dcmRetryDelayMultiplier
         dcmRetryDelayMultiplier: 200
         -
-        # Specifies maximal interval between retries in ISO-8601 duration format PnDTnHnMn.nS
+        # Specifies maximal interval between retries in ISO-8601 Duration format PnDTnHnMn.nS
         replace: dcmMaxRetryDelay
         dcmMaxRetryDelay: PT10M
         -
@@ -58,6 +58,8 @@ You may also modify the default configuration for retries of failed attempts to 
         dcmMaxRetries: 10
         -
 
-    and import it to the LDAP Server by using the _ldapadd_ command line utility
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility
 
 - or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
+
+[ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations)
