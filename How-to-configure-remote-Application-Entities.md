@@ -42,7 +42,7 @@ Add a new Device providing one Application Entity available on one Network conne
     dicomAssociationInitiator: TRUE
     dicomAssociationAcceptor: TRUE
 
-and importing it to the LDAP Server by using the `ldapadd` command line utility, e.g.:
+and importing it to the LDAP Server by using the _ldapadd_ command line utility, e.g.:
 
     > ldapadd -xWD "cn=Manager,dc=example,dc=com" -f sample-device.ldif 
     Enter LDAP Password: 
@@ -54,6 +54,6 @@ and importing it to the LDAP Server by using the `ldapadd` command line utility,
     
     adding new entry "dicomAETitle=SAMPLE_AET,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com"
 
-or the `LDIF Import...` function of [Apache Directory Studio](https://directory.apache.org/studio/).
+or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
 See also [DICOM Part 15: Data Modelcomponent Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)
