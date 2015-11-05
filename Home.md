@@ -1,5 +1,5 @@
 - [[Install DCM4CHEE Archive light 5.0]]
 - [[IHE Integration Statement]]
 - [[How to configure remote Application Entities]]  
-- [[How to configure forwarding of MPPS N–CREATE and N–SET messages]]
+- [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
 - [[How to run MESA Image Manager Tests]]
