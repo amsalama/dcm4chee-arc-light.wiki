@@ -1,4 +1,4 @@
-You may change the the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST` by either:
+You may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST` by either:
 
 - create a LDIF file (e.g.):
 
