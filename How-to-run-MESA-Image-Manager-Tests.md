@@ -40,7 +40,7 @@ Adjust entries for Application Entity Title, host and port of DCM4CHEE in the ME
 
 ###DCM4CHEE Configuration
 -----------------------------------
-Refer the page "How to configure the AE Title(s) of the Archive" and create the ldif files for MESA actors (except MESA Post-proc workflow manager) as defined in $MESA_TARGET/mesa_tests/rad/actors/imgmgr/imgmgr_test.cfg
+Refer the page [[How to configure the AE Title(s) of the Archive]] and create the ldif files for MESA actors (except MESA Post-proc workflow manager) as defined in $MESA_TARGET/mesa_tests/rad/actors/imgmgr/imgmgr_test.cfg
 
 Notes : 
 
