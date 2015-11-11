@@ -342,9 +342,9 @@ Import sample configuration into LDAP Server
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
-7.  You may [change the default AE Title(s) of the Archive](../How-to-configure-the-AE-Title(s)-of-the-Archive): `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
+7.  You may [change the default AE Title(s) of the Archive](How-to-configure-the-AE-Title(s)-of-the-Archive): `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
   
-8.  You may [change the default Storage Directory](../How-to-configure-the-Storage-Directory): `/var/local/dcm4chee-arc/fs1`.
+8.  You may [change the default Storage Directory](How-to-configure-the-Storage-Directory): `/var/local/dcm4chee-arc/fs1`.
 
 
 Setup WildFly
