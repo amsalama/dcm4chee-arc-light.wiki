@@ -11,8 +11,15 @@ You may change the the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE
         newrdn: dicomAETitle=MY_AE
         deleteoldrdn: 1
         newsuperior: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
-
+        -
+        dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        changetype: modify
+        delete: dcmRetrieveAET
+        dcmRetrieveAET: DCM4CHEE
+        -
+        add: dcmRetrieveAET
+        dcmRetrieveAET: MY_AET
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-- or use the _Rename Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
+- or use the _Rename Entry..._ and _Edit Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
