@@ -342,24 +342,9 @@ Import sample configuration into LDAP Server
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
-7.  To change the default AE Title: `DCM4CHEE`, modify the _Relative Distinguished Name_
-    (RDN) of the `dicomNetworkAE` object
-        
-        dc=example,dc=com
-        + cn=DICOM Configuration
-          + cn=Devices
-            + dicomDeviceName=dcm4chee-arc
-                dicomAETitle=DCM4CHEE
-
-     to
-
-        dicomAETitle=<aet>
-
-     You may also modify the 2 other preconfigured AE Titles: `DCM4CHEE_ADMIN` and `DCM4CHEE_TRASH`.
-     `DCM4CHEE_ADMIN` is configured to provide also access to `Rejected Instances for Quality Reasons`
-     and `DCM4CHEE_TRASH` to only show rejected instances.
+7.  You may [change the default AE Title(s) of the Archive](../How-to-configure-the-AE-Title(s)-of-the-Archive): `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
   
-7.  By Default configuration, DCM4CHEE Archive stores received objects in `/var/local/dcm4chee-arc/fs1`.
+8.  You may [change the default Storage Directory](../How-to-configure-the-Storage-Directory): `/var/local/dcm4chee-arc/fs1`.
 
 
 Setup WildFly
