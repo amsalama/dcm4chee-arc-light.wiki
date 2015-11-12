@@ -45,7 +45,7 @@ Refer the page [[How to configure the AE Title(s) of the Archive]] and create th
 Notes : 
 
 1. For the MESA actors MESA_IMGMGR and MESA_FILLER; only the DICOM ports need to be configured in the ldif files. HL7 port should not be configured because currently archive configuration is present to receive HL7 messages but not to send HL7 messages
-2. For Test 105, new attribute dcmFwdMppsDestination needs to be created inside Devices inside dcm4chee-arc and its value need to be set as MESA_FILLER
+2. For Test 105, [forwarding of MPPS N-CREATE and N-SET messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-forwarding-of-MPPS-N%E2%80%92CREATE-and-N%E2%80%92SET-messages) to AE MESA_FILLER have to be configured.
 3. A separate ldif file needs to be created for MR3T on similar lines as done for MESA_MOD. This is because MR3T is considered as a separate modality in one of the tests.
 
 ###Scheduled Workflow Tests & Other Tests
