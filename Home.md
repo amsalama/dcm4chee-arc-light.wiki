@@ -1,10 +1,4 @@
 - [[Install DCM4CHEE Archive light 5.0]]
 - [[IHE Integration Statement]]
 - [Database Schema](http://dcm4che.github.io/dcm4chee-arc-light/pacsdb-schema/index.html)
-- [[How to configure the Storage Directory]]
-- [[How to configure the AE Title(s) of the Archive]]
-- [[How to configure remote Application Entities]]
-- [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
-- [[How to configure retries of failed attempts to return Storage Commitment Results]]
-- [[How to run MESA Image Manager Tests]]
-- [[How to run MESA Report Repository Tests]]
+- [[HowTos]]
