@@ -3,5 +3,7 @@
 - [[How to configure remote Application Entities]]
 - [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
 - [[How to configure retries of failed attempts to return Storage Commitment Results]]
+- [[How to secure the Web UI]]
+- [[How to secure RESTful Services]]
 - [[How to run MESA Image Manager Tests]]
 - [[How to run MESA Report Repository Tests]]
