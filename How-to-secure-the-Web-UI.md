@@ -52,7 +52,7 @@ CLI
 
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.0.0.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Pubic-Key>,auth-server-url="http://localhost:8080/auth")
 
-10. Currently the secure-deployment 'credential'attribute can't be added using the above script. An issue has been reported for the same in the Keycloak - JBoss Issue Tracker
+10. Currently the secure-deployment 'credential' attribute can't be added using the above script. An issue has been reported for the same in the Keycloak - JBoss Issue Tracker
 [[https://issues.jboss.org/browse/KEYCLOAK-2140]].
 Hence manually add the credential attribute in secure-deployment as
 
