@@ -15,8 +15,9 @@ CLI
  
 5. Create a new Client 
 
-           Client Id as : dcm4chee-arc-ui
-           Valid Redirect UIs as : http://localhost:8080/dcm4chee-arc/ui/*
+           Client Id : dcm4chee-arc-ui
+           Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
+           Admin URL : http://localhost:8080/dcm4chee-arc/ui/*
            Note down its Secret-Key under the Credentials tab (This will be required in Step 10)
 
 6. Add a new Role
