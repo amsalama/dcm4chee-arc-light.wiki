@@ -2,8 +2,9 @@
 
 2. Create a new Client in 'dcm4che' realm
 
-           Client Id as : dcm4chee-arc-rest
-           Valid Redirect UIs as : http://localhost:8080/dcm4chee-arc/aets/*
+           Client Id : dcm4chee-arc-rest
+           Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/aets/*
+           Admin URL : http://localhost:8080/dcm4chee-arc/aets/*
            Note down its Secret-Key under the Credentials tab (This will be required in Step 5)
 
 3. In the dcm4chee-arc-war/web.xml add the security configuration as 
