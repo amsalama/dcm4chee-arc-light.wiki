@@ -84,4 +84,5 @@ and import it using a RESTfull service of the archive:
 
     $ curl -H "Content-Type:application/json" http://localhost:8080/dcm4chee-arc/devices/SAMPLE_DEVICE -T path/to/json/file
 
+
 See also [DICOM Part 15: Data Modelcomponent Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)
