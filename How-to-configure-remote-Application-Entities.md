@@ -56,4 +56,32 @@ and importing it to the LDAP Server by using the _ldapadd_ command line utility,
 
 or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
+Another option is to create a JSON file specifying the Device (e.g.):
+
+````json
+{
+  "dicomDeviceName": "SAMPLE_DEVICE",
+  "dicomInstalled": true,
+  "dicomNetworkConnection": [
+    {
+      "dicomHostname": "sample.host.name",
+      "dicomPort": 12345
+    }
+  ],
+  "dicomNetworkAE": [
+    {
+      "dicomAETitle": "SAMPLE_AET",
+      "dicomAssociationInitiator": true,
+      "dicomAssociationAcceptor": true,
+      "dicomNetworkConnectionReference": [
+        "/dicomNetworkConnection/0"
+      ]
+    }
+  ]
+}
+````
+and import it using a RESTfull service of the archive:
+
+    $ curl -H "Content-Type:application/json" -http://localhost:8080/dcm4chee-arc/devices/SAMPLE_DEVICE -T path/to/json/file
+
 See also [DICOM Part 15: Data Modelcomponent Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)
