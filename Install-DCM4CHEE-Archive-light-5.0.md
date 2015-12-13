@@ -261,10 +261,10 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
-4.  You may modify the default Directory Base DN `dc=example,dc=com` by changing
+4.  You may modify the default Directory Base DN `dc=dcm4che,dc=org` by changing
     the value of attribute 
 
-        ads-partitionsuffix: dc=example,dc=com`
+        ads-partitionsuffix: dc=dcm4che,dc=org`
 
     of object
 
