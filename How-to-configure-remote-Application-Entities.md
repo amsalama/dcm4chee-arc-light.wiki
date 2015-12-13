@@ -2,30 +2,30 @@ Add a new Device providing one Application Entity available on one Network conne
 
     version: 1
     # LDIF for adding a Device providing one Application Entity available on one Network connection
-    # Adjust Base DN (dc=example,dc=com), Device name (SAMPLE_DEVICE), AE Title (SAMPLE_AET),
+    # Adjust Base DN (dc=dcm4che,dc=org), Device name (SAMPLE_DEVICE), AE Title (SAMPLE_AET),
     # Hostname (sample.host.name) and Port number before import it into the LDAP server
     
     # Unique AE Title
     # (will fail if there is already an object for the same AE Title)
-    dn: dicomAETitle=SAMPLE_AET,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=example,dc=com
+    dn: dicomAETitle=SAMPLE_AET,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
     objectClass: dicomUniqueAETitle
     dicomAETitle: SAMPLE_AET
     
     # Device
-    dn: dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+    dn: dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     objectClass: dicomDevice
     dicomDeviceName: SAMPLE_DEVICE
     dicomInstalled: TRUE
     
     # Network Connection
-    dn: cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+    dn: cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     objectClass: dicomNetworkConnection
     cn: dicom
     dicomHostname: sample.host.name
     dicomPort: 12345
     
     # Network Connection (secure)
-    # dn: cn=dicom-tls,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+    # dn: cn=dicom-tls,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     # cn: dicom-tls
     # objectClass: dicomNetworkConnection
     # dicomHostname: sample.host.name
@@ -34,25 +34,25 @@ Add a new Device providing one Application Entity available on one Network conne
     # dicomTLSCipherSuite: SSL_RSA_WITH_3DES_EDE_CBC_SHA
     
     # Network Application Entity
-    dn: dicomAETitle=SAMPLE_AET,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+    dn: dicomAETitle=SAMPLE_AET,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     objectClass: dicomNetworkAE
     dicomAETitle: SAMPLE_AET
-    dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
-    # dicomNetworkConnectionReference: cn=dicom-tls,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+    dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    # dicomNetworkConnectionReference: cn=dicom-tls,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     dicomAssociationInitiator: TRUE
     dicomAssociationAcceptor: TRUE
 
 and importing it to the LDAP Server by using the _ldapadd_ command line utility, e.g.:
 
-    > ldapadd -xWD "cn=Manager,dc=example,dc=com" -f sample-device.ldif 
+    > ldapadd -xWD "cn=admin,dc=dcm4che,dc=org" -f sample-device.ldif 
     Enter LDAP Password: 
-    adding new entry "dicomAETitle=SAMPLE_AET,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=example,dc=com"
+    adding new entry "dicomAETitle=SAMPLE_AET,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org"
     
-    adding new entry "dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com"
+    adding new entry "dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
     
-    adding new entry "cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com"
+    adding new entry "cn=dicom,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
     
-    adding new entry "dicomAETitle=SAMPLE_AET,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=example,dc=com"
+    adding new entry "dicomAETitle=SAMPLE_AET,dicomDeviceName=SAMPLE_DEVICE,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 
 or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
