@@ -6,14 +6,14 @@ You may either
         version: 1
         # Configure forwarding of MPPS N-CREATE and N-SET messages received by any AE of the Archive
         # to remote AE: MPPSSCP
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmFwdMppsDestination
         dcmFwdMppsDestination: MPPSSCP
         -
         
         # Configure additional remote AE: OTHER_MPPSSCP
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmFwdMppsDestination
         dcmFwdMppsDestination: OTHER_MPPSSCP
@@ -21,7 +21,7 @@ You may either
         
         # Configure forwarding of MPPS N-CREATE and N-SET messages received by AE: DCM4CHEE of the Archive
         # to remote AE: MPPSSCP2
-        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmFwdMppsDestination
         dcmFwdMppsDestination: MPPSSCP2
@@ -39,7 +39,7 @@ for the specified AE Titles of MPPS Forward Destinations.
 You may also modify the default configuration for retries of failed attempts to forward MPPS messages, by changing values of attributes of the Queue Entry `dcmQueueName=MPPSSCU` 
 - by creating a LDIF file (e.g.):
 
-        dn: dcmQueueName=MPPSSCU,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        dn: dcmQueueName=MPPSSCU,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         # Specifies initial interval between retries in ISO-8601 Duration format PnDTnHnMn.nS
         replace: dcmRetryDelay
