@@ -179,43 +179,25 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
 3.  You may also change the default values for 
 
-        suffix          "dc=my-domain,dc=com"
-        rootdn          "cn=Manager,dc=my-domain,dc=com"
+        suffix          "dc=nodomain"
+        rootdn          "cn=admin,dc=nodomain"
         rootpw          secret
    
     in `slapd.conf`.
 
 
 #### OpenLDAP with dynamic runtime configuration
-1.  Import LDAP schema files for OpenLDAP runtime configuration, binding as
-    root user of the config backend, using OpenLDAP CL utility ldapadd, e.g.:
+1.  Import LDAP schema files for OpenLDAP runtime configuration, using OpenLDAP CL utility ldapadd, e.g.:
 
-        > ldapadd -xW -Dcn=config -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
-        > ldapadd -xW -Dcn=config -f $DCM4CHEE_ARC/ldap/slapd/dcm4che.ldif
-        > ldapadd -xW -Dcn=config -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive.ldif
-
-    If you don't know the root user and its password of the config backend, you may
-    look into `/etc/openldap/slap.d/cn=config/olcDatabase={0}config.ldif`:
-
-        olcRootDN: cn=config
-        olcRootPW:: VmVyeVNlY3JldA==
-
-    and decode the base64 decoded password, e.g:
-
-        > echo -n VmVyeVNlY3JldA== | base64 -d
-        VerySecret
-
-    If there is no `olcRootPW` entry, you may just add one.
-
-    You may also specify the password in plan text, e.g:
-
-        olcRootPW: VerySecret
+        > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
+        > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4che.ldif
+        > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive.ldif
 
 2.  Directory Base DN and Root User DN can be modified by changing the values of
     attributes
 
-        olcSuffix: dc=my-domain,dc=com
-        olcRootDN: cn=Manager,dc=my-domain,dc=com
+        olcSuffix: dc=nodomain
+        olcRootDN: cn=admin,dc=nodomain
 
     of object `olcDatabase={1}hdb,cn=config` by specifing the new values in a 
     LDIF file (e.g. `modify-baseDN.ldif`)
@@ -223,15 +205,15 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         dn: olcDatabase={1}hdb,cn=config
         changetype: modify
         replace: olcSuffix
-        olcSuffix: dc=example,dc=com
+        olcSuffix: dc=dcm4che,dc=org
         -
         replace: olcRootDN
-        olcRootDN: cn=Manager,dc=example,dc=com
+        olcRootDN: cn=admin,dc=dcm4che,dc=org
         -
 
     and applying it using OpenLDAP CL utility ldapmodify, e.g.:
 
-        > ldapmodify -xW -Dcn=config -f modify-baseDN.ldif
+        > sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f modify-baseDN.ldif
 
 ### OpenDJ
 1.  Copy LDAP schema files for OpenDJ from DCM4CHEE Archive distribution to
@@ -248,7 +230,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     -  LDAP Listener port (1389)
     -  Root User DN (cn=Directory Manager)
     -  Root User Password (secret)
-    -  Directory Base DN (dc=example,dc=com)
+    -  Directory Base DN (dc=dcm4che,dc=org)
 
     needed for the LDAP connection configuration of DCM4CHEE Archive.
 
@@ -302,15 +284,15 @@ Import sample configuration into LDAP Server
 
         Network Parameter:
             Hostname: localhost
-            Port:     1398
+            Port:     398
         Authentication Parameter:
-            Bind DN or user: cn=Directory Manager
+            Bind DN or user: cn=admin,dc=dcm4che,dc=org
             Bind password:   secret
         Browser Options:
-            Base DN: dc=example,dc=com
+            Base DN: dc=dcm4che,dc=org
 
-2.  If you configured a different Directory Base DN than`dc=example,dc=com`,
-    you have to replace all occurrences of `dc=example,dc=com` in LDIF files
+2.  If you configured a different Directory Base DN than`dc=dcm4che,dc=org`,
+    you have to replace all occurrences of `dc=dcm4che,dc=org` in LDIF files
  
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
@@ -320,10 +302,10 @@ Import sample configuration into LDAP Server
     by your Directory Base DN, e.g.:
 
         > cd $DCM4CHEE_ARC/ldap
-        > sed -i s/dc=example,dc=com/dc=my-domain,dc=com/ init-baseDN.ldif
-        > sed -i s/dc=example,dc=com/dc=my-domain,dc=com/ init-config.ldif
-        > sed -i s/dc=example,dc=com/dc=my-domain,dc=com/ sample-config.ldif
-        > sed -i s/dc=example,dc=com/dc=my-domain,dc=com/ add-vendor-data.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-config.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ sample-config.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
 3.  If there is not already a base entry in the directory data base, import
     `$DCM4CHEE_ARC/ldap/init-baseDN.ldif` using the LDIF import function of
