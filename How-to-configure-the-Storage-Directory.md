@@ -14,7 +14,7 @@ You may modify the Storage Directory Path by
 - either create a LDIF file (e.g.):
 
         version: 1
-        dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         replace: dcmURI
         dcmURI: file:///E:/dcm4chee-arc/fs1/
