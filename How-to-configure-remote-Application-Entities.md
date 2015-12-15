@@ -64,6 +64,7 @@ Another option is to create a JSON file specifying the Device (e.g.):
   "dicomInstalled": true,
   "dicomNetworkConnection": [
     {
+      "cn": "dicom",
       "dicomHostname": "sample.host.name",
       "dicomPort": 12345
     }
