@@ -1,4 +1,4 @@
 - [[Install DCM4CHEE Archive light 5.0]]
 - [[IHE Integration Statement]]
-- [Database Schema](http://dcm4che.github.io/dcm4chee-arc-light/pacsdb-schema/index.html)
+- [Database Schema](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/dbschema/index.html)
 - [[HowTos]]
