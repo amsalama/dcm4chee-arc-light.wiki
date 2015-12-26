@@ -1,4 +1,4 @@
 - [[Install DCM4CHEE Archive light 5.0]]
 - [[IHE Integration Statement]]
-- [Database Schema](https://rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema/index.html)
+- [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema/index.html)
 - [[HowTos]]
