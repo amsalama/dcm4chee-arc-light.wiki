@@ -1,8 +1,11 @@
 ![forward-series.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-series.puml)
 
-To configure forwarding of received instances you have to add one or several _Export Rules_ 
+## Configuration
+
+To configure forwarding of received instances you have to add one or several _Export Rules_
 - on Device level - to forward instances received by **any** Application Entity of the Archive - or
 - on Application Entity level - to forward instances received by **this** Application Entity of the Archive -
+
 and also add one _Exporter_ for each destination.
 
 You may adjusting following  [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif):
@@ -41,3 +44,16 @@ dcmQueueName: Export1
 and import it to the LDAP Server by using the _ldapadd_ command line utility or the _LDIF Import..._ function of
 [Apache Directory Studio](https://directory.apache.org/studio/) - or directly use its _New Entry..._ function
 to create corresponding _Export Rule_ and _Exporter_ entries.
+
+## Verification
+
+### Required dcm4che Tools
+- [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
+  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
+- [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
+  simulating the external object destination (e.g. workstation) STORESCP, to which received objects are forwarded
+
+### Procedure
+
+1. Not-yet-written
+2. Not-yet-written
