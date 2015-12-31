@@ -55,5 +55,5 @@ to create corresponding _Export Rule_ and _Exporter_ entries.
 
 ### Procedure
 
-1. Not-yet-written
-2. Not-yet-written
+1. storescu -c DCM4CHEE@hostname:port /image.dcm
+2. storescp -b STORESCP:port
