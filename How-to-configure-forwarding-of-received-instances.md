@@ -55,5 +55,7 @@ to create corresponding _Export Rule_ and _Exporter_ entries.
 
 ### Procedure
 
+Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
+
 1. storescu -c DCM4CHEE@hostname:port /image.dcm
 2. storescp -b STORESCP:port
