@@ -25,3 +25,18 @@ You may modify the default configuration for retries of failed attempts to retur
 - or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
 [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations)
+
+
+## Verification
+
+### Required dcm4che Tools
+- [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
+  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
+- [stgcmtscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stgcmtscu/README.md) implements a Service Class User (SCU) for the Storage Commitment Push Model SOP Class.
+
+### Procedure
+
+Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
+
+1. storescu -c DCM4CHEE@hostname:port /image.dcm
+2. stgcmtscu -b STGCMTSCU:11114 -c DCM4CHEE@hostname:port /image.dcm
