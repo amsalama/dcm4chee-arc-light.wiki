@@ -1,4 +1,6 @@
-You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP` 
+![stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.puml)
+
+You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
 - by creating a LDIF file (e.g.):
 
         dn: dcmQueueName=StgCmtSCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
