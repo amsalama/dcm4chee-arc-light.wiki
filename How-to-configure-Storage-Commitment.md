@@ -1,5 +1,7 @@
 ![stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.puml)
 
+Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
+
 You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
 - by creating a LDIF file (e.g.):
 
@@ -37,8 +39,6 @@ You may modify the default configuration for retries of failed attempts to retur
 - [stgcmtscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stgcmtscu/README.md) implements a Service Class User (SCU) for the Storage Commitment Push Model SOP Class.
 
 ### Procedure
-
-Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
 
 1) Store the image in archive using theSTORESCU tool as shown below                                              
    storescu -c DCM4CHEE@hostname:port /image.dcm                                      
