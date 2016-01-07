@@ -5,7 +5,7 @@
 - [[How to proxy retrieve requests to another Archive]] 
 - [[How to run multiple Archive nodes with Direct Attached Storage sharing one DB]] 
 - [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
-- [[How to configure retries of failed attempts to return Storage Commitment Results]]
+- [[How to configure Storage Commitment]]
 - [[How to secure the Web UI]]
 - [[How to secure RESTful Services]]
 - [[How to run MESA Image Manager Tests]]
