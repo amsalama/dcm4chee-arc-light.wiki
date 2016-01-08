@@ -1,6 +1,26 @@
 ![shared-db-direct-attached-storage](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/shared-db-direct-attached-storage.puml)
 
+## Configuration
 
+To configure multiple archive nodes with direct attached storage sharing one DB, you have to configure the following
+- on Device level - addition of dcmAltCMoveSCP attribute which acts as AE Title of alternative C-MOVE SCP to forward C-MOVE RQs if the requested Entities are not located on a local attached Storage
+
+LDIF file needs to be adjusted as shown below
+````
+##In first archive configuration at Device level
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,
+ dc=com
+changetype: modify
+add: dcmAltCMoveSCP
+dcmAltCMoveSCP: DCM4CHEE2
+
+##In second archive configuration at Device level
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,
+ dc=com
+changetype: modify
+add: dcmAltCMoveSCP
+dcmAltCMoveSCP: DCM4CHEE1
+````
 ## Verification
 
 ### Required dcm4che Tools
