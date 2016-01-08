@@ -1,7 +1,35 @@
 ![retrieve-proxy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-proxy.puml)
 ![retrieve-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.puml)
 
+##Configuration
 
+To configure proxy retrieve requests to another archive, you have to configure the following
+
+- on Device level : the dcm fallback attributes.
+- on Application Entity level : the Other AE title attribute which acts like mirror of archive and achieves transparency.
+
+[LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif) needs to be adjusted as shown below
+
+````
+##There isn't a problem if all queries are at same level. The issue is present when MOVESCU queries first at INSTANCE level and then if it queries at SERIES or STUDY level (which has the earlier queried INSTANCE); then as DCM4CHEE already has the previous queried result at INSTANCE level it will not query the QRSCP again and return back only that same INSTANCE back to MOVESCU/STORESCP. Hence it value is set to STUDY to avoid this issue.
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,
+ dc=com
+changetype: modify
+add: dcmFallbackCMoveSCP
+dcmFallbackCMoveSCP: QRSCP
+add: dcmFallbackCMoveSCPDestination
+dcmFallbackCMoveSCPDestination: DCM4CHEE
+add: dcmFallbackCMoveSCPLevel
+dcmFallbackCMoveSCPLevel: STUDY
+
+##The dcmOtherAETitle is set to QRSCP as it will act like a mirror of archive and achieve transparency. Through the OtherAETitle configuration client side is connected internally to the archive without its knowledge.
+dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+changetype: modify
+add: dcmOtherAETitle
+dcmOtherAETitle: QRSCP
+````
+and import it to the LDAP Server by using the _ldapadd_ command line utility or the _LDIF Import..._ function of
+[Apache Directory Studio](https://directory.apache.org/studio/)
 
 ## Verification
 
