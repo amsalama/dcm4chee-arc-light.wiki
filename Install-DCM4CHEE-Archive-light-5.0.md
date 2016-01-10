@@ -501,8 +501,8 @@ Setup WildFly
     2. Deploy it using JBoss CLI, e.g.:
 
             [standalone@localhost:9999 /] deploy ~/Downloads/h2-console.war
-    3. Access the console at http://localhost:8080/h2console and login with the `JDBC URL`, `User name` und `Password`
-       matching the values passed to above `data-source add --name=PacsDS`.
+    3. Access the console at [http://localhost:8080/h2console](http://localhost:8080/h2console) and login with
+       `JDBC URL`, `User name` und `Password` matching the values passed to above `data-source add --name=PacsDS`.
     4. Create tables and indexes:
 
             RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
@@ -543,7 +543,9 @@ Setup WildFly
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 23) WFLYUT0021: Registered web context: /dcm4chee-arc/ui
         11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.0.1-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.0.1-SNAPSHOT-psql.ear")
 
-15. You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
+    Verify that the Web Interface is accessable at [http://localhost:8080/dcm4chee-arc/ui](http://localhost:8080/dcm4chee-arc/ui).
+
+    You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
         [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.0.1-psql.ear
 
