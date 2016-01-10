@@ -494,7 +494,7 @@ Setup WildFly
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-11. <a id="h2-create-tables"></a>If you are using H2 as database, you have now to create tables and indexes using the H2 Console:
+11. <a name="h2-create-tables"></a>If you are using H2 as database, you have now to create tables and indexes using the H2 Console:
 
     - Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
     - Deploy it using JBoss CLI, e.g.:
