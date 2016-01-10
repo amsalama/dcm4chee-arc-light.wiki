@@ -55,7 +55,7 @@ migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
 ### H2
 
 There is no need to initialize the database before starting Wildfly. But you will need
-to [create tables and indexes using H2 Console](#h2) before deploying the archive.
+to [create tables and indexes using H2 Console](#h2-create-tables) before deploying the archive.
 
 ### PostgreSQL
 1. Create user with permission to create databases:
@@ -494,7 +494,7 @@ Setup WildFly
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-11. <a name="h2"></a>If you are using H2 as database, you have now to create tables and indexes using the H2 Console:
+11. <a id="h2-create-tables"></a>If you are using H2 as database, you have now to create tables and indexes using the H2 Console:
 
     - Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
     - Deploy it using JBoss CLI, e.g.:
