@@ -3,4 +3,5 @@
 - [[IHE Integration Statement]]
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
 - [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema/index.html)
+- [[RESTful Services]]
 - [[HowTos]]
