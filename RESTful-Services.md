@@ -1,2 +1,2 @@
-[[QIDO-RS]]
-[[WADO-URI]]
+- [[QIDO-RS]]
+- [[WADO-URI]]
