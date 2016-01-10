@@ -86,7 +86,7 @@ Alternatively you may use [Docker Composite](https://docs.docker.com/compose/) t
 the 3 containers, by specifying the services in a configuration file `docker-compose.yml` (e.g.):
 
 ````yaml
-sldap:
+slapd:
   image: dcm4che/slapd-dcm4chee:5.0.1
   ports:
     - "389:389"
