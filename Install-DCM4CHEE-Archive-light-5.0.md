@@ -500,13 +500,12 @@ Setup WildFly
     1. Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
     2. Deploy it using JBoss CLI, e.g.:
 
-           [standalone@localhost:9999 /] deploy ~/Downloads/h2-console.war
-
+            [standalone@localhost:9999 /] deploy ~/Downloads/h2-console.war
     3. Access the console at http://localhost:8080/h2console and login with the `JDBC URL`, `User name` und `Password`
        matching the values passed to above `data-source add --name=PacsDS`.
     4. Create tables and indexes:
 
-           RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
+            RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
 
 
 12. Create JMS Queues using JBoss CLI:
