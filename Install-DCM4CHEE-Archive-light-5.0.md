@@ -4,18 +4,20 @@ Content
 - [Requirements](#requirements)
 - [Download and extract binary distribution package](#Download-and-extract-binary-distribution-package)
 - [Initialize Database](#initialize-database)
+  - [H2](#h2)
   - [PostgreSQL](#postgresql)
   - [MySQL and MariaDB](#mysql-and-mariadb)
   - [Firebird](#firebird)
   - [DB2](#db2)
   - [Oracle](#oracle)
+  - [MS SQL Server](#ms-sql-server)
 - [Setup LDAP Server](#setup-ldap-server)
   - [OpenLDAP](#openldap)
     - [OpenLDAP with slapd.conf configuration file](#openldap-with-slapdconf-configuration-file)
     - [OpenLDAP with dynamic runtime configuration](#openldap-with-dynamic-runtime-configuration)
   - [OpenDJ](#opendj)
   - [Apache DS 2.0.0](#apache-ds-200)
-- [Import sample configuration into LDAP Server](#import-sample-configuration-into-ldap-server)
+- [Import default configuration into LDAP Server](#import-default-configuration-into-ldap-server)
 - [Setup WildFly](#setup-wildfly)
 
 Requirements
@@ -24,13 +26,14 @@ Requirements
   and [Oracle JDK](http://java.com/en/download)
 - [Wildfly 9.0.x](http://wildfly.org/downloads)
 - Supported SQL Database:
+  - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 9.4](http://www.postgresql.org/download>)
   - [MariaDB 10.0](https://downloads.mariadb.org>)
   - [MySQL 5.7.9](http://dev.mysql.com/downloads/mysql>)
   - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5>)
   - [Oracle 11g](http://www.oracle.com/technetwork/products/express-edition/downloads>)
   - [DB2 10.5](http://www-01.ibm.com/software/data/db2/express/download.html>)
-  - [Microsoft SQL Server](http://www.microsoft.com/en-us/download/details.aspx?id=29062)
+  - [MS SQL Server](http://www.microsoft.com/en-us/download/details.aspx?id=29062)
     (not yet tested!)
 - Supported LDAP Servers:
   - [OpenLDAP 2.4.42](http://www.openldap.org/software/download)
@@ -46,15 +49,20 @@ Extract (unzip) your chosen download to the directory of your choice.
 
 Initialize Database
 -------------------
-*Note*: DCM4CHEE Archive 5.0.0 does not provide SQL scripts and utilities to
+*Note*: DCM4CHEE Archive 5.0.1 does not provide SQL scripts and utilities to
 migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
+
+### H2
+
+There is no need to initialize the database before starting Wildfly. But you will need
+to [create tables and indexes using H2 Console](#h2) before deploying the archive.
 
 ### PostgreSQL
 1. Create user with permission to create databases:
 
         > sudo -u postgres createuser -U postgres -P -d <user-name>
-        Enter password for new role: <user-password> 
-        Enter it again: <user-password> 
+        Enter password for new role: <user-password>
+        Enter it again: <user-password>
 
 2. Create database:
 
@@ -127,7 +135,7 @@ migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
 2. Create a new user with privileges for the new tablespace
 
         $ sqlplus / as sysdba
-        SQL> create user <user-name> 
+        SQL> create user <user-name>
         2  identified by <user-password>
         3  default tabelspace <tablespace-name>
         4  quota unlimited on <tablespace-name>
@@ -146,6 +154,12 @@ migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
         $ sqlplus <user-name>/<user-password>
         SQL> @$DCM4CHEE_ARC/sql/create-oracle.sql
         SQL> @$DCM4CHEE_ARC/sql/create-fk-index.sql
+
+### MS SQL Server
+
+_Not yet tested_
+
+
 
 Setup LDAP Server
 -----------------
@@ -177,13 +191,17 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         include         /etc/openldap/schema/dcm4che.schema
         include         /etc/openldap/schema/dcm4chee-archive.schema
 
-3.  You may also change the default values for 
+3.  Directory Base DN and Root User DN are specified in `slapd.conf` by
 
         suffix          "dc=nodomain"
         rootdn          "cn=admin,dc=nodomain"
         rootpw          secret
-   
-    in `slapd.conf`.
+
+    and may be modfied to
+
+        suffix          "dc=dcm4che,dc=org"
+        rootdn          "cn=admin,dc=dcm4che,dc=org"
+        rootpw          secret
 
 
 #### OpenLDAP with dynamic runtime configuration
@@ -276,8 +294,8 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     using Apache Directory Studio LDAP Browser.
 
 
-Import sample configuration into LDAP Server
---------------------------------------------  
+Import default configuration into LDAP Server
+---------------------------------------------
 1.  If not already done, install
     [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html)
     and create a new LDAP Connection corresponding to your LDAP Server configuration, e.g:
@@ -296,7 +314,7 @@ Import sample configuration into LDAP Server
  
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
-        $DCM4CHEE_ARC/ldap/sample-config.ldif
+        $DCM4CHEE_ARC/ldap/default-config.ldif
         $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
     by your Directory Base DN, e.g.:
@@ -304,7 +322,7 @@ Import sample configuration into LDAP Server
         > cd $DCM4CHEE_ARC/ldap
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-config.ldif
-        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ sample-config.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
 3.  If there is not already a base entry in the directory data base, import
@@ -324,9 +342,14 @@ Import sample configuration into LDAP Server
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
-7.  You may [change the default AE Title(s) of the Archive](How-to-configure-the-AE-Title(s)-of-the-Archive): `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
+7.  You may [change the default AE Title(s) of the Archive](How-to-configure-the-AE-Title(s)-of-the-Archive):
+    `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
   
-8.  You may [change the default Storage Directory](How-to-configure-the-Storage-Directory): `/var/local/dcm4chee-arc/fs1`.
+8.  You may [change the default Storage Directory](How-to-configure-the-Storage-Directory):
+    `/var/local/dcm4chee-arc/fs1`.
+
+9.  You may [configure AE Title(s) of external DICOM Applications](How-to-configure-remote-Application-Entities)
+    to which the Archive shall be able to connect.
 
 
 Setup WildFly
@@ -368,8 +391,8 @@ Setup WildFly
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.1-noguava.zip
 
-7.  Install JDBC Driver. DCM4CHEE Archive light 5.x binary distributions do not include
-    a JDBC driver for the database for license issues. You may download it from:
+7.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
+    distributions do not include a JDBC driver for the database for license issues. You may download it from:
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL](http://jdbc.postgresql.org/)
     -   [Firebird](http://www.firebirdsql.org/en/jdbc-driver/)
@@ -407,7 +430,6 @@ Setup WildFly
                  <module name="javax.transaction.api"/>
              </dependencies>
          </module>
-
 
 8.  Start WildFly in standalone mode with the correct configuration file:
         
@@ -458,14 +480,35 @@ Setup WildFly
         [standalone@localhost:9999 /] data-source enable --name=PacsDS
 
     The format of `<jdbc-url>` is JDBC Driver specific, e.g.:
-    -  MySQL: `jdbc:mysql://localhost:3306/<database-name>`
-    -  PostgreSQL: `jdbc:postgresql://localhost:5432/<database-name>`
-    -  Firebird: `jdbc:firebirdsql:localhost/3050:<database-name>`
-    -  DB2: `jdbc:db2://localhost:50000/<database-name>`
-    -  Oracle: `jdbc:oracle:thin:@localhost:1521:<database-name>`
-    -  Microsoft SQL Server: `jdbc:sqlserver://localhost:1433;databaseName=<database-name>`
+    -  H2: `jdbc:h2:<directory-path>/<database-name>`
+    -  MySQL: `jdbc:mysql://<host>:3306/<database-name>`
+    -  PostgreSQL: `jdbc:postgresql://<host>:5432/<database-name>`
+    -  Firebird: `jdbc:firebirdsql:<host>/3050:<database-name>`
+    -  DB2: `jdbc:db2://<host>:50000/<database-name>`
+    -  Oracle: `jdbc:oracle:thin:@<host>:1521:<database-name>`
+    -  Microsoft SQL Server: `jdbc:sqlserver://<host>:1433;databaseName=<database-name>`
 
-11. Create JMS Queues using JBoss CLI:
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the two
+    commands to add the JDBC driver and creating the Data Source. You have to replace `<host>`, `<database-name>`,
+    `<user-name>` and `<user-password>` by their actual values before executing it:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-data-source-<db>.cli
+
+11. <a name="h2"></a>If you are using H2 as database, you have now to create tables and indexes using the H2 Console:
+
+    - Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
+    - Deploy it using JBoss CLI, e.g.:
+
+          [standalone@localhost:9999 /] deploy ~/Downloads/h2-console.war
+
+    - Access the console at http://localhost:8080/h2console and login with the `JDBC URL`, `User name` und `Password`
+      matching the values passed to above `data-source add --name=PacsDS`.
+    - Create tables and indexes:
+
+          RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
+
+
+12. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
         [standalone@localhost:9990 /] jms-queue add --queue-address=MPPSSCU --entries=java:/jms/queue/MPPSSCU
@@ -473,15 +516,20 @@ Setup WildFly
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export2 --entries=java:/jms/queue/Export2
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
 
-12. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
+    may just execute:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-jms-queues.cli
+
+13. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
     configuration in the LDAP Server. You may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9999 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 
-13. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+14. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.0.0-psql.ear
+        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.0.1-psql.ear
 
     Verify that DCM4CHEE Archive was deployed and started successfully, e.g.:
 
@@ -495,7 +543,7 @@ Setup WildFly
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 23) WFLYUT0021: Registered web context: /dcm4chee-arc/ui
         11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.0.1-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.0.1-SNAPSHOT-psql.ear")
 
-14. You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
+15. You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
         [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.0.1-psql.ear
 
