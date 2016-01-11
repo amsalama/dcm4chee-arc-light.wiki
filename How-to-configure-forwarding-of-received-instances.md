@@ -57,47 +57,39 @@ to create corresponding _Export Rule_ and _Exporter_ entries.
 
 Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
 
-1) Start storescp using STORESCP tool 
+1. Start storescp using STORESCP tool                                      
+   storescp -b STORESCP:port                                         
+   Below is a snippet of the same
 
-   storescp -b STORESCP:port
+             13:30:10,183 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:5105
 
-Below is a snippet of the same
-````
-13:30:10,183 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:5105
-````
+2. Store images in archive using STORESCU tool                         
+   storescu -c DCM4CHEE@hostname:port /image.dcm                            
+   Below is a snippet of Request - Response log
 
-2) Store images in archive using STORESCU tool
+             13:33:40,267 INFO  - STORESCU->MAS1TLN(1) << 227:C-STORE-RQ[pcid=7, prior=0
+               cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+               iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711442141 - ?
+               tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-   storescu -c DCM4CHEE@hostname:port /image.dcm
+             13:33:40,267 INFO  - STORESCU->MAS1TLN(1) >> 216:C-STORE-RSP[pcid=7, status=0H
+               cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+               iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711472219 - ?
+               tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-Below is a snippet of Request - Response log
-````
-13:33:40,267 INFO  - STORESCU->MAS1TLN(1) << 227:C-STORE-RQ[pcid=7, prior=0
-  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-  iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711442141 - ?
-  tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
+3. After a delay of approximately 2 minutes, the image is being received on STORESCP side
+   Below is a snippet of the Request - Response log
 
-13:33:40,267 INFO  - STORESCU->MAS1TLN(1) >> 216:C-STORE-RSP[pcid=7, status=0H
-  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-  iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711472219 - ?
-  tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
+             13:35:24,780 INFO  - ARCPAS1TRT<-ARCACT1TLN(1) >> 228:C-STORE-RQ[pcid=5, prior=0
+               cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+               iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711414489 - ?
+               tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-````
+             13:35:24,781 INFO  - ARCPAS1TRT<-ARCACT1TLN(1) << 228:C-STORE-RSP[pcid=5, status=0H
+               cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
+               iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711414489 - ?
+               tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-3) After a delay of approximately 2 minutes, the image is being received on STORESCP side
-Below is a snippet of the Request - Response log
-````
-13:35:24,780 INFO  - ARCPAS1TRT<-ARCACT1TLN(1) >> 228:C-STORE-RQ[pcid=5, prior=0
-  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-  iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711414489 - ?
-  tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
-
-13:35:24,781 INFO  - ARCPAS1TRT<-ARCACT1TLN(1) << 228:C-STORE-RSP[pcid=5, status=0H
-  cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-  iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711414489 - ?
-  tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
-````
-
-4) Once the export forwarding is complete, the status in the Export1 queue changes to Completed. Below is a snapshot of how it looks like below on the Archive UI page : 
+4. Once the export forwarding is complete, the status in the Export1 queue changes to Completed. Below is a snapshot of how it looks like below on the Archive UI page : 
 
 [[images/export_forwarding.png]]
