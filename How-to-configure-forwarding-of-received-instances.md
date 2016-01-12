@@ -55,7 +55,7 @@ to create corresponding _Export Rule_ and _Exporter_ entries.
 
 ### Procedure
 
-Remote application entity needs to be configured. Refer [[How to configure remote Application Entities]]
+Remote application entity STORESCP needs to be configured, as it acts as a destination for instances that are forwarded by any Application Entity of Archive when the export rule is matched. Refer [[How to configure remote Application Entities]]
 
 1. Start storescp using STORESCP tool                                      
    storescp -b STORESCP:port                                         
