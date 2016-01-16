@@ -1,2 +1,5 @@
-- [[QIDO‒RS]]
-- [[WADO‒URI]]
+- Query based on ID for DICOM Objects by RESTful Services ([[QIDO‒RS]])
+- Web Access to DICOM Objects by URI ([[WADO‒URI]])
+- Imaging Object Change Management by RESTful Services [[IOCM‒RS]]
+- Queue Management by RESTful Services [[QUEUE‒RS]]
+- Access to Configuration by RESTful Services [[CONFIG‒RS]]
