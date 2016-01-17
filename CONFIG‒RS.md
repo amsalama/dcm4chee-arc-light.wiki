@@ -1,0 +1,1 @@
+Configuration Access (CONFIG‒RS)
