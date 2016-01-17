@@ -1,0 +1,66 @@
+{
+  "title": "MessageList",
+  "type": "array",
+  "items": {
+    "required": [
+      "id",
+      "queue",
+      "status",
+      "failures",
+      "createdTime",
+      "updatedTime",
+      "scheduledTime",
+      "queue"
+    ],
+    "properties": {
+      "id": {
+        "title": "Message ID",
+        "type": "string"
+      },
+      "queue": {
+        "title": "Queue Name",
+        "type": "string"
+      },
+      "status": {
+        "title": "Message Status",
+        "type": "string"
+      },
+      "failures": {
+        "title": "Failures",
+        "type": "integer"
+      },
+      "createdTime": {
+        "title": "Created Time",
+        "type": "string"
+      },
+      "updatedTime": {
+        "title": "Updated Time",
+        "type": "string"
+      },
+      "scheduledTime": {
+        "title": "Scheduled Time",
+        "type": "string"
+      },
+      "processingStartTime": {
+        "title": "Processing Start Time",
+        "type": "string"
+      },
+      "processingEndTime": {
+        "title": "Processing Start Time",
+        "type": "string"
+      },
+      "errorMessage": {
+        "title": "Error Message",
+        "type": "string"
+      },
+      "outcomeMessage": {
+        "title": "Outcome Message",
+        "type": "string"
+      },
+      "messagePropertyXX": {
+        "title": "Message Property XX",
+        "type": "string"
+      }
+    }
+  }
+}

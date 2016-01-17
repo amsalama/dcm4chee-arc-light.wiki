@@ -1,0 +1,19 @@
+{
+  "title": "QueueList",
+  "type": "array",
+  "items": {
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "name": {
+        "title": "Queue Name",
+        "type": "string"
+      },
+      "description": {
+        "title": "Queue Description",
+        "type": "string"
+      }
+    }
+  }
+}
