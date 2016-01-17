@@ -1,1 +1,0 @@
-# Imaging Object Change Management (IOCM‒RS)

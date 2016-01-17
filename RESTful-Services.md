@@ -1,6 +1,0 @@
-- Query based on ID for DICOM Objects by RESTful Services ([[QIDO‒RS]])
-- Web Access to DICOM Objects by URI ([[WADO‒URI]])
-- Imaging Object Change Management ([[IOCM‒RS]])
-- Start/Stop/Reload Archive ([[CTRL‒RS]])
-- Queue Management ([[QUEUE‒RS]])
-- Configuration Access ([[CONFIG‒RS]])

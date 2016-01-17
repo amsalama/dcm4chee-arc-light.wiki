@@ -1,1 +1,0 @@
-# Query based on ID for DICOM Objects by RESTful Services (QIDO‒RS)
