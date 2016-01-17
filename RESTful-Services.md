@@ -3,4 +3,4 @@
 - Imaging Object Change Management ([[IOCM‒RS]])
 - Start/Stop/Reload Archive ([[CTRL‒RS]])
 - Queue Management ([[QUEUE‒RS]])
-- Access to Configuration by RESTful Services ([[CONFIG‒RS]])
+- Configuration Access ([[CONFIG‒RS]])
