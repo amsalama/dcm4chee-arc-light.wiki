@@ -8,10 +8,12 @@
     "properties": {
       "name": {
         "title": "Queue Name",
+        "description": "name of queue",
         "type": "string"
       },
       "description": {
         "title": "Queue Description",
+        "description": "description of queue",
         "type": "string"
       }
     }
