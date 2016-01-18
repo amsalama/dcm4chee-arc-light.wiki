@@ -1,5 +1,9 @@
 {
   "swagger": "2.0",
+  "info": {
+    "title": "dcm4chee-arc-light",
+    "version": "5.0.1"
+  },
   "host": "localhost:8080",
   "basePath": "/dcm4chee-arc",
   "schemes": [
