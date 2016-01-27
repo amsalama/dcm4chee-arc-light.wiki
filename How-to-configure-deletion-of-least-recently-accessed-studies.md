@@ -1,4 +1,4 @@
-## Configuration
+## Configuration for Deletion
 
 To configure deletion of least recently accessed studies, you have to add new attribute _**dcmDeleterThreshold**_ in the Storage Descriptor object of Device in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
@@ -32,3 +32,16 @@ On Device level, the default value of attribute _**dcmDeleteRejectedPollingInter
 The value of this attribute may be modified as required for your application. 
 
 On Device level, another attribute _**dcmDeleteStudyBatchSize**_ may be added. Its default value is 10. It means that when the deleter threshold is reached, the deleter thread queries the database for 10 studies at a time against the storageID and deletes them. The value of this attribute can be modified as required for your application.
+
+## Configuration for updation of Access time in Study table
+
+To configure access control based on Archive AEs, you have to add new attribute on device level  _**dcmMaxAccessTimeStaleness**_ in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
+
+````
+dn: dicomDeviceName=dcm4chee,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+changetype: modify
+add: dcmMaxAccessTimeStaleness
+dcmMaxAccessTimeStaleness: PT5H
+````
+By setting this property system checks the difference between the current accessed time and this value (in above example set to 5 hours). If the difference is larger than the last study access time only then the access time in study table is updated. The benefit of setting this property is that, for eg. if a study has 10000 instances then the access time in study table is updated only once instead of 10000 times, which also saves the expensive db operations.
+The value of this property can be set as required by your application.
