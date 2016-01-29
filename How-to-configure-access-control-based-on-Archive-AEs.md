@@ -30,3 +30,17 @@ dcmAccessControlID: Customer2
 ````
 
 This indicates that Customer1 is allowed to access the objects/studies only which he stored using DCM4CHEE1. Multiple values may be added to this attribute. As shown above Customer2 is also allowed to access objects/studies using DCM4CHEE1 AE title. If this attribute is not set, then anyone can access the studies/objects using DCM4CHEE1 AE title
+
+Another attribute which may be added on Application Entity level is _**dcmAcceptedCallingAETitle**_. By doing so one achieves tighter control over which AE titles are opening the association requests with the archive while doing store/retrieve of objects/studies.
+````
+dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: add
+add: dcmAcceptedCallingAETitle
+dcmAcceptedCallingAETitle: Customer1RAD
+
+dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: add
+add: dcmAcceptedCallingAETitle
+dcmAcceptedCallingAETitle: Customer1RADRIS
+````
+In the above example, Customer1 can do a store/retrieve of objects/studies on archive only using the Accepted Calling AE titles i.e. Customer1RAD and Customer1RADRIS. Multiple values can be added to this attribute as required for the application.
