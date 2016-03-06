@@ -1,4 +1,5 @@
 - [[Installation]]
+- [[Upgrade]]
 - [[Running on Docker]]
 - [[IHE Integration Statement]]
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)

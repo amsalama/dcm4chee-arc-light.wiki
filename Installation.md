@@ -1,4 +1,4 @@
-Install DCM4CHEE Archive light 5.0
+Install DCM4CHEE Archive light 5.x
 ==================================
 Content
 - [Requirements](#requirements)
@@ -49,7 +49,7 @@ Extract (unzip) your chosen download to the directory of your choice.
 
 Initialize Database
 -------------------
-*Note*: DCM4CHEE Archive 5.0.1 does not provide SQL scripts and utilities to
+*Note*: DCM4CHEE Archive 5.x does not (yet) provide SQL scripts and utilities to
 migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
 
 ### H2
