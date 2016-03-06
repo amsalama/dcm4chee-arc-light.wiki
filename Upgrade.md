@@ -17,7 +17,7 @@ Content
   - [Apache DS 2.0.0](#apache-ds-200)
 - [Update WildFly deployment](#update-wildfly-deployment)
 
-Upgrade Database Schema
+Update Database Schema
 -----------------------
 DCM4CHEE Archive 5.x binary distributions contains SQL scripts for updating the database schema
 from previous versions. A change in the DB schema is reflected by an incremented second component
