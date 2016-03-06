@@ -122,15 +122,12 @@ Update LDAP Schema
           + ou=objectclasses
         + cn=dcm4che
           + ou=objectclasses
-        + cn=dicom
-          + ou=objectclasses
 
     before deleting the schema entries itself, using the _Delete Entry_ function of
     Apache Directory Studio LDAP Browser.
 
 2.  Import new LDAP schema files for Apache DS:
 
-        $DCM4CHEE_ARC/ldap/apacheds/dicom.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4che.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive.ldif
 
