@@ -266,7 +266,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
         Network Parameter:
             Hostname: localhost
-            Port:     10398
+            Port:     10389
         Authentication Parameter:
             Bind DN or user: uid=admin,ou=system
             Bind password:   secret
@@ -302,7 +302,7 @@ Import default configuration into LDAP Server
 
         Network Parameter:
             Hostname: localhost
-            Port:     398
+            Port:     389
         Authentication Parameter:
             Bind DN or user: cn=admin,dc=dcm4che,dc=org
             Bind password:   secret
