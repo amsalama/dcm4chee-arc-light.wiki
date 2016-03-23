@@ -336,14 +336,13 @@ Import default configuration into LDAP Server
 5.  Import `$DCM4CHEE_ARC/ldap/sample-config.ldif` using the LDIF import function
     of Apache Directory Studio LDAP Browser.
 
-6.  Import `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` using the LDIF import function
-    of Apache Directory Studio LDAP Browser to import
-    `$DCM4CHEE_ARC/ldap/dcm4chee-arc-conf-data-<version>.zip` which itself contains
+6.  On dcm4chee-arc device level, you may add new attribute _dicomVendorData_ using the New Attribute function (or   Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) and in its value you can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
+    `$DCM4CHEE_ARC/ldap/dcm4chee-arc-conf-data-<version>.zip`. This zip file contains
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
 7.  You may [change the default AE Title(s) of the Archive](How-to-configure-the-AE-Title(s)-of-the-Archive):
-    `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TEST`.
+    `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH`.
   
 8.  You may [change the default Storage Directory](How-to-configure-the-Storage-Directory):
     `/var/local/dcm4chee-arc/fs1`.
