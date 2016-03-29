@@ -51,6 +51,6 @@ CLI
 
 9. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
 
-           /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.0.0.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Pubic-Key,auth-server-url=/auth)
+           /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.1.0-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Pubic-Key,auth-server-url=/auth)
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.1.0-secure.war/credential=secret:add(value=Secret-Key)
 
