@@ -26,11 +26,11 @@ Note : Current archive ldap configuration already has the IANSCU queue object un
           storescu -c DCM4CHEE@localhost:11112 /pathToStudy
 
 
-2. Start IANSCP to act as a MPPS destination
+2. Start IANSCP 
 
-          mppsscp -b IANSCP:11117
+          ianscp -b IANSCP:11117
 
 
 3. Send MPPS request
 
-          mppsscu -c IANSCP@localhost:11117 /pathToStudy
+          mppsscu -c DCM4CHEE@localhost:11112 /pathToStudy
