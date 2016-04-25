@@ -8,6 +8,9 @@ dcmIanDestination: IANSCP
 ## Use Cases
 
 **MPPS Supported**
+
+![ian-mpps-supported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-supported.puml)
+
 ````
 1. All Instances of a study referenced in MPPS, are not yet received by the archive
 2. Only some out of all stored instances of a study are referenced in MPPS
@@ -19,6 +22,9 @@ dcmIanOnTimeout : Boolean value which specifies if the IAN is sent or not, if th
 ````
 
 **MPPS Not Supported by Modality**
+
+![ian-mpps-notSupported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-notSupported.puml)
+
 ````
 dcmIanDelay : Delay in ISO-8601 duration format PnDTnHnMn.nS after which an IAN for a received study is sent to configured IAN destinations. If absent, IANs are triggered by received MPPS.
 ````
