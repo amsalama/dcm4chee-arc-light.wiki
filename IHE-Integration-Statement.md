@@ -26,7 +26,7 @@
 </tr>
 <tr>
 <td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td colspan="2">Availability of PPS-Referenced Instances</td>
 </tr>
 <tr>
 <td rowspan="3">Patient Information Reconciliation</td>
@@ -56,9 +56,24 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
-<td>Key Image Note</td>
+<td>Audit Trail and Node Authentication</td>
 <td>Image Manager/Image Archive</td>
 <td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Basic Image Review</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Cardiac Catheterization Workflow</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Key Image Note</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2">Storage Commitment [RAD-10]</td>
 </tr>
 <tr>
 <td>Simple Image and Numeric Report</td>
