@@ -122,6 +122,19 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
+<td rowspan="3">Resting Electrocardiography Workflow</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2">Intermittently Connected Modality</td>
+</tr>
+<tr>
+<td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Report Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
 <td rowspan="5">Scheduled Workflow</td>
 <td rowspan="3">Image Manager/Image Archive</td>
 <tr><td colspan="2">HL7 v2.5.1</td></tr>
@@ -136,6 +149,17 @@
 </tr>
 <tr>
 <td>Report Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td rowspan="8">Stress Testing Workflow</td>
+<td rowspan="6">Image Manager/Image Archive</td>
+<tr><td colspan="2">Intermittently Connected Modality</td></tr>
+<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
+<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<tr><td colspan="2">Echocardiography</td></tr>
+<tr><td colspan="2">Stress ECG</td></tr>
+<td rowspan="2">Performed Procedure Step Manager</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 </table>
