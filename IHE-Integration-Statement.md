@@ -149,9 +149,10 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
-<td rowspan="4">Scheduled Workflow</td>
-<td rowspan="3">Image Manager/Image Archive</td>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<td rowspan="3">Scheduled Workflow</td>
+<td rowspan="2">Image Manager/Image Archive</td>
+<td colspan="2">HL7 v2.5.1</td>
+</tr>
 <tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
 <td>Performed Procedure Step Manager</td>
 <td colspan="2"><em>No Options defined</em></td>
