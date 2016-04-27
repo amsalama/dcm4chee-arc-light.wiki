@@ -15,146 +15,157 @@
 <td>Nov 2015</td>
 </tr>
 <tr>
+<th>Domain</th>
 <th>Integration Profiles Implemented</th>
 <th>Actors Implemented</th>
-<th colspan="2">Options Implemented</th>
+<th>Options Implemented</th>
 </tr>
 <tr>
-<td rowspan="2">Access to Radiology Information</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td>Report Repository</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
+<td rowspan="5">IT Infrastructure</td>
 <td>Audit Trail and Node Authentication</td>
 <td>Secure Node</td>
-<td colspan="2">Radiology Audit Trail</td>
-</tr>
-<tr>
-<td>Basic Image Review</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td rowspan="7">Cardiac Catheterization Workflow</td>
-<td rowspan="5">Image Manager/Image Archive</td>
-<tr><td colspan="2">Cardiac Cath</td></tr>
-<tr><td colspan="2">Intermittently Connected Modality</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<td rowspan="2">Performed Procedure Step Manager</td>
-<tr><td colspan="2"><em>No options defined</em></td></tr>
-</tr>
-<tr>
-<td>Consistent Presentation of Images</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td>Radiology Audit Trail</td>
 </tr>
 <tr>
 <td>Consistent Time</td>
 <td>Time Client</td>
-<td colspan="2">SNTP, Secured NTP</td>
+<td>SNTP, Secured NTP</td>
 </tr>
 <tr>
-<td>Digital Breast Tomosynthesis</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td rowspan="3">Patient Administration Management</td>
+<td rowspan="3">Patient Demographics Consumer</td>
+<tr><td>Merge</td></tr>
+<tr><td>Acknowledgement Support</td></tr>
+</tr>
+<tr>
+<td rowspan="14">Cardiology</td>
+<td rowspan="7">Cardiac Catheterization Workflow</td>
+<td rowspan="5">Image Manager/Image Archive</td>
+<tr><td>Cardiac Cath</td></tr>
+<tr><td>Intermittently Connected Modality</td></tr>
+<tr><td>Availability of PPS-Referenced Instances</td></tr>
+<tr><td>HL7 v2.5.1</td></tr>
+<td rowspan="2">Performed Procedure Step Manager</td>
+<tr><td><em>No options defined</em></td></tr>
 </tr>
 <tr>
 <td rowspan="7">Echocardiography Workflow</td>
 <td rowspan="5">Image Manager/Image Archive</td>
-<tr><td colspan="2">Echocardiography</td></tr>
-<tr><td colspan="2">Intermittently Connected Modality</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<tr><td>Echocardiography</td></tr>
+<tr><td>Intermittently Connected Modality</td></tr>
+<tr><td>Availability of PPS-Referenced Instances</td></tr>
+<tr><td>HL7 v2.5.1</td></tr>
 <td rowspan="2">Performed Procedure Step Manager</td>
-<tr><td colspan="2"><em>No options defined</em></td></tr>
+<tr><td><em>No options defined</em></td></tr>
+</tr>
+
+<tr>
+<td rowspan="32">Radiology</td>
+<td rowspan="2">Access to Radiology Information</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Report Repository</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Basic Image Review</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Consistent Presentation of Images</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Digital Breast Tomosynthesis</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Evidence Documents</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Imaging Object Change Management</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Key Image Note</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Mammography Image</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>NM Image</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td rowspan="3">Patient Information Reconciliation</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2">HL7 v2.5.1</td>
+<td>HL7 v2.5.1</td>
 </tr>
 <tr>
 <td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Report Manager</td>
-<td colspan="2">HL7 v2.5.1</td>
+<td>HL7 v2.5.1</td>
 </tr>
 <tr>
 <td>Radiation Exposure Monitoring</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td rowspan="3">Resting Electrocardiography Workflow</td>
 <td>Image Manager/Image Archive</td>
-<td colspan="2">Intermittently Connected Modality</td>
+<td>Intermittently Connected Modality</td>
 </tr>
 <tr>
 <td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Report Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td rowspan="5">Scheduled Workflow</td>
 <td rowspan="3">Image Manager/Image Archive</td>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
+<tr><td>HL7 v2.5.1</td></tr>
+<tr><td>Availability of PPS-Referenced Instances</td></tr>
 <td rowspan="2">Performed Procedure Step Manager</td>
-<tr><td colspan="2"><em>No Options defined</em></td></tr>
+<tr><td><em>No Options defined</em></td></tr>
 </tr>
 <tr>
 <td rowspan="2">Simple Image and Numeric Report</td>
 <td>Report Repository</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Report Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td rowspan="8">Stress Testing Workflow</td>
 <td rowspan="6">Image Manager/Image Archive</td>
-<tr><td colspan="2">Intermittently Connected Modality</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<tr><td colspan="2">Echocardiography</td></tr>
-<tr><td colspan="2">Stress ECG</td></tr>
+<tr><td>Intermittently Connected Modality</td></tr>
+<tr><td>Availability of PPS-Referenced Instances</td></tr>
+<tr><td>HL7 v2.5.1</td></tr>
+<tr><td>Echocardiography</td></tr>
+<tr><td>Stress ECG</td></tr>
 <td rowspan="2">Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
+<td><em>No options defined</em></td>
 </tr>
 </table>
