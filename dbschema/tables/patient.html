@@ -101,7 +101,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
 </tr>
 </thead>
 <tbody valign='top'>
-<tr class='odd'>
+<tr class='even'>
  <td class='primaryKey' title='Primary Key'>pk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
@@ -110,19 +110,19 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'></td>
  <td class='detail'>
   <table border='0' width='100%' cellspacing='0' cellpadding='0'>
-   <tr class='relative odd' valign='top'>
+   <tr class='relative even' valign='top'>
     <td class='relatedTable detail' title="mpps.patient_fk refs patient.pk via fk_ofg0lvfxad6r5oigw3y6da27u"><a href='mpps.html'>mpps</a><span class='relatedKey'>.patient_fk</span>
     </td>
     <td class='constraint detail'>fk_ofg0lvfxad6r5oigw3y6da27u<span title='Restrict delete:
  Parent cannot be deleted if children exist'>&nbsp;R</span></td>
    </tr>
-   <tr class='relative odd' valign='top'>
+   <tr class='relative even' valign='top'>
     <td class='relatedTable detail' title="patient.merge_fk refs patient.pk via fk_sk77bwjgaoetvy1pbcgqf08g"><a href='patient.html'>patient</a><span class='relatedKey'>.merge_fk</span>
     </td>
     <td class='constraint detail'>fk_sk77bwjgaoetvy1pbcgqf08g<span title='Restrict delete:
  Parent cannot be deleted if children exist'>&nbsp;R</span></td>
    </tr>
-   <tr class='relative odd' valign='top'>
+   <tr class='relative even' valign='top'>
     <td class='relatedTable detail' title="study.patient_fk refs patient.pk via fk_e3fdaqhw7u60trs5aspf4sna9"><a href='study.html'>study</a><span class='relatedKey'>.patient_fk</span>
     </td>
     <td class='constraint detail'>fk_e3fdaqhw7u60trs5aspf4sna9<span title='Restrict delete:
@@ -133,7 +133,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='even'>
+<tr class='odd'>
  <td class='detail'>created_time</td>
  <td class='detail'>timestamp</td>
  <td class='detail' align='right'>29,6</td>
@@ -144,19 +144,8 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='odd'>
- <td class='indexedColumn' title='Indexed'>pat_birthdate</td>
- <td class='detail'>varchar</td>
- <td class='detail' align='right'>255</td>
- <td class='detail' align='center'></td>
- <td class='detail' align='center'></td>
- <td class='detail'></td>
- <td class='detail'></td>
- <td class='detail'> </td>
- <td class='comment detail'></td>
-</tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>pat_custom1</td>
+ <td class='detail'>pat_birthdate</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -167,7 +156,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>pat_custom2</td>
+ <td class='detail'>pat_custom1</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -178,7 +167,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>pat_custom3</td>
+ <td class='detail'>pat_custom2</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -189,7 +178,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>pat_sex</td>
+ <td class='detail'>pat_custom3</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -200,6 +189,17 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
+ <td class='detail'>pat_sex</td>
+ <td class='detail'>varchar</td>
+ <td class='detail' align='right'>255</td>
+ <td class='detail' align='center'></td>
+ <td class='detail' align='center'></td>
+ <td class='detail'></td>
+ <td class='detail'></td>
+ <td class='detail'> </td>
+ <td class='comment detail'></td>
+</tr>
+<tr class='odd'>
  <td class='detail'>updated_time</td>
  <td class='detail'>timestamp</td>
  <td class='detail' align='right'>29,6</td>
@@ -210,7 +210,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='odd'>
+<tr class='even'>
  <td class='detail'>version</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
@@ -221,7 +221,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='even'>
+<tr class='odd'>
  <td class='indexedColumn' title='Indexed'>dicomattrs_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
@@ -231,7 +231,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'></td>
  <td class='detail'>
   <table border='0' width='100%' cellspacing='0' cellpadding='0'>
-   <tr class='relative even' valign='top'>
+   <tr class='relative odd' valign='top'>
     <td class='relatedTable detail' title="patient.dicomattrs_fk refs dicomattrs.pk via fk_5lgndn3gn7iug3kuewiy9q124"><a href='dicomattrs.html'>dicomattrs</a><span class='relatedKey'>.pk</span>
     </td>
     <td class='constraint detail'>fk_5lgndn3gn7iug3kuewiy9q124<span title='Restrict delete:
@@ -241,28 +241,8 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='odd'>
- <td class='indexedColumn' title='Indexed'>merge_fk</td>
- <td class='detail'>int8</td>
- <td class='detail' align='right'>19</td>
- <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
- <td class='detail' align='center'></td>
- <td class='detail' align='right'>null</td>
- <td class='detail'></td>
- <td class='detail'>
-  <table border='0' width='100%' cellspacing='0' cellpadding='0'>
-   <tr class='relative odd' valign='top'>
-    <td class='relatedTable detail' title="patient.merge_fk refs patient.pk via fk_sk77bwjgaoetvy1pbcgqf08g"><a href='patient.html'>patient</a><span class='relatedKey'>.pk</span>
-    </td>
-    <td class='constraint detail'>fk_sk77bwjgaoetvy1pbcgqf08g<span title='Restrict delete:
- Parent cannot be deleted if children exist'>&nbsp;R</span></td>
-   </tr>
-  </table>
- </td>
- <td class='comment detail'></td>
-</tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>patient_id_fk</td>
+ <td class='detail'>merge_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -272,9 +252,9 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'>
   <table border='0' width='100%' cellspacing='0' cellpadding='0'>
    <tr class='relative even' valign='top'>
-    <td class='relatedTable detail' title="patient.patient_id_fk refs patient_id.pk via fk_39gahcxyursxfxe2ucextr65s"><a href='patient_id.html'>patient_id</a><span class='relatedKey'>.pk</span>
+    <td class='relatedTable detail' title="patient.merge_fk refs patient.pk via fk_sk77bwjgaoetvy1pbcgqf08g"><a href='patient.html'>patient</a><span class='relatedKey'>.pk</span>
     </td>
-    <td class='constraint detail'>fk_39gahcxyursxfxe2ucextr65s<span title='Restrict delete:
+    <td class='constraint detail'>fk_sk77bwjgaoetvy1pbcgqf08g<span title='Restrict delete:
  Parent cannot be deleted if children exist'>&nbsp;R</span></td>
    </tr>
   </table>
@@ -282,7 +262,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>pat_name_fk</td>
+ <td class='indexedColumn' title='Indexed'>patient_id_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -292,6 +272,26 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'>
   <table border='0' width='100%' cellspacing='0' cellpadding='0'>
    <tr class='relative odd' valign='top'>
+    <td class='relatedTable detail' title="patient.patient_id_fk refs patient_id.pk via fk_39gahcxyursxfxe2ucextr65s"><a href='patient_id.html'>patient_id</a><span class='relatedKey'>.pk</span>
+    </td>
+    <td class='constraint detail'>fk_39gahcxyursxfxe2ucextr65s<span title='Restrict delete:
+ Parent cannot be deleted if children exist'>&nbsp;R</span></td>
+   </tr>
+  </table>
+ </td>
+ <td class='comment detail'></td>
+</tr>
+<tr class='even'>
+ <td class='detail'>pat_name_fk</td>
+ <td class='detail'>int8</td>
+ <td class='detail' align='right'>19</td>
+ <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
+ <td class='detail' align='center'></td>
+ <td class='detail' align='right'>null</td>
+ <td class='detail'></td>
+ <td class='detail'>
+  <table border='0' width='100%' cellspacing='0' cellpadding='0'>
+   <tr class='relative even' valign='top'>
     <td class='relatedTable detail' title="patient.pat_name_fk refs person_name.pk via fk_rj42ffdtimnrcwmqqlvj24gi2"><a href='person_name.html'>person_name</a><span class='relatedKey'>.pk</span>
     </td>
     <td class='constraint detail'>fk_rj42ffdtimnrcwmqqlvj24gi2<span title='Restrict delete:
@@ -302,7 +302,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 </table>
-<p title='13 columns'>Table contained 0 rows at Sat Dec 26 00:22 CET 2015<p/>
+<p title='13 columns'>Table contained 344 rows at Wed Apr 27 11:41 CEST 2016<p/>
 </td></tr></table>
 <div class='indent'>
 <b>Indexes:</b>
@@ -326,52 +326,10 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  </tr>
  <tr>
   <td class='indexedColumn'>patient_id_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_39gahcxyursxfxe2ucextr65s</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>pat_name_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_rj42ffdtimnrcwmqqlvj24gi2</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>merge_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_sk77bwjgaoetvy1pbcgqf08g</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>pat_birthdate</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_1ho1jyofty54ip8aqpuhi4mu1</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>patient_id_fk</td>
   <td class='detail'>Must be unique</td>
   <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
   <td class='constraint' style='text-align:left;'>uk_39gahcxyursxfxe2ucextr65s</td>
   <td class='detail'>This unique column is also nullable</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>pat_custom3</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_3ioui3yamjf01yny98bliqfgs</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>pat_sex</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_545wp9un24fhgcy2lcfu1o04y</td>
-  <td>&nbsp;</td>
  </tr>
  <tr>
   <td class='indexedColumn'>dicomattrs_fk</td>
@@ -380,50 +338,37 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
   <td class='constraint' style='text-align:left;'>uk_5lgndn3gn7iug3kuewiy9q124</td>
   <td>&nbsp;</td>
  </tr>
- <tr>
-  <td class='indexedColumn'>pat_custom1</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_9f2m2lkijm7wi0hpjsime069n</td>
-  <td>&nbsp;</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>pat_custom2</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_dwp6no1c4624yii6sbo59fedg</td>
-  <td>&nbsp;</td>
- </tr>
 </table>
 </div>
 <table width='100%' border='0'><tr><td class='container'>
 <br><form action='get'><b>Close relationships</b><span class='degrees' id='degrees' title='Detail diminishes with increased separation from patient'>
 &nbsp;within <label for='oneDegree'><input type='radio' name='degrees' id='oneDegree' checked>one</label>  <label for='twoDegrees'><input type='radio' name='degrees' id='twoDegrees'>two degrees</label> of separation</span><b>:</b></form>
 <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="mpps.html" title="mpps" alt="" coords="473,5,631,401">
-<area shape="rect" id="node2" href="dicomattrs.html" title="dicomattrs" alt="" coords="17,326,138,434">
-<area shape="rect" id="node3" href="patient.html" title="patient" alt="" coords="193,421,428,798">
-<area shape="rect" id="node4" href="person_name.html" title="person_name" alt="" coords="11,826,144,1270">
-<area shape="rect" id="node5" href="patient_id.html" title="patient_id" alt="" coords="5,629,149,809">
-<area shape="rect" id="node6" href="study.html" title="study" alt="" coords="477,418,627,910">
+<area shape="rect" id="node1" href="mpps.html" title="mpps" alt="" coords="489,5,647,401">
+<area shape="rect" id="node2" href="dicomattrs.html" title="dicomattrs" alt="" coords="5,391,163,499">
+<area shape="rect" id="node3" href="patient.html" title="patient" alt="" coords="207,486,443,863">
+<area shape="rect" id="node4" href="person_name.html" title="person_name" alt="" coords="15,898,153,1342">
+<area shape="rect" id="node5" href="patient_id.html" title="patient_id" alt="" coords="9,701,159,881">
+<area shape="rect" id="node6" href="study.html" title="study" alt="" coords="493,418,643,1030">
 </map>
   <a name='diagram'><img id='oneDegreeImg' src='../diagrams/patient.1degree.png' usemap='#oneDegreeRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>
 <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="instance.html" title="instance" alt="" coords="1036,430,1169,514">
-<area shape="rect" id="node2" href="dicomattrs.html" title="dicomattrs" alt="" coords="183,466,305,574">
-<area shape="rect" id="node3" href="code.html" title="code" alt="" coords="653,415,774,499">
-<area shape="rect" id="node4" href="series.html" title="series" alt="" coords="845,610,979,694">
-<area shape="rect" id="node8" href="person_name.html" title="person_name" alt="" coords="177,1028,311,1472">
-<area shape="rect" id="node11" href="study.html" title="study" alt="" coords="639,554,788,1046">
-<area shape="rect" id="node5" href="mpps.html" title="mpps" alt="" coords="833,42,991,438">
-<area shape="rect" id="node6" href="issuer.html" title="issuer" alt="" coords="6,924,127,1008">
-<area shape="rect" id="node7" href="patient.html" title="patient" alt="" coords="360,596,595,974">
-<area shape="rect" id="node9" href="patient_id.html" title="patient_id" alt="" coords="172,794,316,974">
-<area shape="rect" id="node10" href="rel_study_pcode.html" title="rel_study_pcode" alt="" coords="844,508,980,592">
-<area shape="rect" id="node12" href="series_req.html" title="series_req" alt="" coords="1042,1136,1163,1220">
-<area shape="rect" id="node13" href="soundex_code.html" title="soundex_code" alt="" coords="415,1100,539,1184">
-<area shape="rect" id="node14" href="study_query_attrs.html" title="study_query_attrs" alt="" coords="839,711,985,795">
-<area shape="rect" id="node15" href="verify_observer.html" title="verify_observer" alt="" coords="1214,822,1343,906">
+<area shape="rect" id="node1" href="ian_task.html" title="ian_task" alt="" coords="1085,42,1206,126">
+<area shape="rect" id="node2" href="mpps.html" title="mpps" alt="" coords="857,42,1015,438">
+<area shape="rect" id="node4" href="dicomattrs.html" title="dicomattrs" alt="" coords="180,483,337,591">
+<area shape="rect" id="node5" href="code.html" title="code" alt="" coords="669,415,806,499">
+<area shape="rect" id="node7" href="issuer.html" title="issuer" alt="" coords="6,942,135,1026">
+<area shape="rect" id="node8" href="patient.html" title="patient" alt="" coords="382,614,618,991">
+<area shape="rect" id="node3" href="instance.html" title="instance" alt="" coords="1061,430,1230,514">
+<area shape="rect" id="node6" href="series.html" title="series" alt="" coords="861,610,1011,694">
+<area shape="rect" id="node9" href="person_name.html" title="person_name" alt="" coords="190,1079,327,1523">
+<area shape="rect" id="node12" href="study.html" title="study" alt="" coords="663,554,812,1166">
+<area shape="rect" id="node10" href="patient_id.html" title="patient_id" alt="" coords="184,811,333,991">
+<area shape="rect" id="node11" href="rel_study_pcode.html" title="rel_study_pcode" alt="" coords="868,508,1004,592">
+<area shape="rect" id="node13" href="series_req.html" title="series_req" alt="" coords="1077,1256,1214,1340">
+<area shape="rect" id="node14" href="soundex_code.html" title="soundex_code" alt="" coords="425,1046,575,1130">
+<area shape="rect" id="node15" href="study_query_attrs.html" title="study_query_attrs" alt="" coords="861,711,1011,795">
+<area shape="rect" id="node16" href="verify_observer.html" title="verify_observer" alt="" coords="1275,822,1405,906">
 </map>
 
   <a name='diagram'><img id='twoDegreesImg' src='../diagrams/patient.2degrees.png' usemap='#twoDegreesRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>

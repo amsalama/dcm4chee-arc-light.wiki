@@ -159,7 +159,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
 <tr class='even'>
  <td class='detail'>msg_props</td>
  <td class='detail'>varchar</td>
- <td class='detail' align='right'>255</td>
+ <td class='detail' align='right'>4000</td>
  <td class='detail' align='center'></td>
  <td class='detail' align='center'></td>
  <td class='detail'></td>
@@ -212,7 +212,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>queue_name</td>
+ <td class='detail'>queue_name</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -234,7 +234,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>msg_status</td>
+ <td class='detail'>msg_status</td>
  <td class='detail'>int4</td>
  <td class='detail' align='right'>10</td>
  <td class='detail' align='center'></td>
@@ -245,7 +245,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>updated_time</td>
+ <td class='detail'>updated_time</td>
  <td class='detail'>timestamp</td>
  <td class='detail' align='right'>29,6</td>
  <td class='detail' align='center'></td>
@@ -267,7 +267,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 </table>
-<p title='15 columns'>Table contained 0 rows at Sat Dec 26 00:22 CET 2015<p/>
+<p title='15 columns'>Table contained 31 rows at Wed Apr 27 11:41 CEST 2016<p/>
 </td></tr></table>
 <div class='indent'>
 <b>Indexes:</b>
@@ -288,28 +288,10 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
   <td class='constraint' style='text-align:left;'>queue_msg_pkey</td>
  </tr>
  <tr>
-  <td class='indexedColumn'>queue_name</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_b5mbe6jenklf1r5wp5csrvf67</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>updated_time</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_gsdfgth9kxjat98cmabtj8x1h</td>
- </tr>
- <tr>
   <td class='indexedColumn'>msg_id</td>
   <td class='detail'>Must be unique</td>
   <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
   <td class='constraint' style='text-align:left;'>uk_k520j369nwx6rpbkvlp4kn623</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>msg_status</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_o8pu8axwpcm4chqxy75y09gpo</td>
  </tr>
 </table>
 </div>

@@ -7,6 +7,8 @@ patient
 study
 series
 instance
+mpps
+ian_task
 location
 series_query_attrs
 soundex_code
@@ -15,6 +17,5 @@ rel_study_pcode
 verify_observer
 content_item
 series_req
-mpps
 export_task
 queue_msg

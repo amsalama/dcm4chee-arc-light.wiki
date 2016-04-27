@@ -113,7 +113,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>accession_no</td>
+ <td class='detail'>accession_no</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -124,7 +124,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>req_proc_id</td>
+ <td class='detail'>req_proc_id</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -135,7 +135,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>req_service</td>
+ <td class='detail'>req_service</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -146,7 +146,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>sps_id</td>
+ <td class='detail'>sps_id</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -157,7 +157,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>study_iuid</td>
+ <td class='detail'>study_iuid</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -168,7 +168,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>accno_issuer_fk</td>
+ <td class='detail'>accno_issuer_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -188,7 +188,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>req_phys_name_fk</td>
+ <td class='detail'>req_phys_name_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -208,7 +208,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>series_fk</td>
+ <td class='detail'>series_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center' title='nullable'>&nbsp;&radic;&nbsp;</td>
@@ -228,7 +228,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 </table>
-<p title='9 columns'>Table contained 0 rows at Sat Dec 26 00:22 CET 2015<p/>
+<p title='9 columns'>Table contained 316 rows at Wed Apr 27 11:41 CEST 2016<p/>
 </td></tr></table>
 <div class='indent'>
 <b>Indexes:</b>
@@ -248,81 +248,33 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
   <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
   <td class='constraint' style='text-align:left;'>series_req_pkey</td>
  </tr>
- <tr>
-  <td class='indexedColumn'>req_phys_name_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_bcn0jtvurqutw865pwp34pejb</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>series_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_bdkjk6ww0ulrb0nhf41c7liwt</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>accno_issuer_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_se4n39as61wwf92ggbfc9yglo</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>sps_id</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_4uq79j30ind90jjs68gb24j6e</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>study_iuid</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_crnpneoalwq25p795xtrhbx2</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>req_service</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_l1fg3crmk6pjeu1x36e25h6p4</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>accession_no</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_m4wanupyq3yldxgh3pbo7t68h</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>req_proc_id</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_p9w1wg4031w6y66w4xhx1ffay</td>
- </tr>
 </table>
 </div>
 <table width='100%' border='0'><tr><td class='container'>
 <br><form action='get'><b>Close relationships</b><span class='degrees' id='degrees' title='Detail diminishes with increased separation from series_req'>
 &nbsp;within <label for='oneDegree'><input type='radio' name='degrees' id='oneDegree' checked>one</label>  <label for='twoDegrees'><input type='radio' name='degrees' id='twoDegrees'>two degrees</label> of separation</span><b>:</b></form>
 <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="series.html" title="series" alt="" coords="183,246,340,906">
-<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="5,487,139,931">
-<area shape="rect" id="node3" href="series_req.html" title="series_req" alt="" coords="384,5,632,286">
-<area shape="rect" id="node4" href="issuer.html" title="issuer" alt="" coords="197,35,325,191">
+<area shape="rect" id="node1" href="series.html" title="series" alt="" coords="188,246,345,930">
+<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="6,487,143,931">
+<area shape="rect" id="node3" href="series_req.html" title="series_req" alt="" coords="389,5,637,286">
+<area shape="rect" id="node4" href="issuer.html" title="issuer" alt="" coords="202,35,331,191">
 </map>
   <a name='diagram'><img id='oneDegreeImg' src='../diagrams/series_req.1degree.png' usemap='#oneDegreeRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>
 <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="instance.html" title="instance" alt="" coords="968,106,1101,190">
-<area shape="rect" id="node2" href="dicomattrs.html" title="dicomattrs" alt="" coords="183,206,305,290">
-<area shape="rect" id="node3" href="code.html" title="code" alt="" coords="538,138,659,222">
-<area shape="rect" id="node4" href="series.html" title="series" alt="" coords="709,184,867,844">
-<area shape="rect" id="node8" href="person_name.html" title="person_name" alt="" coords="177,451,311,895">
-<area shape="rect" id="node10" href="study.html" title="study" alt="" coords="532,364,665,448">
-<area shape="rect" id="node5" href="mpps.html" title="mpps" alt="" coords="727,30,849,114">
-<area shape="rect" id="node6" href="issuer.html" title="issuer" alt="" coords="5,347,133,503">
-<area shape="rect" id="node7" href="patient.html" title="patient" alt="" coords="355,312,488,396">
-<area shape="rect" id="node9" href="patient_id.html" title="patient_id" alt="" coords="177,312,311,396">
-<area shape="rect" id="node11" href="series_query_attrs.html" title="series_query_attrs" alt="" coords="960,207,1109,291">
-<area shape="rect" id="node12" href="series_req.html" title="series_req" alt="" coords="911,650,1159,931">
-<area shape="rect" id="node13" href="soundex_code.html" title="soundex_code" alt="" coords="359,503,483,587">
-<area shape="rect" id="node14" href="verify_observer.html" title="verify_observer" alt="" coords="1203,511,1333,595">
+<area shape="rect" id="node1" href="instance.html" title="instance" alt="" coords="1009,107,1178,191">
+<area shape="rect" id="node2" href="dicomattrs.html" title="dicomattrs" alt="" coords="180,212,337,296">
+<area shape="rect" id="node3" href="code.html" title="code" alt="" coords="581,143,718,227">
+<area shape="rect" id="node4" href="series.html" title="series" alt="" coords="768,186,925,870">
+<area shape="rect" id="node8" href="person_name.html" title="person_name" alt="" coords="190,459,327,903">
+<area shape="rect" id="node10" href="study.html" title="study" alt="" coords="575,371,724,455">
+<area shape="rect" id="node5" href="mpps.html" title="mpps" alt="" coords="776,31,917,115">
+<area shape="rect" id="node6" href="issuer.html" title="issuer" alt="" coords="6,354,135,510">
+<area shape="rect" id="node7" href="patient.html" title="patient" alt="" coords="381,319,531,403">
+<area shape="rect" id="node9" href="patient_id.html" title="patient_id" alt="" coords="184,319,333,403">
+<area shape="rect" id="node11" href="series_query_attrs.html" title="series_query_attrs" alt="" coords="1019,208,1168,292">
+<area shape="rect" id="node12" href="series_req.html" title="series_req" alt="" coords="969,660,1217,942">
+<area shape="rect" id="node13" href="soundex_code.html" title="soundex_code" alt="" coords="381,510,531,594">
+<area shape="rect" id="node14" href="verify_observer.html" title="verify_observer" alt="" coords="1262,516,1391,600">
 </map>
 
   <a name='diagram'><img id='twoDegreesImg' src='../diagrams/series_req.2degrees.png' usemap='#twoDegreesRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>

@@ -101,7 +101,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
 </tr>
 </thead>
 <tbody valign='top'>
-<tr class='odd'>
+<tr class='even'>
  <td class='primaryKey' title='Primary Key'>pk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
@@ -112,8 +112,8 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
-<tr class='even'>
- <td class='indexedColumn' title='Indexed'>sx_code_value</td>
+<tr class='odd'>
+ <td class='detail'>sx_code_value</td>
  <td class='detail'>varchar</td>
  <td class='detail' align='right'>255</td>
  <td class='detail' align='center'></td>
@@ -123,8 +123,19 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'> </td>
  <td class='comment detail'></td>
 </tr>
+<tr class='even'>
+ <td class='detail'>sx_pn_comp_part</td>
+ <td class='detail'>int4</td>
+ <td class='detail' align='right'>10</td>
+ <td class='detail' align='center'></td>
+ <td class='detail' align='center'></td>
+ <td class='detail'></td>
+ <td class='detail'></td>
+ <td class='detail'> </td>
+ <td class='comment detail'></td>
+</tr>
 <tr class='odd'>
- <td class='indexedColumn' title='Indexed'>sx_pn_comp_part</td>
+ <td class='detail'>sx_pn_comp</td>
  <td class='detail'>int4</td>
  <td class='detail' align='right'>10</td>
  <td class='detail' align='center'></td>
@@ -135,18 +146,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 <tr class='even'>
- <td class='indexedColumn' title='Indexed'>sx_pn_comp</td>
- <td class='detail'>int4</td>
- <td class='detail' align='right'>10</td>
- <td class='detail' align='center'></td>
- <td class='detail' align='center'></td>
- <td class='detail'></td>
- <td class='detail'></td>
- <td class='detail'> </td>
- <td class='comment detail'></td>
-</tr>
-<tr class='odd'>
- <td class='indexedColumn' title='Indexed'>person_name_fk</td>
+ <td class='detail'>person_name_fk</td>
  <td class='detail'>int8</td>
  <td class='detail' align='right'>19</td>
  <td class='detail' align='center'></td>
@@ -155,7 +155,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='detail'></td>
  <td class='detail'>
   <table border='0' width='100%' cellspacing='0' cellpadding='0'>
-   <tr class='relative odd' valign='top'>
+   <tr class='relative even' valign='top'>
     <td class='relatedTable detail' title="soundex_code.person_name_fk refs person_name.pk via fk_dh7lahwi99hk6bttrk75x4ckc"><a href='person_name.html'>person_name</a><span class='relatedKey'>.pk</span>
     </td>
     <td class='constraint detail'>fk_dh7lahwi99hk6bttrk75x4ckc<span title='Restrict delete:
@@ -166,7 +166,7 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
  <td class='comment detail'></td>
 </tr>
 </table>
-<p title='5 columns'>Table contained 0 rows at Sat Dec 26 00:22 CET 2015<p/>
+<p title='5 columns'>Table contained 1,292 rows at Wed Apr 27 11:41 CEST 2016<p/>
 </td></tr></table>
 <div class='indent'>
 <b>Indexes:</b>
@@ -186,48 +186,24 @@ src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
   <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
   <td class='constraint' style='text-align:left;'>soundex_code_pkey</td>
  </tr>
- <tr>
-  <td class='indexedColumn'>person_name_fk</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>fk_dh7lahwi99hk6bttrk75x4ckc</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>sx_code_value</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_3dxkqfajcytiwjjb5rgh4nu1l</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>sx_pn_comp</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_fjwlo6vk0gxp78eh2i7j04a5t</td>
- </tr>
- <tr>
-  <td class='indexedColumn'>sx_pn_comp_part</td>
-  <td class='detail'>Performance</td>
-  <td class='detail' style='text-align:left;'><span title='Ascending'>Asc</span></td>
-  <td class='constraint' style='text-align:left;'>uk_nlv8hnjxmb7pobdfl094ud14u</td>
- </tr>
 </table>
 </div>
 <table width='100%' border='0'><tr><td class='container'>
 <br><form action='get'><b>Close relationships</b><span class='degrees' id='degrees' title='Detail diminishes with increased separation from soundex_code'>
 &nbsp;within <label for='oneDegree'><input type='radio' name='degrees' id='oneDegree' checked>one</label>  <label for='twoDegrees'><input type='radio' name='degrees' id='twoDegrees'>two degrees</label> of separation</span><b>:</b></form>
 <map id="oneDegreeRelationshipsDiagram" name="oneDegreeRelationshipsDiagram">
-<area shape="rect" id="node1" href="soundex_code.html" title="soundex_code" alt="" coords="183,5,423,190">
-<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="5,103,139,547">
+<area shape="rect" id="node1" href="soundex_code.html" title="soundex_code" alt="" coords="188,5,428,190">
+<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="6,103,143,547">
 </map>
   <a name='diagram'><img id='oneDegreeImg' src='../diagrams/soundex_code.1degree.png' usemap='#oneDegreeRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>
 <map id="twoDegreesRelationshipsDiagram" name="twoDegreesRelationshipsDiagram">
-<area shape="rect" id="node1" href="patient.html" title="patient" alt="" coords="236,91,369,175">
-<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="5,125,139,569">
-<area shape="rect" id="node3" href="series.html" title="series" alt="" coords="644,55,777,139">
-<area shape="rect" id="node4" href="study.html" title="study" alt="" coords="467,91,600,175">
-<area shape="rect" id="node5" href="series_req.html" title="series_req" alt="" coords="822,20,943,104">
-<area shape="rect" id="node6" href="soundex_code.html" title="soundex_code" alt="" coords="183,229,423,415">
-<area shape="rect" id="node7" href="verify_observer.html" title="verify_observer" alt="" coords="238,432,367,516">
+<area shape="rect" id="node1" href="patient.html" title="patient" alt="" coords="233,93,383,177">
+<area shape="rect" id="node2" href="person_name.html" title="person_name" alt="" coords="6,128,143,572">
+<area shape="rect" id="node3" href="series.html" title="series" alt="" coords="665,57,815,141">
+<area shape="rect" id="node4" href="study.html" title="study" alt="" coords="472,93,621,177">
+<area shape="rect" id="node5" href="series_req.html" title="series_req" alt="" coords="859,23,997,107">
+<area shape="rect" id="node6" href="soundex_code.html" title="soundex_code" alt="" coords="188,232,428,417">
+<area shape="rect" id="node7" href="verify_observer.html" title="verify_observer" alt="" coords="243,435,373,519">
 </map>
 
   <a name='diagram'><img id='twoDegreesImg' src='../diagrams/soundex_code.2degrees.png' usemap='#twoDegreesRelationshipsDiagram' class='diagram' border='0' alt='' align='left'></a>
