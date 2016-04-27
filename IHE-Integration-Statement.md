@@ -30,8 +30,8 @@
 </tr>
 <tr>
 <td>Audit Trail and Node Authentication</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td>Secure Node</td>
+<td colspan="2">Radiology Audit Trail</td>
 </tr>
 <tr>
 <td>Basic Image Review</td>
@@ -55,8 +55,8 @@
 </tr>
 <tr>
 <td>Consistent Time</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
+<td>Time Client</td>
+<td colspan="2">SNTP, Secured NTP</td>
 </tr>
 <tr>
 <td>Digital Breast Tomosynthesis</td>
@@ -84,14 +84,9 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
-<td rowspan="7">Key Image Note</td>
-<td rowspan="7">Image Manager/Image Archive</td>
-<tr><td colspan="2">Storage Commitment [RAD-10]</td></tr>
-<tr><td colspan="2">Query Images [RAD-14]</td></tr>
-<tr><td colspan="2">Retrieve Images [RAD-16]</td></tr>
-<tr><td colspan="2">Key Image Note Stored [RAD-29]</td></tr>
-<tr><td colspan="2">Query Key Image Notes [RAD-30]</td></tr>
-<tr><td colspan="2">Retrieve Key Image Notes [RAD-31]</td></tr>
+<td>Key Image Note</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
 <td>Mammography Image</td>
