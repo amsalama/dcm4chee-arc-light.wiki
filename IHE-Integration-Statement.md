@@ -38,7 +38,7 @@
 <tr><td>Acknowledgement Support</td></tr>
 </tr>
 <tr>
-<td rowspan="23">Radiology</td>
+<td rowspan="41">Radiology</td>
 <td rowspan="2">Access to Radiology Information</td>
 <td>Image Manager/Image Archive</td>
 <td><em>No options defined</em></td>
@@ -53,7 +53,17 @@
 <td><em>No options defined</em></td>
 </tr>
 <tr>
+<td>Chest X-Ray CAD Display</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
 <td>Consistent Presentation of Images</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>CT/MR Perfusion Imaging with Contrast</td>
 <td>Image Manager/Image Archive</td>
 <td><em>No options defined</em></td>
 </tr>
@@ -74,9 +84,19 @@
 <td><em>No options defined</em></td>
 </tr>
 <tr>
+<td>Image Fusion</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
 <td>Imaging Object Change Management</td>
 <td>Image Manager/Image Archive</td>
 <td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Import Reconciliation Workflow</td>
+<td>Image Manager/Image Archive</td>
+<td>Import Instruction Handling</td>
 </tr>
 <tr>
 <td>Key Image Note</td>
@@ -85,6 +105,21 @@
 </tr>
 <tr>
 <td>Mammography Image</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Mammography Acquisition Workflow</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Mobile access to Health Documents for Imaging</td>
+<td>Imaging Document Source</td>
+<td>WADO-RS Option</td>
+</tr>
+<tr>
+<td>MR Diffusion Imaging</td>
 <td>Image Manager/Image Archive</td>
 <td><em>No options defined</em></td>
 </tr>
@@ -120,6 +155,15 @@
 <tr><td><em>No Options defined</em></td></tr>
 </tr>
 <tr>
+<td rowspan="6">Scheduled Workflow.b</td>
+<td rowspan="4">Image Manager/Image Archive</td>
+<tr><td>Availability of PPS-Referenced Instances</td></tr>
+<tr><td>Performed Work Status Update - Receive Option</td></tr>
+<tr><td>Enterprise Identity Option</td></tr>
+<td rowspan="2">Performed Procedure Step Manager</td>
+<tr><td><em>No Options defined</em></td></tr>
+</tr>
+<tr>
 <td rowspan="2">Simple Image and Numeric Report</td>
 <td>Report Repository</td>
 <td><em>No options defined</em></td>
@@ -129,7 +173,19 @@
 <td><em>No options defined</em></td>
 </tr>
 <tr>
-<td rowspan="25">Cardiology</td>
+<td>Stereotactic Mammography Image</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
+</tr>
+<tr>
+<td rowspan="4">Web-based Image Capture</td>
+<td rowspan="4">Image Manager/Image Archive</td>
+<tr><td>PNG Storage Option</td></tr>
+<tr><td>QuickTime Storage Option</td></tr>
+<tr><td>3GPP Storage Option</td></tr>
+</tr>
+<tr>
+<td rowspan="26">Cardiology</td>
 <td rowspan="7">Cardiac Catheterization Workflow</td>
 <td rowspan="5">Image Manager/Image Archive</td>
 <tr><td>Cardiac Cath</td></tr>
@@ -148,6 +204,11 @@
 <tr><td>HL7 v2.5.1</td></tr>
 <td rowspan="2">Performed Procedure Step Manager</td>
 <tr><td><em>No options defined</em></td></tr>
+</tr>
+<tr>
+<td>Evidence Documents</td>
+<td>Image Manager/Image Archive</td>
+<td><em>No options defined</em></td>
 </tr>
 <tr>
 <td rowspan="3">Resting Electrocardiography Workflow</td>
