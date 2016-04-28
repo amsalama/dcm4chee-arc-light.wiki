@@ -118,8 +118,8 @@ You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and th
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
-           -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true"
-           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage"
+           -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
+           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
@@ -136,8 +136,8 @@ with the _Logstash_ (alias:`logstash`) container:
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
-           -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true"
-           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage"
+           -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
+           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
