@@ -100,7 +100,7 @@ to [create tables and indexes using H2 Console](#h2-create-tables) before deploy
 
         > isql-fb 
         Use CONNECT or CREATE DATABASE to specify a database
-        SQL> create database 'localhost:<database-name>'
+        SQL> create database 'localhost:<database-name>' pagesize 16384
         CON> user '<user-name>' password '<user-password>';
         SQL> in DCM4CHEE_ARC/sql/create-firebird.sql;
         SQL> exit;
