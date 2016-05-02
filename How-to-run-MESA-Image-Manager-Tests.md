@@ -52,9 +52,9 @@ Notes :
 -----------------------------------
 Refer the link http://ihewiki.wustl.edu/wiki/index.php/MESA/Image_Manager
 
-Complete the tests - 103, 105, 131, 132, 133, 401, 402, 404, 405, 411, 413, 414 
+Complete the tests - 103, 105, 131, 132, 133, 134, 401, 402, 404, 405, 411, 413, 414 
 
 Notes : 
 
-1. Currently the tests 106, 108, 109, 111, 134 are not supported by the archive.
+1. Currently the tests 106, 108, 109, 111 are not supported by the archive.
 2. There is no MESA evaluation script for Test 132
