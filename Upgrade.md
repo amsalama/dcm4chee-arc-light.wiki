@@ -145,4 +145,4 @@ Update WildFly Deployment
 
 2. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.2.1-psql.ear
+        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.2.0-psql.ear
