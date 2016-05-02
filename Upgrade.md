@@ -137,7 +137,7 @@ Update LDAP Schema
 Update WildFly Deployment
 -------------------------
 DCM4CHEE Archive 5.2.x requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
-from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following the [Setup WildFly](Installation#setup-wildfly)] in
+from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following the [Setup WildFly](Installation#setup-wildfly) in
 the [[Installation]] instructions.
 
 If you do not need to upgrade Wildfly for a new Archive version, it is sufficient to update the Wildfly Deployment by
