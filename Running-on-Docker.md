@@ -229,9 +229,16 @@ and starting them by
 ````
 
 ## Web Service URLs
-- Archive UI: <http://localhost:8080/dcm4chee-arc/ui> - if secured, login with Username: `user`, Password: `user`.
-- Kibana UI: <http://localhost:5601>
+- Archive UI: <http://localhost:8080/dcm4chee-arc/ui> - if secured, login with
+
+    Username | Password | Role
+    --- | --- | ---
+    `user` | `user` | `user`
+    `admin` | `admin` | `user` + `admin`
 - Keycloak Administration Console: <http://localhost:8080/auth>, login with Username: `admin`, Password: `admin`.
 - Wildfly Administration Console: <http://localhost:9990>, login with Username: `admin`, Password: `admin`.
-- DICOM WADO-URI: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado>
+- Kibana UI: <http://localhost:5601>
 - DICOM QIDO-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
+- DICOM STOW-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
+- DICOM WADO-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
+- DICOM WADO-URI: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado>

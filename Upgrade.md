@@ -136,13 +136,18 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
+DCM4CHEE Archive 5.2.x requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
+from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following the [Setup WildFly](Installation#setup-wildfly)] in
+the [Installation] instructions.
 
-1.  Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+If you do not need to upgrade Wildfly for a new Archive version, it is sufficient to update the Wildfly Deployment by
+
+1. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
-        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.1.0-psql.ear
+        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.2.0-psql.ear
 
 2. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.2.0-psql.ear
+        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.2.1-psql.ear
