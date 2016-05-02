@@ -33,15 +33,15 @@ You have to start Wildfly before updating the tables using the H2 console. Acces
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.1-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.2-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.1-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.2-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.1-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.2-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.1-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.2-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.1-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.2-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.1-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.2-oracle.sql
 
 ### MS SQL Server
 
@@ -141,8 +141,8 @@ Update WildFly Deployment
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
-        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.0.1-psql.ear
+        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.1.0-psql.ear
 
 2. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.1.0-psql.ear
+        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.2.0-psql.ear
