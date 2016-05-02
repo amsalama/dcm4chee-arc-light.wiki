@@ -1,4 +1,4 @@
-1. Refer the page [[How to secure the Web UI]] points 1-4, 6-7
+1. Refer the page [[How to secure the Web UI]] points 1-6, 8-9
 
 2. Create a new Client in 'dcm4che' realm
 
@@ -28,5 +28,5 @@
 
 4. Deploy dcm4chee-arc-war securely to the keycloak subsystem using JBoss CLI
 
-           /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.1.0-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rest,realm-public-key=<pubic-key>,auth-server-url="http://localhost:8080/auth")
-           /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.1.0-secure.war/credential=secret:add(value=Secret-Key)
+           /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rest,realm-public-key=<pubic-key>,auth-server-url="http://localhost:8080/auth")
+           /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=Secret-Key)
