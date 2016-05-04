@@ -228,6 +228,13 @@ and starting them by
 > $docker-compose up -d
 ````
 
+At first start, the Archive may not start properly, because the initialisation of the OpenLDAP Server and the
+PostgreSQL Server was not yet completed, when the Archive accessed them first. Restarting the Archive by
+```bash
+> $docker-compose restart dcm4chee-arc
+```
+should solve the problem.
+
 ## Web Service URLs
 - Archive UI: <http://localhost:8080/dcm4chee-arc/ui> - if secured, login with
 
