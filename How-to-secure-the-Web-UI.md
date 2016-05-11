@@ -1,4 +1,4 @@
-1. Download the latest keycloak-overlay and the keycloak-wildfly-adapter zip files from JBoss website and unzip these inside your Wildfly Installation folder.
+1. For DCM4CHEE Archive version 5.2.x, download the latest keycloak-overlay-1.9.1.Final and the keycloak-wildfly-adapter-dist-1.9.1.Final zip files from JBoss website and unzip these inside your Wildfly Installation folder.
 
 2. Modify the $WILDFLY_HOME/bin/keycloak-install.cli
 
@@ -7,40 +7,59 @@
            To
            embed-server --server-config=dcm4chee-arc.xml
 
-3. Run the below command from $WILDFLY_HOME/bin to add Keycloak to Wildfly server configuration
+3. Modify the $WILDFLY_HOME/standalone/configuration/keycloak-server.json
+
+           Change
+           "providers": [
+                "classpath:${jboss.home.dir}/providers/*"
+           ]
+           To
+           "providers": [
+                "classpath:${jboss.home.dir}/providers/*",
+		"module:org.dcm4che.audit-keycloak"
+           ]
+
+           Add
+           "eventsListener": {
+              "dcm4che-rest": {
+                  "includes": [ "LOGIN", "LOGOUT", "LOGIN_ERROR", "LOGOUT_ERROR" ]
+              }
+           }
+
+4. Run the below command from $WILDFLY_HOME/bin to add Keycloak to Wildfly server configuration
 
            jboss-cli.sh --file=keycloak-install.cli
 
-4. Start the Wildfly server and run the adapter-install.cli using JBoss CLI
+5. Start the Wildfly server and run the adapter-install.cli using JBoss CLI
 
-5. Login to the keycloak admin and create new admin user 
+6. Login to the keycloak admin and create new admin user 
 
            http://localhost:8080/auth
            User/Password :  admin/admin
 
-6. Add a new Realm  
+7. Add a new Realm  
 
            Name : dcm4che
            Note down its Public-Key (This will be required in Step 11)
  
-7. Create a new Client 
+8. Create a new Client 
 
            Client Id : dcm4chee-arc-ui
            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
            Admin URL : http://localhost:8080/dcm4chee-arc/ui/*
            Note down its Secret-Key under the Credentials tab (This will be required in Step 11)
 
-8. Add a new Role
+9. Add a new Role
 
            Role name : user
 
-9. Add a new User
+10. Add a new User
 
            Username : testuser
            Under the Role Mappings tab, map the 'user' role to this newly created user. 
            Under the Credentials tab, set the Password for this user.
 
-10. In the dcm4chee-arc-ui/web.xml add the security configuration as 
+11. In the dcm4chee-arc-ui/web.xml add the security configuration as 
 
             <security-constraint>
                <web-resource-collection>
@@ -59,7 +78,7 @@
                <role-name>user</role-name>
             </security-role>
 
-11. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
+12. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
 
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Pubic-Key,auth-server-url=/auth)
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
