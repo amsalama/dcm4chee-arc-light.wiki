@@ -138,7 +138,7 @@ Update WildFly Deployment
 -------------------------
 DCM4CHEE Archive 5.2.x requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
 from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following [Setup WildFly](Installation#setup-wildfly) in
-the [[Installation]] instructions.
+the [[Installation]] instructions. Secured version of DCM4CHEE Archive 5.2.x requires latest version of Keycloak 1.9.1.Final, so you have to setup new Keycloak for upgrading from secured version of DCM4CHEE Archive 5.1.x running on Keycloak 1.6.1.Final following [[How to secure the Web UI]] 
 
 If you do not need to upgrade Wildfly for a new Archive version, it is sufficient to update the Wildfly Deployment by
 
