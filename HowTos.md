@@ -6,7 +6,7 @@
 - [[How to configure forwarding of received instances]]
 - [[How to configure deletion of least recently accessed studies]]
 - [[How to configure access control based on Archive AEs]]
-- [[How to configure to coerce Patient and Study attributes in retrieved objects according another Archive]] 
+- [[How to configure coercion of Patient and Study attributes in retrieved objects according another Archive]] 
 - [[How to proxy retrieve requests to another Archive]] 
 - [[How to run multiple Archive nodes with Direct Attached Storage sharing one DB]]
 - [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
