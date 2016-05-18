@@ -1,6 +1,6 @@
 ###Configuration
 
-One can refer $DCM4CHEE_ARC/ldap/sample-config.ldif which has five samples of dcmArchiveCompressionRule defined. A sample is shown below.
+One can refer $DCM4CHEE_ARC/ldap/sample-config.ldif which has five samples of dcmArchiveCompressionRule defined. Samples of Lossy and Lossless types from the same file are shown below.
 
            dn: cn=JPEG 12-bit Lossy,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            objectClass: dcmArchiveCompressionRule
@@ -14,8 +14,16 @@ One can refer $DCM4CHEE_ARC/ldap/sample-config.ldif which has five samples of dc
            dcmProperty: PixelRepresentation=0
            dcmProperty: SendingApplicationEntityTitle=JPEG_LOSSY
 
+           dn: cn=JPEG 2000 Lossless,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           objectClass: dcmArchiveCompressionRule
+           cn: JPEG 2000 Lossless
+           dicomTransferSyntax: 1.2.840.10008.1.2.4.90
+           dcmImageWriteParam: maxPixelValueError=0.0
+           dcmProperty: SendingApplicationEntityTitle=JPEG_2000
+
 * The AE Title of modality sending the images to archive can be configured against __*SendingApplicationEntityTitle*__. 
 * The properties of an image can be defined against __*dcmProperty*__.
 * The archive compression rule gets applied if the images that are sent by the modality comply with the JPEG codec / transfer syntaxes. 
 * For Lossy types, if one defines __*maxPixelValueError*__ against __*dcmImageWriteParam*__ then one must also define __*avgPixelValueBlockSize*__.
+* For Lossless types, one must set against __*dcmImageWriteParam*__ the __*maxPixelValueError*__ value to 0.0 
 * If the AE Title of the same modality is defined in two or more Archive Compression Rules, then one can also set priority using the attribute __*dcmRulePriority*__.
