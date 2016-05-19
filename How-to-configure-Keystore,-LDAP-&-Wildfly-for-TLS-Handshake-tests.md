@@ -41,8 +41,13 @@ Create server side truststore (required in Wildfly configuration)
 ### LDAP Configuration for TLS Handshake tests
 
 1. Place this newly created keystore.jks file in your jboss location : $WILDFLY_HOME/standalone/configuration/dcm4chee-arc/keystore.jks   
-2. On device level, add the attribute dcmKeystoreURL and its value should point the above location.
-3. On device level, add another attribute dcmKeystorePin. The value should be the password used while generating the keystore.jks as shown above in __Creation of keystore.jks__
+2. On dcm4chee-arc device level, add the attribute dcmKeystoreURL and its value should point the above location.
+3. On dcm4chee-arc device level, add another attribute dcmKeystorePin. The value should be the password used while generating the keystore.jks as shown above in __Creation of keystore.jks__
+4. On dcm4chee-arc device level, modify the value of __*userCertificate;binary*__ to point to server side certificate.
+5. To add client side certificate in LDAP configuration you may add following attributes in a new device or update an existing device which is not being used
+           objectClass: pkiUser
+           userCertificate;binary: <add client certificate here>
+6. On dcm4chee-arc device level, add a new __*dicomAuthorizedNodeCertificateReference*__ and point its value to the device (newly added or updated as mentioned in point 5, which has the client certificate information)
 
 ###Wildfly Configuration
 
