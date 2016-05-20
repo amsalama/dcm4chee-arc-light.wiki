@@ -59,7 +59,7 @@ Before running the Archive container, you have to start a container providing th
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:5.2.1
+           -d dcm4che/postgres-dcm4chee:5.2
 ````
 
 ## (Optional) Run Elastic Stack
@@ -118,6 +118,13 @@ You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and th
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
+           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
+           -e LDAP_ROOTPASS=secret \
+           -e LDAP_CONFIGPASS=secret \
+           -e DEVICE_NAME=dcm4chee-arc \
+           -e POSTGRES_DB=pacsdb \
+           -e POSTGRES_USER=pacs\
+           -e POSTGRES_PASSWORD=pacs \
            -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
            -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
@@ -136,6 +143,13 @@ with the _Logstash_ (alias:`logstash`) container:
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
+           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
+           -e LDAP_ROOTPASS=secret \
+           -e LDAP_CONFIGPASS=secret \
+           -e DEVICE_NAME=dcm4chee-arc \
+           -e POSTGRES_DB=pacsdb \
+           -e POSTGRES_USER=pacs\
+           -e POSTGRES_PASSWORD=pacs \
            -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
            -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
@@ -152,89 +166,88 @@ Alternatively you may use [Docker Composite](https://docs.docker.com/compose/) t
 the containers, by specifying the services in a configuration file `docker-compose.yml` (e.g.):
 
 ````yaml
-slapd:
-  image: dcm4che/slapd-dcm4chee:5.2.1
-  ports:
-    - "389:389"
-  environment:
-    LDAP_BASE_DN: dc=dcm4che,dc=org
-    LDAP_ORGANISATION: dcm4che.org
-    LDAP_ROOTPASS: secret
-    LDAP_CONFIGPASS: secret
-    DEVICE_NAME: dcm4chee-arc
-    AE_TITLE: DCM4CHEE
-    DICOM_HOST: dockerhost
-    DICOM_PORT: 11112
-    HL7_PORT: 2575
-    SYSLOG_HOST: logstash
-    SYSLOG_PORT: 8512
-    SYSLOG_PROTOCOL: UDP
-    STORAGE_DIR: /storage/fs1
-  volumes:
-    - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
-    - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
-postgres:
-  image: dcm4che/postgres-dcm4chee:5.2.1
-  ports:
-    - "5432:5432"
-  environment:
-    POSTGRES_DB: pacsdb
-    POSTGRES_USER: pacs
-    POSTGRES_PASSWORD: pacs
-  volumes:
-    - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
-elasticsearch:
-  image: elasticsearch:2.2
-  ports:
-    - "9200:9200"
-    - "9300:9300"
-  volumes:
-    - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
-kibana:
-  image: kibana:4.4
-  ports:
-    - "5601:5601"
-  links:
-    - elasticsearch:elasticsearch
-logstash:
-  image: dcm4che/logstash-dcm4chee:5.2.1
-  ports:
-    - "12201:12201/udp"
-    - "8514:8514/udp"
-    - "8514:8514"
-  links:
-    - elasticsearch:elasticsearch
-dcm4chee-arc:
-  image: dcm4che/dcm4chee-arc-psql:5.2.1-logstash-secure-ui
-  ports:
-    - "8080:8080"
-    - "9990:9990"
-    - "11112:11112"
-    - "2575:2575"
-  environment:
-    JAVA_OPTS: "-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true"
-    WILDFLY_CHOWN: "/opt/wildfly/standalone /storage"
-    WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
-  volumes:
-    - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
-    - /var/local/dcm4chee-arc/storage:/storage
-  links:
-    - slapd:ldap
-    - postgres:db
-    - logstash:logstash
+version: "2"
+services:
+  slapd:
+    image: dcm4che/slapd-dcm4chee:5.2.1
+    ports:
+      - "389:389"
+    env_file: docker-compose.env
+    volumes:
+      - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
+      - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+  postgres:
+    image: dcm4che/postgres-dcm4chee:5.2
+    ports:
+      - "5432:5432"
+    env_file: docker-compose.env
+    volumes:
+      - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+  elasticsearch:
+    image: elasticsearch:2.3
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
+  kibana:
+    image: kibana:4.5
+    ports:
+      - "5601:5601"
+    links:
+      - elasticsearch:elasticsearch
+  logstash:
+    image: dcm4che/logstash-dcm4chee:5.2.1
+    ports:
+      - "12201:12201/udp"
+      - "8514:8514"
+    links:
+      - elasticsearch:elasticsearch
+  dcm4chee-arc:
+    image: dcm4che/dcm4chee-arc-psql:5.2.1-logstash-secure-ui
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+      - "11112:11112"
+      - "2575:2575"
+    env_file: docker-compose.env
+    environment:
+      WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+      WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+    links:
+      - slapd:ldap
+      - postgres:db
+      - logstash:logstash
+    volumes:
+      - /var/local/dcm4chee-arc/storage:/storage
+      - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
+````
+
+and environment in the referenced file `docker-compose.env` (e.g.):
+
+````
+LDAP_BASE_DN=dc=dcm4che,dc=org
+LDAP_ORGANISATION=dcm4che.org
+LDAP_ROOTPASS=secret
+LDAP_CONFIGPASS=secret
+DEVICE_NAME=dcm4chee-arc
+AE_TITLE=DCM4CHEE
+DICOM_HOST=localhost
+DICOM_PORT=11112
+HL7_PORT=2575
+SYSLOG_HOST=logstash
+SYSLOG_PORT=8514
+SYSLOG_PROTOCOL=UDP
+STORAGE_DIR=/storage/fs1
+POSTGRES_DB=pacsdb
+POSTGRES_USER=pacs
+POSTGRES_PASSWORD=pacs
 ````
 
 and starting them by
 ```bash
 > $docker-compose up -d
 ````
-
-At first start, the Archive may not start properly, because the initialisation of the OpenLDAP Server and the
-PostgreSQL Server was not yet completed, when the Archive accessed them first. Restarting the Archive by
-```bash
-> $docker-compose restart dcm4chee-arc
-```
-should solve the problem.
 
 ## Web Service URLs
 - Archive UI: <http://localhost:8080/dcm4chee-arc/ui> - if secured, login with

@@ -114,6 +114,13 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
+           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
+           -e LDAP_ROOTPASS=secret \
+           -e LDAP_CONFIGPASS=secret \
+           -e DEVICE_NAME=dcm4chee-arc \
+           -e POSTGRES_DB=pacsdb \
+           -e POSTGRES_USER=pacs\
+           -e POSTGRES_PASSWORD=pacs \
            -e JAVA_OPTS="-Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
            -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
