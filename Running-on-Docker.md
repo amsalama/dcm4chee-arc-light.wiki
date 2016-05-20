@@ -225,7 +225,7 @@ services:
 
 and environment in the referenced file `docker-compose.env` (e.g.):
 
-````
+````INI
 LDAP_BASE_DN=dc=dcm4che,dc=org
 LDAP_ORGANISATION=dcm4che.org
 LDAP_ROOTPASS=secret
