@@ -160,9 +160,9 @@ with the _Logstash_ (alias:`logstash`) container:
            -d dcm4che/dcm4chee-arc-psql:5.2.1-logstash-secure-ui
 ```
 
-## Use Docker Composite
+## Use Docker Compose
 
-Alternatively you may use [Docker Composite](https://docs.docker.com/compose/) to take care for starting and linking
+Alternatively you may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting and linking
 the containers, by specifying the services in a configuration file `docker-compose.yml` (e.g.):
 
 ````yaml
