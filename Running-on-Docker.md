@@ -9,9 +9,9 @@ Repository | Tag(s) | Description
 ## Docker Installation
 
 Docker’s installation method differs based on your platforms. You’ll want to review
-[Docker’s Installation](https://docs.docker.com/installation/#installation) guides for your respective platforms.
+[Docker’s Installation](https://docs.docker.com/installation/#installation) guides for your respective platform.
 
-To make things unified across the various platform, you may map `dockerhost` to the ip of where your
+To make things unified across the various platforms, you may map `dockerhost` to the ip of where your
 docker instance is running.
 
 By default on Linux that will be `127.0.0.1`, so you would add the following line to your `/etc/hosts` file:
