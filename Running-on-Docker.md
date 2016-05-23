@@ -8,7 +8,7 @@ Repository | Tag(s) | Description
 
 ## Docker Installation
 
-Docker’s installation method differs based on your platform. You’ll want to review
+Docker’s installation method differs based on your platforms. You’ll want to review
 [Docker’s Installation](https://docs.docker.com/installation/#installation) guides for your respective platforms.
 
 To make things unified across the various platform, you may map `dockerhost` to the ip of where your
