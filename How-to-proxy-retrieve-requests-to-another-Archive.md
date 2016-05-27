@@ -6,7 +6,7 @@
 
 To configure proxy retrieve requests to another archive, you have to add new attributes on device level and on application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
-- on Device level : The dcmFallbackCMoveSCP attribute is created and set to QRSCP. This acts like a archive. The MOVESCU requests are forwarded to QRSCP when no study with study-uid is present on DCM4CHEE.
+- on Device / Application Entity level : The dcmFallbackCMoveSCP attribute is created and set to QRSCP. This acts like a archive. The MOVESCU requests are forwarded to QRSCP when no study with study-uid is present on DCM4CHEE.
 - on Application Entity level : The dcmOtherAETitle is set to QRSCP as it will act like a mirror of archive and achieve transparency. When client side sends requests to QRSCP, internally these requests are forwarded to the archive i.e DCM4CHEE. In this way, transparency and proxy retrieval is achieved, as client side has no knowledge that internally it is connecting to DCM4CHEE archive through QRSCP.
 
 ````
@@ -28,10 +28,9 @@ dcmOtherAETitle: QRSCP
 
 ##Configuration : Cache Retrieve
 
-To configure cache retrieve requests, you have to add new attributes on device level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
+To configure cache retrieve requests, you have to add new attribute on device / application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
 1. dcmFallbackCMoveSCPDestination is created and set to DCM4CHEE which acts as a destination for MOVESCU requests.
-2. dcmFallbackCMoveSCPLevel is created and set to STUDY. The reason why this attribute is set to STUDY is explained as follows. There isn't a problem if all MOVESCU/STORESCP queries are at same level. The issue is present when MOVESCU/STORESCP queries first at INSTANCE level and then if it queries at SERIES or STUDY level (which has the earlier queried INSTANCE); then as DCM4CHEE already has the previous queried result at INSTANCE level it will not query the QRSCP again and return back only the same INSTANCE back to MOVESCU/STORESCP. Hence it value is set to STUDY so that DCM4CHEE will always query QRSCP at STUDY level and return back only the required result (as per level in queried request) back to MOVESCU/STORESCP.
 
 Note : dcmFallbackCMoveSCP attribute that was added and set to QRSCP in the Configuration : Proxy Retrieve is also used for Cache Retrieve flow. 
 
@@ -43,8 +42,6 @@ add: dcmFallbackCMoveSCP
 dcmFallbackCMoveSCP: QRSCP
 add: dcmFallbackCMoveSCPDestination
 dcmFallbackCMoveSCPDestination: DCM4CHEE
-add: dcmFallbackCMoveSCPLevel
-dcmFallbackCMoveSCPLevel: STUDY
 
 ````
 
