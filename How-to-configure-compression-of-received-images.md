@@ -1,6 +1,6 @@
 ###Configuration
 
-One can refer $DCM4CHEE_ARC/ldap/sample-config.ldif which has five samples of dcmArchiveCompressionRule defined. Samples of Lossy and Lossless types from the same file are shown below.
+One can configure Lossy and Lossless compression types as shown below.
 
            dn: cn=JPEG 12-bit Lossy,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            objectClass: dcmArchiveCompressionRule
@@ -14,12 +14,31 @@ One can refer $DCM4CHEE_ARC/ldap/sample-config.ldif which has five samples of dc
            dcmProperty: PixelRepresentation=0
            dcmProperty: SendingApplicationEntityTitle=JPEG_LOSSY
 
-           dn: cn=JPEG 2000 Lossless,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           dn: cn=JPEG LS Lossless,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            objectClass: dcmArchiveCompressionRule
-           cn: JPEG 2000 Lossless
-           dicomTransferSyntax: 1.2.840.10008.1.2.4.90
+           cn: JPEG LS Lossless
+           dicomTransferSyntax: 1.2.840.10008.1.2.4.80
            dcmImageWriteParam: maxPixelValueError=0.0
-           dcmProperty: SendingApplicationEntityTitle=JPEG_2000
+           dcmProperty: SendingApplicationEntityTitle=JPEG_LS
+
+           dn: cn=JPEG 8-bit Lossy,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           objectClass: dcmArchiveCompressionRule
+           cn: JPEG 8-bit Lossy
+           dicomTransferSyntax: 1.2.840.10008.1.2.4.50
+           dcmImageWriteParam: compressionQuality=0.8
+           dcmImageWriteParam: maxPixelValueError=10.0
+           dcmImageWriteParam: avgPixelValueBlockSize=8.0
+           dcmProperty: BitsStored=8
+           dcmProperty: PhotometricInterpretation=MONOCHROME1|MONOCHROME2|RGB
+           dcmProperty: PixelRepresentation=0
+           dcmProperty: SendingApplicationEntityTitle=JPEG_LOSSY
+
+           dn: cn=JPEG Lossless,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           objectClass: dcmArchiveCompressionRule
+           cn: JPEG Lossless
+           dicomTransferSyntax: 1.2.840.10008.1.2.4.70
+           dcmImageWriteParam: maxPixelValueError=0.0
+           dcmProperty: SendingApplicationEntityTitle=JPEG_LOSSLESS
 
 * The AE Title of modality sending the images to archive can be configured against __*SendingApplicationEntityTitle*__. 
 * The properties of an image can be defined against __*dcmProperty*__.
