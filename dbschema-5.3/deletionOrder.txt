@@ -13,6 +13,7 @@ mpps
 instance
 series
 study
+mwl_item
 patient
 patient_id
 issuer
