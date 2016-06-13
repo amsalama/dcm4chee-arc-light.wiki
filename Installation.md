@@ -22,7 +22,7 @@ Content
 
 Requirements
 ------------
-- Java SE 7 or later - tested with [OpenJDK](http://openjdk.java.net)
+- Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
 - [Wildfly 10.0.x](http://wildfly.org/downloads)
 - Supported SQL Database:
