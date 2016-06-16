@@ -40,14 +40,14 @@
 7. Add a new Realm  
 
            Name : dcm4che
-           Note down its Public-Key (This will be required in Step 11)
+           Note down its Public-Key (This will be required in Step 12)
  
 8. Create a new Client 
 
            Client Id : dcm4chee-arc-ui
            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
            Admin URL : http://localhost:8080/dcm4chee-arc/ui/*
-           Note down its Secret-Key under the Credentials tab (This will be required in Step 11)
+           Note down its Secret-Key under the Credentials tab (This will be required in Step 12)
 
 9. Add a new Role
 
