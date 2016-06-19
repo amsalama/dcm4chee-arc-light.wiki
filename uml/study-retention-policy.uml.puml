@@ -1,0 +1,14 @@
+@startuml
+start
+:Receive first object of Series<
+if (find matching\nStudyRetentionPolicy?) then (yes)
+    :expirationDate = now +\nStudyRetentionPolicy.retentionPeriod]
+    if (Study.expirationDate not set or\nStudy.expirationDate < expirationDate?) then (yes)
+        :Study.expirationDate = expirationDate]
+    endif
+    if (StudyRetentionPolicy.expireSeriesIndividually?) then (yes)
+        :Series.expirationDate = expirationDate]
+    endif
+endif
+stop
+@enduml
