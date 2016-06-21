@@ -136,7 +136,7 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.4.0
+Latest version of DCM4CHEE Archive available is 5.4.1
 Note : DCM4CHEE archive version 5.2.x onwards requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
 from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following [Setup WildFly](Installation#setup-wildfly) in
 the [[Installation]] instructions. Secured version of DCM4CHEE Archive 5.2.x onwards requires latest version of Keycloak 1.9.1.Final, so you have to setup new Keycloak for upgrading from secured version of DCM4CHEE Archive 5.1.x running on Keycloak 1.6.1.Final following [[How to secure the Web UI]]
