@@ -19,3 +19,4 @@
 - [[How to configure Keystore, LDAP & Wildfly for TLS Handshake tests]]
 - [[How to configure Purging of Completed Queue Messages]]
 - [[How to configure Logging of received HL7 messages]]
+- [[How to store objects by STOW-RS]]
