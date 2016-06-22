@@ -20,3 +20,4 @@
 - [[How to configure Purging of Completed Queue Messages]]
 - [[How to configure Logging of received HL7 messages]]
 - [[How to store objects by STOW-RS]]
+- [[How to configure Study Retention Policy]]
