@@ -47,7 +47,7 @@ By setting this attribute to TRUE, on receive of first instance of the series, e
 Another optional attribute is the __*dcmRulePriority*__ in __*dcmStudyRetentionPolicy*__ in which one can set priorities based on the study retention policy and prioritize the expiration of studies/series
 
             add: dcmRulePriority
-            dcmRulePriority: 2
+            dcmRulePriority: 1
 
 One can add multiple __*dcmProperty*__ attributes in __*dcmStudyRetentionPolicy*__ to specify the conditions. If these are not added then the study retention policy would get applied to store of all instances in archive.
 
