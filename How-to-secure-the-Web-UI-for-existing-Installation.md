@@ -30,37 +30,46 @@
 
            jboss-cli.sh --file=keycloak-install.cli
 
-5. Start the Wildfly server and run the adapter-install.cli using JBoss CLI
+5. Build the dcm4chee-arc-light project using -P secure-ui flag as below
 
-6. Login to the keycloak admin and create new admin user 
+           mvn clean install -P secure-ui
+
+6. Update the DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
+
+           > cd  $WILDFLY_HOME
+           > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
+
+7. Start the Wildfly server and run the adapter-install.cli using JBoss CLI
+
+8. Login to the keycloak admin and create new admin user 
 
            http://localhost:8080/auth
            User/Password :  admin/admin
 
-7. Add a new Realm  
+9. Add a new Realm  
 
            Name : dcm4che
-           Note down its Public-Key (This will be required in Step 11)
+           Note down its Public-Key (This will be required in Step 13)
  
-8. Create a new Client 
+10. Create a new Client 
 
            Client Id : dcm4chee-arc-ui
            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
            Admin URL : http://localhost:8080/dcm4chee-arc/ui/*
-           Note down its Secret-Key under the Credentials tab (This will be required in Step 11)
+           Note down its Secret-Key under the Credentials tab (This will be required in Step 13)
 
-9. Add a new Role
+11. Add a new Role
 
            Role name : user
 
-10. Add a new User
+12. Add a new User
 
            Username : testuser
            Under the Role Mappings tab, map the 'user' role to this newly created user. 
            Under the Credentials tab, set the Password for this user.
 
-11. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
+13. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
 
-           /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Pubic-Key,auth-server-url=/auth)
+           /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
 
