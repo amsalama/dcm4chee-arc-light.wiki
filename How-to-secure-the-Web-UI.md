@@ -40,14 +40,14 @@
 7. Add a new Realm  
 
            Name : dcm4che
-           Note down its Public-Key (This will be required in Step 12)
+           Note down its Public-Key (This will be required in Step 11)
  
 8. Create a new Client 
 
            Client Id : dcm4chee-arc-ui
            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
            Admin URL : http://localhost:8080/dcm4chee-arc/ui/*
-           Note down its Secret-Key under the Credentials tab (This will be required in Step 12)
+           Note down its Secret-Key under the Credentials tab (This will be required in Step 11)
 
 9. Add a new Role
 
@@ -59,26 +59,7 @@
            Under the Role Mappings tab, map the 'user' role to this newly created user. 
            Under the Credentials tab, set the Password for this user.
 
-11. In the dcm4chee-arc-ui/web.xml add the security configuration as 
-
-            <security-constraint>
-               <web-resource-collection>
-                    <web-resource-name>DICOM</web-resource-name>
-                    <url-pattern>/*</url-pattern>
-               </web-resource-collection>
-               <auth-constraint>
-                    <role-name>user</role-name>
-               </auth-constraint>
-            </security-constraint>
-            <login-config>
-               <auth-method>KEYCLOAK</auth-method>
-               <realm-name>dcm4che</realm-name>
-            </login-config>
-            <security-role>
-               <role-name>user</role-name>
-            </security-role>
-
-12. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
+11. Deploy dcm4chee-arc-ui war securely to the keycloak subsystem using JBoss CLI
 
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Pubic-Key,auth-server-url=/auth)
            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
