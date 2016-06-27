@@ -565,3 +565,6 @@ Setup WildFly
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
+
+
+For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) : Wildfly and Keycloak]]
