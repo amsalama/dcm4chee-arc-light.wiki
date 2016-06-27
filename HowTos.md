@@ -12,7 +12,7 @@
 - [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
 - [[How to configure Instance Availability Notification]]
 - [[How to configure Imaging Object Change Management]]
-- [[How to secure the Web UI]]
+- [[How to secure the Web UI for existing Installation]]
 - [[How to secure RESTful Services]]
 - [[How to run MESA Image Manager Tests]]
 - [[How to run MESA Report Repository Tests]]
