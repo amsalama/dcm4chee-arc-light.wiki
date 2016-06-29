@@ -42,7 +42,25 @@ add: dcmFallbackCMoveSCP
 dcmFallbackCMoveSCP: QRSCP
 add: dcmFallbackCMoveSCPDestination
 dcmFallbackCMoveSCPDestination: DCM4CHEE
+````
 
+One may also add optional attribute dcmFallbackCMoveSCPRetries on device / application entity level. This indicates the maximal number of retries to retrieve not available objects from C-MOVE SCP configured by dcmFallbackCMoveSCP. If absent, it is 0.
+If one sets it to -1 then it will keep trying forever which could possibly cause out of memory errors in the long term.
+
+````
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+add: dcmFallbackCMoveSCPRetries
+dcmFallbackCMoveSCPRetries: 10
+````
+
+Another optional attribute dcmFallbackCMoveSCPStudyOlderThan can be added in YYYYMMDD format again on device / application entity level to mark received Studies and Series as incomplete if the Study Date is older than a configurable threshold to enforce their retrieve from the configured fall-back C-MOVE-SCP.
+
+````
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+add: dcmFallbackCMoveSCPStudyOlderThan
+dcmFallbackCMoveSCPStudyOlderThan: 20000101
 ````
 
 ## Verification
