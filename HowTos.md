@@ -12,7 +12,7 @@
 - [[How to configure forwarding of MPPS N‒CREATE and N‒SET messages]]
 - [[How to configure Instance Availability Notification]]
 - [[How to configure Imaging Object Change Management]]
-- [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) : Wildfly and Keycloak]]
+- [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
 - [[How to run MESA Image Manager Tests]]
 - [[How to run MESA Report Repository Tests]]
 - [[How to configure Keystore, LDAP & Wildfly for TLS Handshake tests]]
