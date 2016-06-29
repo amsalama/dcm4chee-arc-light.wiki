@@ -52,7 +52,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:5.4.0
+           -d dcm4che/slapd-dcm4chee:5.5.0
 
 > $docker run --name postgres \
            -p 5432:5432 \
@@ -60,11 +60,11 @@ the previous version, e.g.:
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:5.4.0
+           -d dcm4che/postgres-dcm4chee:5.5.0
 ````
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
-> $ sed -e s/5.3.1/5.4.0/ -e s/5.3/5.4/ -i docker-compose.yaml
+> $ sed -e s/5.4.1/5.5.0/ -e s/5.4/5.5/ -i docker-compose.yaml
 
 > $docker-compose up -d slapd postgres
 Creating dcm4cheearcpsql_postgres_1
@@ -86,7 +86,7 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 Update LDAP configuration data by
 ```
-> $docker exec slapd-container-name update-data 5.4.0
+> $docker exec slapd-container-name update-data 5.5.0
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -127,7 +127,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.4.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.5.0-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -137,13 +137,13 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $docker images | grep 5.3
-dcm4che/slapd-dcm4chee                                   5.3.1                 5379729cf86c        6 weeks ago         177.3 MB
-dcm4che/dcm4chee-arc-psql                                5.3.1                 10d72261ff40        8 weeks ago         524.2 MB
-dcm4che/postgres-dcm4chee                                5.3                   aa0f9c2d75c3        9 weeks ago         269.9 MB
+> $docker images | grep 5.4
+dcm4che/slapd-dcm4chee                                   5.4.1                 5379729cf86c        6 weeks ago         177.3 MB
+dcm4che/dcm4chee-arc-psql                                5.4.1                 10d72261ff40        8 weeks ago         524.2 MB
+dcm4che/postgres-dcm4chee                                5.4                   aa0f9c2d75c3        9 weeks ago         269.9 MB
 
 > $docker rmi 5379729cf86c 10d72261ff40 aa0f9c2d75c3
-Untagged: dcm4che/slapd-dcm4chee:5.3.1
+Untagged: dcm4che/slapd-dcm4chee:5.4.1
 Deleted: sha256:5379729cf86cfd5ed2377d34508d22e25b28187e6e7f4425757ee01c16b6d300
 :
 
