@@ -116,7 +116,7 @@ extracting them from the container:
 /etc/ldap/data/update-config-5.5.0.ldif
 > $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.5.0.ldif > /tmp/update-config-5.5.0.ldif
 ```
-or download them from the [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
+or download them from [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
 accordingly to your changes, before applying them yourself:
 ```
 > $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.5.0.ldif'
