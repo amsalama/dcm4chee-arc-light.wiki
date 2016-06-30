@@ -78,15 +78,46 @@ Optionally backup configuration into a LDIF file, by
 > $docker exec slapd-container-name export-data > config_backup.ldif
 ```
 
-Update LDAP schema by
+### Update LDAP schema
 ```
 > $docker exec slapd-container-name update-schema
 modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 ```
 
-Update LDAP configuration data by
+### Update LDAP configuration
+
+If you did not make structural changes to the provided default configuraton - e.g. by adding/removing
+Network Application Entities or by configuring multiple Archive devices - applying the provided update scripts
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.2.1 to 5.5.0,
+you have to apply the update scripts for the previous versions, e.g.:
+```
+> $docker exec slapd-container-name update-data 5.3.0
+> $docker exec slapd-container-name update-data 5.3.1
+> $docker exec slapd-container-name update-data 5.4.0
+> $docker exec slapd-container-name update-data 5.4.1
+:
+```
+before you can update the LDAP configuration the current version by:
 ```
 > $docker exec slapd-container-name update-data 5.5.0
+modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
+:
+```
+If you made structural changes to the provided default configuraton, you have to adjust the provided LDIF files:
+```
+> $docker exec slapd-container-name su -c 'ls /etc/ldap/data/update*'
+/etc/ldap/data/update-config-5.2.0.ldif
+/etc/ldap/data/update-config-5.2.1.ldif
+/etc/ldap/data/update-config-5.3.0.ldif
+/etc/ldap/data/update-config-5.3.1.ldif
+/etc/ldap/data/update-config-5.4.0.ldif
+/etc/ldap/data/update-config-5.4.1.ldif
+/etc/ldap/data/update-config-5.5.0.ldif
+> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.5.0.ldif > /tmp/update-config-5.5.0.ldif
+```
+accordingly to your changes, before applying them yourself:
+```
+> $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.5.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -99,9 +130,15 @@ Optionally backup database into a text file, by
 ```
 > $docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
 ```
-Update PostgreSQL by
+To update from an older version than the most-recent previous version, e.g. from 5.2.x to 5.5.x, you have to
+apply the update scripts for the previous versions, e.g.:
 ```
-> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.2-psql.sql'
+> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.3-psql.sql'
+> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.4-psql.sql'
+```
+before you can update PostgreSQL to the current version by:
+```
+> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.5-psql.sql'
 ALTER TABLE
 :
 ```
