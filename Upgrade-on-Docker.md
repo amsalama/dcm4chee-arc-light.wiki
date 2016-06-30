@@ -103,7 +103,8 @@ before you can update the LDAP configuration the current version by:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
-If you made structural changes to the provided default configuraton, you have to adjust the provided LDIF files:
+If you made structural changes to the provided default configuraton, you have to adjust the provided LDIF files -
+extracting them from the container:
 ```
 > $docker exec slapd-container-name su -c 'ls /etc/ldap/data/update*'
 /etc/ldap/data/update-config-5.2.0.ldif
@@ -115,12 +116,14 @@ If you made structural changes to the provided default configuraton, you have to
 /etc/ldap/data/update-config-5.5.0.ldif
 > $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.5.0.ldif > /tmp/update-config-5.5.0.ldif
 ```
+or download them from the [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
 accordingly to your changes, before applying them yourself:
 ```
 > $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.5.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
+
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
