@@ -1,7 +1,7 @@
 @startuml
 participant STORESCU
 participant DCM4CHEE
-participant "RESTful Storage Permission Provider" as PERMISSION_RS
+participant "Store Permission Provider" as PERMISSION_RS
 loop
     STORESCU -> DCM4CHEE: C-STORE-RQ(object)
     opt first Instance of Study
@@ -10,18 +10,18 @@ loop
         alt response match regex for permission
             DCM4CHEE -> DCM4CHEE: new Study(<StoreAccessControlID>)
         else response does not match regex for permission
-            DCM4CHEE -> DCM4CHEE: new Study(<StorageDeniedAccessControlID>)
+            DCM4CHEE -> DCM4CHEE: new Study(<StoreDeniedAccessControlID>)
         end
     end
-    alt Instance belongs to Study with accessControlID != <StorageDeniedAccessControlID>
+    alt Instance belongs to Study with accessControlID != <StoreDeniedAccessControlID>
         STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
-    else Instance belongs to Study with accessControlID = <StorageDeniedAccessControlID>
+    else Instance belongs to Study with accessControlID = <StoreDeniedAccessControlID>
         STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0124H)
     end
 end
 ...
 group Deletion Scheduler
-DCM4CHEE -> DCM4CHEE: check for Studies with accessControlID = <StorageDeniedAccessControlID>\n and older then <now> - <StorageDeniedDeleteDelay>
+DCM4CHEE -> DCM4CHEE: check for Studies with accessControlID = <StoreDeniedAccessControlID>\n and older then <now> - <StoreDeniedDeleteDelay>
 loop for each task
     DCM4CHEE -> DCM4CHEE: Delete Study permanently from DB and Storage
 end
@@ -32,9 +32,9 @@ STORESCU -> DCM4CHEE: N-ACTION-RQ(request)
 DCM4CHEE -> DCM4CHEE: queue Storage Commitment Task
 STORESCU <-- DCM4CHEE: N-ACTION-RSP
 loop for each referenced Instance
-    alt Instance belongs to Study with accessControlID = <StoreAccessControlID>
+    alt Instance belongs to Study with accessControlID != <StoreDeniedAccessControlID>
         DCM4CHEE -> DCM4CHEE: add to success list
-    else Instance belongs to Study with accessControlID != <StoreAccessControlID>
+    else Instance belongs to Study with accessControlID = <StoreDeniedAccessControlID>
         DCM4CHEE -> DCM4CHEE: add to failure list (failure reason = 112H)
     end
 end
@@ -45,7 +45,7 @@ end
 group Query
 STORESCU -> DCM4CHEE: C-FIND-RQ(request)
 loop for each matching entity
-    opt entity is/belongs to Study with accessControlID = <StoreAccessControlID>
+    opt entity is/belongs to Study with accessControlID != <StoreDeniedAccessControlID>
         STORESCU <-- DCM4CHEE: pending C-FIND-RSP(entity)
     end
 end
