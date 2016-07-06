@@ -2,7 +2,6 @@
 participant STORESCU
 participant DCM4CHEE
 participant "Store Permission Provider" as PERMISSION_RS
-loop
     STORESCU -> DCM4CHEE: C-STORE-RQ(object)
     DCM4CHEE -> DCM4CHEE: compose URL from object attributes
     note left
@@ -21,5 +20,4 @@ loop
     else permission denied
         STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0124H)
     end
-end
 @enduml
