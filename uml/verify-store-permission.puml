@@ -3,6 +3,7 @@ participant STORESCU
 participant DCM4CHEE
 participant "Store Permission Provider" as PERMISSION_RS
 STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+alt no such study in DB
 DCM4CHEE -> DCM4CHEE: compose URL from object attributes
 note left
     e.g.: http://host/service?
@@ -15,9 +16,15 @@ opt no result for URL in cache
     DCM4CHEE -> DCM4CHEE: result = REGEXP(response, regex for permission)
 note left: e.g: (?s).*"validation"\\s*:\\s*"true".*
 end
-alt permission granted
-    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
-else permission denied
+alt result = false
     STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0124H)
+else result = true
+    DCM4CHEE -> DCM4CHEE: create study
+    DCM4CHEE -> DCM4CHEE: store object
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: oH)
+end
+else
+    DCM4CHEE -> DCM4CHEE: store object
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
 end
 @enduml
