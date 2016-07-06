@@ -21,7 +21,7 @@ alt result = false
 else result = true
     DCM4CHEE -> DCM4CHEE: create study
     DCM4CHEE -> DCM4CHEE: store object
-    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: oH)
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
 end
 else
     DCM4CHEE -> DCM4CHEE: store object
