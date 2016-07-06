@@ -1,1 +1,41 @@
+###Overview
+
+This new feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
+
 ![authorize-storage.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/authorize-storage.puml)
+
+###Configuration
+
+Below attributes may be added on device or application entity level : 
+
+````
+dcmStorePermissionServiceURL: This is the URL of Store Permission Service which will be invoked on receive of the first object of a study. 
+````
+
+eg. http://host.name/storage-permission/study/{0020000D}?patientId={00100020}&patientIdIssuer={00100021}&studyDescription={00081030}
+
+Note : {dicomTag} will be replaced by the value of the attribute in the object
+
+````
+dcmStorePermissionServiceResponsePattern : Regular Expression applied to responses received from Store Permission Service to determine agreement for storage.
+````
+
+eg. (?s).*"validation"\s*:\s*"true".*
+
+If this attribute absent, every successful response will be treated as agreement for storage.
+
+
+Following two attributes need to be added on device level : 
+
+````
+dcmStorePermissionCacheStaleTimeout : This indicates the maximal staleness of cached responses from Storage Permission Service. It should be configured in ISO-8601 duration format PnDTnHnMn.nS for eg. PT5M indicating 5 minutes
+````
+
+If this attribute is absent, cached responses are only removed on reaching the maximal cache size.
+
+````
+dcmStorePermissionCacheSize : This is the maximum number of cached responses from Storage Permission Service.
+````
+
+If this attribute is absent then archive uses 10 as default cache size.
+
