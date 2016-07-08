@@ -1,4 +1,4 @@
-One can retain studies/series for specified periods and expire them once the retention period is over.
+One can retain studies/series for specified periods and expire them automatically once the retention period is over.
 
 ![study-retention-policy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/study-retention-policy.puml)
 
@@ -56,3 +56,18 @@ One can add multiple __*dcmProperty*__ attributes in __*dcmStudyRetentionPolicy*
 
             add: dcmProperty
             dcmProperty: SliceThickness=0.75
+
+
+###Configuration for Disallowing Manual Rejection of Instances with type Data Retention Policy Expired and having Expiration Date in future.
+
+You may set __**dcmAllowRejectionForDataRetentionPolicyExpired**__ attribute on Device or Application Entity level to one of the 3 values :- NEVER, ALWAYS or STUDY_RETENTION_POLICY.
+
+````
+dn: dicomAETitle=DCM4CHEE_USER,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+add: dcmAllowRejectionForDataRetentionPolicyExpired
+dcmAllowRejectionForDataRetentionPolicyExpired: NEVER
+````
+
+If this attribute is absent, then the default value is STUDY_RETENTION_POLICY, which implies that rejection of instances received with type Data Retention Policy Expired will not be allowed if they have an expiration date in future.
+
