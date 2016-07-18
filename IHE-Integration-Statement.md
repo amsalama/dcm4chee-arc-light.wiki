@@ -91,8 +91,12 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
-<td>Imaging Object Change Management</td>
+<td rowspan="2">Imaging Object Change Management</td>
 <td>Image Manager/Image Archive</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Change Requester</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
