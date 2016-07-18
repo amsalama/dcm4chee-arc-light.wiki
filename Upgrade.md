@@ -23,7 +23,7 @@ DCM4CHEE Archive 5.x binary distributions contains SQL scripts for updating the 
 from previous versions. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.4.0 to 5.5.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.5.0 to 5.5.1). For upgrading from an older version which second component of the version
+(e.g. from 5.5.0 to 5.5.2). For upgrading from an older version which second component of the version
 number in not the previous number, you have first to update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -136,7 +136,7 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.5.1
+Latest version of DCM4CHEE Archive available is 5.5.2
 Note : DCM4CHEE archive version 5.2.x onwards requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
 from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following [Setup WildFly](Installation#setup-wildfly) in
 the [[Installation]] instructions. For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
