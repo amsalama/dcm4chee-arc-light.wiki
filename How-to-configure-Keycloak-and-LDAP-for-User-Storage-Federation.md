@@ -30,10 +30,10 @@ In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provi
 
 5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
 
-6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on test connection and see that it is successful or not.
+6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
 
 7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
-In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on LDAP Authentication and see that it is successful or not.
+In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on _**Test authentication**_ and see that it is successful or not.
 
 8. Click _**Save**_. You now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
 
@@ -43,5 +43,5 @@ In _**Bind Credential**_ enter the password you have set for this connection. Yo
 
 11. Click _**Save**_. Then next click on _**Sync Keycloak Roles to LDAP**_. Once this is done, you can go to your LDAP browser, on the root _**dc=dcm4che,dc=org**_ click Reload entry and you should see that the changes done in Keycloak are now reflected in your LDAP.
 
-To test the above configuration, you may create a new user in Dcm4che realm using Keycloak Admin console, map a role to it. Go back to your LDAP, reload entries and check that it is reflected in LDAP.
+To test the above configurations, you may create a new user in Dcm4che realm using Keycloak Admin console, map a role to it. Go back to your LDAP, reload entries and check that this new user is added in LDAP and role is updated showing the member (newly created user id).
 
