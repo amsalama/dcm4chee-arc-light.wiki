@@ -21,3 +21,4 @@
 - [[How to configure Logging of received HL7 messages]]
 - [[How to store objects by STOW-RS]]
 - [[How to configure Study Retention Policy]]
+- [[How to configure Keycloak and LDAP for User Storage Federation]]
