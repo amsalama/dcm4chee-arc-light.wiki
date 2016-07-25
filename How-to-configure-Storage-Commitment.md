@@ -40,8 +40,8 @@ You may modify the default configuration for retries of failed attempts to retur
 
 ### Procedure
 
-1. Store the image in archive using theSTORESCU tool as shown below                                              
-   storescu -c DCM4CHEE@hostname:port /image.dcm                                      
+1. Store the image in archive using the STORESCU tool as shown below                                              
+   storescu -c DCM4CHEE@localhost:11112 /image.dcm                                      
    Below is the snippet of Request - Response logs
 
            15:55:03,442 INFO  - STORESCU->DCM4CHEE(1) << 1:C-STORE-RQ[pcid=7, prior=0
@@ -56,15 +56,15 @@ You may modify the default configuration for retries of failed attempts to retur
 
 
 2. Run the Storage Commitment test using the STGCMTSCU tool as shown below                                    
-   stgcmtscu -b STORESCU:11114 -c DCM4CHEE@hostname:port /image.dcm                                            
+   stgcmtscu -b STGCMTSCU:11114 -c DCM4CHEE@localhost:11112 /image.dcm                                            
    Below is the snippet of Request - Response logs
 
-           15:59:30,171 INFO  - STORESCU<-DCM4CHEE(2) >> 1:N-EVENT-REPORT-RQ[pcid=1, eventID=1
+           15:59:30,171 INFO  - STGCMTSCU<-DCM4CHEE(2) >> 1:N-EVENT-REPORT-RQ[pcid=1, eventID=1
              cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
              iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
              tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
-           15:59:30,172 INFO  - STORESCU<-DCM4CHEE(2) << 1:N-EVENT-REPORT-RSP[pcid=1, status=0H
+           15:59:30,172 INFO  - STGCMTSCU<-DCM4CHEE(2) << 1:N-EVENT-REPORT-RSP[pcid=1, status=0H
              cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
              iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
              tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
