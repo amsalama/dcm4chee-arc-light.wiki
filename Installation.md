@@ -154,6 +154,7 @@ to [create tables and indexes using H2 Console](#h2-create-tables) before deploy
         $ sqlplus <user-name>/<user-password>
         SQL> @$DCM4CHEE_ARC/sql/create-oracle.sql
         SQL> @$DCM4CHEE_ARC/sql/create-fk-index.sql
+        SQL> @$DCM4CHEE_ARC/sql/create-case-insensitive-index.sql
 
 ### MS SQL Server
 
