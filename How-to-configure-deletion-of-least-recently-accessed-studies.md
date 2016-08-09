@@ -28,8 +28,10 @@ add: dcmDeleterThreshold
 dcmDeleterThreshold: 1[hour=10-11 dayOfWeek=*]100MB
 ````
 
-On Device level, the default value of attribute _**dcmDeleteRejectedPollingInterval**_ is PT5M (=5 minutes). It means that the deleter thread checks every 5 minutes if the threshold has reached and accordingly frees space.
+On Device level, the default value of attribute _**dcmPurgeStoragePollingInterval**_ is PT5M (=5 minutes). It means that the deleter thread checks every 5 minutes if the threshold has reached and accordingly frees space.
 The value of this attribute may be modified as required for your application. 
+
+On Device level, one may also add attribute _**dcmPurgeStorageFetchSize**_ which specifies the maximal number of objects to delete in one task. The value should be an integer. If the property is absent, then default is 100.
 
 On Device level, another attribute _**dcmDeleteStudyBatchSize**_ may be added. Its default value is 10. It means that when the deleter threshold is reached, the deleter thread queries the database for 10 studies at a time against the storageID and deletes them. The value of this attribute can be modified as required for your application.
 
