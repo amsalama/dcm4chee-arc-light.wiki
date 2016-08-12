@@ -11,13 +11,13 @@ Note : The dcmAltCMoveSCP attribute can be added on device level as well, but by
 
 ````
 ##In first archive configuration at application entity level
-dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc1,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
 changetype: modify
 add: dcmAltCMoveSCP
 dcmAltCMoveSCP: DCM4CHEE2
 
 ##In second archive configuration at application entity level
-dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc2,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
 changetype: modify
 add: dcmAltCMoveSCP
 dcmAltCMoveSCP: DCM4CHEE1
