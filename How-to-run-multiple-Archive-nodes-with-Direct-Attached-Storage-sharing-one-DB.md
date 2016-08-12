@@ -70,16 +70,18 @@ Note : STORESCU is respective to the node, but MOVESCU is not. This implies that
 
 
 3. Start storescp using STORESCP tool as shown below                                             
+   ````
    storescp -b STORESCP:port                                   
+   ````
    Below is a snippet for the same
 
            14:38:58,005 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:104
 
 
 4. Retrieve the images stored on Archive1 using either of the AE titles                             
-   movescu -c DCM4CHEE1@hostname:port1 -m StudyInstanceUID=1.2.3.4 --dest STORESCP                        
+   movescu -c DCM4CHEE1@hostname1:port1 -m StudyInstanceUID=1.2.3.4 --dest STORESCP                        
    OR                                         
-   movescu -c DCM4CHEE2@hostname:port2 -m StudyInstanceUID=1.2.3.4 --dest STORESCP                           
+   movescu -c DCM4CHEE2@hostname1:port1 -m StudyInstanceUID=1.2.3.4 --dest STORESCP                           
    Below is a snippet of Request - Response logs
 
            14:48:27,686 INFO  - MOVESCU->DCM4CHEE1(1) << 1:C-MOVE-RQ[pcid=1, prior=0
@@ -105,9 +107,10 @@ Note : STORESCU is respective to the node, but MOVESCU is not. This implies that
              tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
 
-6. movescu -c DCM4CHEE2@hostname:port2 -m StudyInstanceUID=1.2.3.5 --dest STORESCP                         
+6. Retrieve the images stored on Archive2 using either of the AE titles 
+   movescu -c DCM4CHEE2@hostname2:port2 -m StudyInstanceUID=1.2.3.5 --dest STORESCP                         
    OR                                        
-   movescu -c DCM4CHEE1@hostname:port1 -m StudyInstanceUID=1.2.3.5 --dest STORESCP             
+   movescu -c DCM4CHEE1@hostname2:port2 -m StudyInstanceUID=1.2.3.5 --dest STORESCP             
    Below is a snippet of Request - Response logs
 
            14:58:27,686 INFO  - MOVESCU->DCM4CHEE2(1) << 1:C-MOVE-RQ[pcid=1, prior=0
