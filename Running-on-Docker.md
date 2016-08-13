@@ -59,7 +59,7 @@ Before running the Archive container, you have to start a container providing th
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:5.2
+           -d dcm4che/postgres-dcm4chee:5.5
 ````
 
 ## (Optional) Run Elastic Stack
