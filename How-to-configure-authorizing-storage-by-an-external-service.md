@@ -20,7 +20,7 @@ Note : {dicomTag} will be replaced by the value of the attribute in the object
 dcmStorePermissionServiceResponsePattern : Regular Expression applied to responses received from Store Permission Service to determine agreement for storage.
 ````
 
-eg. (?s).*"validation"\s*:\s*"true".*
+eg. `(?s).*"validation"\s*:\s*"true".*`
 
 If this attribute absent, every successful response will be treated as agreement for storage.
 
