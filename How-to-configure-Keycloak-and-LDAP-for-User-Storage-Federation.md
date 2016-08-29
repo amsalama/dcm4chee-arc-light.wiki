@@ -41,7 +41,10 @@ In _**Bind Credential**_ enter the password you have set for this connection. Yo
 
 10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_.
 
-11. Click _**Save**_. Then next click on _**Sync Keycloak Roles to LDAP**_. Once this is done, you can go to your LDAP browser, on the root _**dc=dcm4che,dc=org**_ click Reload entry and you should see that the changes done in Keycloak are now reflected in your LDAP.
+11. If one needs to sync the LDAP user related changes in Keycloak, then he/she can turn on the _**Periodic Full Sync**_ and the _**Periodic Changed Users Sync**_ to sync the changes done in LDAP to Keycloak. By default, Keycloak pre-populates the periodic full sync value to _**604800 (= 7 days)**_ and periodic changed users sync value to _**86400 (= 24 hours)**_.
+One may change these default values as per his/her application needs. 
+
+12. Click _**Save**_. Then next click on _**Sync Keycloak Roles to LDAP**_. Once this is done, you can go to your LDAP browser, on the root _**dc=dcm4che,dc=org**_ click Reload entry and you should see that the changes done in Keycloak are now reflected in your LDAP.
 
 To test the above configurations, you may create a new user in Dcm4che realm using Keycloak Admin console, map a role to it. Go back to your LDAP, reload entries and check that this new user is added in LDAP and role is updated showing the member (newly created user id).
 
