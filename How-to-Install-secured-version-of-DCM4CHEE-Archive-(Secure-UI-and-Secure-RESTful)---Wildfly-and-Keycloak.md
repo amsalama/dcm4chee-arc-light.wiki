@@ -53,7 +53,7 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
             > cd $WILDFLY_HOME/bin
             > jboss-cli.bat -c --file=adapter-install.cli
 
-10. Login to the keycloak admin at http://localhost:8080/auth and create new admin user
+10. Login to the keycloak admin at http://localhost:8080/auth and create new Keycloak admin user
 
             http://localhost:8080/auth
             User/Password :  admin/admin
@@ -79,14 +79,22 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
-14. Add a new Role
+14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. _**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one needs to also refer to the section [Keycloak User Storage Federation](#KeycloakUserStorageFederation)
 
-            Add a new Role
+15. Note that this point is an alternative to point 14.                                                      
+    a. Add a 2 new Roles
 
-15. Add a new User
+            Role name : admin
+            Role name : user
 
-            Username : testuser
-            Under the Role Mappings tab, map the 'user' role to this newly created user. 
+    b. Add a 2 new Users
+
+            Username : user
+            Under the Role Mappings tab, map the _**user**_ role to this newly created user. 
+            Under the Credentials tab, set the Password for this user.
+
+            Username : admin
+            Under the Role Mappings tab, map the _**user**_ and _**admin**_ roles to this newly created user. 
             Under the Credentials tab, set the Password for this user.
 
 16. In the Events section, under the Config tab in Events Config, add dcm4che-rest as an Event Listener and save it.
@@ -108,3 +116,6 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=Secret-Key)
 
 21. http://localhost:8080/dcm4chee-arc/ui should now redirect you to Keycloak user login page.
+
+
+###Keycloak User Storage Federation
