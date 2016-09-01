@@ -1,5 +1,7 @@
 Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation for LDAP/Database and related configuration. This page is just to guide with new installation of secured version of archive
 
+Installation and Configuration
+------------------------------
 1. Get the latest Java 8, Wildfly-10.0.0.Final, Keycloak-overlay-1.9.1.Final and Keycloak-wildfly-adapter-dist-1.9.1.Final
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into your Wildfly directory.
@@ -79,7 +81,7 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
-14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. _**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one needs to also refer to the section [Keycloak User Storage Federation](#KeycloakUserStorageFederation)
+14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. _**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one needs to also refer to the section [Keycloak User Storage Federation](#keycloak-user-storage-federation)
 
 15. Note that this point is an alternative to point 14.                                                      
     a. Add a 2 new Roles
@@ -118,4 +120,33 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
 21. http://localhost:8080/dcm4chee-arc/ui should now redirect you to Keycloak user login page.
 
 
-###Keycloak User Storage Federation
+Keycloak User Storage Federation
+--------------------------------
+This should be followed only if point 14 was followed in the [Installation and Configuration](#installation-and-configuration) section.
+
+1. Login to your Keycloak admin console - http://localhost:8080/auth/. 
+In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provider**_ and select _**ldap**_
+
+2. On the following screen that comes up, in the _**Edit Mode**_ dropdown select _**WRITABLE**_
+
+3. _**Sync registrations**_ turn _**ON**_
+
+4. In the _**Vendor dropdown**_ select _**Other**_. Once this is done, most of the mandatory fields are pre-populated, which need to be kept as it is.
+
+5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
+
+6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
+
+7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
+In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on _**Test authentication**_ and see that it is successful or not.
+
+8. Click _**Save**_. You now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
+
+9. In the _**Mapper type**_, select _**Role Mappings**_. In the _**Name**_ field, enter _**role**_.
+
+10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_.
+
+11. If one needs to sync the LDAP user related changes in Keycloak, then he/she can turn on the _**Periodic Full Sync**_ and the _**Periodic Changed Users Sync**_ to sync the changes done in LDAP to Keycloak. By default, Keycloak pre-populates the periodic full sync value to _**604800 (= 7 days)**_ and periodic changed users sync value to _**86400 (= 24 hours)**_.
+One may change these default values as per his/her application needs. 
+
+12. Click _**Save**_. 
