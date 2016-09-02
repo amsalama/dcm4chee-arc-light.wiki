@@ -52,7 +52,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:5.5.2
+           -d dcm4che/slapd-dcm4chee:5.6.0
 
 > $docker run --name postgres \
            -p 5432:5432 \
@@ -60,11 +60,11 @@ the previous version, e.g.:
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:5.5.2
+           -d dcm4che/postgres-dcm4chee:5.6.0
 ````
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
-> $ sed -e s/5.4.1/5.5.2/ -e s/5.4/5.5/ -i docker-compose.yaml
+> $ sed -e s/5.5.2/5.6.0/ -e s/5.5/5.6/ -i docker-compose.yaml
 
 > $docker-compose up -d slapd postgres
 Creating dcm4cheearcpsql_postgres_1
@@ -88,20 +88,19 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If you did not make structural changes to the provided default configuraton - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.2.1 to 5.5.2,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.3.0 to 5.6.0,
 you have to apply the update scripts for the previous versions, e.g.:
 ```
-> $docker exec slapd-container-name update-data 5.3.0
 > $docker exec slapd-container-name update-data 5.3.1
 > $docker exec slapd-container-name update-data 5.4.0
 > $docker exec slapd-container-name update-data 5.4.1
 > $docker exec slapd-container-name update-data 5.5.0
 > $docker exec slapd-container-name update-data 5.5.1
-:
+> $docker exec slapd-container-name update-data 5.5.2
 ```
 before you can update the LDAP configuration the current version by:
 ```
-> $docker exec slapd-container-name update-data 5.5.2
+> $docker exec slapd-container-name update-data 5.6.0
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -118,16 +117,29 @@ extracting them from the container:
 /etc/ldap/data/update-config-5.5.0.ldif
 /etc/ldap/data/update-config-5.5.1.ldif
 /etc/ldap/data/update-config-5.5.2.ldif
-> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.5.2.ldif > /tmp/update-config-5.5.2.ldif
+/etc/ldap/data/update-config-5.6.0.ldif
+> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.6.0.ldif > /tmp/update-config-5.6.0.ldif
 ```
 or download them from [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
 accordingly to your changes, before applying them yourself:
 ```
-> $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.5.2.ldif'
+> $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.6.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 
+Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
+previous versions than v5.6.0 you may import default user/passwords `user/user` and `admin/admin` by
+
+```
+> $ docker exec slapd-container-name init-users
+modifying entry "olcDatabase={1}hdb,cn=config"
+adding new entry "ou=users,dc=dcm4che,dc=org"
+adding new entry "uid=admin,ou=users,dc=dcm4che,dc=org"
+adding new entry "uid=user,ou=users,dc=dcm4che,dc=org"
+adding new entry "cn=admin,ou=users,dc=dcm4che,dc=org"
+adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
+```
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
@@ -137,15 +149,16 @@ Optionally backup database into a text file, by
 ```
 > $docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.2.x to 5.5.x, you have to
+To update from an older version than the most-recent previous version, e.g. from 5.2.x to 5.6.x, you have to
 apply the update scripts for the previous versions, e.g.:
 ```
 > $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.3-psql.sql'
 > $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.4-psql.sql'
+> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.5-psql.sql'
 ```
 before you can update PostgreSQL to the current version by:
 ```
-> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.5-psql.sql'
+> $docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.6-psql.sql'
 ALTER TABLE
 :
 ```
@@ -171,7 +184,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.5.2-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.6.0-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -181,9 +194,9 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $docker images | grep 5.5.1
-dcm4che/slapd-dcm4chee                                   5.5.1                 5379729cf86c        6 weeks ago         177.3 MB
-dcm4che/dcm4chee-arc-psql                                5.5.1                 10d72261ff40        8 weeks ago         524.2 MB
+> $docker images | grep 5.5.2
+dcm4che/slapd-dcm4chee                                   5.5.2                 5379729cf86c        6 weeks ago         177.3 MB
+dcm4che/dcm4chee-arc-psql                                5.5.2                 10d72261ff40        8 weeks ago         524.2 MB
 
 > $docker rmi 5379729cf86c 10d72261ff40 aa0f9c2d75c3
 Untagged: dcm4che/slapd-dcm4chee:5.5.0
