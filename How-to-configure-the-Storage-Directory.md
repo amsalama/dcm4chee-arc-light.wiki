@@ -22,3 +22,31 @@ You may modify the Storage Directory Path by
     and import it to the LDAP Server by using the _ldapmodify_ command line utility
 
 - or use the _Edit Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
+
+
+Configure multiple storage directories
+--------------------------------------
+In cases where the disks may be full, one may add more than one storage directory following the above steps; for eg indicating the id as fs2. 
+
+Attribute | Value
+--- | ---
+dcmStorageID | fs2
+dcmURI | file:///var/local/dcm4chee-arc/fs2/
+dcmProperty | pathFormat={now,date,yyyy/MM/dd}/{0020000D,hash}/{0020000E,hash}/{00080018,hash}
+dcmRetrieveAET | DCM4CHEE
+dcmRetrieveAET | DCM4CHEE_ADMIN
+
+
+One has to then add property in the _**fs1**_ storage _**dcmReadOnly**_ and set it to _**true**_. 
+
+        dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmReadOnly
+        dcmReadOnly: TRUE
+
+Also on the archive device level / application entity level, one should change the value of _**dcmStorageID**_ from fs1 to fs2 pointing to the new storage directory configured.
+
+         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+         changetype: modify
+         replace: dcmStorageID
+         dcmStorageID: fs2
