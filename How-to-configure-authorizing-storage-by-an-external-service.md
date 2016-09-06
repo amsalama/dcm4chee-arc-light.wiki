@@ -24,6 +24,13 @@ eg. `"validation"\s*:\s*"true"`
 
 If this attribute absent, every successful response will be treated as agreement for storage.
 
+````
+dcmStorePermissionServiceExpirationDatePattern : Regular Expression applied to responses from Store Permission Service to extract the initial Study Expiration Date. 
+````
+
+e.g. `"expirationdate"\s*:\s*"(\d[8])"`
+
+If this attribute is absent, locally configured Study Retention Policy Rules will be applied.
 
 Following two attributes need to be added on device level : 
 
