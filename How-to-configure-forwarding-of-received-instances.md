@@ -92,4 +92,6 @@ Remote application entity STORESCP needs to be configured, as it acts as a desti
 
 4. Once the export forwarding is complete, the status in the Export1 queue changes to Completed. Below is a snapshot of how it looks like below on the Archive UI page : 
 
-[[images/export_forwarding.png]]
+[[images/forwarding_of_instances.png]]
+
+Note : If one's application requires that an Instance Availability Notification be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in in _**Export Triggered IAN**_ in [How to configure Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Instance-Availability-Notification)
