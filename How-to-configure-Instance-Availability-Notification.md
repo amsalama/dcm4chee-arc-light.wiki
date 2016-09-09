@@ -31,18 +31,57 @@ dcmIanDelay : Delay in ISO-8601 duration format PnDTnHnMn.nS after which an IAN 
 
 Note : Current archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
 
+
+**Export Triggered IAN**
+
+![ian-export-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-triggered.puml)
+
+Add the below properties on Exporter Descriptor level
+````
+dcmIanDestination : Destination to send IAN N-CREATE RQ. More than one dcmIanDestination can be added.
+dcmRetrieveAET : AE Title associated with Storage System (in this case where the instance were forwarded/exported to). More than one dcmRetrieveAET can be added.
+dcmInstanceAvailability : Instance Availability can be ONLINE, NEARLINE or OFFLINE.
+````
+
 ## Testing
+
+**MPPS Supported**
 
 1. Store a study on archive
 
           storescu -c DCM4CHEE@localhost:11112 /pathToStudy
 
+2. Start IANSCP 
+
+          ianscp -b IANSCP:11117
+
+3. Send MPPS request (do this step if MPPS is supported by modality)
+
+          mppsscu -c DCM4CHEE@localhost:11112 /pathToStudy
+
+After configured IAN timeout, one can see in the ianscp tool window that the Instance Availability notification has been received.
+
+**MPPS Not Supported**
+
+1. Store a study on archive
+
+          storescu -c DCM4CHEE@localhost:11112 /pathToStudy
 
 2. Start IANSCP 
 
           ianscp -b IANSCP:11117
 
+After configured IAN Delay, one can see in the ianscp tool window that the Instance Availability notification has been received.
 
-3. Send MPPS request (do this step if MPPS is supported by modality)
+**Export Triggered**
 
-          mppsscu -c DCM4CHEE@localhost:11112 /pathToStudy
+1. Start STORESCP
+
+          storescp -b STORESCP:11115
+
+2. Start IANSCP 
+
+          ianscp -b IANSCP:11117
+
+3. Either configure  an auto export/forwarding of instances as explained in [How to configure forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-forwarding-of-received-instances) or manually trigger an export using Archive UI. If forwarding/export of instances to STORESCP is completed successfully and one has configured IAN destinations on _Exporter Descriptor_ level only then, an instance availability notification is triggered automatically and one can see in the ianscp tool window that the Instance Availability notification has been received.
+
