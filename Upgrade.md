@@ -23,7 +23,7 @@ DCM4CHEE Archive 5.x binary distributions contains SQL scripts for updating the 
 from previous versions. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.4.0 to 5.5.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.5.0 to 5.5.3). For upgrading from an older version which second component of the version
+(e.g. from 5.5.3 to 5.5.4). For upgrading from an older version which second component of the version
 number in not the previous number, you have first to update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.4-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.5-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -136,12 +136,12 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.5.3
+Latest version of DCM4CHEE Archive available is 5.5.4
 Note : DCM4CHEE archive version 5.2.x onwards requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
 from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following [Setup WildFly](Installation#setup-wildfly) in
 the [[Installation]] instructions. For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
 
-If you do not need to upgrade Wildfly for a new Archive version, it is sufficient to update the Wildfly Deployment by
+If you do not need to upgrade Wildfly for a new Archive version, it is sufficient to update DCM4CHE dcm4chee-arc-light libraries as JBoss modules as explained in point 3 of [Setup WildFly](Installation#setup-wildfly) and then update the Wildfly Deployment by
 
 1. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
