@@ -21,9 +21,9 @@ Update Database Schema
 -----------------------
 DCM4CHEE Archive 5.x binary distributions contains SQL scripts for updating the database schema
 from previous versions. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.4.0 to 5.5.0). So you do not need to update the database schema
+of the version number (e.g. from 5.5.0 to 5.6.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.5.3 to 5.5.4). For upgrading from an older version which second component of the version
+(e.g. from 5.6.0 to 5.6.1). For upgrading from an older version which second component of the version
 number in not the previous number, you have first to update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -33,15 +33,15 @@ You have to start Wildfly before updating the tables using the H2 console. Acces
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.5-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.6-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.5-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.6-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.5-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.6-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.5-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.6-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.5-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.6-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.5-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.6-oracle.sql
 
 ### MS SQL Server
 
@@ -136,7 +136,8 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.5.4
+Latest version of DCM4CHEE Archive available is 5.6.0
+
 Note : DCM4CHEE archive version 5.2.x onwards requires Wildfly 10.0.0.Final. So you have to setup a new Wildfly installation for upgrading
 from DCM4CHEE Archive 5.1.x running on Wildlfy 9.x following [Setup WildFly](Installation#setup-wildfly) in
 the [[Installation]] instructions. For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
