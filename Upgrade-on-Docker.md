@@ -41,7 +41,7 @@ the previous version, e.g.:
            -e LDAP_ORGANISATION=dcm4che.org \
            -e LDAP_ROOTPASS=secret \
            -e LDAP_CONFIGPASS=secret \
-           -e DEVICE_NAME=dcm4chee-arc \
+           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e AE_TITLE=DCM4CHEE \
            -e DICOM_HOST=dockerhost \
            -e DICOM_PORT=11112 \
@@ -60,7 +60,7 @@ the previous version, e.g.:
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:5.6.0
+           -d dcm4che/postgres-dcm4chee:5.6
 ````
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -174,7 +174,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -e LDAP_BASE_DN=dc=dcm4che,dc=org \
            -e LDAP_ROOTPASS=secret \
            -e LDAP_CONFIGPASS=secret \
-           -e DEVICE_NAME=dcm4chee-arc \
+           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e POSTGRES_DB=pacsdb \
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
@@ -194,13 +194,15 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $docker images | grep 5.5.2
-dcm4che/slapd-dcm4chee                                   5.5.2                 5379729cf86c        6 weeks ago         177.3 MB
-dcm4che/dcm4chee-arc-psql                                5.5.2                 10d72261ff40        8 weeks ago         524.2 MB
+> $docker images | grep 5.5
+dcm4che/dcm4chee-arc-psql   5.5.2                      778382c29d9c        8 weeks ago         529.7 MB
+dcm4che/slapd-dcm4chee      5.5.2                      c25f8a311827        9 weeks ago         177.5 MB
+dcm4che/postgres-dcm4chee   5.5                        7cc3533b87a7        11 weeks ago        274.3 MB
 
-> $docker rmi 5379729cf86c 10d72261ff40 aa0f9c2d75c3
-Untagged: dcm4che/slapd-dcm4chee:5.5.0
-Deleted: sha256:5379729cf86cfd5ed2377d34508d22e25b28187e6e7f4425757ee01c16b6d300
+> $docker rmi 778382c29d9c c25f8a311827 7cc3533b87a7
+Untagged: dcm4che/dcm4chee-arc-psql:5.5.2
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:d270cd084e01e6c976dd67e2080cfbfb4d7add9719305c7b804d066c87a4a1a2
+Deleted: sha256:778382c29d9ceace2026e1cc04e6ee33cfd5d936b8dac60a3ceff8f9a538f6c
 :
 
 ```
