@@ -94,4 +94,9 @@ Remote application entity STORESCP needs to be configured, as it acts as a desti
 
 [[images/forwarding_of_instances.png]]
 
-Note : If one's application requires that an Instance Availability Notification be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in in _**Export Triggered IAN**_ in [How to configure Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Instance-Availability-Notification)
+
+Export Triggered Features
+-------------------------
+1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered IAN**_ in [How to configure Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Instance-Availability-Notification)
+
+2. One may trigger a Storage Commitment to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered**_ in [How to configure Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Storage-Commitment)
