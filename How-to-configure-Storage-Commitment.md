@@ -1,3 +1,11 @@
+Overview
+--------
+Storage Commitment can be configured in following two ways.
+
+1. Store Objects
+----------------
+Storage commitment can be triggered once the objects have been stored to the archive as shown below :
+
 ![stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.puml)
 
 For the Storage Commitment test remote application entity STORESCU needs to be configured because it starts accepting association requests with STORESCU as called AE Title for receiving the storage commitment results. Refer [[How to configure remote Application Entities]]
@@ -73,3 +81,65 @@ You may modify the default configuration for retries of failed attempts to retur
 3. Once the Storage Commitment is complete, it can be checked in the Queues tab in the StgCmtSCP queue with status as Completed as shown below
 
 [[images/storage_commitment.png]]
+
+
+2. Export Triggered
+-------------------
+If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects has been completed successfully.
+
+You may modify the sample configuration for adding the Storage Commitment SCP AE title by adding attribute to the Exporter Descriptor `dcmExporterID=STORESCP`. Note that below attribute is a must to use this feature.
+- by creating a LDIF file (e.g.):
+
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStgCmtSCP
+        dcmStgCmtSCP: DCMQRSCP
+
+One may also add optional (one or more) attribute dcmRetrieveAET indicating the AE titles that would be used to retrieve the objects which were exported.
+
+Also (only for testing purpose explained below), one needs to modify the value of dcmURI attribute as well in the sample configuration of Exporter Descriptor `dcmExporterID=STORESCP`.
+
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        replace: dcmURI
+        dcmURI: dicom:DCMQRSCP
+
+- or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
+
+## Verification
+
+###Required dcm4che tools
+- [dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md)
+  simulating the storage commitment SCP
+
+###Procedure
+
+1. Start the dcmqrscp tool as shown below 
+
+             dcmqrscp -b DCMQRSCP:11113 --dicomdir /tmp/DICOMDIR
+
+2. Using the archive user interface, export the objects to STORESCP destination. One can see in the dcmqrscp tool window that the storage commitment is successfully received. Below is a snippet of the request-response logs
+
+
+         11:45:35,658 INFO  - DCMQRSCP<-DCM4CHEE(2) >> 1:N-ACTION-RQ[pcid=1, actionID=1
+           cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
+           iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
+           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
+         11:45:35,698 INFO  - DCMQRSCP<-DCM4CHEE(2) << 1:N-ACTION-RSP[pcid=1, status=0H
+           cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
+           iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
+           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
+         .........
+         11:45:35,972 INFO  - DCMQRSCP->DCM4CHEE(3) << 1:N-EVENT-REPORT-RQ[pcid=1, eventID=1
+           cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
+           iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
+           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
+         11:45:36,203 INFO  - DCMQRSCP->DCM4CHEE(3) >> 1:N-EVENT-REPORT-RSP[pcid=1, status=0H
+           cuid=1.2.840.10008.1.20.1 - Storage Commitment Push Model SOP Class
+           iuid=1.2.840.10008.1.20.1.1 - Storage Commitment Push Model SOP Instance
+           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
+
+
+3. One may also verify the result by seeing it in the Storage Commitment SCU Tasks queue in the Queues tab of the archive UI as shown below :
+
+[[images/export_triggered_storage_commitment.png]]
