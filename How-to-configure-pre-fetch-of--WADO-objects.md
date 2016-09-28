@@ -28,9 +28,9 @@ Attributes defined above are explained as follows :
 
 2. _**Cache-Control=no-cache**_ set in dcmProperty indicates that whenever there is change in study, the cache will be invalidated and wado should be reloaded again from archive.
 
-3. Storage ids may or may not be set in dcmProperty as shown above. One may set these to store the metadata and image data  WADO responses. If the storage ids are set then one must also configure the storage descriptors for these ids as explained in [How to configure Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-the-Storage-Directory)
+3. Storage ids may or may not be set in dcmProperty as shown above. One may set these to store the metadata and JPEG image data  WADO responses. If the storage ids are set then one must also configure the storage descriptors for these ids as explained in [How to configure Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-the-Storage-Directory)
 
-4. _**URL.1=\<url\>**_ set in dcmProperty indicates that one may set more than one WADO URLs to be exported by suffixing the number. In the above example the metadata of objects _(set in dcmProperty: URL.1=\<url\>)_ as well as the image data _(set in dcmURI)_ are exported to the proxy server.
+4. _**URL.1=\<url\>**_ set in dcmProperty indicates that one may set more than one WADO URLs to be exported by suffixing the number. In the above example the metadata of objects _(set in dcmProperty: URL.1=\<url\>)_ as well as the JPEG image data _(set in dcmURI)_ are exported to the proxy server.
 
 Add an export rule
 - by creating a LDIF file (e.g.):
