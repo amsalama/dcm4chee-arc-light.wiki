@@ -1,5 +1,5 @@
 ###Overview
-By enabling this feature, user can export WADO requests for received objects to a proxy server. Proxy server caches the WADO responses and makes these objects available as and when required by the Viewer. 
+By enabling this feature, user can configure the pre fetch of WADO objects by a proxy server. Proxy server caches the WADO responses and makes these objects available as and when required by the Viewer. 
 
 ###Configuration
 One needs to configure a WADO Exporter and an export rule to forward to WADO for using this feature
