@@ -1,0 +1,27 @@
+@startuml
+STORESCU -> DCM4CHEE: A-ASSOCIATE-RQ(STORESCU,DCM4CHEE)
+STORESCU <-- DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+    opt matching export rule
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Series\nafter configured delay
+    end
+    STORESCU <-- DCM4CHEE: C-STORE-RSP
+end
+STORESCU -> DCM4CHEE: A-RELEASE-RQ
+STORESCU <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for export tasks scheduled for now
+loop for each frame for each object of Series
+    DCM4CHEE -> "HTTP Cache" as CACHE: GET wado-url-for-frame, Cache-Control:no-cache
+    DCM4CHEE <- CACHE: GET wado-url-for-frame
+    DCM4CHEE -> DCM4CHEE: render frame as JPEG
+    DCM4CHEE --> CACHE: frame.jpeg
+    CACHE -> CACHE: store frame.jpeg
+    DCM4CHEE <-- CACHE: frame.jpeg
+end
+...
+"Web Client" -> CACHE: GET wado-url-for-frame
+CACHE -> CACHE: load frame.jpeg
+"Web Client" <-- CACHE: frame.jpeg
+@enduml
