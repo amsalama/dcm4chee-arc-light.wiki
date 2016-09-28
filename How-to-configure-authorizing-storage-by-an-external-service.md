@@ -11,38 +11,43 @@ Below attributes may be added on device or application entity level :
 ````
 dcmStorePermissionServiceURL: This is the URL of Store Permission Service which will be invoked on receive of the first object of a study. 
 ````
-
 eg. http://host.name/storage-permission/study/{0020000D}?patientId={00100020}&patientIdIssuer={00100021}&studyDescription={00081030}
 
 Note : {dicomTag} will be replaced by the value of the attribute in the object
 
+
 ````
 dcmStorePermissionServiceResponsePattern : Regular Expression applied to responses received from Store Permission Service to determine agreement for storage.
 ````
-
 eg. `"validation"\s*:\s*"true"`
 
-If this attribute absent, every successful response will be treated as agreement for storage.
+If above attribute absent, every successful response will be treated as agreement for storage.
 
 ````
 dcmStorePermissionServiceExpirationDatePattern : Regular Expression applied to responses from Store Permission Service to extract the initial Study Expiration Date. 
 ````
-
 e.g. `"expirationdate"\s*:\s*"(\d[8])"`
 
-If this attribute is absent, locally configured Study Retention Policy Rules will be applied.
+If above attribute is absent, locally configured Study Retention Policy Rules will be applied.
+
+````
+dcmStorePermissionServiceErrorCommentPattern : Regular Expression applied to (deny) responses from Store Permission Service to extract Error Comment. 
+````
+e.g. `"errorcomment"\s*:\s*"(.*)"`
+
+If above attribute is absent, the Error Comment will be "Storage denied". 
+
 
 Following two attributes need to be added on device level : 
-
 ````
 dcmStorePermissionCacheStaleTimeout : This indicates the maximal staleness of cached responses from Storage Permission Service. It should be configured in ISO-8601 duration format PnDTnHnMn.nS for eg. PT5M indicating 5 minutes
 ````
 
-If this attribute is absent, cached responses are only removed on reaching the maximal cache size.
+If above attribute is absent, cached responses are only removed on reaching the maximal cache size.
 
 ````
 dcmStorePermissionCacheSize : This is the maximum number of cached responses from Storage Permission Service.
 ````
 
-If this attribute is absent then archive uses 10 as default cache size.
+If above attribute is absent then archive uses 10 as default cache size.
 
