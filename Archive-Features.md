@@ -18,4 +18,4 @@
 - [[How to store objects by STOW-RS]]
 - [[How to configure Study Retention Policy]]
 - [[How to configure forwarding of received HL7 messages]]
-- [[How to configure WADO Exporter to invoke WADO requests for received entities]]
+- [[How to configure pre-fetch of WADO objects]]
