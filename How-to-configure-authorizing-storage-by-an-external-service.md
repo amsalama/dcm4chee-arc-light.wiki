@@ -31,11 +31,18 @@ e.g. `"expirationdate"\s*:\s*"(\d[8])"`
 If above attribute is absent, locally configured Study Retention Policy Rules will be applied.
 
 ````
+dcmStorePermissionServiceErrorCodePattern : Regular Expression applied to (deny) responses from Store Permission Service to extract Error Code. 
+````
+e.g. `"errorcode"\s*:\s*"(\p{XDigit}{4})"`
+
+If above attribute is absent, the Error Code will be 0x0124 (Not Authorized).
+
+````
 dcmStorePermissionServiceErrorCommentPattern : Regular Expression applied to (deny) responses from Store Permission Service to extract Error Comment. 
 ````
 e.g. `"errorcomment"\s*:\s*"(.*)"`
 
-If above attribute is absent, the Error Comment will be "Storage denied". 
+If above attribute is absent, the Error Comment will be "Storage denied".  
 
 
 Following two attributes need to be added on device level : 
