@@ -46,7 +46,7 @@ Attributes defined above are explained as follows :
 
 2. _**Cache-Control=no-cache**_ set in dcmProperty indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
 
-b. _**Enhanced Use case : Enable pre-fetch of WADO objects' metadata as well**_ : Along with the simple use case configuration explained above, one can enable pre-fetch of metadata of the WADO objects as well.
+b. _**Extended Use case : Enable pre-fetch of WADO objects' metadata as well**_ : Along with the simple use case configuration explained above, one can enable pre-fetch of metadata of the WADO objects as well.
 
 Using the _New Attribute..._ function of [Apache Directory Studio](https://directory.apache.org/studio/), add below attributes to the exporter `dcmExporterID=WADO`
 
