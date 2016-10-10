@@ -1,14 +1,20 @@
-###Overview
+##Overview
 By enabling this feature, user can configure the pre fetch of WADO objects by a proxy server. Proxy server caches the WADO responses and makes these objects available as and when required by the Viewer. 
 
 ![wado-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/wado-cache.puml)
 
-### Use Cases with Configuration
+##Use Cases with Configuration
+- [Simple Use Case](#simple-use-case)
+- [Extended Use Case](#extended-use-case)
+- [Storage](#storage)
 
-####Configure Export rule to forward to WADO
+###Simple Use Case
+This use case specifies how one can enable pre-fetch of WADO objects' JPEG image data only. One needs to configure export rule and exporter as described below :
+- [Export Rule](#export-rule)
+- [Exporter](#exporter)
 
-Add an export rule
-- by creating a LDIF file (e.g.):
+####Export Rule
+    Add an export rule by creating a LDIF file (e.g.):
 
          dn: cn=Forward to WADO,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
          objectClass: dcmExportRule
@@ -16,51 +22,55 @@ Add an export rule
          dcmEntity: Series
          dcmExporterID: WADO
          dcmDuration: PT1M
-         dcmProperty: SendingApplicationEntityTitle=WADO
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-The above configuration indicates that the export is done on SERIES level for the objects stored in the archive with WADO as the Sending Application Entity Title
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of LDAP attributes.
 
-####Configure WADO Exporter
+Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ done on :
+- STUDY level : When a new Series of the study is received, say after a day (for eg. Structured Reports), then for the whole study the pre-fetch is done again.
+- INSTANCE level : To avoid costly database operations.
 
-a. _**Simple Use Case : Enable pre-fetch of WADO objects' JPEG image data only**_ - One can enable pre-fetch of just the JPEG image data of the WADO objects.
-
-Add an exporter
-- by creating a LDIF file (e.g.):
-
+####Exporter
+Add an exporter by creating a LDIF file (e.g.):
+````
         dn: dcmExporterID=WADO,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmExporter
         dcmExporterID: WADO
         dcmQueueName: Export2
-        dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]
+        dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]&contentType=image/jpeg
         dcmProperty: Cache-Control=no-cache
         dicomAETitle: DCM4CHEE
         dicomDescription: Export to WADO
+````
+and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of LDAP attributes.
 
-Attributes defined above are explained as follows :
+- Brief Overview & Short Description of [dcmURI](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) parameters : To identify a DICOM Object, only one UID is required, because any UID is globally unique. However, the standard requires that the UID of the higher levels in the DICOM Information Model are specified (i.e., series and study), in order to support the use of DICOM devices that support only the baseline hierarchical (rather than extended relational) Query/Retrieve model, which requires the Study Instance UID and Series Instance UID to be defined when retrieving an SOP Instance.
+ - studyUID - This parameter is REQUIRED. Should be the Study Instance UID.
+ - seriesUID - This parameter is REQUIRED. Should be the Series Instance UID.
+ - objectUID - This parameter is REQUIRED. Should be the SOP Instance UID.
+ - frameNumber - This parameter is OPTIONAL. Specifies that the single frame with that number within a multi-frame image object shall be returned.
+ - contentType - This parameter is OPTIONAL. Its value shall contain one or more media types.
 
-1. _**dcmURI**_ : The value set against this attribute (as shown above) enables the pre-fetch of each frame of each object of series.
+- The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**no-cache**_ indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
 
-2. _**Cache-Control=no-cache**_ set in dcmProperty indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
+- One may extend the above defined _**Exporter**_ to export more than one URL as explained below. Add a new [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty) as shown below
 
-b. _**Extended Use case : Enable pre-fetch of WADO objects' metadata as well**_ : Along with the simple use case configuration explained above, one can enable pre-fetch of metadata of the WADO objects as well.
+        dcmProperty: URL.1=wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]&rows=64&columns=64&contentType=image/jpeg
 
-Using the _New Attribute..._ function of [Apache Directory Studio](https://directory.apache.org/studio/), add below attributes to the exporter `dcmExporterID=WADO`
+  The two extra URL parameters are briefly described below : 
+   - rows - This parameter is OPTIONAL. The value shall be expressed as an integer, representing the image height to be returned.
+   - columns - This parameter is OPTIONAL. The value shall be expressed as an integer, representing the image width to be returned.
 
-        dcmProperty: Accept.1=application/json
-        dcmProperty: URL.1=http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/[0]/metadata
+###Extended Use Case
+This use case specifies how one can enable pre-fetch of WADO objects' metadata as well.
 
-Attributes defined above are explained as follows :
+###Storage 
+This section is OPTIONAL and briefly explains Configuration storage of WADO objects' JPEG image data and metadata. (if required by one's application)
 
-1. _**Accept.1=application/json**_ set in dcmProperty indicates that the Accept header is set to application/json because the WADO RESTful service returns the data in json format.
-
-2. _**URL.1=http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/[0]/metadata**_ set in dcmProperty enables the pre-fetch of metadata of WADO object. Suffixing of the number after `URL.` indicates that one may set more than one WADO URLs to be pre-fetched by the proxy server.
-
-####Configure storage of WADO objects' JPEG image data and metadata
-While using this feature, if one needs to store the WADO objects' JPEG image data and/or metadata on file system, then one can configure it as explained below : 
+While using this feature, _**if**_ one needs to store the WADO objects' JPEG image data and/or metadata on file system, then one can configure it as explained below : 
 
 Using the _New Attribute..._ function of [Apache Directory Studio](https://directory.apache.org/studio/), add below attributes to the exporter `dcmExporterID=WADO`
 
