@@ -14,16 +14,16 @@ This use case specifies how one can enable pre-fetch of WADO objects' JPEG image
 - [Exporter](#exporter)
 
 ####Export Rule
-    Add an export rule by creating a LDIF file (e.g.):
+Add an export rule by creating a LDIF file (e.g.):
 
-         dn: cn=Forward to WADO,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+         dn: cn=Cache WADO JPEG,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
          objectClass: dcmExportRule
-         cn: Forward to WADO
+         cn: Cache WADO JPEG
          dcmEntity: Series
-         dcmExporterID: WADO
+         dcmExporterID: WADO-JPEG
          dcmDuration: PT1M
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of LDAP attributes.
 
@@ -34,9 +34,9 @@ Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ do
 ####Exporter
 Add an exporter by creating a LDIF file (e.g.):
 ````
-        dn: dcmExporterID=WADO,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmExporterID=WADO-JPEG,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmExporter
-        dcmExporterID: WADO
+        dcmExporterID: WADO-JPEG
         dcmQueueName: Export2
         dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]&contentType=image/jpeg
         dcmProperty: Cache-Control=no-cache
@@ -54,7 +54,7 @@ One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/netw
  - frameNumber - This parameter is OPTIONAL. Specifies that the single frame with that number within a multi-frame image object shall be returned.
  - contentType - This parameter is OPTIONAL. Its value shall contain one or more media types.
 
-- The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**no-cache**_ indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
+- The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
 
 - One may extend the above defined _**Exporter**_ to export more than one URL as explained below. Add a new [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty) as shown below
 
@@ -65,16 +65,73 @@ One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/netw
    - columns - This parameter is OPTIONAL. The value shall be expressed as an integer, representing the image width to be returned.
 
 ###Extended Use Case
-This use case specifies how one can enable pre-fetch of WADO objects' metadata as well.
+This use case specifies how one can enable pre-fetch of WADO objects' metadata as well. One needs to configure export rule and exporter as described below :
+- [Export Rule](#export-rule)
+- [Exporter](#exporter)
+
+####Export Rule
+Add an export rule by creating a LDIF file (e.g.):
+
+         dn: cn=Cache WADO Metadata,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+         objectClass: dcmExportRule
+         cn: Cache WADO Metadata
+         dcmEntity: Study
+         dcmExporterID: WADO-Metadata
+         dcmDuration: PT1M
+
+and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of LDAP attributes.
+
+- As it makes more sense to export the metadata of all objects of all series of study, the value is set to _**Study**_ in  [dcmEntity](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#dcmentity) LDAP attribute. 
+
+####Exporter
+Add an exporter by creating a LDIF file (e.g.):
+````
+        dn: dcmExporterID=WADO-Metadata,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmExporter
+        dcmExporterID: WADO-Metadata
+        dcmQueueName: Export2
+        dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/[0]/metadata
+        dcmProperty: Cache-Control=no-cache
+        dcmProperty: Accept=application/json
+        dicomAETitle: DCM4CHEE
+        dicomDescription: Export to WADO
+````
+and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of LDAP attributes.
+
+- The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ is as explained above in [Simple Use Case](#simple-use-case) Exporter section.
+- _**Accept=application/json**_ indicates that the Accept header is set to application/json because the WADO RESTful service returns the metadata in json format.
 
 ###Storage 
-This section is OPTIONAL and briefly explains Configuration storage of WADO objects' JPEG image data and metadata. (if required by one's application)
+This section is OPTIONAL and briefly explains Configuration of Storage of WADO objects' JPEG image data and/or metadata on a file system. _**(if required by one's application)**_
 
-While using this feature, _**if**_ one needs to store the WADO objects' JPEG image data and/or metadata on file system, then one can configure it as explained below : 
-
-Using the _New Attribute..._ function of [Apache Directory Studio](https://directory.apache.org/studio/), add below attributes to the exporter `dcmExporterID=WADO`
+One may add [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty) in _**Exporter**_ (as defined in [Simple Use Case](#simple-use-case) and/or [Extended Use Case](extended-use-case)) as shown below : 
 
         dcmProperty: StorageID=wado-jpeg
-        dcmProperty: StorageID.1=wado-json
 
-If the storage ids are set (as shown above) then one must also configure the storage descriptors for these ids as explained in [How to configure Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-the-Storage-Directory)
+and / or
+
+        dcmProperty: StorageID=wado-metadata
+
+If the storage ids are set (as shown above) then one must also configure the storage descriptors for these ids as explained in [How to configure Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-the-Storage-Directory). Sample configurations for the _**wado-jpeg**_ and/or _**wado-metadata**_ storage directories are shown below : 
+
+        dn: dcmStorageID=wado-jpeg,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmStorage
+        dcmStorageID: wado-jpeg
+        dcmURI: ${jboss.server.data.url}/wado/
+        dcmProperty: pathFormat={0020000D}/{0020000E}/{00080018}/{00081160}.jpeg
+        dcmProperty: checkMountFile=NO_MOUNT
+
+and/or
+
+        dn: dcmStorageID=wado-metadata,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmStorage
+        dcmStorageID: wado-metadata
+        dcmURI: ${jboss.server.data.url}/wado/
+        dcmProperty: pathFormat={0020000D}.json
+        dcmProperty: checkMountFile=NO_MOUNT
+
+One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of LDAP attributes.
