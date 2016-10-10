@@ -6,7 +6,6 @@ By enabling this feature, user can configure the pre fetch of WADO objects by a 
 ##Use Cases with Configuration
 - [Simple Use Case](#simple-use-case)
 - [Extended Use Case](#extended-use-case)
-- [Storage](#storage)
 
 ###Simple Use Case
 This use case specifies how one can enable pre-fetch of WADO objects' JPEG image data only. One needs to configure export rule and exporter as described below :
@@ -105,7 +104,7 @@ One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/netw
 - The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ is as explained above in [Simple Use Case](#simple-use-case) Exporter section.
 - _**Accept=application/json**_ indicates that the Accept header is set to application/json because the WADO RESTful service returns the metadata in json format.
 
-###Storage 
+##Storage 
 This section is OPTIONAL and briefly explains Configuration of Storage of WADO objects' JPEG image data and/or metadata on a file system. _**(if required by one's application)**_
 
 One may add [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty) in _**Exporter**_ (as defined in [Simple Use Case](#simple-use-case) and/or [Extended Use Case](extended-use-case)) as shown below : 
