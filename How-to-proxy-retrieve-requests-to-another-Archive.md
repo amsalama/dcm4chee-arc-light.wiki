@@ -9,18 +9,22 @@ To configure proxy retrieve requests to another archive, you have to add new att
 - on Device / Application Entity level : The dcmFallbackCMoveSCP attribute is created and set to QRSCP. This acts like a archive. The MOVESCU requests are forwarded to QRSCP when no study with study-uid is present on DCM4CHEE.
 - on Application Entity level : The dcmOtherAETitle is set to QRSCP as it will act like a mirror of archive and achieve transparency. When client side sends requests to QRSCP, internally these requests are forwarded to the archive i.e DCM4CHEE. In this way, transparency and proxy retrieval is achieved, as client side has no knowledge that internally it is connecting to DCM4CHEE archive through QRSCP.
 
-````
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,
- dc=com
-changetype: modify
-add: dcmFallbackCMoveSCP
-dcmFallbackCMoveSCP: QRSCP
+You may either
+- create a LDIF file (e.g.):
 
-dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
-changetype: modify
-add: dcmOtherAETitle
-dcmOtherAETitle: QRSCP
-````
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmFallbackCMoveSCP
+           dcmFallbackCMoveSCP: QRSCP
+
+           dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmOtherAETitle
+           dcmOtherAETitle: QRSCP
+
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
 
 ##Cache Retrieve
 
@@ -30,38 +34,34 @@ dcmOtherAETitle: QRSCP
 
 To configure cache retrieve requests, you have to add new attribute on device / application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
-1. dcmFallbackCMoveSCPDestination is created and set to DCM4CHEE which acts as a destination for MOVESCU requests.
+You may either
+- create a LDIF file (e.g.):
 
-Note : dcmFallbackCMoveSCP attribute that was added and set to QRSCP in the Configuration : Proxy Retrieve is also used for Cache Retrieve flow. 
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmFallbackCMoveSCP
+           dcmFallbackCMoveSCP: QRSCP
 
-````
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,
- dc=com
-changetype: modify
-add: dcmFallbackCMoveSCP
-dcmFallbackCMoveSCP: QRSCP
-add: dcmFallbackCMoveSCPDestination
-dcmFallbackCMoveSCPDestination: DCM4CHEE
-````
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmFallbackCMoveSCPDestination
+           dcmFallbackCMoveSCPDestination: DCM4CHEE
 
-One may also add optional attribute dcmFallbackCMoveSCPRetries on device / application entity level. This indicates the maximal number of retries to retrieve not available objects from C-MOVE SCP configured by dcmFallbackCMoveSCP. If absent, it is 0.
-If one sets it to -1 then it will keep trying forever which could possibly cause out of memory errors in the long term.
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmFallbackCMoveSCPRetries
+           dcmFallbackCMoveSCPRetries: 10
 
-````
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-add: dcmFallbackCMoveSCPRetries
-dcmFallbackCMoveSCPRetries: 10
-````
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmFallbackCMoveSCPStudyOlderThan
+           dcmFallbackCMoveSCPStudyOlderThan: 20000101
 
-Another optional attribute dcmFallbackCMoveSCPStudyOlderThan can be added in YYYYMMDD format again on device / application entity level to mark received Studies and Series as incomplete if the Study Date is older than a configurable threshold to enforce their retrieve from the configured fall-back C-MOVE-SCP.
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-````
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-add: dcmFallbackCMoveSCPStudyOlderThan
-dcmFallbackCMoveSCPStudyOlderThan: 20000101
-````
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
+
+One may refer to [Archvie Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 ## Verification
 
