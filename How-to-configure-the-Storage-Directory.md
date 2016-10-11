@@ -59,4 +59,4 @@ You may either
 
 - or use the _Edit Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes
+One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes
