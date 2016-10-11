@@ -44,3 +44,5 @@ Also on the archive device level / application entity level, one should change t
          changetype: modify
          replace: dcmStorageID
          dcmStorageID: fs2
+
+One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes
