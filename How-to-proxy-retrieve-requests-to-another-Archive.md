@@ -12,6 +12,7 @@ To configure proxy retrieve requests to another archive, you have to add new att
 You may either
 - create a LDIF file (e.g.):
 
+           version: 1
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmFallbackCMoveSCP
@@ -37,6 +38,7 @@ To configure cache retrieve requests, you have to add new attribute on device / 
 You may either
 - create a LDIF file (e.g.):
 
+           version: 1
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmFallbackCMoveSCP
@@ -61,7 +63,7 @@ You may either
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
 
-One may refer to [Archvie Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 ## Verification
 
