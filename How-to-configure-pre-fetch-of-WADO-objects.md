@@ -26,6 +26,8 @@ and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
 
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
 Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ done on :
 - STUDY level : When a new Series of the study is received, say after a day (for eg. Structured Reports), then for the whole study the pre-fetch is done again.
 - INSTANCE level : To avoid costly database operations.
@@ -82,6 +84,8 @@ and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
 
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
 - As it makes more sense to export the metadata of all objects of all series of study, the value is set to _**Study**_ in  [dcmEntity](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#dcmentity) LDAP attribute. 
 
 ####Exporter
@@ -133,4 +137,4 @@ and/or
         dcmProperty: pathFormat={0020000D}.json
         dcmProperty: checkMountFile=NO_MOUNT
 
-One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
+One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
