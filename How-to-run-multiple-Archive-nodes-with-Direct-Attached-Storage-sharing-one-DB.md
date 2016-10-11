@@ -7,7 +7,7 @@
 You may either
 - create a LDIF file (e.g.):
 
-            version: 1
+        version: 1
 	    dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc1,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	    changetype: modify
 	    add: dcmAltCMoveSCP
@@ -23,7 +23,7 @@ You may either
 You may either
 - create a LDIF file (e.g.):
 
-            version: 1
+        version: 1
 	    dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	    changetype: modify
 	    add: dcmAltCMoveSCP
