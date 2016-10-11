@@ -17,15 +17,19 @@ You may either
            changetype: modify
            add: dcmFallbackCMoveSCP
            dcmFallbackCMoveSCP: QRSCP
+           -
 
            dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmOtherAETitle
            dcmOtherAETitle: QRSCP
+           -
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
+
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 ##Cache Retrieve
 
@@ -43,21 +47,25 @@ You may either
            changetype: modify
            add: dcmFallbackCMoveSCP
            dcmFallbackCMoveSCP: QRSCP
+           -
 
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmFallbackCMoveSCPDestination
            dcmFallbackCMoveSCPDestination: DCM4CHEE
+           -
 
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmFallbackCMoveSCPRetries
            dcmFallbackCMoveSCPRetries: 10
+           -
 
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
            changetype: modify
            add: dcmFallbackCMoveSCPStudyOlderThan
            dcmFallbackCMoveSCPStudyOlderThan: 20000101
+           -
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
