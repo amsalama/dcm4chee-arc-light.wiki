@@ -6,55 +6,54 @@ This new feature when configured would query an external RESTful service for sto
 
 ###Configuration
 
-Below attributes may be added on device or application entity level : 
+You may either
+- create a LDIF file (e.g.):
 
-````
-dcmStorePermissionServiceURL: This is the URL of Store Permission Service which will be invoked on receive of the first object of a study. 
-````
-eg. http://host.name/storage-permission/study/{0020000D}?patientId={00100020}&patientIdIssuer={00100021}&studyDescription={00081030}
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionServiceURL
+        dcmStorePermissionServiceURL: http://host.name/storage-permission/study/{0020000D}?patientId={00100020}&patientIdIssuer={00100021}&studyDescription={00081030}
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionServiceResponsePattern
+        dcmStorePermissionServiceResponsePattern: "validation"\s*:\s*"true"
+        -
+        
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionServiceExpirationDatePattern
+        dcmStorePermissionServiceExpirationDatePattern: "expirationdate"\s*:\s*"([0-9]{8})"
+        -
+		
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionServiceErrorCodePattern
+        dcmStorePermissionServiceErrorCodePattern: "errorcode"\s*:\s*"(\p{XDigit}{4})"
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionServiceErrorCommentPattern
+        dcmStorePermissionServiceErrorCommentPattern: "errorcomment"\s*:\s*"(.*)"
+        -
+        
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionCacheStaleTimeout
+        dcmStorePermissionCacheStaleTimeout: PT5M
+        -
+        
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStorePermissionCacheSize
+        dcmStorePermissionCacheSize: 10
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-Note : {dicomTag} will be replaced by the value of the attribute in the object
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add first 5 attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration. Note that the last 2 attributes can be added only on Device Level.
 
-
-````
-dcmStorePermissionServiceResponsePattern : Regular Expression applied to responses received from Store Permission Service to determine agreement for storage.
-````
-eg. `"validation"\s*:\s*"true"`
-
-If above attribute absent, every successful response will be treated as agreement for storage.
-
-````
-dcmStorePermissionServiceExpirationDatePattern : Regular Expression applied to responses from Store Permission Service to extract the initial Study Expiration Date. 
-````
-e.g. `"expirationdate"\s*:\s*"([0-9]{8})"`
-
-If above attribute is absent, locally configured Study Retention Policy Rules will be applied.
-
-````
-dcmStorePermissionServiceErrorCodePattern : Regular Expression applied to (deny) responses from Store Permission Service to extract Error Code. 
-````
-e.g. `"errorcode"\s*:\s*"(\p{XDigit}{4})"`
-
-If above attribute is absent, the Error Code will be 0x0124 (Not Authorized).
-
-````
-dcmStorePermissionServiceErrorCommentPattern : Regular Expression applied to (deny) responses from Store Permission Service to extract Error Comment. 
-````
-e.g. `"errorcomment"\s*:\s*"(.*)"`
-
-If above attribute is absent, the Error Comment will be "Storage denied".  
-
-
-Following two attributes need to be added on device level : 
-````
-dcmStorePermissionCacheStaleTimeout : This indicates the maximal staleness of cached responses from Storage Permission Service. It should be configured in ISO-8601 duration format PnDTnHnMn.nS for eg. PT5M indicating 5 minutes
-````
-
-If above attribute is absent, cached responses are only removed on reaching the maximal cache size.
-
-````
-dcmStorePermissionCacheSize : This is the maximum number of cached responses from Storage Permission Service.
-````
-
-If above attribute is absent then archive uses 10 as default cache size.
-
+One may refer to [Archvie Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of LDAP attributes.
