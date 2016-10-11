@@ -42,7 +42,8 @@ One can configure Lossy and Lossless compression types as shown below.
 
 * The AE Title of modality sending the images to archive can be configured against __*SendingApplicationEntityTitle*__. 
 * The properties of an image can be defined against __*dcmProperty*__.
-* The archive compression rule gets applied if the images that are sent by the modality comply with the JPEG codec / transfer syntaxes. 
-* For Lossy types, if one defines __*maxPixelValueError*__ against __*dcmImageWriteParam*__ then one must also define __*avgPixelValueBlockSize*__.
-* For Lossless types, one must set against __*dcmImageWriteParam*__ the __*maxPixelValueError*__ value to 0.0 
-* If the AE Title of the same modality is defined in two or more Archive Compression Rules, then one can also set priority using the attribute __*dcmRulePriority*__.
+* The archive compression rule gets applied, if the images that are sent by the modality, comply with the JPEG codec / transfer syntaxes. 
+* For Lossy types, if one defines __*maxPixelValueError*__ then one must also define __*avgPixelValueBlockSize*__.
+* For Lossless types, one must set the __*maxPixelValueError*__ value to 0.0 
+
+One may refer to [Archive Compression Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html#id1) to understand the description of the attributes.
