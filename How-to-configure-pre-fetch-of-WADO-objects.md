@@ -46,7 +46,7 @@ Add an exporter by creating a LDIF file (e.g.):
 ````
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
 - Brief Overview & Short Description of [dcmURI](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) parameters : To identify a DICOM Object, only one UID is required, because any UID is globally unique. However, the standard requires that the UID of the higher levels in the DICOM Information Model are specified (i.e., series and study), in order to support the use of DICOM devices that support only the baseline hierarchical (rather than extended relational) Query/Retrieve model, which requires the Study Instance UID and Series Instance UID to be defined when retrieving an SOP Instance.
  - studyUID - This parameter is REQUIRED. Should be the Study Instance UID.
@@ -103,7 +103,7 @@ Add an exporter by creating a LDIF file (e.g.):
 ````
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
 - The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ is as explained above in [Simple Use Case](#simple-use-case) Exporter section.
 - _**Accept=application/json**_ indicates that the Accept header is set to application/json because the WADO RESTful service returns the metadata in json format.
