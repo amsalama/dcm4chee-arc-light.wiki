@@ -26,7 +26,7 @@ If above attribute absent, every successful response will be treated as agreemen
 ````
 dcmStorePermissionServiceExpirationDatePattern : Regular Expression applied to responses from Store Permission Service to extract the initial Study Expiration Date. 
 ````
-e.g. `"expirationdate"\s*:\s*"(\d[8])"`
+e.g. `"expirationdate"\s*:\s*"([0-9]{8})"`
 
 If above attribute is absent, locally configured Study Retention Policy Rules will be applied.
 
