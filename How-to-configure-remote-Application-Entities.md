@@ -56,6 +56,8 @@ and importing it to the LDAP Server by using the _ldapadd_ command line utility,
 
 or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
+One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html#id1) to understand the description of attributes
+
 Another option is to create a JSON file specifying the Device (e.g.):
 
 ````json
