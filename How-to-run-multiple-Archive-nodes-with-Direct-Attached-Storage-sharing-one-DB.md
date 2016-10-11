@@ -2,26 +2,41 @@
 
 ## Configuration
 
-To configure multiple archive nodes with direct attached storage sharing one DB, you have to add new attributes on application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
+**On Application Entity level of 1st Archive** - dcmAltCMoveSCP attribute needs to be created and set to DCM4CHEE2 which is the AE Title of 2nd Archive. When images or studies are stored on the 1st archive, it is also available on 2nd archive because both archives are sharing the same database.
 
-- on Application Entity level of 1st Archive - dcmAltCMoveSCP attribute needs to be created and set to DCM4CHEE2 which is the AE Title of 2nd Archive. When images or studies are stored on the 1st archive, it is also available on 2nd archive because both archives are sharing the same database.
-- on Application Entity level of 2nd Archive - dcmAltCMoveSCP attribute needs to be created and set to DCM4CHEE1 which is the AE Title of 1st Archive. When images or studies are stored on the 2nd archive, it is also available on 1st archive because both archives are sharing the same database.
+You may either
+- create a LDIF file (e.g.):
 
-Note : The dcmAltCMoveSCP attribute can be added on device level as well, but by doing so we will not be able to achieve consistency specific to Application Entity level for the MOVESCU requests. Hence in above configuration it is added at Application Entity level.
+            version: 1
+	    dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc1,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	    changetype: modify
+	    add: dcmAltCMoveSCP
+	    dcmAltCMoveSCP: DCM4CHEE2
+	    -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-````
-##In first archive configuration at application entity level
-dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc1,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
-changetype: modify
-add: dcmAltCMoveSCP
-dcmAltCMoveSCP: DCM4CHEE2
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE1`) in the Archive Configuration. 
 
-##In second archive configuration at application entity level
-dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc2,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
-changetype: modify
-add: dcmAltCMoveSCP
-dcmAltCMoveSCP: DCM4CHEE1
-````
+**On Application Entity level of 2nd Archive** - dcmAltCMoveSCP attribute needs to be created and set to DCM4CHEE1 which is the AE Title of 1st Archive. When images or studies are stored on the 2nd archive, it is also available on 1st archive because both archives are sharing the same database.
+
+You may either
+- create a LDIF file (e.g.):
+
+            version: 1
+	    dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	    changetype: modify
+	    add: dcmAltCMoveSCP
+	    dcmAltCMoveSCP: DCM4CHEE1
+	    -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE2`) in the Archive Configuration.
+
+One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
+
+_**Note**_ : The dcmAltCMoveSCP attribute can be added on device level as well, but by doing so we will not be able to achieve consistency specific to Application Entity level for the MOVESCU requests. Hence in above configuration it is added at Application Entity level.
 
 ## Verification
 
