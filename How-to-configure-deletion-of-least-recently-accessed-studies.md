@@ -20,7 +20,7 @@ You may either
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Storage Level (e.g.: `dcmStorageID=dcm4chee_store`) in the Archive Configuration. 
 
-One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
+One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
 
 Above example shows that one may add one or more deleter thresholds depending on one's application. Value of 2nd _dcmDeleterThreshold_ is explained below : 
    - priority = 1
