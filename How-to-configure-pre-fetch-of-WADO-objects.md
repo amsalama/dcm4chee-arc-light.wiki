@@ -24,7 +24,7 @@ Add an export rule by creating a LDIF file (e.g.):
 
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of LDAP attributes.
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
 
 Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ done on :
 - STUDY level : When a new Series of the study is received, say after a day (for eg. Structured Reports), then for the whole study the pre-fetch is done again.
@@ -44,7 +44,7 @@ Add an exporter by creating a LDIF file (e.g.):
 ````
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of LDAP attributes.
+One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
 - Brief Overview & Short Description of [dcmURI](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmuri) parameters : To identify a DICOM Object, only one UID is required, because any UID is globally unique. However, the standard requires that the UID of the higher levels in the DICOM Information Model are specified (i.e., series and study), in order to support the use of DICOM devices that support only the baseline hierarchical (rather than extended relational) Query/Retrieve model, which requires the Study Instance UID and Series Instance UID to be defined when retrieving an SOP Instance.
  - studyUID - This parameter is REQUIRED. Should be the Study Instance UID.
@@ -80,7 +80,7 @@ Add an export rule by creating a LDIF file (e.g.):
 
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of LDAP attributes.
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
 
 - As it makes more sense to export the metadata of all objects of all series of study, the value is set to _**Study**_ in  [dcmEntity](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#dcmentity) LDAP attribute. 
 
@@ -99,7 +99,7 @@ Add an exporter by creating a LDIF file (e.g.):
 ````
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of LDAP attributes.
+One may refer to [Exporter](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
 - The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ is as explained above in [Simple Use Case](#simple-use-case) Exporter section.
 - _**Accept=application/json**_ indicates that the Accept header is set to application/json because the WADO RESTful service returns the metadata in json format.
@@ -133,4 +133,4 @@ and/or
         dcmProperty: pathFormat={0020000D}.json
         dcmProperty: checkMountFile=NO_MOUNT
 
-One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of LDAP attributes.
+One may refer to [Storage](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
