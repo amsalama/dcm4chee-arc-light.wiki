@@ -13,20 +13,24 @@ For the Storage Commitment test remote application entity STORESCU needs to be c
 You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
 - by creating a LDIF file (e.g.):
 
-        dn: dcmQueueName=StgCmtSCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=example,dc=com
+        version: 1
+        dn: dcmQueueName=StgCmtSCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         # Specifies initial interval between retries in ISO-8601 Duration format PnDTnHnMn.nS
         replace: dcmRetryDelay
         dcmRetryDelay: PT30S
         -
+
         # Specifies multiplier of interval between retries from retry to retry in procent
         replace: dcmRetryDelayMultiplier
         dcmRetryDelayMultiplier: 200
         -
+
         # Specifies maximal interval between retries in ISO-8601 Duration format PnDTnHnMn.nS
         replace: dcmMaxRetryDelay
         dcmMaxRetryDelay: PT10M
         -
+
         # Specifies maximal number of retries
         replace: dcmMaxRetries
         dcmMaxRetries: 10
@@ -36,8 +40,9 @@ You may modify the default configuration for retries of failed attempts to retur
 
 - or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-[ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations)
+One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queue.html#id1) to understand the description of attributes.
 
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 ## Verification
 
