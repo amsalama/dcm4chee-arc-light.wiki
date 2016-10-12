@@ -1,47 +1,109 @@
-## Configuration
+##Overview
+As per IHE, Instance Availability Notification is sent for all the stored instances of a study which are referenced in MPPS.
 
-As per IHE, Instance Availability Notification is sent for all the stored instances of a study which are referenced in MPPS. For configuring IAN to be sent, below attribute may be added on Device level or Application Entity level
-````
-dcmIanDestination: IANSCP
-````
-
-## Use Cases
+## Configuration with Use Cases
 
 **MPPS Supported**
 
 ![ian-mpps-supported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-supported.puml)
 
+This use case is applicable for the below two scenarios : 
 ````
-1. All Instances of a study referenced in MPPS, are not yet received by the archive
-2. Only some out of all stored instances of a study are referenced in MPPS
+1. All Instances of a study referenced in MPPS, are not yet received by the archive.
+2. Only some out of all stored instances of a study are referenced in MPPS.
 ````
-then the following attributes may be set on Device level or Application Entity level
-````
-dcmIanTimeout : Timeout in ISO-8601 duration format PnDTnHnMn.nS for waiting on receive of instances referenced in MPPS; if absent then checks for completeness forever.
-dcmIanOnTimeout : Boolean value which specifies if the IAN is sent or not, if the timeout for waiting on receive of instances referenced is exceeded; if absent then just stop check for completeness on timeout.
-````
+
+You may either
+- create a LDIF file (e.g.):
+
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDestination
+        dcmIanDestination: IANSCP
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanTimeout
+        dcmIanTimeout: PT5M
+        -
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanOnTimeout
+        dcmIanOnTimeout: TRUE
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration. 
+
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 **MPPS Not Supported by Modality**
 
 ![ian-mpps-notSupported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-notSupported.puml)
 
-````
-dcmIanDelay : Delay in ISO-8601 duration format PnDTnHnMn.nS after which an IAN for a received study is sent to configured IAN destinations. If absent, IANs are triggered by received MPPS.
-````
+You may either
+- create a LDIF file (e.g.):
 
-Note : Current archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDestination
+        dcmIanDestination: IANSCP
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDelay
+        dcmIanDelay: PT5M
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
+
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+Note : Current sample archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
 
 **Export Triggered IAN**
 
 ![ian-export-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-triggered.puml)
 
-Add the below properties on Exporter Descriptor level
-````
-dcmIanDestination : Destination to send IAN N-CREATE RQ. More than one dcmIanDestination can be added.
-dcmRetrieveAET : AE Title associated with Storage System (in this case where the instance were forwarded/exported to). More than one dcmRetrieveAET can be added.
-dcmInstanceAvailability : Instance Availability can be ONLINE, NEARLINE or OFFLINE.
-````
+You may either
+- create a LDIF file (e.g.):
+
+        version: 1
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDestination
+        dcmIanDestination: IANSCP
+        -
+        
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRetrieveAET
+        dcmRetrieveAET: STORESCP
+        -
+
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmInstanceAvailability
+        dcmInstanceAvailability: NEARLINE
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Exporter Descriptor Level (e.g.: `dcmExporterID=STORESCP`) in the Archive Configuration. 
+
+One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
 ## Testing
 
