@@ -1,14 +1,27 @@
 ## Configuration
 
-On Device level below 2 attributes can be added
+You may either
+- create a LDIF file (e.g.):
 
-````
-dcmPurgeQueueMessagePollingInterval : Polling Interval for purging queue messages in ISO-8601 duration format PnDTnHnMn.nS. If absent, there is no deletion.
-````
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmPurgeQueueMessagePollingInterval
+        dcmPurgeQueueMessagePollingInterval: PT1H
+        -
+        
+        dn: dcmQueueName=Export1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmPurgeQueueMessageCompletedDelay
+        dcmPurgeQueueMessageCompletedDelay: P1D
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-On Queue object level of Device, the below attribute can be set
-````
-dcmPurgeQueueMessageCompletedDelay : Delay in ISO-8601 duration format PnDTnHnMn.nS after which completed queue messages are purged. If absent, there is no deletion for that particular queue
-````
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) and on Queue Descriptor level (e.g.: `dcmQueueName=Export1`) in the Archive Configuration. 
+
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queue.html#id1) to understand the description of attributes.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 Note : The 'dcmPurgeQueueMessageCompletedDelay' attribute may be set for one or more queues as per user requirement.
