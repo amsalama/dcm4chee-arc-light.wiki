@@ -33,6 +33,8 @@ You may either
 Device Entry (e.g.: `dicomDeviceName=dcm4chee-arc`) or an Application Entity Entry
  (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
 
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
+
 **Note:** You have also to [configure remote Application Entities](How-to-configure-remote-Application-Entities)
 for the specified AE Titles of MPPS Forward Destinations.
 
@@ -62,4 +64,6 @@ You may also modify the default configuration for retries of failed attempts to 
 
 - or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-[ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations)
+One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queue.html#id1) to understand the description of attributes.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
