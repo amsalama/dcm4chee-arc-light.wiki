@@ -6,23 +6,40 @@ This functionality is provided in archive so that updated patient/study objects 
 
 ###Configuration
 
-1. On device level, add __*dcmLeadingCFindSCPQueryCacheStaleTimeout*__ 
+You may either
+- create a LDIF file (e.g.):
 
-          dcmLeadingCFindSCPQueryCacheStaleTimeout: PT5M
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmLeadingCFindSCPQueryCacheStaleTimeout
+        dcmLeadingCFindSCPQueryCacheStaleTimeout: PT5M
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmLeadingCFindSCPQueryCacheSize
+        dcmLeadingCFindSCPQueryCacheSize: 50
+        -
 
-2. On device level, one can also add __*dcmLeadingCFindSCPQueryCacheSize*__ which defines the maximum number of cached Patient and Study attributes fetched from leading C-Find SCP. If it is absent, default value is 10. If __*dcmLeadingCFindSCPQueryCacheSize*__ attribute is set to 0, then one must set __*dcmLeadingCFindSCPQueryCacheStaleTimeout*__ to avoid out of memory issues.
+        dn: cn=Leading DCMQRSCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmArchiveAttributeCoercion
+        cn: Leading DCMQRSCP
+        dcmDIMSE: C_STORE_RQ
+        dicomTransferRole: SCP
+        dcmAETitle: STORESCP
+        dcmLeadingCFindSCP: QRSCP
+        -
 
-3. Add a new dcmArchiveAttibuteCoercion objectClass as shown below
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-          dn: cn=Leading DCMQRSCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-          objectClass: dcmArchiveAttributeCoercion
-          cn: Leading DCMQRSCP
-          dcmDIMSE: C_STORE_RQ
-          dicomTransferRole: SCP
-          dcmAETitle: STORESCP
-          dcmLeadingCFindSCP: QRSCP
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) of the Archive Configuration. 
 
-In the above configuration, QRSCP is the AE Title of the Leading Archive and STORESCP is the AE Title of the Worklist Station or Viewers. Multiple __*dcmAETitle*__ attributes can be added depending upon the application.
+Note that if __*dcmLeadingCFindSCPQueryCacheSize*__ attribute is set to 0, then one must set __*dcmLeadingCFindSCPQueryCacheStaleTimeout*__ to avoid out of memory issues.
+
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Attribute Coercion](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#id1) to understand the description of attributes.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 ### Testing using dcmTools
 
