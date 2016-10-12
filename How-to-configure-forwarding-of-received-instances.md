@@ -45,6 +45,8 @@ and import it to the LDAP Server by using the _ldapadd_ command line utility or 
 [Apache Directory Studio](https://directory.apache.org/studio/) - or directly use its _New Entry..._ function
 to create corresponding _Export Rule_ and _Exporter_ entries.
 
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) and [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+
 ## Verification
 
 ### Required dcm4che Tools
