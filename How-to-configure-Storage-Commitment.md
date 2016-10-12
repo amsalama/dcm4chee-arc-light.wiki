@@ -92,24 +92,29 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 -------------------
 If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects has been completed successfully.
 
-You may modify the sample configuration for adding the Storage Commitment SCP AE title by adding attribute to the Exporter Descriptor `dcmExporterID=STORESCP`. Note that below attribute is a must to use this feature.
-- by creating a LDIF file (e.g.):
+You may either
+- create a LDIF file (e.g.):
 
-        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmStgCmtSCP
-        dcmStgCmtSCP: DCMQRSCP
-
-One may also add optional (one or more) attribute dcmRetrieveAET indicating the AE titles that would be used to retrieve the objects which were exported.
-
-Also (only for testing purpose explained below), one needs to modify the value of dcmURI attribute as well in the sample configuration of Exporter Descriptor `dcmExporterID=STORESCP`.
-
+        version: 1
         dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         replace: dcmURI
         dcmURI: dicom:DCMQRSCP
+        -
+        
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStgCmtSCP
+        dcmStgCmtSCP: DCMQRSCP
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-- or use the _Edit Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) in the Archive Configuration. 
+
+One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+
+Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above ldif example.
 
 ## Verification
 
@@ -119,11 +124,15 @@ Also (only for testing purpose explained below), one needs to modify the value o
 
 ###Procedure
 
-1. Start the dcmqrscp tool as shown below 
+1. Add (as shown below) to your $dcm4che-tools/etc/dcmqrscp/ae.properties 
+
+             DCM4CHEE=localhost:11112
+
+2. Start the dcmqrscp tool as shown below 
 
              dcmqrscp -b DCMQRSCP:11113 --dicomdir /tmp/DICOMDIR
 
-2. Using the archive user interface, export the objects to STORESCP destination. One can see in the dcmqrscp tool window that the storage commitment is successfully received. Below is a snippet of the request-response logs
+3. Using the archive user interface, export the objects to STORESCP destination. One can see in the dcmqrscp tool window that the storage commitment is successfully received. Below is a snippet of the request-response logs
 
 
          11:45:35,658 INFO  - DCMQRSCP<-DCM4CHEE(2) >> 1:N-ACTION-RQ[pcid=1, actionID=1
