@@ -1,19 +1,27 @@
 ## Configuration
 
-To configure logging of received HL7 messages, one has to add below attributes on device / HL7 application extension level. If the attributes are absent, then there is no logging of received HL7 messages.
+You may either
+- create a LDIF file (e.g.):
 
-````
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: add
-add: hl7LogFilePattern
-hl7LogFilePattern: ${jboss.server.data.dir}/hl7/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7LogFilePattern
+        hl7LogFilePattern: ${jboss.server.data.dir}/hl7/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7ErrorLogFilePattern
+        hl7ErrorLogFilePattern: ${jboss.server.data.dir}/hl7-error/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
+        -
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: add
-add: hl7ErrorLogFilePattern
-hl7ErrorLogFilePattern: ${jboss.server.data.dir}/hl7-error/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
-````
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or HL7 Application Extension level (e.g.: `hl7ApplicationName=*`) in the Archive Configuration. 
 
-The received HL7 messages are logged as it is to the file pattern as mentioned in above attributes. In case of any error, it would be logged to pattern provided by _hl7ErrorLogFilePattern_.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and/or [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
+
+In case of any error, it would be logged to both path locations (if configured).
 
 As shown in the above attributes, user can provide date format as per one's choice, HL7 message header field number and a SerialNo for uniqueness of file names.
