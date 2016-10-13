@@ -4,70 +4,76 @@ One can retain studies/series for specified periods and expire them automaticall
 
 ##Configuration
 
-On device level one needs to add below new attributes for the __*specific scheduler which polls for expired Studies and Series and rejects them for for Data Retention Expiry*__ to work 
+You may either
+- create a LDIF file (e.g.):
 
-            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-            changetype: modify
-            add: dcmRejectExpiredStudiesPollingInterval
-            dcmRejectExpiredStudiesPollingInterval: P1D
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredStudiesPollingInterval
+        dcmRejectExpiredStudiesPollingInterval: P1D
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredStudiesPollingStartTime
+        dcmRejectExpiredStudiesPollingStartTime: 00:00:00
+        -
+		
+		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmAllowRejectionForDataRetentionPolicyExpired
+        dcmAllowRejectionForDataRetentionPolicyExpired: NEVER
+        -
+		
+		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredStudiesFetchSize
+        dcmRejectExpiredStudiesFetchSize: 10
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredSeriesFetchSize
+        dcmRejectExpiredSeriesFetchSize: 10
+        -
+		
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: add
+        objectClass: dcmStudyRetentionPolicy
+        objectClass: top
+        dcmRetentionPeriod: P2W
+        cn: THIN_SLICE
+		-
+		
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmExpireSeriesIndividually
+        dcmExpireSeriesIndividually: TRUE
+		-
+		
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: SendingApplicationEntityTitle=MODALITY1
+		-
+		
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: SliceThickness=0.75
+		-
+		
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRulePriority
+        dcmRulePriority: 1
+		-
+		
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-Similarly add below attributes as well on device level :
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
 
-dcmRejectExpiredStudiesPollingStartTime in LocalTime format as hh:mm:ss
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Study Retention Policy](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/studyRetentionPolicy.html#id1) to understand the description of attributes.
 
-            add: dcmRejectExpiredStudiesPollingStartTime
-            dcmRejectExpiredStudiesPollingStartTime: 00:00:00
-
-dcmRejectExpiredStudiesFetchSize and dcmRejectExpiredSeriesFetchSize (add series fetch size attribute only if one needs to expire series individually as explained below)
-
-            add: dcmRejectExpiredStudiesFetchSize
-            dcmRejectExpiredStudiesFetchSize: 10
-
-            add: dcmRejectExpiredSeriesFetchSize
-            dcmRejectExpiredSeriesFetchSize: 10
-
-Next, one has to create new entry on device level and select ObjectClass as __*dcmStudyRetentionPolicy*__. In further steps one needs to configure a __*cn*__ (common name) and __*dcmRetentionPeriod*__ in the Period format __PnYnMnD__ or __PnW__.
-
-            dn: commonName=SHORT_TERM,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-            changetype: add
-            objectClass: dcmStudyRetentionPolicy
-            objectClass: top
-            dcmRetentionPeriod: P2W
-            cn: SHORT_TERM
-
-Optionally in this new feature, one can mention if a series needs to be expired individually or not by setting the __*dcmExpireSeriesIndividually*__ attribute in __*dcmStudyRetentionPolicy*__ as shown below
-
-            dn: cn=SHORT_TERM,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-            changetype: modify
-            add: dcmExpireSeriesIndividually
-            dcmExpireSeriesIndividually: TRUE
-
-By setting this attribute to TRUE, on receive of first instance of the series, expiration date is set on series level along with study level. 
-
-Another optional attribute is the __*dcmRulePriority*__ in __*dcmStudyRetentionPolicy*__ in which one can set priorities based on the study retention policy and prioritize the expiration of studies/series
-
-            add: dcmRulePriority
-            dcmRulePriority: 1
-
-One can add multiple __*dcmProperty*__ attributes in __*dcmStudyRetentionPolicy*__ to specify the conditions. If these are not added then the study retention policy would get applied to store of all instances in archive.
-
-            add: dcmProperty
-            dcmProperty: SendingApplicationEntityTitle=STORESCU
-
-            add: dcmProperty
-            dcmProperty: SliceThickness=0.75
-
-
-###Configuration for Disallowing Manual Rejection of Instances with type Data Retention Policy Expired and having Expiration Date in future.
-
-You may set __**dcmAllowRejectionForDataRetentionPolicyExpired**__ attribute on Device or Application Entity level to one of the 3 values :- NEVER, ALWAYS or STUDY_RETENTION_POLICY.
-
-````
-dn: dicomAETitle=DCM4CHEE_USER,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-add: dcmAllowRejectionForDataRetentionPolicyExpired
-dcmAllowRejectionForDataRetentionPolicyExpired: NEVER
-````
-
-If this attribute is absent, then the default value is STUDY_RETENTION_POLICY, which implies that rejection of instances received with type Data Retention Policy Expired will not be allowed if they have an expiration date in future.
-
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
