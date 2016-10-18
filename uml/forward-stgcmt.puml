@@ -1,0 +1,47 @@
+@startuml
+STORESCU -> DCM4CHEE: A-ASSOCIATE-RQ(STORESCU,DCM4CHEE)
+STORESCU <-- DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+    opt matching export rule
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Series\nafter configured delay
+    end
+    STORESCU <-- DCM4CHEE: C-STORE-RSP
+end
+STORESCU -> DCM4CHEE: A-RELEASE-RQ
+STORESCU <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for export tasks scheduled for now
+QRSCP <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,QRSCP)
+QRSCP --> DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    QRSCP <- DCM4CHEE: C-STORE-RQ(object)
+    QRSCP --> DCM4CHEE: C-STORE-RSP
+end
+QRSCP <- DCM4CHEE: A-RELEASE-RQ
+QRSCP --> DCM4CHEE: A-RELEASE-RP
+QRSCP <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,QRSCP)
+QRSCP --> DCM4CHEE: A-ASSOCIATE-AC
+QRSCP <- DCM4CHEE: N-ACTION-RQ(stgcmt-request-for-series)
+QRSCP --> DCM4CHEE: N-ACTION-RSP
+QRSCP <- DCM4CHEE: A-RELEASE-RQ
+QRSCP --> DCM4CHEE: A-RELEASE-RP
+...
+QRSCP -> DCM4CHEE: A-ASSOCIATE-RQ(QRSCP,DCM4CHEE)
+QRSCP <-- DCM4CHEE: A-ASSOCIATE-AC
+QRSCP -> DCM4CHEE: N-EVENT-REPORT-RQ(stgcmt-result-for-series)
+loop for each object in stgcmt-result success list
+DCM4CHEE -> DCM4CHEE: mark object as retrievable\nfrom QRSCP
+end
+opt all objects of study marked as retrievable\nfrom QRSCP
+    DCM4CHEE -> DCM4CHEE: mark study as retrievable\nfrom QRSCP
+end
+QRSCP <-- DCM4CHEE: N-EVENT-REPORT-RSP
+QRSCP -> DCM4CHEE: A-RELEASE-RQ
+QRSCP <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for available space on storage system
+loop available space below configured threshold\n and there are studies marked as retrievable\nfrom QRSCP
+    DCM4CHEE -> DCM4CHEE: delete objects from least recently accessed\nstudy from storage system
+end
+@enduml
