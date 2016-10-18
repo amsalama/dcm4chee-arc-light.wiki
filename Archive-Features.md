@@ -5,6 +5,7 @@
 - [[How to configure compression of received images]]
 - [[How to configure forwarding of received instances]]
 - [[How to configure deletion of least recently accessed studies]]
+- [[How to configure external DICOM Archive for long term storage]]
 - [[How to configure access control based on Archive AEs]]
 - [[How to configure coercion of Patient and Study attributes in retrieved objects according Leading Archive]]
 - [[How to configure authorizing storage by an external service]]  
