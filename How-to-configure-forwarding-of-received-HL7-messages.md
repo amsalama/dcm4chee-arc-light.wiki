@@ -3,38 +3,61 @@ DCM4CHEE Archive, if configured for this feature, implements the auto forwarding
 
 ###Configuration
 
-The below explained points can be done on archive device level or hl7 application extension level depending upon your application and use case.
+You may either
+- create a LDIF file (e.g.):
 
-Add a new hl7ForwardRule, explained as follows :
+        version: 1
+        dn: cn=Forward to HL7RCV|DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: hl7ForwardRule
+        cn: Forward to HL7RCV|DCM4CHEE
+        hl7FwdApplicationName: HL7RCV|DCM4CHEE
+        dcmProperty: MSH-3=FORWARD
+        -
+        
+        dn: cn=Forward to HL7RCV|DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: MSH-9=ADT^A28^ADT_A05
+        -
 
-1. Right click on dicomDeviceName=dcm4chee-arc and select New -> New Entry
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-2. Next select Create entry from scratch and click Next
+Note : 
 
-3. In Available object classes, select hl7ForwardRule and click Add. This will now be reflected in Selected object classes, then click Next
+1. One has to configure the HL7 receive destinations in LDAP for _**each hl7FwdApplicationName**_ defined in the rule.
 
-4. In the RDN dropdown select cn. In the text field beside it enter the common name for this entry. In our example we set it to Forward HL7 and click Next.
+2. dcmProperty specifies the conditions which need to match in order to use this feature. For eg, we set it to MSH-9=ADT^A28^ADT_A05. This can take values as any of the message header elements, as indicated in the example. It could also take values as below :
 
-5. hl7ApplicationName may contain more than one destination names. We set it to HL7RCV|DCM4CHEE as it is the hl7ApplicationName of hl7rcv (which is one of the dcm4che tools) is configured in the sample-config.ldif file
+         SendingHostName[!]=<regex> 
+         SendingApplicationEntityTitle[!]=<regex> 
+         ReceivingingApplicationEntityTitle[!]=<regex> 
 
-6. You can now go to this newly created rule in your archive device and add property (using Ctrl+Shift++) dcmProperty. This specifies the condition which need to match in order to use this feature. For eg, we set it to MSH-9=ADT^A28^ADT_A05. This can take values as any of the message header elements as indicated in the example. It could also take values as below :
-````
-SendingHostName[!]=<regex> 
-SendingApplicationEntityTitle[!]=<regex> 
-ReceivingingApplicationEntityTitle[!]=<regex> 
-````
-Note : The ! given in [] means that one may even specify a ‘not equal to’ in the condition. <regex> is the 	value of host name or application entity title.
+     The ! given in [] means that one may even specify a ‘not equal to’ in the condition. <regex> may contain value of host name or application entity title.
 
-You may add more than one dcmProperty as per your use case and application. You can now see the changes in the Modification Logs section (bottom centre of the LDAP browser) as shown below
+One may refer to [HL7 Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7ForwardRule.html#id1) to understand the description of attributes.
 
-````
-dn: cn=Forward HL7,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM 	Configuration,dc=dcm4che,dc=org
-changetype: add
-objectClass: hl7ForwardRule
-objectClass: top
-hl7FwdApplicationName: HL7RCV|DCM4CHEE
-cn: Forward HL7
-changetype: modify
-replace: dcmProperty
-dcmProperty: MSH-9=ADT^A28^ADT_A05
-````
+##Testing 
+
+One can test this feature on local systems using dcm4che tools and sample-config.ldif
+
+1. Start the HL7 receiver
+
+         hl7rcv -b 2576
+
+   Log snippet : 
+
+         11:46:31,297 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:2576
+
+
+2. Send an example HL7 message to the archive
+
+         hl7snd -c localhost:2575  /path_to_msg.hl7
+
+    Log snippet : 
+
+         11:47:35,182 DEBUG - Socket[addr=localhost/127.0.0.1,port=2575,localport=51032] >> MSH|^~\&|MESA_IM|XYZ_IMAGE_MANAGER|MESA_OF|XYZ_RADIOLOGY|20161018114735.179||ACK^O23^ACK|766494118|P|2.3.1|||||| || MSA|AA|100112|
+
+
+3. See the message being received in the HL7 receive tool window. Log snippet : 
+
+          11:47:33,242 DEBUG - Socket[addr=/127.0.0.1,port=51033,localport=2576] << MSH|^~\&|HL7RCV|DCM4CHEE|MESA_IM|XYZ_IMAGE_MANAGER|20161018114733.214||ACK^O23^ACK|1994945151|P|2.3.1|||||| || MSA|AA|100112|
