@@ -23,6 +23,7 @@ For the first part of the feature, you may
         dcmEntity: Series
         dcmExporterID: STORESCP
         dcmDuration: PT1M
+        dcmProperty: SendingApplicationEntityTitle!=DCMQRSCP
         -
         
         dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
