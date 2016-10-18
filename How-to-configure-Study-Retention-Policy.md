@@ -1,4 +1,6 @@
-One can retain studies/series for specified periods and expire them automatically once the retention period is over.
+##Overview
+
+One can retain studies/series for specified periods of time and expire them automatically once the retention period is over.
 
 ![study-retention-policy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/study-retention-policy.puml)
 
