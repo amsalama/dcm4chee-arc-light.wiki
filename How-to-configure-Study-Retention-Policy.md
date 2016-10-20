@@ -79,3 +79,12 @@ You may either
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Study Retention Policy](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/studyRetentionPolicy.html#id1) to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+##Testing
+
+1. Store a study to archive whose objects have slice thickness as 0.75 (as shown above in configuration)
+
+          storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
+
+2. Using the user interface of archive, see the expiration date set in the private attributes as shown in screenshot below
+[[images/study_retention_policy.png]]
