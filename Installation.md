@@ -381,15 +381,15 @@ Setup WildFly
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-5.  Install QueryDSL 3.2.3 libraries as JBoss module:
+5.  Install QueryDSL 4.1.4 libraries as JBoss module:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.0.3-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.1.4-noguava.zip
 
-6.  Install jclouds 1.8.1 libraries as JBoss modules:
+6.  Install jclouds 1.9.2 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.1-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.2-noguava.zip
 
 7.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
     distributions do not include a JDBC driver for the database for license issues. You may download it from:
@@ -511,11 +511,13 @@ Setup WildFly
 12. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
+        [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
         [standalone@localhost:9990 /] jms-queue add --queue-address=MPPSSCU --entries=java:/jms/queue/MPPSSCU
         [standalone@localhost:9990 /] jms-queue add --queue-address=IANSCU --entries=java:/jms/queue/IANSCU
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export1 --entries=java:/jms/queue/Export1
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export2 --entries=java:/jms/queue/Export2
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
+        [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
     may just execute:
