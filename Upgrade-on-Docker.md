@@ -62,10 +62,9 @@ the previous version, e.g.:
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
            -d dcm4che/postgres-dcm4chee:9.6-7
 ````
-or using [Docker Composite](https://docs.docker.com/compose/):
+If using [Docker Composite](https://docs.docker.com/compose/) you have to adjust the version tags of the images
+in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
 ```
-> $ sed -e s/5.5.2/5.6.0/ -e s/5.5/5.6/ -i docker-compose.yaml
-
 > $docker-compose up -d slapd postgres
 Creating dcm4cheearcpsql_postgres_1
 Creating dcm4cheearcpsql_slapd_1
