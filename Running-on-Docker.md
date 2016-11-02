@@ -131,7 +131,7 @@ You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and th
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.7.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.7.1-secure-ui
 ```
 
 If you want to store DCM4CHEE Archive 5's System logs and Audit Messages in
@@ -157,7 +157,7 @@ with the _Logstash_ (alias:`logstash`) container:
            --link slapd:ldap \
            --link postgres:db \
            --link logstash:logstash \
-           -d dcm4che/dcm4chee-arc-psql:5.7.0-logstash-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.7.1-logstash-secure-ui
 ```
 
 ## Use Docker Compose
@@ -169,7 +169,7 @@ the containers, by specifying the services in a configuration file `docker-compo
 version: "2"
 services:
   slapd:
-    image: dcm4che/slapd-dcm4chee:2.4.40-7.0
+    image: dcm4che/slapd-dcm4chee:2.4.40-7.1
     ports:
       - "389:389"
     env_file: docker-compose.env
@@ -217,7 +217,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   dcm4chee-arc:
-    image: dcm4che/dcm4chee-arc-psql:5.7.0-logstash-secure-ui
+    image: dcm4che/dcm4chee-arc-psql:5.7.1-logstash-secure-ui
     ports:
       - "8080:8080"
       - "9990:9990"

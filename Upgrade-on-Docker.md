@@ -123,12 +123,12 @@ extracting them from the container:
 /etc/ldap/data/update-config-5.5.2.ldif
 /etc/ldap/data/update-config-5.6.0.ldif
 /etc/ldap/data/update-config-5.7.0.ldif
-> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.6.0.ldif > /tmp/update-config-5.6.0.ldif
+> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.7.0.ldif > /tmp/update-config-5.7.0.ldif
 ```
 or download them from [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
 accordingly to your changes, before applying them yourself:
 ```
-> $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.6.0.ldif'
+> $docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/update-config-5.7.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -148,7 +148,7 @@ adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.5.0 to 5.5.2).
+(e.g. from 5.7.0 to 5.7.1).
 
 Optionally backup database into a text file, by
 ```
@@ -190,7 +190,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.7.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.7.1-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -200,15 +200,14 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $docker images | grep 5.6
-dcm4che/dcm4chee-arc-psql   5.6.0                      778382c29d9c        8 weeks ago         529.7 MB
-dcm4che/slapd-dcm4chee      5.6.0                      c25f8a311827        9 weeks ago         177.5 MB
-dcm4che/postgres-dcm4chee   5.6                        7cc3533b87a7        11 weeks ago        274.3 MB
+> $docker images | grep 7.0
+dcm4che/dcm4chee-arc-psql                                   5.7.0               7b8c29f70e83        8 days ago          556 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-7.0          71c82eaf2cd7        8 days ago          177.5 MB
 
-> $docker rmi 778382c29d9c c25f8a311827 7cc3533b87a7
-Untagged: dcm4che/dcm4chee-arc-psql:5.6.0
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:d270cd084e01e6c976dd67e2080cfbfb4d7add9719305c7b804d066c87a4a1a2
-Deleted: sha256:778382c29d9ceace2026e1cc04e6ee33cfd5d936b8dac60a3ceff8f9a538f6c
+> $docker rmi 7b8c29f70e83 71c82eaf2cd7
+Untagged: dcm4che/dcm4chee-arc-psql:5.7.0
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:76ff20e70a646e29299aade71127d3fd1fdb9a287e0d6ac4a47f289976250a39
+Deleted: sha256:7b8c29f70e839ecbbc1615666be35606946c7fe3b60ca4935791d8cee24686b9
 :
 
 ```
