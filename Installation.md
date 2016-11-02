@@ -391,7 +391,12 @@ Setup WildFly
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.2-noguava.zip
 
-7.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
+7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
+
+        > cd  $WILDFLY_HOME
+        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules.zip
+
+8.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
     distributions do not include a JDBC driver for the database for license issues. You may download it from:
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL](http://jdbc.postgresql.org/)

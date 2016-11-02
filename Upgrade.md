@@ -136,7 +136,7 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.7.0
+Latest version of DCM4CHEE Archive available is 5.7.1
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -173,12 +173,17 @@ Latest version of DCM4CHEE Archive available is 5.7.0
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
 
-7. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+7.  If upgrading from version 5.7.0 or older, install ecs-object-client 3.0.0 libraries as JBoss modules:
+
+        > cd  $WILDFLY_HOME
+        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules.zip
+
+8. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
 
-8. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+9. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
