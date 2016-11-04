@@ -372,7 +372,7 @@ Setup WildFly
 3.  Install DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
+        > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
 
 4.  Install JAI Image IO 1.2 libraries as JBoss module
     (needed for compression/decompression, does not work on Windows 64 bit
@@ -394,7 +394,7 @@ Setup WildFly
 7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules.zip
+        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules-3.0.0.zip
 
 8.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
     distributions do not include a JDBC driver for the database for license issues. You may download it from:
