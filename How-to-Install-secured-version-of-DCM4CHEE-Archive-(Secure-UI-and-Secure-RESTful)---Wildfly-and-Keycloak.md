@@ -48,7 +48,7 @@ Installation and Configuration
 8. Update the DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
             > cd  $WILDFLY_HOME
-            > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
+            > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
 
 9. Start Wildfly and run the below command to install Keycloak adapter
 

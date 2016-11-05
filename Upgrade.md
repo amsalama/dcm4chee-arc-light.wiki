@@ -142,19 +142,19 @@ Latest version of DCM4CHEE Archive available is 5.7.1
 
         > cd  $WILDFLY_HOME
         > rm -r modules/modules/org/dcm4che
-        > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
 
 2. If upgrading from version 5.6.x or older, update QueryDSL libraries to 4.1.4 as JBoss module:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/modules/com/querydsl
-        > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.1.4-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
 
 3. If upgrading from version 5.6.x or older, update jclouds ibraries to 1.9.2 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/modules/com/apache/jclouds
-        > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.2-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
 
 4. (Re-)Start WildFly in standalone mode with the correct configuration file:
         
@@ -176,7 +176,7 @@ Latest version of DCM4CHEE Archive available is 5.7.1
 7.  If upgrading from version 5.7.0 or older, install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules-3.0.0.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
 8. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 

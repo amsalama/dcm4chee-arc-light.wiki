@@ -372,29 +372,29 @@ Setup WildFly
 3.  Install DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
 
 4.  Install JAI Image IO 1.2 libraries as JBoss module
     (needed for compression/decompression, does not work on Windows 64 bit
     and Mac OS X caused by missing native components for these platforms):
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
 5.  Install QueryDSL 4.1.4 libraries as JBoss module:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/querydsl-jboss-modules-4.1.4-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
 
 6.  Install jclouds 1.9.2 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/jclouds-jboss-modules-1.9.2-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
 
 7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/ecs-object-client-jboss-modules-3.0.0.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
 8.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
     distributions do not include a JDBC driver for the database for license issues. You may download it from:
@@ -411,12 +411,12 @@ Setup WildFly
     
     Installation as deployment is limited to JDBC 4-compliant driver consisting of **one** JAR.
 
-    For installation as a core module, `$DCM4CHEE_ARC/jboss-module/jdbc-jboss-modules-1.0.0-<database>.zip`
+    For installation as a core module, `$DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-<database>.zip`
     already provides a module definition file `module.xml`. You just need to extract the ZIP file into
     $WILDFLY_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
 
         > cd $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-module/jdbc-jboss-modules-1.0.0-db2.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-db2.zip
         > cd $DB2_HOME/java
         > cp db2jcc4.jar db2jcc_license_cu.jar $WILDFLY_HOME/modules/com/ibm/db2/main/
 
