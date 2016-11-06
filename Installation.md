@@ -497,7 +497,7 @@ Setup WildFly
     commands to add the JDBC driver and creating the Data Source. You have to replace `<host>`, `<database-name>`,
     `<user-name>` and `<user-password>` by their actual values before executing it:
 
-        > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-data-source-<db>.cli
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
 11. <a name="h2-create-tables"></a>If you are using H2 as database, you have now to create tables and indexes using
     the H2 Console:
@@ -527,7 +527,7 @@ Setup WildFly
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
     may just execute:
 
-        > $WILDFLY_HOME/bin/jboss-cli.sh -c -f $DCM4CHEE_ARC/cli/add-jms-queues.cli
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
 13. One of the differences between the default configurations of Wildfly 9 and 10 is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. Hence to make Wildfly 10 behave like default in Wildfly 9, we need to adjust the managed-executor-services configuration using JBoss CLI as given below:
 
