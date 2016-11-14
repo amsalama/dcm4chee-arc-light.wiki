@@ -52,7 +52,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-7
+           -d dcm4che/slapd-dcm4chee:2.4.40-7.2
 
 > $docker run --name postgres \
            -p 5432:5432 \
@@ -100,10 +100,12 @@ you have to apply the update scripts for the previous versions, e.g.:
 > $docker exec slapd-container-name update-data 5.5.1
 > $docker exec slapd-container-name update-data 5.5.2
 > $docker exec slapd-container-name update-data 5.6.0
+> $docker exec slapd-container-name update-data 5.7.0
+> $docker exec slapd-container-name update-data 5.7.1
 ```
 before you can update the LDAP configuration the current version by:
 ```
-> $docker exec slapd-container-name update-data 5.7.0
+> $docker exec slapd-container-name update-data 5.7.2
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -122,7 +124,9 @@ extracting them from the container:
 /etc/ldap/data/update-config-5.5.2.ldif
 /etc/ldap/data/update-config-5.6.0.ldif
 /etc/ldap/data/update-config-5.7.0.ldif
-> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.7.0.ldif > /tmp/update-config-5.7.0.ldif
+/etc/ldap/data/update-config-5.7.1.ldif
+/etc/ldap/data/update-config-5.7.2.ldif
+> $docker exec slapd-container-name cat /etc/ldap/data/update-config-5.7.2.ldif > /tmp/update-config-5.7.2.ldif
 ```
 or download them from [GitHub](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/tree/master/ldap/data) -
 accordingly to your changes, before applying them yourself:
@@ -147,7 +151,7 @@ adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.7.0 to 5.7.1).
+(e.g. from 5.7.0 to 5.7.2).
 
 Optionally backup database into a text file, by
 ```
@@ -189,7 +193,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.7.1-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.7.2-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -199,9 +203,9 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $docker images | grep 7.0
-dcm4che/dcm4chee-arc-psql                                   5.7.0               7b8c29f70e83        8 days ago          556 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-7.0          71c82eaf2cd7        8 days ago          177.5 MB
+> $docker images | grep 7.1
+dcm4che/dcm4chee-arc-psql                                   5.7.1               7b8c29f70e83        8 days ago          556 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-7.1          71c82eaf2cd7        8 days ago          177.5 MB
 
 > $docker rmi 7b8c29f70e83 71c82eaf2cd7
 Untagged: dcm4che/dcm4chee-arc-psql:5.7.0
