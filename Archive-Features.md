@@ -20,3 +20,4 @@
 - [[How to configure Study Retention Policy]]
 - [[How to configure forwarding of received HL7 messages]]
 - [[How to configure pre fetch of WADO objects]]
+- [[How to Sychronize another archive instances with local changes by IOCM-RS]]
