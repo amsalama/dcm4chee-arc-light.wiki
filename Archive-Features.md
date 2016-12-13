@@ -1,4 +1,5 @@
 - [[HL7 Related Features]]
+
 - [[How to configure the Storage Directory]]
 - [[How to configure the AE Title(s) of the Archive]]
 - [[How to configure remote Application Entities]]
@@ -16,9 +17,7 @@
 - [[How to configure Instance Availability Notification]]
 - [[How to configure Imaging Object Change Management]]
 - [[How to configure Purging of Completed Queue Messages]]
-- [[How to configure Logging of received HL7 messages]]
 - [[How to store objects by STOW-RS]]
 - [[How to configure Study Retention Policy]]
-- [[How to configure forwarding of received HL7 messages]]
 - [[How to configure pre fetch of WADO objects]]
 - [[How to Sychronize another archive instances with local changes by IOCM-RS]]
