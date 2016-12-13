@@ -1,2 +1,4 @@
 - [[How to configure Logging of received HL7 messages]]
 - [[How to configure forwarding of received HL7 messages]]
+- [[How to configure Scheduled station details for MWL HL7 Order Feed]]
+- [[How to configure Scheduled procedure step status for MWL HL7 Order Feed]]
