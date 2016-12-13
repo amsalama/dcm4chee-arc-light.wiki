@@ -1,0 +1,2 @@
+- [[How to configure Logging of received HL7 messages]]
+- [[How to configure forwarding of received HL7 messages]]
