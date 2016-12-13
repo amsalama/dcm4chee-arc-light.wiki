@@ -1,3 +1,4 @@
+- [[HL7 Related Features]]
 - [[How to configure the Storage Directory]]
 - [[How to configure the AE Title(s) of the Archive]]
 - [[How to configure remote Application Entities]]
