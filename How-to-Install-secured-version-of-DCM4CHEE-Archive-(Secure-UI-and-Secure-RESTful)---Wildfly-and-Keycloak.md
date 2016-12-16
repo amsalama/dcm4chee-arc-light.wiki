@@ -135,7 +135,7 @@ In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provi
 
 5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
 
-6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
+6. In the _**Users DN**_ field, enter _**ou=dcm4che,ou=realms,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
 
 7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
 In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on _**Test authentication**_ and see that it is successful or not.
@@ -144,7 +144,7 @@ In _**Bind Credential**_ enter the password you have set for this connection. Yo
 
 9. In the _**Mapper type**_, select _**Role Mappings**_. In the _**Name**_ field, enter _**role**_.
 
-10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_.
+10. In the _**LDAP Roles DN**_ field, enter _**ou=dcm4che,ou=realms,dc=dcm4che,dc=org**_.
 
 11. If one needs to sync the LDAP user related changes in Keycloak, then he/she can turn on the _**Periodic Full Sync**_ and the _**Periodic Changed Users Sync**_ to sync the changes done in LDAP to Keycloak. By default, Keycloak pre-populates the periodic full sync value to _**604800 (= 7 days)**_ and periodic changed users sync value to _**86400 (= 24 hours)**_.
 One may change these default values as per his/her application needs. 
