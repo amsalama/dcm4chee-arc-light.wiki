@@ -2,7 +2,7 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, Wildfly-10.0.0.Final, Keycloak-overlay-1.9.1.Final and Keycloak-wildfly-adapter-dist-1.9.1.Final
+1. Get the latest Java 8, Wildfly-10.0.0.Final, Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into your Wildfly directory.
 
@@ -18,28 +18,32 @@ Installation and Configuration
            To
            embed-server --server-config=dcm4chee-arc.xml
 
-5. Modify the $WILDFLY_HOME/standalone/configuration/keycloak-server.json
-
-           Change
-           "providers": [
-              "classpath:${jboss.home.dir}/providers/*"
-            ]
-           To
-           "providers": [
-             "classpath:${jboss.home.dir}/providers/*",
-             "module:org.dcm4che.audit-keycloak"
-            ]
-
-            Add
-            "eventsListener": {
-               "dcm4che-rest": {
-                   "includes": [ "LOGIN", "LOGOUT", "LOGIN_ERROR", "LOGOUT_ERROR" ]
-                }
-             }
-
-6. Run the below command from $WILDFLY_HOME/bin to add Keycloak to Wildfly server configuration
+5. Run the below command from $WILDFLY_HOME/bin to add Keycloak to Wildfly server configuration
 
             jboss-cli.sh --file=keycloak-install.cli
+
+6. In the dcm4chee-arc.xml, in the keycloak-server subsystem section add eventsListener and dcm4che-rest provider, as shown below : 
+
+            ...........
+            <subsystem xmlns="urn:jboss:domain:keycloak-server:1.1">
+              <web-context>auth</web-context>
+                <providers>
+                   ..........
+                   <provider>
+                      module:org.dcm4che.audit-keycloak
+                   </provider>
+                </providers>
+                ............
+                <spi name="eventsListener">
+                   <provider name="dcm4che-rest" enabled="true">
+                       <properties>
+                          <property name="includes" value="[&quot;LOGIN&quot;, &quot;LOGIN_ERROR&quot;, &quot;LOGOUT&quot;, &quot;LOGOUT_ERROR&quot;]"/>
+                       </properties>
+                    </provider>
+                 </spi>
+                 ...........
+            </subsystem>
+            ...........
 
 7. Build the dcm4chee-arc-light project using -P secure-ui flag as below (Note : You may use -P secure flag while building the project if you need secure version of RESTful services as well.)
 
@@ -135,7 +139,7 @@ In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provi
 
 5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
 
-6. In the _**Users DN**_ field, enter _**ou=dcm4che,ou=realms,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
+6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
 
 7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
 In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on _**Test authentication**_ and see that it is successful or not.
@@ -144,7 +148,7 @@ In _**Bind Credential**_ enter the password you have set for this connection. Yo
 
 9. In the _**Mapper type**_, select _**Role Mappings**_. In the _**Name**_ field, enter _**role**_.
 
-10. In the _**LDAP Roles DN**_ field, enter _**ou=dcm4che,ou=realms,dc=dcm4che,dc=org**_.
+10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_.
 
 11. If one needs to sync the LDAP user related changes in Keycloak, then he/she can turn on the _**Periodic Full Sync**_ and the _**Periodic Changed Users Sync**_ to sync the changes done in LDAP to Keycloak. By default, Keycloak pre-populates the periodic full sync value to _**604800 (= 7 days)**_ and periodic changed users sync value to _**86400 (= 24 hours)**_.
 One may change these default values as per his/her application needs. 
