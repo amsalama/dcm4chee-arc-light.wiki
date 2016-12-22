@@ -24,7 +24,7 @@ SQL scripts for updating the database schema from previous versions have to be d
 of the version number (e.g. from 5.5.0 to 5.7.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.7.0 to 5.7.2). For upgrading from an older version which second component of the version
-number in not the previous number, you have first to update the data bease schema to the previous
+number in not the previous number, you have first to update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
 
