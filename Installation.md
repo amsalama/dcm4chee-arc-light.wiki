@@ -354,6 +354,7 @@ Import default configuration into LDAP Server
 
 Setup WildFly
 -------------
+For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
 
 1.  Copy configuration files into the WildFly installation:
 
@@ -467,22 +468,22 @@ Setup WildFly
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
-        [standalone@localhost:9999 /] /subsystem=datasources/jdbc-driver=<driver-name>:add(driver-name=<driver-name>,driver-module-name=<module-name>)
+        [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=<driver-name>:add(driver-name=<driver-name>,driver-module-name=<module-name>)
 
     You may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
     defined in the module definition file `module.xml` of the JDBC driver, e.g.:
 
-        [standalone@localhost:9999 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
+        [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
 
 10. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
 
-        [standalone@localhost:9999 /] data-source add --name=PacsDS \
+        [standalone@localhost:9990 /] data-source add --name=PacsDS \
         >     --driver-name=<driver-name> \
         >     --connection-url=<jdbc-url> \
         >     --jndi-name=java:/PacsDS \
         >     --user-name=<user-name> \
         >     --password=<user-password>
-        [standalone@localhost:9999 /] data-source enable --name=PacsDS
+        [standalone@localhost:9990 /] data-source enable --name=PacsDS
 
     The format of `<jdbc-url>` is JDBC Driver specific, e.g.:
     -  H2: `jdbc:h2:<directory-path>/<database-name>`
@@ -505,7 +506,7 @@ Setup WildFly
     1. Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
     2. Deploy it using JBoss CLI, e.g.:
 
-            [standalone@localhost:9999 /] deploy ~/Downloads/h2-console.war
+            [standalone@localhost:9990 /] deploy ~/Downloads/h2-console.war
     3. Access the console at [http://localhost:8080/h2console](http://localhost:8080/h2console) and login with
        `JDBC URL`, `User name` und `Password` matching the values passed to above `data-source add --name=PacsDS`.
     4. Create tables and indexes:
@@ -523,6 +524,7 @@ Setup WildFly
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export2 --entries=java:/jms/queue/Export2
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
+        [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient--entries=java:/jms/queue/RSClient
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
     may just execute:
@@ -541,11 +543,11 @@ Setup WildFly
     configuration in the LDAP Server. You may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
-        [standalone@localhost:9999 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
+        [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 
 15. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
 
     Verify that DCM4CHEE Archive was deployed and started successfully, e.g.:
 
@@ -563,7 +565,7 @@ Setup WildFly
 
     You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.x-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x-psql.ear
 
         11:05:23,905 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0022: Unregistered web context: /dcm4chee-arc
         11:05:23,906 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 80) WFLYUT0022: Unregistered web context: /dcm4chee-arc/ui
@@ -573,6 +575,3 @@ Setup WildFly
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
-
-
-For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
