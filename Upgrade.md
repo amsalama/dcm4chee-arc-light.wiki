@@ -178,12 +178,18 @@ Latest version of DCM4CHEE Archive available is 5.8.0
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-8. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+8. If upgrading from version 5.7.2 or older, create JMS Queue `RSClient` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
-        [standalone@localhost:9999 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
+        [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient--entries=java:/jms/queue/RSClient
 
-9. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+9. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
+
+10. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
