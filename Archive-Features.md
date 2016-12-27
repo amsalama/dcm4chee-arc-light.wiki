@@ -18,4 +18,4 @@
 - [[How to configure Instance Availability Notification]]
 - [[How to configure Purging of Completed Queue Messages]]
 - [[How to configure Study Retention Policy]]
-- [[How to purge instance record from DB]]
+- [[How to purge instance records from DB]]
