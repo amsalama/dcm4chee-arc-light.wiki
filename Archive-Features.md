@@ -19,3 +19,4 @@
 - [[How to configure Purging of Completed Queue Messages]]
 - [[How to configure Study Retention Policy]]
 - [[How to purge instance records from DB]]
+- [[How to restrict C-MOVE destinations]]
