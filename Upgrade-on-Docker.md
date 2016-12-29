@@ -12,17 +12,14 @@ slapd
 ```
 or using [Docker Composite](https://docs.docker.com/compose/)
 ```
-> $ docker-compose stop
+> $ docker-compose down
 Stopping dcm4cheearcpsql_dcm4chee-arc_1 ... done
-Stopping dcm4cheearcpsql_slapd_1 ... done
 Stopping dcm4cheearcpsql_postgres_1 ... done
-
-> $ docker-compose rm -v
-Going to remove dcm4cheearcpsql_dcm4chee-arc_1, dcm4cheearcpsql_slapd_1, dcm4cheearcpsql_postgres_1
-Are you sure? [yN] y
+Stopping dcm4cheearcpsql_slapd_1 ... done
 Removing dcm4cheearcpsql_dcm4chee-arc_1 ... done
-Removing dcm4cheearcpsql_slapd_1 ... done
 Removing dcm4cheearcpsql_postgres_1 ... done
+Removing dcm4cheearcpsql_slapd_1 ... done
+Removing network dcm4cheearcpsql_default
 ```
 
 ## Remove previous Wildfly configuration and deployment
