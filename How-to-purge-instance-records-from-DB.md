@@ -1,5 +1,5 @@
 ###Overview
-Using this feature is beneficial when there are more than a million studies in archive or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will 
+Using this feature is beneficial when there are more than a million studies in archive or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instances.
 
 ###Configuration
 You may either
