@@ -28,6 +28,6 @@ One can test this feature using dcm4che tools. Below we test C-STORE association
         replace: dicomHostname
         dicomHostname: host1
 
-Once you reload the archive with the above configuration, send study (from host1) to the archive using storescu tool
+Once you reload the archive with the above configuration, send study (from host1) to the archive using `storescu` tool
 
         storescu -c DCM4CHEE@<host_or_ip_dcm4chee-archive>:11112  /path_to_study.dcm
