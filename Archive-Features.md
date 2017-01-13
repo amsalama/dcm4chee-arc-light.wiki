@@ -20,3 +20,4 @@
 - [[How to configure Study Retention Policy]]
 - [[How to purge instance records from DB]]
 - [[How to restrict C-MOVE destinations]]
+- [[How to validate hostname or IP address of association requester]]
