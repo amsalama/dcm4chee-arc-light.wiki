@@ -1,0 +1,49 @@
+###Overview
+This feature can be used when one needs to change the status of modality worklist entries of a study to COMPLETED when the study is received completely.
+
+###Configuration
+You may either
+- create a LDIF file (e.g.):
+
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7PSUMWL
+        hl7PSUMWL: TRUE
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7PSUDelay
+        hl7PSUDelay: PT1M
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7PSUTaskPollingInterval
+        hl7PSUTaskPollingInterval: PT1M
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        delete: dcmHideSPSWithStatusFromMWL
+        dcmHideSPSWithStatusFromMWL: COMPLETED
+
+    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or Application Entity level (e.g.: `dicomAETitle=DCM4CHEE`) in the Archive Configuration.
+
+Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+Note : `dcmHideSPSWithStatusFromMWL:COMPLETED` in above LDAP configuration is deleted only for testing purpose so that user can verify that the status is really changed to COMPLETED for the modality worklist entries. One may revert back this LDAP change after the testing is done.
+
+###Testing
+One can test this feature using archive UI and dcm4che tools.
+
+1. Send HL7 message to the archive. Ensure that this HL7 message has Study Instance UID that matches with the study being sent to archive (as shown in point 2)
+
+         hl7snd -c localhost:2575  /path_to_msg.hl7
+
+2. Store the study to archive.
+
+          storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
+
+3. After waitng for the configured delay, verify the `Scheduled Procedure Step Status` of the modality worklist entries using the archive user interface.
+[[images/update-mwl-status.png]]
