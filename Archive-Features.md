@@ -22,3 +22,4 @@
 - [[How to restrict C-MOVE destinations]]
 - [[How to validate hostname or IP address of association requester]]
 - [[How to update MWL status to COMPLETED for received studies]]
+- [[How to export previous entity of replaced instances]]
