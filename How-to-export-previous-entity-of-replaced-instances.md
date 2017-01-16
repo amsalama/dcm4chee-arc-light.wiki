@@ -1,0 +1,35 @@
+###Overview
+One can enable this feature if the application requires to export previous entities (eg. Series or Study) of replaced instances.
+
+###Configuration
+You may either
+- create LDIF file
+
+            version: 1
+            dn: cn=Forward to STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            objectClass: dcmExportRule
+            cn: Forward to STORESCP
+            dcmEntity: Series
+            dcmExporterID: STORESCP
+            dcmDuration: PT1M
+            dcmExportPreviousEntity: TRUE
+
+     and import it to the LDAP Server by using the ldapmodify command line utility.
+
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Export Rule level (e.g.: `cn=Forward to STORESCP`) in the Archive Configuration.
+
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
+
+###Testing
+One can test this feature using Archive UI and dcm4che tools.
+
+1.  Store an object to archive 
+
+         storescu -c DCM4CHEE@localhost:11112  /path_to_original_object.dcm
+
+2. Store the same object again to archive. This time ensure either Series Instance UID or Study Instance UID is changed in the object.
+
+         storescu -c DCM4CHEE@localhost:11112  /path_to_changed_object.dcm
+
+3. Using archive UI, in the `Queues` tab, you shall see that the previous entity has been exported as well.
+[[images/export_previos_entity.png]]
