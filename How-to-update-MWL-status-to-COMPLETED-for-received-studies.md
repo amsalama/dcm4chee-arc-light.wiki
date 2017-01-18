@@ -1,5 +1,5 @@
 ###Overview
-This feature can be used when one needs to change the status of modality worklist entries of a study to COMPLETED when the study is received completely.
+This feature can be used when one needs to change the status of modality worklist entries of a study to COMPLETED when the study is received completely. _**One should note that if the archive receives MPPS from modalities, then this feature is not required, as the incoming MPPS updates the status of the modality worklist entries of a study to COMPLETED.**_
 
 ###Configuration
 You may either
