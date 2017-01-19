@@ -2,7 +2,7 @@ According [DICOM Part 18, 6.6. STOW-RS](ftp://medical.nema.org/medical/dicom/cur
 ```bash
 echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom\r\n\r\n" > mime.head
 echo -ne "\r\n--myboundary--" > mime.tail
-cat mime.head dicom-file1.dcm mime.head dicom-file2.dcm mime.tail > test.dcm
+cat mime.head dicom-file1.dcm mime.head dicom-file2.dcm mime.tail > testStudy.dcm
 curl -X POST -H "Content-Type: multipart/related; type=application/dicom; boundary=myboundary" \
-     http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @test.dcm
+     http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @testStudy.dcm
 ```
