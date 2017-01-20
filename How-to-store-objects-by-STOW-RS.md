@@ -6,3 +6,5 @@ cat mime.head dicom-file1.dcm mime.head dicom-file2.dcm mime.tail > testStudy.dc
 curl -X POST -H "Content-Type: multipart/related; type=application/dicom; boundary=myboundary" \
      http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @testStudy.dcm
 ```
+
+Alternatively one may directly use - [testStudy.dcm](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/testStudy.dcm)
