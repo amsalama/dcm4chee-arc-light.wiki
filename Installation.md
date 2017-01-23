@@ -362,7 +362,7 @@ For secured version of archive, refer to [[How to Install secured version of DCM
         > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration [Windows]
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP.
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that your LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
 
 2.  The Java EE 7 Full Profile configuration can be used as base configuration. To preserve the original
     WildFly configuration you may copy the original configuration file for JavaEE 7 Full Profile:
