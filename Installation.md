@@ -359,7 +359,8 @@ For secured version of archive, refer to [[How to Install secured version of DCM
 1.  Copy configuration files into the WildFly installation:
 
         > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [UNIX]
-        > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration [Windows]
+        > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
+          (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
     `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that your LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
