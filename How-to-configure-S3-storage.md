@@ -5,6 +5,8 @@ To configure S3 backend, use:
     dcmURI: jclouds:s3:<endpoint>
     dcmProperty: identity=<access-key>
     dcmProperty: credential=<secret-key>
+    dcmProperty: container=<bucket-name>
+    dcmProperty: containerExists=<true|false> (optional, default: false)
     dcmProperty: jclouds.trust-all-certs=<true|false> (optional, tested: true)
     dcmProperty: jclouds.relax-hostname=<true|false> (optional, tested: true)
     dcmProperty: jclouds.s3.virtual-host-buckets=<true|false> (optional, tested: false)
