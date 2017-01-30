@@ -404,7 +404,7 @@ For secured version of archive, refer to [[How to Install secured version of DCM
     -   [PostgreSQL](http://jdbc.postgresql.org/)
     -   [Firebird](http://www.firebirdsql.org/en/jdbc-driver/)
     -   [DB2](http://www-306.ibm.com/software/data/db2/java/), also included in DB2 Express-C
-    -   [Oracle](http://www.oracle.com/technology/software/tech/java/sqlj_jdbc/index.htm),
+    -   [Oracle](http://www.oracle.com/technetwork/apps-tech/jdbc-112010-090769.html),
         also included in Oracle 11g XE)
     -   [Microsoft SQL Server](http://msdn.microsoft.com/data/jdbc/)
 
