@@ -1,5 +1,6 @@
 ###Overview
-Users of dcm4chee archive can use this feature when they export objects from archive to systems that do not support IOCM (Imaging object change management). The context of implementation of this feature is that; an object with same SOP UID is being stored in archive with a different Study/Series UID. This information can be communicated to other systems (not having IOCM feature implemented in them) by enabling this feature in which the user exports previous entities (eg. Series or Study) of replaced instances.
+Users of dcm4chee archive can use this feature when they export objects from archive to systems that do not support IOCM (Imaging object change management). The need for implementation of this feature is that; an object with same SOP UID is being stored in archive with a different Study/Series UID and this information has to be be communicated to other systems (not having IOCM feature implemented in them). 
+By enabling this feature, the user exports previous entities (eg. previous Series or previous Study) of replaced instances. This informs the other system that the object belonging to previous Study/previous Series now belongs to new Study/new Series.
 
 ###Configuration
 You may either
