@@ -12,14 +12,14 @@ To configure S3 backend, use:
 
 For debugging HTTP requests to the S3 provider, configure additional Loggers `org.jclouds` and `jclouds.headers` with level `DEBUG`.
 
-For EMC-ECS-S3 and alternative client is available. Please refer to https://github.com/dcm4che/dcm4chee-arc-light/issues/434 for more information. The basic properties are:
+For EMC-ECS-S3 and alternative client is available. Please refer to https://github.com/dcm4che/dcm4chee-arc-light/issues/434 for more information. Use:
 
     dcmURI: emc-ecs-s3:<endpoint>
     dcmProperty: identity=<access-key>
     dcmProperty: credential=<secret-key>
     dcmProperty: container=<bucket-name>
-    dcmProperty: containerExists=<true|false> (optional, default: false, tested: true)
-    dcmProperty: emc-ecs-s3.streaming=<true|false> (optional, default: false, tested: true)
+    dcmProperty: containerExists=<true|false> (optional, default: false)
+    dcmProperty: emc-ecs-s3.streaming=<true|false> (optional, default: false)
     dcmProperty: emc-ecs-s3.URLConnectionClientHandler=<true|false> (optional, default: false)
 
 For debugging HTTP requests to the S3 provider, configure additional Logger `com.emc.object` with level `DEBUG`.
