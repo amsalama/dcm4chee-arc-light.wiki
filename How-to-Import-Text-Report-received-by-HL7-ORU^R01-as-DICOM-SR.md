@@ -28,6 +28,8 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
 
+Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception will be thrown with Acknowledge status as _**AE**_
+
 ###Testing
 
 We shall test this feature using dcm4che tools and archive UI.
