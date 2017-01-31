@@ -17,11 +17,11 @@ In your undertow subsystem in the default-server section in your wildfly configu
      <server name="default-server">
 		.........
 		.........
-        <host name="arr-proxy">
-		<location name="/" handler="welcome-content"/>
-		<filter-ref name="server-header"/>
-		<filter-ref name="x-powered-by-header"/>
-        </host>
+          <host name="arr-proxy">
+		    <location name="/" handler="welcome-content"/>
+		    <filter-ref name="server-header"/>
+		    <filter-ref name="x-powered-by-header"/>
+          </host>
       </server>
       ........
       ........
