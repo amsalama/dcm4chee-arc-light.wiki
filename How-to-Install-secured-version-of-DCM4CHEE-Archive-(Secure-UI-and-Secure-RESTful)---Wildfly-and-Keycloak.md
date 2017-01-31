@@ -113,13 +113,13 @@ Installation and Configuration
 
 19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI
 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
 20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services
 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<pubic-key>,auth-server-url="http://localhost:8080/auth")
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=Secret-Key)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
 21. http://localhost:8080/dcm4chee-arc/ui should now redirect you to Keycloak user login page.
 
