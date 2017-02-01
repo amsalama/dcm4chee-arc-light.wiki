@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions have to be downloaded from the
 [dcm4chee-arc-light Source Repository at GitHub](https://github.com/dcm4che/dcm4chee-arc-light/tree/master/dcm4chee-arc-entity/src/main/resources/sql). A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.7.0 to 5.8.0). So you do not need to update the database schema
+of the version number (e.g. from 5.8.0 to 5.9.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.8.0 to 5.8.1). For upgrading from an older version which second component of the version
 number in not the previous number, you have first to update the data base schema to the previous
@@ -33,15 +33,15 @@ You have to start Wildfly before updating the tables using the H2 console. Acces
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.8-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.9-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.8-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.9-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.8-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.9-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.8-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.9-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.8-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.9-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.8-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.9-oracle.sql
 
 ### MS SQL Server
 
@@ -136,7 +136,7 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.8.1
+Latest version of DCM4CHEE Archive available is 5.9.0
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
