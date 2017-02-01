@@ -12,8 +12,8 @@ note left
 end note
 opt no result for URL in cache
     DCM4CHEE -> PERMISSION_RS: HTTP GET URL
-    DCM4CHEE <-- PERMISSION_RS: HTTP response
-    DCM4CHEE -> DCM4CHEE: result = REGEXP(response, regex for permission)
+    DCM4CHEE <-- PERMISSION_RS: HTTP delegate
+    DCM4CHEE -> DCM4CHEE: result = REGEXP(delegate, regex for permission)
 note left: e.g: "validation"\\s*:\\s*"true"
 end
 alt result = false

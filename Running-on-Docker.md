@@ -1,10 +1,10 @@
 ## Docker images
 Repository | Tag(s) | Description
 --- | --- | ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.40-8.1` | slapd with schemas and default configuration for dcm4chee-arc 5.x
-[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-8`, `9.6-8` | PostgreSQL 9.4/9.6 for dcm4che-arc 5.x
+[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.40-9.0` | slapd with schemas and default configuration for dcm4chee-arc 5.x
+[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-9`, `9.6-9` | PostgreSQL 9.4/9.6 for dcm4che-arc 5.x
 [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `2.4-0` | Logstash 2.4 for dcm4che-arc 5.x
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.8.1`, `5.8.1-secure`, `5.8.1-secure-ui`, `5.8.1-logstash`, `5.8.1-logstash-secure`, `5.8.1-logstash-secure-ui` | dcm4chee-arc 5.x using PostgreSQL as DB
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.9.0`, `5.9.0-secure`, `5.9.0-secure-ui`, `5.9.0-logstash`, `5.9.0-logstash-secure`, `5.9.0-logstash-secure-ui` | dcm4chee-arc 5.x using PostgreSQL as DB
 
 ## Docker Installation
 
@@ -46,7 +46,7 @@ Before running the Archive container, you have to start a container providing th
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-8.1
+           -d dcm4che/slapd-dcm4chee:2.4.40-9.0
 ````
 
 ## Run PostgreSQL Server
@@ -59,7 +59,7 @@ Before running the Archive container, you have to start a container providing th
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:9.6-8
+           -d dcm4che/postgres-dcm4chee:9.6-9
 ````
 
 ## (Optional) Run Elastic Stack
@@ -101,15 +101,15 @@ you have to also start containers providing [Elasticsearch, Logstash and Kibana]
 ## Run DCM4CHEE Archive 5
 
 You may choose between
-- a not secured version (Tag Name: `5.8.1`),
-- a version with secured UI and secured RESTful services (Tag Name: `5.8.1-secure`),
-- a version with secured UI, but not secured RESTful services (Tag Name: `5.8.1-secure-ui`),
+- a not secured version (Tag Name: `5.9.0`),
+- a version with secured UI and secured RESTful services (Tag Name: `5.9.0-secure`),
+- a version with secured UI, but not secured RESTful services (Tag Name: `5.9.0-secure-ui`),
 - a not secured version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
-  to emit System logs to Logstash (Tag Name: `5.8.1-logstash`),
+  to emit System logs to Logstash (Tag Name: `5.9.0-logstash`),
 - a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI
-  and secured RESTful services (Tag Name: `5.8.1-logstash-secure`) and
+  and secured RESTful services (Tag Name: `5.9.0-logstash-secure`) and
 - a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI,
-  but not secured RESTful services (Tag Name: `5.8.1-logstash-secure-ui`).
+  but not secured RESTful services (Tag Name: `5.9.0-logstash-secure-ui`).
 
 You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the _PostgreSQL_ (alias:`db`) container:
 ```bash
@@ -135,7 +135,7 @@ You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and th
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.8.1-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.9.0-secure-ui
 ```
 
 If you want to store DCM4CHEE Archive 5's System logs and Audit Messages in
@@ -165,7 +165,7 @@ with the _Logstash_ (alias:`logstash`) container:
            --link slapd:ldap \
            --link postgres:db \
            --link logstash:logstash \
-           -d dcm4che/dcm4chee-arc-psql:5.8.1-logstash-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.9.0-logstash-secure-ui
 ```
 
 ## Use Docker Compose
@@ -177,7 +177,7 @@ the containers, by specifying the services in a configuration file `docker-compo
 version: "2"
 services:
   slapd:
-    image: dcm4che/slapd-dcm4chee:2.4.40-8.1
+    image: dcm4che/slapd-dcm4chee:2.4.40-9.0
     ports:
       - "389:389"
     env_file: docker-compose.env
@@ -187,7 +187,7 @@ services:
       - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
       - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
   postgres:
-    image: dcm4che/postgres-dcm4chee:9.6-8
+    image: dcm4che/postgres-dcm4chee:9.6-9
     ports:
       - "5432:5432"
     env_file: docker-compose.env
@@ -196,7 +196,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
   elasticsearch:
-    image: elasticsearch:2.4
+    image: elasticsearch:5.1.2
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -205,7 +205,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
   kibana:
-    image: kibana:4.6
+    image: kibana:5.1.2
     ports:
       - "5601:5601"
     links:
@@ -214,7 +214,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   logstash:
-    image: dcm4che/logstash-dcm4chee:2.4-0
+    image: dcm4che/logstash-dcm4chee:5.1.2-0
     ports:
       - "12201:12201/udp"
       - "8514:8514/udp"
@@ -225,7 +225,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   dcm4chee-arc:
-    image: dcm4che/dcm4chee-arc-psql:5.8.1-logstash-secure-ui
+    image: dcm4che/dcm4chee-arc-psql:5.9.0-logstash-secure-ui
     ports:
       - "8080:8080"
       - "9990:9990"
@@ -267,8 +267,6 @@ STORAGE_DIR=/storage/fs1
 POSTGRES_DB=pacsdb
 POSTGRES_USER=pacs
 POSTGRES_PASSWORD=pacs
-WILDFLY_ADMIN_USER=admin
-WILDFLY_ADMIN_PASSWORD=admin
 KEYCLOAK_ADMIN_USER=admin
 KEYCLOAK_ADMIN_PASSWORD=admin
 ````
