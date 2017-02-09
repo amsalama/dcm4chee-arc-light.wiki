@@ -6,7 +6,16 @@ Installation and Configuration
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into your Wildfly directory.
 
-3. The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly configuration you may copy the original configuration file for JavaEE 8 Full Profile:
+3. Copy configuration files into the WildFly installation:
+
+        > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [UNIX]
+        > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
+          (Select D = directory)
+
+    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that your LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
+
+     The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly configuration you may copy the original configuration file for JavaEE 8 Full Profile:
 
            > cd $WILDFLY_HOME/standalone/configuration/
            > cp standalone-full.xml dcm4chee-arc.xml
