@@ -81,16 +81,16 @@ Installation and Configuration
 12. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm
 
             Client Id : dcm4chee-arc-ui
-            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/ui/*
-            Admin URL : http://localhost:8080/dcm4chee-arc/ui/
+            Valid Redirect UIs : /dcm4chee-arc/ui/*
+            Admin URL : /dcm4chee-arc/ui/
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
 
 13. Create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if you need secured version of RESTful services as well)
 
             Client Id : dcm4chee-arc-rs
-            Valid Redirect UIs : http://localhost:8080/dcm4chee-arc/aets/*
-            Admin URL : http://localhost:8080/dcm4chee-arc/aets/
+            Valid Redirect UIs : /dcm4chee-arc/aets/*
+            Admin URL : /dcm4chee-arc/aets/
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
@@ -112,9 +112,9 @@ Installation and Configuration
             Under the Role Mappings tab, map the _**user**_ and _**admin**_ roles to this newly created user. 
             Under the Credentials tab, set the Password for this user.
 
-16. In the Events section, under the Config tab in Events Config, add dcm4che-rest as an Event Listener and save it.
+16. In the Events section, under the Config tab in Events Config, add _**dcm4che-rest**_ as an Event Listener and save it.
 
-17. You may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given in https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation/_edit#setup-wildfly : Step no. 1, Step nos. 4-14
+17. You may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given in https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation/_edit#setup-wildfly : Step nos. 4-14
 
 18. Restart Wildfly and deploy secured version of DCM4CHEE archive
 
@@ -155,11 +155,8 @@ In _**Bind Credential**_ enter the password you have set for this connection. Yo
 
 8. Click _**Save**_. You now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
 
-9. In the _**Mapper type**_, select _**Role Mappings**_. In the _**Name**_ field, enter _**role**_.
+9. In the _**Mapper type**_, select _**role-ldap-mapper**_. In the _**Name**_ field, enter _**role**_.
 
-10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_.
+10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. Click Save.
 
-11. If one needs to sync the LDAP user related changes in Keycloak, then he/she can turn on the _**Periodic Full Sync**_ and the _**Periodic Changed Users Sync**_ to sync the changes done in LDAP to Keycloak. By default, Keycloak pre-populates the periodic full sync value to _**604800 (= 7 days)**_ and periodic changed users sync value to _**86400 (= 24 hours)**_.
-One may change these default values as per his/her application needs. 
-
-12. Click _**Save**_. 
+11. Go back to the User Federation you created and click on _**Synchronize all users**_. You should see a success message. You can also verify the _**Roles**_ : _**admin, auditlog**_ and _**user**_. Verify Users : _**admin**_ and _**user**_
