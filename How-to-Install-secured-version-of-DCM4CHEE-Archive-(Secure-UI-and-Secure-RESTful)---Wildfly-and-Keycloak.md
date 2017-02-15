@@ -2,7 +2,7 @@ Please follow the https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installatio
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, Wildfly-10.0.0.Final, Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final
+1. Get the latest Java 8, Wildfly-10.1.0.Final, Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into your Wildfly directory.
 
