@@ -75,4 +75,6 @@ Before doing the below changes for Keycloak, please refer [How to Install secure
          /subsystem=keycloak/secure-deployment=dcm4chee-arr-proxy-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arr-proxy,realm-public-key=<Public-Key>,auth-server-url=http://localhost:8080/auth)
          /subsystem=keycloak/secure-deployment=dcm4chee-arr-proxy-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
+      Note that for the value of `auth-server-url` you need to have the ip address or hostname of the machine on which the keycloak is running.
+
 5. Restart your wildfly. `http://arr-proxy:8080` should now redirect you to login page. Once login is successful user is redirected to Kibana.
