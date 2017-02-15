@@ -69,6 +69,9 @@ Creating dcm4cheearcpsql_slapd_1
 ```
 
 ## Update LDAP schema and configuration data
+(Not needed for updating from 5.9.0 to 5.9.1, because `dcm4che/dcm4chee-arc-psql:5.9.1*` works with
+`dcm4che/slapd-dcm4chee:2.4.40-9.0`)
+
 Optionally backup configuration into a LDIF file, by
 ```
 > $ docker exec slapd-container-name export-data > config_backup.ldif
@@ -207,7 +210,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.9.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.9.1-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
