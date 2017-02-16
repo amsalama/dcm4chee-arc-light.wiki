@@ -294,6 +294,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     
     using Apache Directory Studio LDAP Browser.
 
+Note : You may need to restart the Apache DS service to effect the above changes.
 
 Import default configuration into LDAP Server
 ---------------------------------------------
