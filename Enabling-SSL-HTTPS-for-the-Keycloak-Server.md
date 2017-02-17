@@ -125,3 +125,7 @@ This use case applies if you want to validate a specific host trying to connect 
 
         <truststore>${jboss.server.config.dir}/dcm4chee-arc/mykey.jks</truststore>
         <truststore-password>secret</truststore-password>
+
+Restart your wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect you to login page. 
+
+Note : You may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
