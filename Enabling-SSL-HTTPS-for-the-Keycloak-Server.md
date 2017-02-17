@@ -78,11 +78,13 @@ This use case applies if you want to validate a specific host trying to connect 
          Enter key password for <mykey>
                  (RETURN if same as keystore password):
 
-      The password entered above will be needed in LDAP configuration mentioned below. Note that the hostname or ip address of the host trying to connect to secured version of archive should be present in the CN (common name) of the certificate. Here I have used `localhost`
+   The password entered above will be needed in LDAP configuration mentioned below. Note that the hostname or ip address of the host trying to connect to secured version of archive should be present in the CN (common name) of the certificate. Here I have used `localhost`
 
-       Generate certificate from keystore
+   Generate certificate from keystore
 
             keytool -export -storepass secret -file mykey.cer -keystore mykey.jks
+
+   Place this newly created mykey.jks and mykey.cer files in your jboss location $WILDFLY_HOME/standalone/configuration/dcm4chee-arc
 
 2. LDAP Configuration : On dcm4chee-arc device level change the values of following attributes : 
 
