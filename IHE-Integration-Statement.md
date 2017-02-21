@@ -249,7 +249,7 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
-<td>Retrieve Imaging Documents Set</td>
+<td>XDS-I.b - Cross-Enterprise Document Sharing for Imaging</td>
 <td>Imaging Document Source</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
