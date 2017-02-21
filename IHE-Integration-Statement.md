@@ -11,8 +11,8 @@
 <tr>
 <td>dcm4che.org</td>
 <td>dcm4chee-arc-light</td>
-<td>V5.9.0</td>
-<td>January 2017</td>
+<td>V5.9.2</td>
+<td>February 2017</td>
 </tr>
 <tr>
 <th>Integration Profiles Implemented</th>
@@ -246,6 +246,11 @@
 <tr><td colspan="2">Stress ECG</td></tr>
 <tr>
 <td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Retrieve Imaging Documents Set</td>
+<td>Imaging Document Source</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 </table>
