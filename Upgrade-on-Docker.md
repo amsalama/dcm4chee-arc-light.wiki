@@ -49,7 +49,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-9.0
+           -d dcm4che/slapd-dcm4chee:2.4.40-9.2
 
 > $ docker run --name postgres \
            -p 5432:5432 \
@@ -165,7 +165,7 @@ adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.8.0 to 5.8.1).
+(e.g. from 5.9.0 to 5.9.2).
 
 Optionally backup database into a text file, by
 ```
@@ -210,7 +210,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.9.1-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.9.2-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
