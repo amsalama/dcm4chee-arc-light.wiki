@@ -1,4 +1,0 @@
-- [[How to configure Imaging Object Change Management]]
-- [[How to store objects by STOW-RS]]
-- [[How to configure pre fetch of WADO objects]]
-- [[How to Sychronize another archive instances with local changes by IOCM-RS]]
