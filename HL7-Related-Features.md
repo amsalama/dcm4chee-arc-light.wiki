@@ -1,6 +1,0 @@
-- [[How to configure Logging of received HL7 messages]]
-- [[How to configure forwarding of received HL7 messages]]
-- [[How to configure Scheduled station details for MWL HL7 Order Feed]]
-- [[How to configure Scheduled procedure step status for MWL HL7 Order Feed]]
-- [[How to Notify configured HL7 receivers about changes of the Status of requested Procedures triggered by MPPS or Study received]]
-- [[How to Import Text Report received by HL7 ORU^R01 as DICOM SR]]
