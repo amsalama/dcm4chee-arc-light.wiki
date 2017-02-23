@@ -89,8 +89,8 @@ Installation and Configuration
 13. Create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if you need secured version of RESTful services as well)
 
             Client Id : dcm4chee-arc-rs
-            Valid Redirect UIs : /dcm4chee-arc/aets/*
-            Admin URL : /dcm4chee-arc/aets/
+            Valid Redirect UIs : /*
+            Admin URL : /
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
