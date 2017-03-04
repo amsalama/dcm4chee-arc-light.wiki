@@ -335,7 +335,7 @@ Import default configuration into LDAP Server
     data base, import `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import
     function of Apache Directory Studio LDAP Browser.  
 
-5.  Import `$DCM4CHEE_ARC/ldap/sample-config.ldif` using the LDIF import function
+5.  Import `$DCM4CHEE_ARC/ldap/default-config.ldif` using the LDIF import function
     of Apache Directory Studio LDAP Browser.
 
 6.  On dcm4chee-arc device level, you may add new attribute _dicomVendorData_ using the New Attribute function (or   Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) and in its value you can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
