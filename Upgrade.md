@@ -23,7 +23,7 @@ SQL scripts for updating the database schema from previous versions have to be d
 [dcm4chee-arc-light Source Repository at GitHub](https://github.com/dcm4che/dcm4chee-arc-light/tree/master/dcm4chee-arc-entity/src/main/resources/sql). A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.8.0 to 5.9.0). So you do not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.9.1 to 5.9.2). For upgrading from an older version which second component of the version
+(e.g. from 5.9.2 to 5.9.3). For upgrading from an older version which second component of the version
 number in not the previous number, you have first to update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -136,7 +136,7 @@ Update LDAP Schema
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.9.2
+Latest version of DCM4CHEE Archive available is 5.9.3
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
