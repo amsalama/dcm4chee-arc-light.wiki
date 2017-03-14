@@ -67,3 +67,5 @@ You may also modify the default configuration for retries of failed attempts to 
 One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queue.html#id1) to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
