@@ -1,10 +1,10 @@
-##Overview
+## Overview
 
 One can retain studies/series for specified periods of time and expire them automatically once the retention period is over.
 
 ![study-retention-policy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/study-retention-policy.puml)
 
-##Configuration
+## Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -80,7 +80,9 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-##Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+## Testing
 
 1. Store a study to archive whose objects have slice thickness as 0.75 (as shown above in configuration)
 
