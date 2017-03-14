@@ -23,6 +23,7 @@ You may modify the Storage Directory Path by
 
 - or use the _Edit Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
+Go to the Control tab in archive UI and reload your Archive configuration.
 
 Configure multiple storage directories
 --------------------------------------
@@ -59,4 +60,6 @@ You may either
 
 - or use the _Edit Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes
+One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
