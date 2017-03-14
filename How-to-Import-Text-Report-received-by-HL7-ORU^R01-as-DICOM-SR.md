@@ -1,8 +1,9 @@
-###Overview
+Overview
+--------
 This feature can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DICOM SRs in the archive.
 
-###Configuration
-
+Configuration
+-------------
 You may either
 - create LDIF file
 
@@ -30,8 +31,8 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception will be thrown with Acknowledge status as _**AE**_
 
-###Testing
-
+Testing
+-------
 We shall test this feature using dcm4che tools and archive UI.
 
 1. Send a HL7 ORU^R01 message to archive
