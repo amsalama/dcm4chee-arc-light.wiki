@@ -1,8 +1,8 @@
-##Proxy Retrieve
+## Proxy Retrieve
 
 ![retrieve-proxy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-proxy.puml)
 
-##Configuration : Proxy Retrieve
+### Configuration
 
 To configure proxy retrieve requests to another archive, you have to add new attributes on device level and on application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
@@ -31,11 +31,13 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html#id1) to understand the description of attributes.
 
-##Cache Retrieve
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+## Cache Retrieve
 
 ![retrieve-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.puml)
 
-##Configuration : Cache Retrieve
+### Configuration
 
 To configure cache retrieve requests, you have to add new attribute on device / application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
@@ -72,6 +74,8 @@ You may either
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
 
 ## Verification
 
