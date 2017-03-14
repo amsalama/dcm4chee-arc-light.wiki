@@ -1,7 +1,7 @@
-###Overview
+### Overview
 Using this feature is beneficial when there are more than a million studies in archive or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instances.
 
-###Configuration
+### Configuration
 You may either
 - create a LDIF file (e.g.):
 
@@ -57,7 +57,9 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 One can test this feature using the archive UI and dcm4che tools as shown below :
 
 1. Send studies to archive using storescu tool
