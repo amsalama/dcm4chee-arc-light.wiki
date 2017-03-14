@@ -1,9 +1,9 @@
-##Overview
+## Overview
 As per IHE, Instance Availability Notification is sent for all the stored instances of a study which are referenced in MPPS.
 
 ## Configuration with Use Cases
 
-**MPPS Supported**
+### MPPS Supported
 
 ![ian-mpps-supported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-supported.puml)
 
@@ -43,7 +43,9 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-**MPPS Not Supported by Modality**
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### MPPS Not Supported by Modality
 
 ![ian-mpps-notSupported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-notSupported.puml)
 
@@ -71,9 +73,11 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
+Go to the Control tab in archive UI and reload your Archive configuration.
+
 Note : Current sample archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
 
-**Export Triggered IAN**
+### Export Triggered IAN
 
 ![ian-export-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-triggered.puml)
 
@@ -105,9 +109,11 @@ You may either
 
 One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
+Go to the Control tab in archive UI and reload your Archive configuration.
+
 ## Testing
 
-**MPPS Supported**
+### MPPS Supported
 
 1. Store a study on archive
 
@@ -123,7 +129,7 @@ One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/
 
 After configured IAN timeout, one can see in the ianscp tool window that the Instance Availability notification has been received.
 
-**MPPS Not Supported**
+### MPPS Not Supported
 
 1. Store a study on archive
 
@@ -135,7 +141,7 @@ After configured IAN timeout, one can see in the ianscp tool window that the Ins
 
 After configured IAN Delay, one can see in the ianscp tool window that the Instance Availability notification has been received.
 
-**Export Triggered**
+### Export Triggered
 
 1. Start STORESCP
 
