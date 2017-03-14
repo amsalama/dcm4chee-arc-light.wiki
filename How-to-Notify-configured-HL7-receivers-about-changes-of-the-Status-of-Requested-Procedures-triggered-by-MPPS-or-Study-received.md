@@ -1,7 +1,7 @@
-###Overview
+### Overview
 One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. These changes in requested procedures may be triggered by MPPS or when study is received. One needs to note that if this notification is to be sent on Study Receive trigger, then there should be modality worklist entries referencing this study already in the archive.
 
-###Configuration
+### Configuration
 
 Common configuration for MPPS or Study receive triggered notification : 
 
@@ -58,8 +58,9 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Note : Ensure that device for HL7 Receiver (HL7RCV|DCM4CHEE) is configured in your LDAP.
 
+Go to the Control tab in archive UI and reload your Archive configuration.
 
-###Testing
+### Testing
 
 One can test this feature using dcm4che tools.
 
