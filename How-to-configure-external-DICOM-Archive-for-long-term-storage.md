@@ -1,4 +1,4 @@
-##Overview
+## Overview
 
 This feature enables configuration of an external DICOM archive for long term storage of studies. The feature can be divided in two parts :  
 
@@ -11,9 +11,12 @@ This feature enables configuration of an external DICOM archive for long term st
   ![retrieve-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.puml)
 
 
-##Configuration
+## Configuration
 
-For the first part of the feature, you may
+### For the first part of the feature
+
+You may
+
 - create a LDIF file (e.g.):
 
         version: 1
@@ -62,7 +65,10 @@ For the first part of the feature, you may
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-For the second part of the feature, you may
+### For the second part of the feature
+
+You may
+
 - create a LDIF file (e.g.):
 
         version: 1
@@ -78,9 +84,11 @@ One can refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-##Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
 
-For the first part of the feature : 
+## Testing
+
+### For the first part of the feature : 
 
 1. Export the studies and do storage commit. For testing purpose we use the dcmqrscp tool which supports the storage commitment.
 
@@ -126,7 +134,7 @@ For the first part of the feature :
         14:05:26,136 INFO  [org.dcm4chee.arc.delete.impl.PurgeStorageScheduler] (EE-ManagedScheduledExecutorService-default-Thread-3) Successfully delete objects of Study[pk=1918, uid=1.2.4.0.13.1.432252867.1552647.1, id=1552647.1] on file:///Z:/
         ....
 
-For the second part of the feature : 
+### For the second part of the feature : 
 
 1. Trigger C-Move request to store the studies (whose objects have been deleted on DCM4CHEE archive) to destination.
 
