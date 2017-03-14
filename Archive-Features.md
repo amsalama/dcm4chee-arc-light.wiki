@@ -41,3 +41,4 @@ Others
 - [[How to validate hostname or IP address of association requester]]
 - [[How to update MWL status to COMPLETED for received studies]]
 - [[How to export previous entity of replaced instances]]
+- [[How to configure attribute coercion which ensures that attribute values comply with its DICOM Value Representation]]
