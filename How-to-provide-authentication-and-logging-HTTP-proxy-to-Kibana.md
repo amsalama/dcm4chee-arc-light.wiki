@@ -4,7 +4,7 @@ DCM4CHEE archive has a proxy available which can be enabled to proxy requests to
 
 Configuration
 -------------
-###Wildfly
+### Wildfly
 
 In your undertow subsystem in the default-server section in your wildfly configuration add the following : 
 
@@ -30,7 +30,7 @@ In your undertow subsystem in the default-server section in your wildfly configu
 ..........
 ````
 
-###LDAP
+### LDAP
 
 You may either
 - create LDIF file
@@ -47,7 +47,9 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-###Hosts file
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Hosts file
 
 Add the following to your `hosts` file
 
