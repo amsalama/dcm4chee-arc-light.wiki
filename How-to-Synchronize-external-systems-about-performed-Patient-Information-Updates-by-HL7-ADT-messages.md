@@ -1,5 +1,5 @@
-###Overview
-
+Overview
+--------
 This feature allows the user to synchronize other systems (capable of receiving HL7 messages) whenever below RESTful trigger events are received by the archive : 
 
 - Create Patient by [system generated data](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger.json#!/IOCM45RS/CreatePatient) or [user entered data](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger.json#!/IOCM45RS/UpdatePatient)
@@ -8,8 +8,8 @@ This feature allows the user to synchronize other systems (capable of receiving 
 - [Merge multiple Patients](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger.json#!/IOCM45RS/MergePatients), [Merge single Patient](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger.json#!/IOCM45RS/MergePatient)
 
 
-###Configuration
-
+Configuration
+-------------
 You may either
 - create LDIF file
 
@@ -31,8 +31,8 @@ You may either
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 
-###Testing
-
+Testing
+-------
 1. Start the hl7rcv tool
 
         hl7rcv -b 2576
