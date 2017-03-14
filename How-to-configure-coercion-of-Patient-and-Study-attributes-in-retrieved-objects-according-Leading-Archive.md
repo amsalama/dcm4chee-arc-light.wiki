@@ -1,10 +1,10 @@
 ![leading-archive.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/leading-archive.puml)
 
-###Brief Description
+### Brief Description
 
 This functionality is provided in archive so that updated patient/study objects are sent back to worklist station/viewers when they query DCM4CHEE archive which acts as a long term archive and there exists another 'Leading' archive which receives the regular DICOM/HL7 updates but doesn't forward the same to the long term archive.
 
-###Configuration
+### Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -40,6 +40,8 @@ Note that if __*dcmLeadingCFindSCPQueryCacheSize*__ attribute is set to 0, then 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Attribute Coercion](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#id1) to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
 
 ### Testing using dcmTools
 
