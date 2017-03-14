@@ -1,7 +1,7 @@
-###Overview
+### Overview
 DCM4CHEE Archive, if configured for this feature, implements the auto forwarding of incoming HL7 messages to other HL7 receiving systems. This can be used in the cases when some HL7 sender is configured or has the ability to send HL7 messages only to one system (in this case DCM4CHEE Archive), then DCM4CHEE Archive can forward to same to multiple other systems who need these HL7 messages.
 
-###Configuration
+### Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -36,7 +36,9 @@ Note :
 
 One may refer to [HL7 Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7ForwardRule.html#id1) to understand the description of attributes.
 
-##Testing 
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing 
 
 One can test this feature on local systems using dcm4che tools and sample-config.ldif
 
