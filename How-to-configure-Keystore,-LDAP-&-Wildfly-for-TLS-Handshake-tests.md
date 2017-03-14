@@ -29,7 +29,7 @@ Re-enter new password:
 ````
 The password entered above will be needed in LDAP configuration mentioned below.
 
-###Creation of Server side & Client side Truststore
+### Creation of Server side & Client side Truststore
 Create client side truststore (required in Wildfly configuration) from the clientKey received from the Client side
 
        keytool -importcert -file clientKey.pem -keystore client.truststore	
@@ -50,7 +50,9 @@ Create server side truststore (required in Wildfly configuration)
            userCertificate;binary: <add client certificate here>
 6. On dcm4chee-arc device level, add a new __*dicomAuthorizedNodeCertificateReference*__ and point its value to the device (newly added or updated as mentioned in point 5, which has the client certificate information)
 
-###Wildfly Configuration
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Wildfly Configuration
 
 1. Modify the $WILDFLY_HOME/standalone/configuration/application-roles.properties
 
