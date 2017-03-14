@@ -1,7 +1,7 @@
-###Overview
+### Overview
 This feature helps the user to configure scheduled station AE titles and scheduled station names for incoming Modality Worklist HL7 Order feed messages. 
 
-###Configuration
+### Configuration
 You may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 ````
@@ -45,7 +45,9 @@ Note :
 - For testing purpose we have configured _storescu_ dcm4che tool against the attribute _hl7OrderScheduledStationDeviceReference_ in the _Test Scheduled Station_ configuration as can be seen above. One can change the value of this attribute but ensure that the device is present in your LDAP configuration. If not present, then one needs to add the device and then reference it in the _hl7OrderScheduledStation_
 - For testing the above configuration, we will be sending an order feed message containing _modality_ as _CR_ to the archive. Note that if priority is not set, then mwl item will also have the _unknown device_ details set against it.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 
 1. Send an order feed message to archive using hl7snd tool
 
