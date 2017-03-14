@@ -188,7 +188,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
   elasticsearch:
-    image: elasticsearch:5.2.2
+    image: docker.elastic.co/elasticsearch/elasticsearch:5.2.2
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -197,7 +197,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
   kibana:
-    image: kibana:5.2.2
+    image: docker.elastic.co/kibana/kibana:5.2.2
     ports:
       - "5601:5601"
     links:
