@@ -33,3 +33,5 @@ and change the corresponding Retrieve AE Title in configured Storage Systems (e.
     -
     add: dcmRetrieveAET
     dcmRetrieveAET: MY_AE
+
+Go to the Control tab in archive UI and reload your Archive configuration.
