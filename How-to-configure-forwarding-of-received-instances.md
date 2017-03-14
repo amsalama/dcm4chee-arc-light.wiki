@@ -47,6 +47,8 @@ to create corresponding _Export Rule_ and _Exporter_ entries.
 
 One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) and [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
+Go to the Control tab in archive UI and reload your Archive configuration.
+
 ## Verification
 
 ### Required dcm4che Tools
