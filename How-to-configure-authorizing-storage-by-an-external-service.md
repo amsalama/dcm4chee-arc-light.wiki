@@ -1,10 +1,10 @@
-###Overview
+### Overview
 
 This new feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
 
 ![authorize-storage.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/authorize-storage.puml)
 
-###Configuration
+### Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -59,3 +59,5 @@ You may either
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
