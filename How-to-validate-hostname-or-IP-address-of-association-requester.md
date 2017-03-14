@@ -1,7 +1,7 @@
-###Overview
+### Overview
 This feature can be used if one needs to validate the hostnames or IP addresses of systems requesting association to the archive.
 
-###Configuration
+### Configuration
 You may either
 - create a LDIF file (e.g.):
 
@@ -17,7 +17,9 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) or [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 One can test this feature using dcm4che tools. Below we test C-STORE association
 
 1. If you import the sample-config.ldif in your LDAP, it contains `dicomDeviceName=storescu`. Default value set to `dicomHostName` is `localhost`. Change that value to the hostname or IP address from where you would be storing the study.
