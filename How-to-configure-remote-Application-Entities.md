@@ -83,9 +83,10 @@ Another option is to create a JSON file specifying the Device (e.g.):
   ]
 }
 ````
-and import it using a RESTfull service of the archive:
+and import it using a RESTful service of the archive:
 
     $ curl -H "Content-Type:application/json" http://localhost:8080/dcm4chee-arc/devices/SAMPLE_DEVICE --data-binary @path/to/json/file
 
+Go to the Control tab in archive UI and reload your Archive configuration.
 
 See also [DICOM Part 15: Data Model Component Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)
