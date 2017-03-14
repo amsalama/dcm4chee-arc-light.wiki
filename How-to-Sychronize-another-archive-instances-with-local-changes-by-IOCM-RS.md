@@ -1,8 +1,8 @@
-###Overview
+### Overview
 
 This feature provides the user to synchronize the archives. The local changes done on site archive by IOCM-RS services can be forwarded to central archive and vice-versa. By doing so both the archives will remain updated with the changes done on either side.
 
-###Configuration
+### Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -26,3 +26,5 @@ Note :
 - In case one needs to synchronize the RESTful _**Move Instances**_ service, then one **should** also add the _**UpdateStudy**_ service in the rule, since it is needed in the application.
 
 One may refer to [RESTful Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/rsForwardRule.html#id1) to understand the description of attributes.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
