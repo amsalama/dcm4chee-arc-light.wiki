@@ -1,7 +1,7 @@
-###Overview
+### Overview
 One can use this feature if your application needs to restrict C-MOVE Destinations to a configurable list of AE Titles for each Archive AE.
 
-###Configuration
+### Configuration
 
 You may either
 - create a LDIF file (e.g.):
@@ -22,7 +22,9 @@ One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/l
 Note : 
 - Ensure that devices are configured for these accepted move destinations.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 One can test this feature using the dcm4che tools as shown below : 
 
 1. Start the storescp tool with AE title as STORESCP1
