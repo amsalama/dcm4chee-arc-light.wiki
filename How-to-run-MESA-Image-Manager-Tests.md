@@ -48,7 +48,7 @@ Notes :
 2. For Test 105, [forwarding of MPPS N-CREATE and N-SET messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-forwarding-of-MPPS-N%E2%80%92CREATE-and-N%E2%80%92SET-messages) to AE MESA_FILLER have to be configured.
 3. A separate ldif file needs to be created for MR3T on similar lines as done for MESA_MOD. This is because MR3T is considered as a separate modality in one of the tests.
 
-### Scheduled Workflow Tests & Other Tests
+### Scheduled Workflow Tests and Other Tests
 
 Refer the link http://ihewiki.wustl.edu/wiki/index.php/MESA/Image_Manager
 
