@@ -1,8 +1,8 @@
-###Overview
+### Overview
 Users of dcm4chee archive can use this feature when they export objects from archive to systems that do not support IOCM (Imaging object change management). The need for implementation of this feature is that; an object with same SOP UID is being stored in archive with a different Study/Series UID and this information has to be be communicated to other systems (not having IOCM feature implemented in them). 
 By enabling this feature, the user exports previous entities (eg. previous Series or previous Study) of replaced instances. This informs the other system that the object belonging to previous Study/previous Series now belongs to new Study/new Series.
 
-###Configuration
+### Configuration
 You may either
 - create LDIF file
 
@@ -21,7 +21,9 @@ You may either
 
 One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) to understand the description of attributes.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 One can test this feature using Archive UI and dcm4che tools.
 
 1.  Store an object to archive 
