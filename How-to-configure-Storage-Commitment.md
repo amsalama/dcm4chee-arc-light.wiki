@@ -2,8 +2,8 @@ Overview
 --------
 Storage Commitment can be configured in following two ways.
 
-1. Store Objects
-----------------
+### Store Objects
+
 Storage commitment can be triggered once the objects have been stored to the archive as shown below :
 
 ![stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.puml)
@@ -44,14 +44,16 @@ One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/lat
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-## Verification
+Go to the Control tab in archive UI and reload your Archive configuration.
 
-### Required dcm4che Tools
+#### Verification
+
+##### Required dcm4che Tools
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
   simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
 - [stgcmtscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stgcmtscu/README.md) implements a Service Class User (SCU) for the Storage Commitment Push Model SOP Class.
 
-### Procedure
+##### Procedure
 
 1. Store the image in archive using the STORESCU tool as shown below                                              
    storescu -c DCM4CHEE@localhost:11112 /image.dcm                                      
@@ -88,8 +90,8 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 [[images/storage_commitment.png]]
 
 
-2. Export Triggered
--------------------
+### Export Triggered
+
 If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects has been completed successfully.
 
 You may either
@@ -116,13 +118,15 @@ One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/
 
 Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above ldif example.
 
-## Verification
+Go to the Control tab in archive UI and reload your Archive configuration.
 
-###Required dcm4che tools
+#### Verification
+
+##### Required dcm4che tools
 - [dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md)
   simulating the storage commitment SCP
 
-###Procedure
+##### Procedure
 
 1. Add (as shown below) to your $dcm4che-tools/etc/dcmqrscp/ae.properties 
 
