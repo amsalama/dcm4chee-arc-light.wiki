@@ -1,4 +1,4 @@
-###Configuration
+### Configuration
 
 One can configure Lossy and Lossless compression types as shown below.
 
@@ -47,3 +47,5 @@ One can configure Lossy and Lossless compression types as shown below.
 * For Lossless types, one must set the __*maxPixelValueError*__ value to 0.0 
 
 One may refer to [Archive Compression Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html#id1) to understand the description of the attributes.
+
+Go to the Control tab in archive UI and reload your Archive configuration.
