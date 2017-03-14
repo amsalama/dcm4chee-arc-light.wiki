@@ -1,7 +1,7 @@
-###Overview
+### Overview
 This feature helps the user to configure scheduled procedure step status for incoming Modality Worklist HL7 Order feed messages. 
 
-###Configuration
+### Configuration
 You may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 ````
@@ -40,7 +40,9 @@ Note :
 
 - _hl7OrderControlStatus_ attribute value should be the _ORC1_ORC5_ fields of the HL7 message that is being sent. If the values in the HL7 message are different from those configured in the _hl7OrderControlStatus_, then MWL item is not created/updated in the archive. A log message will be generated indicating the same. 
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 
 1. Send an order feed message to archive using hl7snd tool
 
