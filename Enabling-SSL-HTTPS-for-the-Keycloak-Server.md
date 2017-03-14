@@ -1,7 +1,7 @@
 Please first follow [How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) Wildfly and Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-Install-secured-version-of-DCM4CHEE-Archive-%28Secure-UI-and-Secure-RESTful%29---Wildfly-and-Keycloak)
 
-1. Allow validation for any host name
--------------------------------------
+### Allow validation for any host name
+
 This use case applies if you want to validate any host trying to connect to secured version of dcm4chee archive over https.
 
 Following configuration is required in $WILDFLY_HOME/standalone/configuration/dcm4chee-arc.xml
@@ -46,8 +46,8 @@ Restart your wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now red
 Note : You may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
 
 
-2. Allow validation for specific host name
-------------------------------------------
+### Allow validation for specific host name
+
 This use case applies if you want to validate a specific host trying to connect to secured version of dcm4chee archive over https.
 
 1. Generate your own self signed certificate and keystore as shown below : 
