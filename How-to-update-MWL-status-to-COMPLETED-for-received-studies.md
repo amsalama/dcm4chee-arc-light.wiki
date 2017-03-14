@@ -1,7 +1,7 @@
-###Overview
+### Overview
 This feature can be used when one needs to change the status of modality worklist entries of a study to COMPLETED when the study is received completely. _**One should note that if the archive receives MPPS from modalities, then this feature is not required, as the incoming MPPS updates the status of the modality worklist entries of a study to COMPLETED.**_
 
-###Configuration
+### Configuration
 You may either
 - create a LDIF file (e.g.):
 
@@ -36,7 +36,9 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 Note : `dcmHideSPSWithStatusFromMWL:COMPLETED` in above LDAP configuration is deleted only for testing purpose so that user can verify that the status is really changed to COMPLETED for the modality worklist entries. One may revert back this LDAP change after the testing is done.
 
-###Testing
+Go to the Control tab in archive UI and reload your Archive configuration.
+
+### Testing
 One can test this feature using archive UI and dcm4che tools.
 
 1. Send HL7 message to the archive. Ensure that this HL7 message has Study Instance UID that matches with the study being sent to archive (as shown in point 2)
