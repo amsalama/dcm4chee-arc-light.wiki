@@ -3,7 +3,7 @@ Repository | Tag(s) | Description
 --- | --- | ---
 [dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.40-9.3` | slapd with schemas and default configuration for dcm4chee-arc 5.x
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-9`, `9.6-9` | PostgreSQL 9.4/9.6 for dcm4che-arc 5.x
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.2.2-0` | Logstash 5.2.2 for dcm4che-arc 5.x
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.2.2-1` | Logstash 5.2.2 for dcm4che-arc 5.x
 [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.9.3`, `5.9.3-secure`, `5.9.3-secure-ui`, `5.9.3-logstash`, `5.9.3-logstash-secure`, `5.9.3-logstash-secure-ui` | dcm4chee-arc 5.x using PostgreSQL as DB
 
 ## Docker Installation
@@ -86,7 +86,7 @@ you have to also start containers providing [Elasticsearch, Logstash and Kibana]
            -p 8514:8514 \
            -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
            --link elasticsearch:elasticsearch \
-           -d dcm4che/logstash-dcm4chee:5.2.2-0
+           -d dcm4che/logstash-dcm4chee:5.2.2-1
 ```
 
 ### Run Kibana
@@ -206,7 +206,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   logstash:
-    image: dcm4che/logstash-dcm4chee:5.2.2-0
+    image: dcm4che/logstash-dcm4chee:5.2.2-1
     ports:
       - "12201:12201/udp"
       - "8514:8514/udp"
