@@ -1,5 +1,5 @@
 ### Overview
-This feature helps the user to configure scheduled station AE titles and scheduled station names for incoming Modality Worklist HL7 Order feed messages. 
+This feature helps the user to configure scheduled station AE titles and scheduled station names for incoming Modality Worklist HL7 Order feed messages. Note that if the incoming HL7 order message is of type OMI^O23 (HL7v2.5) and the IPC segment in it contains the scheduled station details as per the [link](http://www.hl7.eu/refactored/segIPC.html), then below configurations will not be applied.
 
 ### Configuration
 You may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
