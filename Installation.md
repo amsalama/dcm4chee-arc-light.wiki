@@ -526,7 +526,7 @@ For secured version of archive, refer to [[How to Install secured version of DCM
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export2 --entries=java:/jms/queue/Export2
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
-        [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient--entries=java:/jms/queue/RSClient
+        [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient --entries=java:/jms/queue/RSClient
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
     may just execute:
