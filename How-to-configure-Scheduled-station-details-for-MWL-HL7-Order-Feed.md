@@ -1,5 +1,5 @@
 ### Overview
-This feature helps the user to configure scheduled station AE titles and scheduled station names for incoming Modality Worklist HL7 Order feed messages. Note that if the incoming HL7 order message is of type OMI^O23 (HL7v2.5) and the IPC segment in it contains the scheduled station details as per the [link](http://www.hl7.eu/refactored/segIPC.html), then below configurations will not be applied.
+This feature helps the user to configure scheduled station AE titles and scheduled station names for incoming Modality Worklist HL7 Order feed messages. Note that if the incoming HL7 order message is of type OMI^O23 (HL7v2.5) and the IPC segment in it contains the scheduled station details as per the [link](http://www.hl7.eu/refactored/segIPC.html), then below configurations will not be applied. If the incoming HL7 order message is of type ORM^O01 (HL7v2.3), you may make use of LDAP attribute as mentioned [here](https://github.com/dcm4che/dcm4chee-arc-light/issues/599) to populate scheduled station AE title in ORC segment field 18.
 
 ### Configuration
 You may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
