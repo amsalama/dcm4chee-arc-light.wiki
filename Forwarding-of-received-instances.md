@@ -59,7 +59,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 ### Procedure
 
-Remote application entity STORESCP needs to be configured, as it acts as a destination for instances that are forwarded by any Application Entity of Archive when the export rule is matched. Refer [[How to configure remote Application Entities]]
+Remote application entity STORESCP needs to be configured, as it acts as a destination for instances that are forwarded by any Application Entity of Archive when the export rule is matched. Refer [[Remote Application Entities]]
 
 1. Start storescp using STORESCP tool                                      
    storescp -b STORESCP:port                                         
@@ -101,6 +101,6 @@ Remote application entity STORESCP needs to be configured, as it acts as a desti
 
 Export Triggered Features
 -------------------------
-1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered IAN**_ in [How to configure Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Instance-Availability-Notification)
+1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered IAN**_ in [Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification)
 
 2. One may trigger a Storage Commitment to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered**_ in [How to configure Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-Storage-Commitment)
