@@ -22,6 +22,7 @@ Audit Logging
 
 - [[Audit Messages for different DICOM and proprietary services]]
 - [[Authentication and logging HTTP proxy to Kibana]]
+- [[Handling of Unknown Study Instance UIDs and Unknown Patient IDs in audit logs]]
 - [[Send Audit messages to Multiple Audit Loggers]]
 
 Other Features
