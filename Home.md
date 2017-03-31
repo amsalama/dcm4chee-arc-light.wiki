@@ -4,8 +4,9 @@
 - [[Upgrade on Docker]]
 - [[IHE Integration Statement]]
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
-- [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.9/index.html)
+- [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
 - [[SQL Scripts for Oracle]]
+- [[SQL Scripts for SQL Server]]
 - [RESTful Services defined by DICOM](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger-dicom.json)
 - [RESTful Services proprietary to dcm4chee-arc-5.x](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui/src/main/webapp/schema/swagger.json)
 - [[HowTos]]
