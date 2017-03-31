@@ -7,11 +7,12 @@ Configuration
 You may either
 - create LDIF file
 
-            version: 1
-            dn: hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-	    changetype: modify
-	    add: hl7ScheduledProtocolCodeInOrder
-	    hl7ScheduledProtocolCodeInOrder: OBR_4_1
+       version: 1
+            
+       dn: hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+       changetype: modify
+       add: hl7ScheduledProtocolCodeInOrder
+       hl7ScheduledProtocolCodeInOrder: OBR_4_1
 
      and import it to the LDAP Server by using the ldapmodify command line utility.
 
