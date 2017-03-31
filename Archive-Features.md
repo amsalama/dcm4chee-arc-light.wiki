@@ -42,3 +42,4 @@ Others
 - [[Update MWL status to COMPLETED for received studies]]
 - [[Export previous entity of replaced instances]]
 - [[Attribute coercion which ensures that attribute values comply with its DICOM Value Representation]]
+- [[Invoke Image Display]]
