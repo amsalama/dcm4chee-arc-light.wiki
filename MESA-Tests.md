@@ -1,2 +1,2 @@
-- [[How to run MESA Image Manager Tests]]
-- [[How to run MESA Report Repository Tests]]
+- [[Run MESA Image Manager Tests]]
+- [[Run MESA Report Repository Tests]]
