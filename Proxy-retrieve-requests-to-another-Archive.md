@@ -89,7 +89,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 ### Procedure
 
-Remote application entities STORESCP and DCM4CHEE needs to be configured. STORESCP and DCM4CHEE  acts a destination for MOVESCU requests. Refer [[How to configure remote Application Entities]]
+Remote application entities STORESCP and DCM4CHEE needs to be configured. STORESCP and DCM4CHEE  acts a destination for MOVESCU requests. Refer [[Remote Application Entities]]
 
 1. Modify the $(DCM4CHEE_HOME)/etc/dcmqrscp/ae.properties file to add below entries                                 
    STORESCP=hostname:port                                             
