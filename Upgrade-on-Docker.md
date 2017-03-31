@@ -177,10 +177,11 @@ apply the update scripts for the previous versions, e.g.:
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.6-psql.sql'
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.7-psql.sql'
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.8-psql.sql'
+> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.9-psql.sql'
 ```
 before you can update PostgreSQL to the current version by:
 ```
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.9-psql.sql'
+> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
 ALTER TABLE
 :
 ```
@@ -210,7 +211,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.9.2-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.0-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
