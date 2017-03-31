@@ -355,7 +355,7 @@ Import default configuration into LDAP Server
 
 Setup WildFly
 -------------
-For secured version of archive, refer to [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
+For secured version of archive, refer to [[Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
 
 1.  Copy configuration files into the WildFly installation:
 
