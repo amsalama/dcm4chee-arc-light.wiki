@@ -1,13 +1,13 @@
 HL7 Related Features
 --------------------
 - [[Logging of received HL7 messages]]
-- [[How to configure forwarding of received HL7 messages]]
-- [[How to configure Scheduled station details for MWL HL7 Order Feed]]
-- [[How to configure Scheduled procedure step status for MWL HL7 Order Feed]]
-- [[How to Notify configured HL7 receivers about changes of the Status of requested Procedures triggered by MPPS or Study received]]
-- [[How to Import Text Report received by HL7 ORU^R01 as DICOM SR]]
-- [[How to Synchronize external systems about performed Patient Information Updates by HL7 ADT messages]]
-- [[How to optionally extract Scheduled Protocol Code from OBR_4_1 instead of OBR_4_4 in MWL Feed from HL7 Order message]]
+- [[Forwarding of received HL7 messages]]
+- [[Scheduled station details for MWL HL7 Order Feed]]
+- [[Scheduled Procedure Step Status for MWL HL7 Order Feed]]
+- [[Notify configured HL7 receivers about changes of the Status of requested Procedures triggered by MPPS or Study received]]
+- [[Import Text Report received by HL7 ORU^R01 as DICOM SR]]
+- [[Synchronize external systems about performed Patient Information Updates by HL7 ADT messages]]
+- [[Optionally extract Scheduled Protocol Code from OBR_4_1 instead of OBR_4_4 in MWL Feed from HL7 Order message]]
 
 RESTful Services
 ----------------
