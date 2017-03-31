@@ -12,10 +12,10 @@ HL7 Related Features
 RESTful Services
 ----------------
 
-- [[How to configure Imaging Object Change Management]]
-- [[How to store objects by STOW-RS]]
-- [[How to configure pre fetch of WADO objects]]
-- [[How to Sychronize another archive instances with local changes by IOCM-RS]]
+- [[Imaging Object Change Management]]
+- [[Store objects by STOW-RS]]
+- [[Pre fetch of WADO objects]]
+- [[Sychronize instances on another archive with local changes done by IOCM RS]]
 
 Others
 ------
