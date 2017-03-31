@@ -17,8 +17,14 @@ RESTful Services
 - [[Store objects by STOW-RS]]
 - [[Sychronize instances on another archive with local changes done by IOCM RS]]
 
-Others
-------
+Audit Logging
+-------------
+
+- [[Audit Messages for different DICOM and proprietary services]]
+- [[Send Audit messages to Multiple Audit Loggers]]
+
+Other Features
+--------------
 - [[Access control based on Archive AEs]]
 - [[AE Title(s) of the Archive]]
 - [[Attribute coercion which ensures that attribute values comply with its DICOM Value Representation]]
@@ -32,6 +38,7 @@ Others
 - [[Forwarding of received instances]]
 - [[Instance Availability Notification]]
 - [[Invoke Image Display]]
+- [[Patient Information in System/Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
 - [[Purging of Completed Queue Messages]]
 - [[Purge instance records from DB]]
