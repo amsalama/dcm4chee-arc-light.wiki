@@ -29,6 +29,24 @@ You may either
         add: dcmAuditSpoolDirectory
         dcmAuditSpoolDirectory: ${jboss.server.data.dir}/audit-spool
         -
+
+        dn: cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dcmAuditSourceTypeCode: 4
+        dcmAuditRecordRepositoryDeviceReference: dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmAuditLogger
+        dicomNetworkConnectionReference: cn=syslog,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dcmAuditMessageSchemaURI: http://www.dcm4che.org/DICOM/audit-message.rnc
+        cn: Audit Logger
+        -
+
+        dn: cn=syslog,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomHostname: localhost
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dcmProtocol: SYSLOG_UDP
+        dcmClientBindAddress: 0.0.0.0
+        cn: syslog
+        -
 		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
