@@ -1,2 +1,2 @@
-- [[How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
+- [[Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
 - [[Enabling SSL HTTPS for the Keycloak Server]]
