@@ -56,7 +56,7 @@ Add the following to your `hosts` file
                127.0.0.1       localhost
                127.0.0.1       arr-proxy
 
-###Secured Version of this feature
+### Secured Version of this feature
 This feature can be secured using Keycloak similar to the secured version of Archive UI and RESTful services. 
 Before doing the below changes for Keycloak, please refer [Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) Wildfly and Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Install-secured-version-of-DCM4CHEE-Archive-(Secure-UI-and-Secure-RESTful)---Wildfly-and-Keycloak)
 
