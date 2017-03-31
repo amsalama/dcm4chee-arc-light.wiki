@@ -53,7 +53,7 @@ _**Note**_ : The dcmAltCMoveSCP attribute can be added on device level as well, 
 
 ### Procedure
 
-- Remote application entity STORESCP needs to be configured because it acts as a destination for MOVESCU requests. Refer [[How to configure remote Application Entities]]
+- Remote application entity STORESCP needs to be configured because it acts as a destination for MOVESCU requests. Refer [[Remote Application Entities]]
 
 Note : STORESCU is respective to the node, but MOVESCU is not. This implies that since the archives are sharing one DB, the images can be retrieved from any of the nodes irrespective of where it was stored.
 
