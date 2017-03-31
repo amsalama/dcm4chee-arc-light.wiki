@@ -21,8 +21,8 @@ Audit Logging
 -------------
 
 - [[Audit Messages for different DICOM and proprietary services]]
-- [[Send Audit messages to Multiple Audit Loggers]]
 - [[Authentication and logging HTTP proxy to Kibana]]
+- [[Send Audit messages to Multiple Audit Loggers]]
 
 Other Features
 --------------
