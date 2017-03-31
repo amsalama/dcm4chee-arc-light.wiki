@@ -19,7 +19,7 @@ RESTful Services
 
 Others
 ------
-- [Storage Directory]]
+- [[Storage Directory]]
 - [[AE Title(s) of the Archive]]
 - [[Remote Application Entities]]
 - [[Storage Commitment]]
