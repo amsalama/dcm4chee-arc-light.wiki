@@ -1,4 +1,4 @@
-Please first follow [How to Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) Wildfly and Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-Install-secured-version-of-DCM4CHEE-Archive-%28Secure-UI-and-Secure-RESTful%29---Wildfly-and-Keycloak)
+Please first follow [Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) Wildfly and Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Install-secured-version-of-DCM4CHEE-Archive-%28Secure-UI-and-Secure-RESTful%29---Wildfly-and-Keycloak)
 
 ### Allow validation for any host name
 
