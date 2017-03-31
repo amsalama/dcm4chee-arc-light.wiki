@@ -8,7 +8,7 @@ Storage commitment can be triggered once the objects have been stored to the arc
 
 ![stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.puml)
 
-For the Storage Commitment test remote application entity STORESCU needs to be configured because it starts accepting association requests with STORESCU as called AE Title for receiving the storage commitment results. Refer [[How to configure remote Application Entities]]
+For the Storage Commitment test remote application entity STORESCU needs to be configured because it starts accepting association requests with STORESCU as called AE Title for receiving the storage commitment results. Refer [[Remote Application Entities]]
 
 You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
 - by creating a LDIF file (e.g.):
