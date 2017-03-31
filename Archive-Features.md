@@ -38,7 +38,7 @@ Other Features
 - [[Forwarding of received instances]]
 - [[Instance Availability Notification]]
 - [[Invoke Image Display]]
-- [[Patient Information in System \ Audit log]]
+- [[Patient Information in System and Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
 - [[Purging of Completed Queue Messages]]
 - [[Purge instance records from DB]]
