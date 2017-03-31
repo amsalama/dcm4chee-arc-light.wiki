@@ -151,5 +151,5 @@ After configured IAN Delay, one can see in the ianscp tool window that the Insta
 
           ianscp -b IANSCP:11117
 
-3. Either configure  an auto export/forwarding of instances as explained in [How to configure forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/How-to-configure-forwarding-of-received-instances) or manually trigger an export using Archive UI. If forwarding/export of instances to STORESCP is completed successfully and one has configured IAN destinations on _Exporter Descriptor_ level only then, an instance availability notification is triggered automatically and one can see in the ianscp tool window that the Instance Availability notification has been received.
+3. Either configure  an auto export/forwarding of instances as explained in [Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) or manually trigger an export using Archive UI. If forwarding/export of instances to STORESCP is completed successfully and one has configured IAN destinations on _Exporter Descriptor_ level only then, an instance availability notification is triggered automatically and one can see in the ianscp tool window that the Instance Availability notification has been received.
 
