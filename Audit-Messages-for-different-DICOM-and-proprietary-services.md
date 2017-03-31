@@ -1,6 +1,6 @@
 ## Overview
 
-Enabling emission of audit messages for different DICOM and proprietary services enables the user to keep track of the different events in which the archive is involved. Refer [here]() for a complete list of audit messages which are supported by the archive.
+Enabling emission of audit messages for different DICOM and proprietary services enables the user to keep track of the different events in which the archive is involved. Refer [here]() for a complete list of audit messages which are emitted by the archive.
 
 ## Configuration
 
