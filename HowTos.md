@@ -2,4 +2,3 @@
 - [[Secured Archive]]
 - [[MESA Tests]]
 - [[TLS Handhshake Tests]]
-- [[Authentication and logging HTTP proxy to Kibana]]
