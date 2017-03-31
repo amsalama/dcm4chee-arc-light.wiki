@@ -55,6 +55,11 @@
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 <tr>
+<td>XDS-I.b - Cross-Enterprise Document Sharing for Imaging</td>
+<td>Imaging Document Source</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
 <td>Chest X-Ray CAD Display</td>
 <td>Image Manager/Image Archive</td>
 <td colspan="2"><em>No options defined</em></td>
@@ -246,11 +251,6 @@
 <tr><td colspan="2">Stress ECG</td></tr>
 <tr>
 <td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td>XDS-I.b - Cross-Enterprise Document Sharing for Imaging</td>
-<td>Imaging Document Source</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
 </table>
