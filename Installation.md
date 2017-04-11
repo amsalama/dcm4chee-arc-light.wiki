@@ -343,13 +343,13 @@ Import default configuration into LDAP Server
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
-7.  You may [change the default AE Title(s) of the Archive](How-to-configure-the-AE-Title(s)-of-the-Archive):
+7.  You may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
     `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH`.
   
-8.  You may [change the default Storage Directory](How-to-configure-the-Storage-Directory):
+8.  You may [change the default Storage Directory](Storage-Directory):
     `/var/local/dcm4chee-arc/fs1`.
 
-9.  You may [configure AE Title(s) of external DICOM Applications](How-to-configure-remote-Application-Entities)
+9.  You may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
     to which the Archive shall be able to connect.
 
 
