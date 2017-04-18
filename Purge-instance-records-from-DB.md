@@ -1,5 +1,5 @@
 ### Overview
-Using this feature is beneficial when there are more than a million studies in archive or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instances.
+Using this feature is beneficial when your application would be receiving thousands of studies in archive daily amounting to millions of records in few months or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instance records which are to be purged.
 
 ### Configuration
 You may either
@@ -68,3 +68,5 @@ One can test this feature using the archive UI and dcm4che tools as shown below 
 
 2. After waiting for the configured delays of `dcmSeriesMetadataDelay` and `dcmPurgeInstanceRecordsDelay`; using archive UI, one can verify value of the private attribute `Instance Record Purge State of Series` on series level to be `PURGED` as shown below.
 [[images/instance_purge_state.png]]
+
+Note : If your application is already containing millions of studies and you want to accumulate the metadata and purge the instance records from DB then you may update the `series.metadata_update_time` and `series.inst_purge_time` table columns for the above feature to take effect.
