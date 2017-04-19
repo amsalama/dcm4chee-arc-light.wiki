@@ -10,7 +10,7 @@ curl -X POST -H "Content-Type: multipart/related; type=application/dicom; bounda
 Alternatively one may directly store - [testStudy.dcm](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/testStudy.dcm). This DICOM object consists of metadata and JPEG pixel data. Store this to the archive using below command : 
 
 ````
-curl -X POST -H "Content-Type: multipart/related; type=application/json; boundary=myboundary" http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @testStudy.dcm
+curl -X POST -H "Content-Type: multipart/related; type=application/dicom+json; boundary=myboundary" http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @testStudy.dcm
 
 ````
 
