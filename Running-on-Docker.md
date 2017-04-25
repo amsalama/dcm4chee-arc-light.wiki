@@ -268,7 +268,7 @@ and starting them by
 ````
 
 ## Web Service URLs
-- Archive UI: <http://localhost:8080/dcm4chee-arc/ui> - if secured, login with
+- Archive UI: <http://localhost:8080/dcm4chee-arc/ui2> - if secured, login with
 
     Username | Password | Role
     --- | --- | ---
