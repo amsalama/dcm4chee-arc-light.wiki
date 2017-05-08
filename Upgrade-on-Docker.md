@@ -84,17 +84,16 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If you did not make structural changes to the provided default configuraton - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.8.0 to 5.10.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.1,
 you have to apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec slapd-container-name update-data 5.8.1
-> $ docker exec slapd-container-name update-data 5.9.0
 > $ docker exec slapd-container-name update-data 5.9.2
 > $ docker exec slapd-container-name update-data 5.9.3
+> $ docker exec slapd-container-name update-data 5.10.0
 ```
 before you can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.0
+> $ docker exec slapd-container-name update-data 5.10.1
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -122,12 +121,12 @@ extracting them from the container:
 /tmp/data/update-config-5.9.2.ldif
 /tmp/data/update-config-5.9.3.ldif
 /tmp/data/update-config-5.10.0.ldif
+/tmp/data/update-config-5.10.1.ldif
 ```
-accordingly to your changes, before applying them yourself:
+accordingly to your changes, before applying them yourself. E.g:
 ```
-> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.9.0.ldif'
+> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.1.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
-:
 ```
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
@@ -165,7 +164,7 @@ adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.9.0 to 5.9.2).
+(e.g. from 5.10.0 to 5.10.1).
 
 Optionally backup database into a text file, by
 ```
@@ -209,7 +208,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.1-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -219,18 +218,15 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 9.6-9
-dcm4che/postgres-dcm4chee                                   9.6-9                      008a0e5319aa        9 weeks ago         264.7 MB
+> $ docker images | grep 10.0
+dcm4che/dcm4chee-arc-psql                                   5.10.0                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-10.0               ea5e03ffc25b        5 weeks ago         178 MB
 
-> $ docker images | grep 9.3
-dcm4che/dcm4chee-arc-psql                                   5.9.3-secure-ui            53df22118f5a        6 weeks ago         556.9 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-9.3                 0f6d19decb68        7 weeks ago         177.5 MB
-
-> $ docker rmi 008a0e5319aa 53df22118f5a 0f6d19decb68
-Untagged: dcm4che/postgres-dcm4chee:9.6-9
-Untagged: dcm4che/postgres-dcm4chee@sha256:c844a276253177bc8aa45ad50eedc95a12295bfa2727c84b0cea81a6b2871fcf
-Deleted: sha256:008a0e5319aad836a5499daf6c2abfd482660100c7ebe59169cfc2e7b8ecae13
-Deleted: sha256:c1aa97cc27c830d48791ced514b51e79f6c5f2e71c80cfec4787ed71037d4461
+> $ docker rmi 18de70d7e0e6 ea5e03ffc25b
+Untagged: dcm4che/dcm4chee-arc-psql:5.10.0
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
+Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
+Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d
+Deleted: sha256:dcda48705c697068a3b76c39eb5c0bb0806adf407acd580ff6d4cd5d1ba2386e
 :
-
 ```

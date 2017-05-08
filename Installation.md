@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 10.0.x](http://wildfly.org/downloads)
+- [Wildfly 10.1.0](http://wildfly.org/downloads)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 9.4](http://www.postgresql.org/download>)
@@ -450,7 +450,7 @@ For secured version of archive, refer to [[Install secured version of DCM4CHEE A
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: "C:\wildfly-10.0.0.Final"
+          JBOSS_HOME: "C:\wildfly-10.1.0.Final"
         
           JAVA: "C:\Program Files\Java\jdk1.8.0_65\bin\java"
         
@@ -460,9 +460,9 @@ For secured version of archive, refer to [[Install secured version of DCM4CHEE A
         
         09:22:51,531 INFO  [org.jboss.modules] (main) JBoss Modules version 1.5.1.Final
         09:22:51,704 INFO  [org.jboss.msc] (main) JBoss MSC version 1.2.6.Final
-        09:22:51,767 INFO  [org.jboss.as] (MSC service thread 1-6) WFLYSRV0049: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) starting
+        09:22:51,767 INFO  [org.jboss.as] (MSC service thread 1-6) WFLYSRV0049: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) starting
         :
-        09:22:54,094 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.0.0.Final (WildFly Core 2.0.10.Final) started in 28397ms - Started 1839 of 2270 services (683 services are lazy, passive or on-demand)
+        09:22:54,094 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 28397ms - Started 1839 of 2270 services (683 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
