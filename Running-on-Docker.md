@@ -35,7 +35,7 @@ Before running the Archive container, you have to start a container providing th
            -e LDAP_ORGANISATION=dcm4che.org \
            -e LDAP_ROOTPASS=secret \
            -e LDAP_CONFIGPASS=secret \
-           -e DEVICE_NAME=dcm4chee-arc \
+           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e AE_TITLE=DCM4CHEE \
            -e DICOM_HOST=dockerhost \
            -e DICOM_PORT=11112 \
