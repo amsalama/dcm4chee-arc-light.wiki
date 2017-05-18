@@ -81,8 +81,8 @@ Installation and Configuration
 12. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm
 
             Client Id : dcm4chee-arc-ui
-            Valid Redirect UIs : /dcm4chee-arc/ui/*
-            Admin URL : /dcm4chee-arc/ui/
+            Valid Redirect UIs : /dcm4chee-arc/ui2/*
+            Admin URL : /dcm4chee-arc/ui2/
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
 
@@ -130,7 +130,7 @@ Installation and Configuration
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-21. http://localhost:8080/dcm4chee-arc/ui should now redirect you to Keycloak user login page.
+21. http://localhost:8080/dcm4chee-arc/ui2 should now redirect you to Keycloak user login page.
 
 
 Keycloak User Storage Federation
