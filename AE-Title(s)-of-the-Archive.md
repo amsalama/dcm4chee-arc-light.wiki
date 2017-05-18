@@ -1,5 +1,14 @@
 You may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` by either:
 
+Using Archive UI
+----------------
+1. Go to Menu -> Configuration. You will see the Devices page. Click on the `Edit device` icon for the `dcm4chee-arc` device.
+2. Go to `Child Objects` and select the application entity whose AE Title you want to change. 
+3. Change the value in the `AE Title` field and click on Save.
+
+Using LDAP
+----------
+
 - create a LDIF file (e.g.):
 
         version: 1
@@ -23,15 +32,5 @@ You should also rename the corresponding entry in the Unique AE Titles Registry 
     newrdn: dicomAETitle=MY_AE
     deleteoldrdn: 1
     newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
-
-and change the corresponding Retrieve AE Title in configured Storage Systems (e.g.):
-
-    dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    changetype: modify
-    delete: dcmRetrieveAET
-    dcmRetrieveAET: DCM4CHEE
-    -
-    add: dcmRetrieveAET
-    dcmRetrieveAET: MY_AE
 
 Go to the Control tab in archive UI and reload your Archive configuration.
