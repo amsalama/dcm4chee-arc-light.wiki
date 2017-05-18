@@ -10,14 +10,6 @@ HL7 Related Features
 - [[Scheduled station details for MWL HL7 Order Feed]]
 - [[Synchronize external systems about performed Patient Information Updates by HL7 ADT messages]]
 
-RESTful Services
-----------------
-
-- [[Imaging Object Change Management]]
-- [[Pre fetch of WADO objects]]
-- [[Store objects by STOW-RS]]
-- [[Sychronize instances on another archive with local changes done by IOCM RS]]
-
 Other Features
 --------------
 - [[Access control based on Archive AEs]]
