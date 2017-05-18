@@ -1,4 +1,15 @@
-Add a new Device providing one Application Entity available on one Network connection by adjusting following [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-device.ldif):
+Add a new Device providing one Application Entity available on one Network connection
+
+Using Archive UI
+----------------
+1. Go to Menu -> Configuration. You will see the Devices page where you can select `Create Device` from `More Functions`. Enter values for mandatory fields - `Device name` and `installed`. Click Save.
+2. Go to `Child Objects` and click on `+ (Add)` for `Network Connections`. Enter value for mandatory field `Hostname`. It also makes sense to add values for optional fields `Port` and `Name`. Click on Save.
+3. Click on your Device name to add another `Child Object`. Click on `+ (Add)` for `Network AEs`. Enter values for mandatory fields and click on Save.
+
+
+Using LDAP
+----------
+By adjusting following [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-device.ldif):
 
     version: 1
     # LDIF for adding a Device providing one Application Entity available on one Network connection
@@ -57,35 +68,6 @@ and importing it to the LDAP Server by using the _ldapadd_ command line utility,
 or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
 One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html#id1) to understand the description of attributes
-
-Another option is to create a JSON file specifying the Device (e.g.):
-
-````json
-{
-  "dicomDeviceName": "SAMPLE_DEVICE",
-  "dicomInstalled": true,
-  "dicomNetworkConnection": [
-    {
-      "cn": "dicom",
-      "dicomHostname": "sample.host.name",
-      "dicomPort": 12345
-    }
-  ],
-  "dicomNetworkAE": [
-    {
-      "dicomAETitle": "SAMPLE_AET",
-      "dicomAssociationInitiator": true,
-      "dicomAssociationAcceptor": true,
-      "dicomNetworkConnectionReference": [
-        "/dicomNetworkConnection/0"
-      ]
-    }
-  ]
-}
-````
-and import it using a RESTful service of the archive:
-
-    $ curl -H "Content-Type:application/json" http://localhost:8080/dcm4chee-arc/devices/SAMPLE_DEVICE --data-binary @path/to/json/file
 
 Go to the Control tab in archive UI and reload your Archive configuration.
 
