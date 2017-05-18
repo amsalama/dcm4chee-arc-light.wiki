@@ -29,7 +29,6 @@ Audit Logging
 Other Features
 --------------
 - [[Access control based on Archive AEs]]
-- [[AE Title(s) of the Archive]]
 - [[Attribute coercion which ensures that attribute values comply with its DICOM Value Representation]]
 - [[Authorizing storage of objects by an external service]]
 - [[Coercion of Patient and Study attributes in retrieved objects according to Leading Archive]]
@@ -45,11 +44,9 @@ Other Features
 - [[Proxy retrieve requests to another Archive]] 
 - [[Purging of Completed Queue Messages]]
 - [[Purge instance records from DB]]
-- [[Remote Application Entities]]
 - [[Restrict C-MOVE destinations]]
 - [[Run multiple Archive nodes with Direct Attached Storage sharing one DB]]
 - [[Storage Commitment]]
-- [[Storage Directory]]
 - [[Study Retention Policy]]
 - [[Update MWL status to COMPLETED for received studies]]
 - [[Validate hostname or IP address of association requester]]
