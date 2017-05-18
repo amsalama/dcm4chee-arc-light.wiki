@@ -1,3 +1,5 @@
+Below is the list of trigger events and emitted audit messages supported by the archive.
+
 | Event | Audit Message |
 | --- | --- |
 | Archive Start/Stop | [Application Activity](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.1) |
