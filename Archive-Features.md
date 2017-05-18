@@ -1,4 +1,5 @@
-- [[Studies]]
+- [[General Features]]
+- [[HL7 Related Features]]
 - [[Monitoring]]
 - [[Configuration]]
 - [[Audit Logging]]
