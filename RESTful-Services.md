@@ -1,4 +1,4 @@
 - [[Imaging Object Change Management]]
+- [[IOCM-RS triggered sychronization of other archive]]
 - [[Pre fetch of WADO objects]]
 - [[Store objects by STOW-RS]]
-- [[Sychronize instances on another archive with local changes done by IOCM RS]]

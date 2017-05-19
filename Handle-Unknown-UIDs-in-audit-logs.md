@@ -30,4 +30,4 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 ## Testing
 
-You may store objects in the archive for example which do not have Patient IDs. Ensure that before you store the objects you add LDAP attribute `dcmAcceptMissingPatientID` and set its value to `YES`. Follow the rest of the configurations as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Messages-for-different-DICOM-and-proprietary-services) to enable Audit logging feature and verify your above changes.
+You may store objects in the archive for example which do not have Patient IDs. Ensure that before you store the objects you add LDAP attribute `dcmAcceptMissingPatientID` and set its value to `YES`. Follow the rest of the configurations as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages) to enable Audit logging feature and verify your above changes.

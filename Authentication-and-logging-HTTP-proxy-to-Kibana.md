@@ -58,7 +58,7 @@ Add the following to your `hosts` file
 
 ### Secured Version of this feature
 This feature can be secured using Keycloak similar to the secured version of Archive UI and RESTful services. 
-Before doing the below changes for Keycloak, please refer [Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) Wildfly and Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Install-secured-version-of-DCM4CHEE-Archive-(Secure-UI-and-Secure-RESTful)---Wildfly-and-Keycloak)
+Before doing the below changes for Keycloak, please refer [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
 
 1. Login to your Keycloak Admin Console and note down the `Public-Key` of the `Dcm4che` realm. This is needed in Step 4.
 

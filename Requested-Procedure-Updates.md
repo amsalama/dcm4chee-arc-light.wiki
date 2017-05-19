@@ -78,7 +78,7 @@ One can test this feature using dcm4che tools.
 
             mppsscu  -c  DCM4CHEE@localhost:11112  /mpps.dcm
 
-4. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the notification has been received.
+4. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the OMG^O19 notification has been received.
 
 **Study receive Triggered**
 
@@ -90,4 +90,4 @@ One can test this feature using dcm4che tools.
 
             storescu  -c  DCM4CHEE@localhost:11112  /study.dcm
 
-3. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the notification has been received.
+3. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the OMG^O19 notification has been received.

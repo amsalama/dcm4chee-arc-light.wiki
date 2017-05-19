@@ -2,7 +2,10 @@
 
 ### Brief Description
 
-This functionality is provided in archive so that updated patient/study objects are sent back to worklist station/viewers when they query DCM4CHEE archive which acts as a long term archive and there exists another 'Leading' archive which receives the regular DICOM/HL7 updates but doesn't forward the same to the long term archive.
+This feature can be enabled for the case wherein DCM4CHEE archive acts as a long term archive and there also 
+exists a 'Leading' archive which receives the regular DICOM/HL7 updates but doesn't forward the same to the long term archive.
+By enabling this feature, when the workstation/viewers query DCM4CHEE long term archive they will receive updated attributes of patient/study objects.
+
 
 ### Configuration
 
