@@ -1,10 +1,3 @@
-MESA Report Repository Tests
-==================================
-Content
-- [MESA Configuration](#mesaconfiguration)
-- [DCM4CHEE Configuration](#dcm4chee-configuration)
-- [Report Repository Tests](#report-repository-tests)
-
 ### MESA Configuration
 
 Adjust entries for Application Entity Title, host and port of DCM4CHEE in the MESA test configuration $MESA_TARGET/mesa_tests/rad/actors/rpt_repos/rptrepos_test.cfg  
@@ -17,7 +10,7 @@ Adjust entries for Application Entity Title, host and port of DCM4CHEE in the ME
 
 ### DCM4CHEE Configuration
 
-Refer the page [[How to configure the AE Title(s) of the Archive]] and create the ldif files for MESA actors
+Refer [configure archive AE titles](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors
 REPORT_ARCHIVE and WORKSTATION1. 
 
 The AE title, host name and port numbers for the above MESA actors are specified in the link : http://ihewiki.wustl.edu/wiki/index.php/MESA/Report_Repository in the Configuration section 
