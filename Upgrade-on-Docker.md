@@ -84,16 +84,17 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If you did not make structural changes to the provided default configuraton - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.1,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.2,
 you have to apply the update scripts for the previous versions, e.g.:
 ```
 > $ docker exec slapd-container-name update-data 5.9.2
 > $ docker exec slapd-container-name update-data 5.9.3
 > $ docker exec slapd-container-name update-data 5.10.0
+> $ docker exec slapd-container-name update-data 5.10.1
 ```
 before you can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.1
+> $ docker exec slapd-container-name update-data 5.10.2
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -122,12 +123,32 @@ extracting them from the container:
 /tmp/data/update-config-5.9.3.ldif
 /tmp/data/update-config-5.10.0.ldif
 /tmp/data/update-config-5.10.1.ldif
+/tmp/data/update-config-5.10.2.ldif
 ```
 accordingly to your changes, before applying them yourself. E.g:
 ```
-> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.1.ldif'
+> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.2.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
+
+In v5.10.2, the configuration which Storage System is used by a particular Archive AE changed:
+The LDAP attribute which reference the Storage ID for object storage used by the AE changed from `dcmStorageID` to
+`dcmObjectStorageID`, and it's no longer possible to configure a default Storage ID used for object storage on
+Device level. The corresponding lines in `update-config-5.10.2.ldif` are
+```
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+delete: dcmStorageID
+-
+
+dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+add: dcmObjectStorageID
+dcmObjectStorageID: fs1
+-
+```
+If you changed the default Storage ID `fs1`, you may either adjust `update-config-5.10.2.ldif` before applying it yourself,
+or apply your change afterwards again - either directly in LDAP or using the UI.
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
 previous versions than v5.6.0 you may import default user/passwords `user/user` and `admin/admin` by
@@ -164,7 +185,7 @@ adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.10.0 to 5.10.1).
+(e.g. from 5.10.0 to 5.10.2).
 
 Optionally backup database into a text file, by
 ```
@@ -208,7 +229,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.1-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.2-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -218,12 +239,12 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 10.0
-dcm4che/dcm4chee-arc-psql                                   5.10.0                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-10.0               ea5e03ffc25b        5 weeks ago         178 MB
+> $ docker images | grep 10.1
+dcm4che/dcm4chee-arc-psql                                   5.10.1                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-10.1               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
-Untagged: dcm4che/dcm4chee-arc-psql:5.10.0
+Untagged: dcm4che/dcm4chee-arc-psql:5.10.1
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
 Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
 Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d
