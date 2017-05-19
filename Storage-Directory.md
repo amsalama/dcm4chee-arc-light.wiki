@@ -8,7 +8,7 @@ The storage directories can be referenced on Archive device level for :
  
 - Series Metadata Storage
  
-The storage directories can be referenced on Application Entity level for one of the two purposes : 
+The storage directories can be referenced on Application Entity level for one or both of the below purposes : 
  
 - Object Storage
 - Metadata Storage
