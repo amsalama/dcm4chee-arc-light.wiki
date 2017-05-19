@@ -355,7 +355,7 @@ Import default configuration into LDAP Server
 
 Setup WildFly
 -------------
-For secured version of archive, refer to [[Install secured version of DCM4CHEE Archive (Secure UI and Secure RESTful) - Wildfly and Keycloak]]
+For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
 
 1.  Copy configuration files into the WildFly installation:
 
@@ -563,7 +563,7 @@ For secured version of archive, refer to [[Install secured version of DCM4CHEE A
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 23) WFLYUT0021: Registered web context: /dcm4chee-arc/ui
         11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
 
-    Verify that the Web UI is accessable at [http://localhost:8080/dcm4chee-arc/ui](http://localhost:8080/dcm4chee-arc/ui).
+    Verify that the Web UI is accessable at [http://localhost:8080/dcm4chee-arc/ui2](http://localhost:8080/dcm4chee-arc/ui).
 
     You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
