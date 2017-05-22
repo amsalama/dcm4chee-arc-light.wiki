@@ -3,7 +3,6 @@ This section helps users with configuration of devices and everything related to
 
 Device
 ------
-- [[Create Device]]
 - [[Remote Application Entities]]
 
 Archive Device
