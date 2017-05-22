@@ -11,4 +11,3 @@
 - [RESTful Services defined by DICOM](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger-dicom.json)
 - [RESTful Services proprietary to dcm4chee-arc-5.x](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json)
 - [[HowTos]]
-- [Very Very Long Title](filename)
