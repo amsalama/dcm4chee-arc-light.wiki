@@ -4,7 +4,7 @@ This section helps users with configuration of devices and everything related to
 Device
 ------
 - [[Create Device and Remote Application Entities]]
-- [[Clone, Update or Delete Device]]
+- [[Clone or Update or Delete Device]]
 
 Archive Device
 --------------
