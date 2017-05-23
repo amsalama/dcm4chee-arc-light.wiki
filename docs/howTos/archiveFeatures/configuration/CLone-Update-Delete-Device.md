@@ -1,0 +1,3 @@
+- Archive UI provides user with the option of directly cloning, updating or deleting the device.
+- One can just got to `Menu -> Configuration` which shows the `Devices` page with the list of configured devices in LDAP.
+- Click on `Clone device`, `Delete device` or `Edit device` symbols against the devices to perform the required operation.

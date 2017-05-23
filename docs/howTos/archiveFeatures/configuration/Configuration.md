@@ -3,9 +3,11 @@ This section helps users with configuration of devices and everything related to
 
 Device
 ------
-- [[Remote Application Entities]]
+- [[Create Device and Remote Application Entities]]
+- [[Clone, Update or Delete Device]]
 
 Archive Device
 --------------
 - [[AE Title(s) of the Archive]]
-- [[Storage Directory]]
+- [[Generic Storage]]
+- [[S3 Storage]]
