@@ -1,11 +1,13 @@
 Add a new Device providing one Application Entity available on one Network connection
+Register a new application entity on an existing device or on a new device.
 
 Using Archive UI
 ----------------
-1. Go to Menu -> Configuration. You will see the Devices page where you can select `Create Device` from `More Functions`. Enter values for mandatory fields - `Device name` and `installed`. Click Save.
-2. Go to `Child Objects` and click on `+ (Add)` for `Network Connections`. Enter value for mandatory field `Hostname`. It also makes sense to add values for optional fields `Port` and `Name`. Click on Save.
-3. Click on your Device name to add another `Child Object`. Click on `+ (Add)` for `Network AEs`. Enter values for mandatory fields and click on Save.
-
+1. Go to Menu -> Configuration. You will see the Devices page. Select `AE list` tab which displays the complete list of configured AE titles.
+Click on `+` to register a new application entity.
+2. You may register the new application entity on by creating a new device or by selecting an existing device. 
+3. By default the network connection information is populated. You may choose to keep the values same or change them. 
+Add an `AE Title` and select a `Network Connection Reference` and click `Apply`.
 
 Using LDAP
 ----------
