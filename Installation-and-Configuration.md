@@ -66,8 +66,8 @@ Installation and Configuration
 
 9. Start Wildfly and run the below command to install Keycloak adapter
 
-            > cd $WILDFLY_HOME/bin
-            > jboss-cli.bat -c --file=adapter-install.cli
+            > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-install.cli [UNIX]
+            > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-install.cli [Windows]
 
 10. Login to the keycloak admin at http://localhost:8080/auth and create new Keycloak admin user
 
