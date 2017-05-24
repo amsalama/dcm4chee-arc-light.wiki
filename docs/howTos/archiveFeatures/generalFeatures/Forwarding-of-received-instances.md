@@ -3,12 +3,20 @@
 ## Configuration
 
 To configure forwarding of received instances you have to add one or several _Export Rules_
-- on Device level - to forward instances received by **any** Application Entity of the Archive - or
-- on Application Entity level - to forward instances received by **this** Application Entity of the Archive -
+- on Device level - to forward instances received by **any** Application Entity of the Archive
+
+OR
+
+- on Application Entity level - to forward instances received by **this** Application Entity of the Archive 
 
 and also add one _Exporter_ for each destination.
 
-You may adjusting following  [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif):
+### Using Archive UI
+Coming soon
+
+### Using LDAP
+
+You may adjust following  [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif):
 ````
 version: 1
 # Sample configuration for forwarding of received instances
@@ -21,7 +29,7 @@ objectClass: dcmExportRule
 cn: Forward to STORESCP
 dcmEntity: Series
 dcmDuration: PT1M
-dcmExporterID: STORESCP
+dcmExporterID: DCM4CHEE:STORESCP
 # Only export CT and MR Series received by DCM4CHEE from FORWARD between Monday and Friday
 #dcmProperty: ReceivingApplicationEntityTitle=DCM4CHEE
 #dcmProperty: SendingApplicationEntityTitle=FORWARD
@@ -33,10 +41,11 @@ dcmExporterID: STORESCP
 # Tasks ready to be performed, and optionally to defer the export to specified times
 dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 objectClass: dcmExporter
-dcmExporterID: STORESCP
-dcmURI: dicom:STORESCP
+dcmExporterID: DCM4CHEE:
+dcmURI: dicom
 dicomAETitle: DCM4CHEE
 dcmQueueName: Export1
+dicomDescription: Generic DICOM Exporter (Unrejected Instances & Rejection Notes except Retention Expired)
 # defer export after business hours (between 6 pm and 6 am, or at any time on Saturday and Sunday)
 #dcmSchedule: hour=18-6 dayOfWeek=*
 #dcmSchedule: hour=* dayOfWeek=0,6
@@ -57,7 +66,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
   simulating the external object destination (e.g. workstation) STORESCP, to which received objects are forwarded
 
-### Procedure
+### Testing
 
 Remote application entity STORESCP needs to be configured, as it acts as a destination for instances that are forwarded by any Application Entity of Archive when the export rule is matched. Refer [[Remote Application Entities]]
 
@@ -104,3 +113,8 @@ Export Triggered Features
 1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered IAN**_ in [Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification)
 
 2. One may trigger a Storage Commitment to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered**_ in [Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+
+
+Monitoring Export Tasks
+-----------------------
+One may also choose to monitor the export tasks by going to the `Menu`
