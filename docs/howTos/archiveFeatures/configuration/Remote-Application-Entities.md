@@ -3,7 +3,7 @@ Register a new application entity on an existing device or on a new device.
 
 Using Archive UI
 ----------------
-1. Go to Menu -> Configuration. You will see the Devices page. Select `AE list` tab which displays the complete list of configured AE titles.
+1. Go to `Menu -> Configuration`. You will see the Devices page. Select `AE list` tab which displays the complete list of configured AE titles.
 Click on `+` to register a new application entity.
 2. You may register the new application entity on by creating a new device or by selecting an existing device. 
 3. By default the network connection information is populated. You may choose to keep the values same or change them. 
@@ -69,7 +69,7 @@ and importing it to the LDAP Server by using the _ldapadd_ command line utility,
 
 or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html#id1) to understand the description of attributes
+One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html#id1) to understand the description of attributes
 
 Go to the Control tab in archive UI and reload your Archive configuration.
 

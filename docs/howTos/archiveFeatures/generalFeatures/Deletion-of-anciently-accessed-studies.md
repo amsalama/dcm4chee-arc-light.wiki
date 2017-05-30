@@ -1,65 +1,73 @@
+## Overview
+
+This feature can be used when user wants to free up space from storage systems which are being used for cache archiving purpose and
+space on these systems is limited. Enabling this feature activates the auto deletion of those studies whose access time are the oldest
+when the value set in deleter threshold has been reached.
+
 ## Configuration for Deletion
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`.
+2. Enter values in fields `Purge Storage Polling Interval`, `Purge Storage Fetch Size` and `Delete Study Batch Size` as required by your 
+application needs and click `Save`.
+3. Next go to the archive device extension's `Child Objects` and select a storage from `Storage Descriptor` for which you want to enable this feature.
+Enter value for field `Deleter Threshold`. You may add more than one `Deleter Threshold` and click `Save`.
+
+### Using LDAP
 
 You may either
 - create a LDIF file (e.g.):
 
         version: 1
-		dn: dcmStorageID=dcm4chee_store,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 		changetype: modify
 		add: dcmDeleterThreshold
 		dcmDeleterThreshold: 500MB
 		-
 		
-		dn: dcmStorageID=dcm4chee_store,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 		changetype: modify
 		add: dcmDeleterThreshold
 		dcmDeleterThreshold: 1[hour=10-11 dayOfWeek=*]100MB
 		-
 		
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmPurgeStoragePollingInterval
+        dcmPurgeStoragePollingInterval: PT5M
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmPurgeStorageFetchSize
+        dcmPurgeStorageFetchSize: 100
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmDeleteStudyBatchSize
+        dcmDeleteStudyBatchSize: 10
+        -
+		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Storage Level (e.g.: `dcmStorageID=dcm4chee_store`) in the Archive Configuration. 
 
-One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) to understand the description of attributes.
+One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1) and 
+[Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
 Above example shows that one may add one or more deleter thresholds depending on one's application. Value of 2nd _dcmDeleterThreshold_ is explained below : 
    - priority = 1
    - size = 100MB 
    - schedule = timings between 10a.m. to 11a.m. any day of the week 
 
-Also, you may either
-- create a LDIF file (e.g.):
-
-        version: 1
-		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmPurgeStoragePollingInterval
-		dcmPurgeStoragePollingInterval: PT5M
-		-
-		
-		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmPurgeStorageFetchSize
-		dcmPurgeStorageFetchSize: 100
-		-
-		
-		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmDeleteStudyBatchSize
-		dcmDeleteStudyBatchSize: 10
-		-
-
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
-
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) of the Archive Configuration. 
-
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
-
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 Go to the Control tab in archive UI and reload your Archive configuration.
 
-Below is log snippet for the same (i.e. on auto deletion after the configured intervals)
+Below is log snippet once this feature is activated (i.e. on auto deletion after the configured intervals)
 ````
 2016-01-26 15:04:49,021 INFO  [org.dcm4chee.arc.delete.impl.PurgeStorageScheduler] (EE-ManagedScheduledExecutorService-default-Thread-2) Successfully delete Study[pk=7919, uid=2.16.124.113543.6004.101.103.20021117.192613.1, id=2K-ANATM] on file:///srv/retrievecache from database
 2016-01-26 15:04:49,034 INFO  [org.dcm4chee.arc.delete.impl.PurgeStorageScheduler] (EE-ManagedScheduledExecutorService-default-Thread-2) Successfully delete Location[pk=1271475, systemID=dcm4chee_store, path=2016/01/26/B4E078D8/EBDDF01B/F54E1477, tsuid=1.2.840.10008.1.2.4.80, size=4150696, status=TO_DELETE] from file:///srv/retrievecache
@@ -69,6 +77,14 @@ Below is log snippet for the same (i.e. on auto deletion after the configured in
 ````
 
 ## Configuration for updation of Access time in Study table
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`.
+2. Enter values in fields `Maximum Access Time Staleness` as required by your application needs and click `Save`.
+
+### Using LDAP
 
 You may either
 - create a LDIF file (e.g.):

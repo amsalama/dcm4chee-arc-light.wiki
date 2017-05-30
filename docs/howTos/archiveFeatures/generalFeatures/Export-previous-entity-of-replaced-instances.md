@@ -3,6 +3,16 @@ Users of dcm4chee archive can use this feature when they export objects from arc
 By enabling this feature, the user exports previous entities (eg. previous Series or previous Study) of replaced instances. This informs the other system that the object belonging to previous Study/previous Series now belongs to new Study/new Series.
 
 ### Configuration
+
+#### Using Archive UI
+
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`. Go to the archive device extension's `Child Objects` and select an export rule from `Export Rule` 
+dropdown on which this feature needs to be enabled.
+2. Set value for field `Export Previous Entity` as `True` and click `Save`.
+
+#### Using LDAP
+
 You may either
 - create LDIF file
 

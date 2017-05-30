@@ -9,6 +9,17 @@ By enabling this feature, when the workstation/viewers query DCM4CHEE long term 
 
 ### Configuration
 
+#### Using Archive UI
+
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`.
+2. Enter values in fields `Leading C-Find SCP Query Cache Stale Timeout` and `Leading C-Find SCP Query Cache Size` as required by your 
+application needs and click `Save`.
+3. Next go to the archive device extension's `Child Objects` and click on `+` to add an `Archive Attribute Coercion`. Enter values for
+mandatory fields `Name`, `DIMSE` and `DICOM Transfer Role` and any other optional fields and click `Save`.
+
+#### Using LDAP
+
 You may either
 - create a LDIF file (e.g.):
 

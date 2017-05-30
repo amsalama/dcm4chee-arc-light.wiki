@@ -1,10 +1,19 @@
 ### Overview
 
-This new feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
+This feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
 
 ![authorize-storage.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/authorize-storage.puml)
 
 ### Configuration
+
+#### Using Archive UI
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`.
+2. Enter values in fields `Store Permission Service URL`, `Store Permission Service Response Pattern`, `Store Permission Cache Stale Timeout`,
+`Store Permission Cache Size`, `Store Permission Service Expiration Date Pattern`, `Store Permission Service Error Comment Pattern` and
+`Store Permission Service Error Code Pattern` as required by your application needs and click `Save`.
+
+#### Using LDAP
 
 You may either
 - create a LDIF file (e.g.):

@@ -16,6 +16,7 @@
 - [[Purging of Completed Queue Messages]]
 - [[Purge instance records from DB]]
 - [[Restrict C-MOVE destinations]]
+- [[Restrict AE Titles opening associations with Archive]]
 - [[Storage Commitment]]
 - [[Study Retention Policy]]
 - [[Update MWL status to COMPLETED for received studies]]

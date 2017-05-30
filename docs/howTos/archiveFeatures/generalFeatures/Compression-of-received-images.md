@@ -1,5 +1,14 @@
 ### Configuration
 
+#### Using Archive UI
+
+1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`.
+2. Next go to the archive device extension's `Child Objects` and click on `+` to add an `Archive Compression Rule`. Enter values for
+mandatory fields `Name` and `DICOM Transfer Syntax UID` and any other optional fields and click `Save`.
+
+#### Using LDAP
+
 One can configure Lossy and Lossless compression types as shown below.
 
            dn: cn=JPEG 12-bit Lossy,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
