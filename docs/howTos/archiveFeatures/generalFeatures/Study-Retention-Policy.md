@@ -6,7 +6,7 @@ One can retain studies/series for specified periods of time and expire them auto
 
 ## Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -80,7 +80,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 

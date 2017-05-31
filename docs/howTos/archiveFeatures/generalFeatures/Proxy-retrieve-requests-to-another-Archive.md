@@ -4,12 +4,12 @@
 
 ### Configuration
 
-To configure proxy retrieve requests to another archive, you have to add new attributes on device level and on application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
+To configure proxy retrieve requests to another archive, add new attributes on device level and on application entity level in LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
 - on Device / Application Entity level : The dcmFallbackCMoveSCP attribute is created and set to QRSCP. This acts like a archive. The MOVESCU requests are forwarded to QRSCP when no study with study-uid is present on DCM4CHEE.
 - on Application Entity level : The dcmOtherAETitle is set to QRSCP as it will act like a mirror of archive and achieve transparency. When client side sends requests to QRSCP, internally these requests are forwarded to the archive i.e DCM4CHEE. In this way, transparency and proxy retrieval is achieved, as client side has no knowledge that internally it is connecting to DCM4CHEE archive through QRSCP.
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
            version: 1
@@ -31,7 +31,7 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Cache Retrieve
 
@@ -39,9 +39,9 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 ### Configuration
 
-To configure cache retrieve requests, you have to add new attribute on device / application entity level in your LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
+To configure cache retrieve requests, add new attribute on device / application entity level in LDAP configuration using the New Attribute function (or Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/)
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
            version: 1
@@ -75,7 +75,7 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Verification
 

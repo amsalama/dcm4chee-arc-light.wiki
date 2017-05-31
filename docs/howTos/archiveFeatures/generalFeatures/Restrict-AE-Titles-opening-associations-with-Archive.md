@@ -7,13 +7,13 @@ but only the ones configured have the access to do so.
 ## Configuration
 
 ### Using Archive UI
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
 `DCM4CHEE` from the dropdown of `Network AEs`.
 2. Go to `Extensions` and click on `+` of `dcm4che Network AE Attributes` and add value in `Accepted Calling AE Title` field
 and click `Save`. 
 
 ### Using LDAP
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1		
@@ -29,7 +29,7 @@ You may either
 
 One may refer to [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 
@@ -37,7 +37,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
         storescu -b Customer1RAD -c DCM4CHEE@localhost:11112 /path_to_study.dcm
         
-If you try storing objects without `-b` option you will notice that errors are thrown saying that
+Without `-b` option one will notice that errors are thrown saying that
 `rejected-permanent, source: 1 - service-user, reason: 3 - calling-AE-title-not-recognized`
         
 2. For the study stored, try to retrieve it on similar lines using the storescp and movescu dcm4che tools as explained below
@@ -49,5 +49,5 @@ If you try storing objects without `-b` option you will notice that errors are t
         
         movescu -b Customer1RAD -c DCM4CHEE@localhost:11112 -m StudyInstanceUID=<StudyUID> --dest STORESCP
 
-If you try retrieving objects without `-b` option you will notice that errors are thrown saying that
+Without `-b` option one will notice that errors are thrown saying that
 `rejected-permanent, source: 1 - service-user, reason: 3 - calling-AE-title-not-recognized`

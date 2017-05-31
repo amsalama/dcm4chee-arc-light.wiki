@@ -1,9 +1,9 @@
 ### Overview
-One can use this feature if your application needs to restrict C-MOVE Destinations to a configurable list of AE Titles for each Archive AE.
+One can use this feature if one's application needs to restrict C-MOVE Destinations to a configurable list of AE Titles for each Archive AE.
 
 ### Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -22,7 +22,7 @@ One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/l
 Note : 
 - Ensure that devices are configured for these accepted move destinations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing
 One can test this feature using the dcm4che tools as shown below : 

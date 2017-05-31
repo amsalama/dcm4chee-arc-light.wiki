@@ -4,7 +4,8 @@ One may use the RESTful service supported by the archive to store objects over t
 Using curl
 ----------
 
-According [DICOM Part 18, 6.6. STOW-RS](ftp://medical.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6.1.1.1) you have to wrap the DICOM Part 10 files into a [MIME Multipart/Related](https://tools.ietf.org/html/rfc2387) message, before sending it by a HTTP POST request, e.g. on Linux:
+According [DICOM Part 18, 6.6. STOW-RS](ftp://medical.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6.1.1.1) 
+wrap the DICOM Part 10 files into a [MIME Multipart/Related](https://tools.ietf.org/html/rfc2387) message, before sending it by a HTTP POST request, e.g. on Linux:
 ```bash
 echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom\r\n\r\n" > mime.head
 echo -ne "\r\n--myboundary--" > mime.tail

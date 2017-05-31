@@ -5,7 +5,7 @@ Installation and Configuration
 ------------------------------
 1. Get the latest Java 8, Wildfly-10.1.0.Final, Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final
 
-2. Unzip the keycloak overlay and wildfly adapter zip files into your Wildfly directory.
+2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
 3. Copy configuration files into the WildFly installation:
 
@@ -14,9 +14,9 @@ Installation and Configuration
           (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that your LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
 
-     The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly configuration you may copy the original configuration file for JavaEE 8 Full Profile:
+     The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly configuration one may copy the original configuration file for JavaEE 8 Full Profile:
 
            > cd $WILDFLY_HOME/standalone/configuration/
            > cp standalone-full.xml dcm4chee-arc.xml
@@ -55,7 +55,7 @@ Installation and Configuration
             </subsystem>
             ...........
 
-7. Build the dcm4chee-arc-light project using -P secure-ui flag as below (Note : You may use -P secure flag while building the project if you need secure version of RESTful services as well.)
+7. Build the dcm4chee-arc-light project using -P secure-ui flag as below (Note : One may use -P secure flag while building the project if one needs secure version of RESTful services as well.)
 
             mvn clean install -P secure-ui
 
@@ -87,7 +87,7 @@ Installation and Configuration
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
 
-13. Create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if you need secured version of RESTful services as well)
+13. Create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well)
 
             Client Id : dcm4chee-arc-rs
             Valid Redirect UIs : /dcm4chee-arc/*
@@ -115,7 +115,7 @@ Installation and Configuration
 
 16. In the Events section, under the Config tab in Events Config, add _**dcm4che-rest**_ as an Event Listener and save it.
 
-17. You may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation/_edit#setup-wildfly) : Step nos. 4-14
+17. One may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation/_edit#setup-wildfly) : Step nos. 4-14
 
 18. Restart Wildfly and deploy secured version of DCM4CHEE archive
 
@@ -131,14 +131,14 @@ Installation and Configuration
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-21. http://localhost:8080/dcm4chee-arc/ui2 should now redirect you to Keycloak user login page.
+21. http://localhost:8080/dcm4chee-arc/ui2 should now redirect to Keycloak user login page.
 
 
 Keycloak User Storage Federation
 --------------------------------
 This should be followed only if point 14 was followed in the [Installation and Configuration](#installation-and-configuration) section.
 
-1. Login to your Keycloak admin console - http://localhost:8080/auth/. 
+1. Login to Keycloak admin console - http://localhost:8080/auth/. 
 In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provider**_ and select _**ldap**_
 
 2. On the following screen that comes up, in the _**Edit Mode**_ dropdown select _**WRITABLE**_
@@ -149,15 +149,15 @@ In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provi
 
 5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
 
-6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. You may now click on _**Test connection**_ and see that it is successful or not.
+6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. One may now click on _**Test connection**_ and see that it is successful or not.
 
 7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
-In _**Bind Credential**_ enter the password you have set for this connection. You can get these values also from properties of your connection in LDAP. You can now click on _**Test authentication**_ and see that it is successful or not.
+In _**Bind Credential**_ enter the password one has set for this connection. One can get these values also from properties of one's connection in LDAP. Now click on _**Test authentication**_ and see that it is successful or not.
 
-8. Click _**Save**_. You now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
+8. Click _**Save**_. One can now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
 
 9. In the _**Mapper type**_, select _**role-ldap-mapper**_. In the _**Name**_ field, enter _**role**_.
 
 10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. Click Save.
 
-11. Go back to the User Federation you created and click on _**Synchronize all users**_. You should see a success message. You can also verify the _**Roles**_ : _**admin, auditlog**_ and _**user**_. Verify Users : _**admin**_ and _**user**_
+11. Go back to the created User Federation and click on _**Synchronize all users**_. One should see a success message. One can also verify the _**Roles**_ : _**admin, auditlog**_ and _**user**_. Verify Users : _**admin**_ and _**user**_

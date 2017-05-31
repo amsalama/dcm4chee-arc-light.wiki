@@ -2,15 +2,14 @@ dcm4chee-arc 5 supports the _IHE Imaging Object Change Management Integration Pr
 
 ## IOCM Configuration Basics
 
-To understand the IOCM configuration, we explain configuration of two objects of dcm4chee-arc Device i.e. QueryRetrieveView and RejectionNote. 
-
-Instances can be marked for deletion for reasons : Data Retention Policy Expired, Incorrect Modality Worklist Entry, Rejected for Patient Safety Reasons, Rejected for Quality Reasons. 
+Instances can be marked for deletion for reasons : Data Retention Policy Expired, Incorrect Modality Worklist Entry, Rejected for Patient Safety Reasons, 
+Rejected for Quality Reasons. 
 
 **QueryRetrieveView** 
 
 One has to configure query retrieve views and map them to the application entity titles as explained below. This mapping is done as each application entity of archive has a query retrieve view associated with it.
 
-For query retrieve views, you may 
+For query retrieve views, One may 
 - create a LDIF file (e.g.):
 
         version: 1
@@ -41,7 +40,7 @@ For query retrieve views, you may
 
 One may refer to [Query Retrieve View](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queryRetrieveView.html#id1) to understand the description of attributes.
 
-For mapping the views with application entities of archive, you may 
+For mapping the views with application entities of archive, One may 
 - create a LDIF file (e.g.):
 
         version: 1
@@ -87,7 +86,7 @@ One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/l
 
 **RejectionNote**
 
-You may 
+One may 
 - create a LDIF file (e.g.):
 
         version: 1
@@ -151,7 +150,7 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 **Configuration for Auto Deletion of Rejected Instances or Rejection Notes**
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -187,4 +186,4 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.

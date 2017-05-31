@@ -4,7 +4,7 @@ This feature helps user decide whether the Patient Information (i.e Patient ID a
 
 ## Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -26,6 +26,7 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
-You can verify your changes in the outgoing audit messages as described [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages) and/or your Wildfly system server logs.
+Verify the changes in the outgoing [audit messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages) 
+and/or the Wildfly system server logs.

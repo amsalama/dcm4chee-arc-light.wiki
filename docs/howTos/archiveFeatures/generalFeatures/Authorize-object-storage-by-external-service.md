@@ -7,15 +7,15 @@ This feature when configured would query an external RESTful service for storage
 ### Configuration
 
 #### Using Archive UI
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`.
 2. Enter values in fields `Store Permission Service URL`, `Store Permission Service Response Pattern`, `Store Permission Cache Stale Timeout`,
 `Store Permission Cache Size`, `Store Permission Service Expiration Date Pattern`, `Store Permission Service Error Comment Pattern` and
-`Store Permission Service Error Code Pattern` as required by your application needs and click `Save`.
+`Store Permission Service Error Code Pattern` as required by one's application needs and click `Save`.
 
 #### Using LDAP
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -69,4 +69,4 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.

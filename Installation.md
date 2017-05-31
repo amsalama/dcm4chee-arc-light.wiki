@@ -45,7 +45,7 @@ Download and extract binary distribution package
 ------------------------------------------------
 DCM4CHEE Archive 5.x binary distributions for different databases can be obtained
 from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5).
-Extract (unzip) your chosen download to the directory of your choice.
+Extract (unzip) one's chosen download to the directory of one's choice.
 
 Initialize Database
 -------------------
@@ -54,7 +54,7 @@ migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
 
 ### H2
 
-There is no need to initialize the database before starting Wildfly. But you will need
+There is no need to initialize the database before starting Wildfly. But one will need
 to [create tables and indexes using H2 Console](#h2-create-tables) before deploying the archive.
 
 ### PostgreSQL
@@ -253,14 +253,14 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     needed for the LDAP connection configuration of DCM4CHEE Archive.
 
-4. After initial setup, you may start and stop OpenDJ by
+4. After initial setup, one may start and stop OpenDJ by
 
         > $OPENDJ_HOME/bin/start-ds
         > $OPENDJ_HOME/bin/stopt-ds
 
 ### Apache DS 2.0.0
 1.  Install [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
-    on your system and start Apache DS.
+    on the system and start Apache DS.
 
 2.  Install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html) and
     create a new LDAP Connection with:
@@ -280,7 +280,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
-4.  You may modify the default Directory Base DN `dc=example,dc=com` by changing
+4.  One may modify the default Directory Base DN `dc=example,dc=com` by changing
     the value of attribute 
 
         ads-partitionsuffix: dc=dcm4che,dc=org`
@@ -294,13 +294,13 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     
     using Apache Directory Studio LDAP Browser.
 
-Note : You may need to restart the Apache DS service to effect the above changes.
+Note : One may need to restart the Apache DS service to effect the above changes.
 
 Import default configuration into LDAP Server
 ---------------------------------------------
 1.  If not already done, install
     [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html)
-    and create a new LDAP Connection corresponding to your LDAP Server configuration, e.g:
+    and create a new LDAP Connection corresponding to one's LDAP Server configuration, e.g:
 
         Network Parameter:
             Hostname: localhost
@@ -311,15 +311,15 @@ Import default configuration into LDAP Server
         Browser Options:
             Base DN: dc=dcm4che,dc=org
 
-2.  If you configured a different Directory Base DN than`dc=dcm4che,dc=org`,
-    you have to replace all occurrences of `dc=dcm4che,dc=org` in LDIF files
+2.  If one configured a different Directory Base DN than`dc=dcm4che,dc=org`,
+    one has to replace all occurrences of `dc=dcm4che,dc=org` in LDIF files
  
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
         $DCM4CHEE_ARC/ldap/default-config.ldif
         $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
-    by your Directory Base DN, e.g.:
+    by one's Directory Base DN, e.g.:
 
         > cd $DCM4CHEE_ARC/ldap
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
@@ -338,18 +338,19 @@ Import default configuration into LDAP Server
 5.  Import `$DCM4CHEE_ARC/ldap/default-config.ldif` using the LDIF import function
     of Apache Directory Studio LDAP Browser.
 
-6.  On dcm4chee-arc device level, you may add new attribute _dicomVendorData_ using the New Attribute function (or   Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) and in its value you can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
+6.  On dcm4chee-arc device level, one may add new attribute _dicomVendorData_ using the New Attribute function (or   Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) 
+and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
     `$DCM4CHEE_ARC/ldap/dcm4chee-arc-conf-data-<version>.zip`. This zip file contains
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
 
-7.  You may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
+7.  One may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
     `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH`.
   
-8.  You may [change the default Storage Directory](Storage-Directory):
+8.  One may [change the default Storage Directory](Storage-Directory):
     `/var/local/dcm4chee-arc/fs1`.
 
-9.  You may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
+9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
     to which the Archive shall be able to connect.
 
 
@@ -364,10 +365,10 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
           (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that your LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
 
 2.  The Java EE 7 Full Profile configuration can be used as base configuration. To preserve the original
-    WildFly configuration you may copy the original configuration file for JavaEE 7 Full Profile:
+    WildFly configuration one may copy the original configuration file for JavaEE 7 Full Profile:
     
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
@@ -399,8 +400,8 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-8.  Except for H2, you have to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
-    distributions do not include a JDBC driver for the database for license issues. You may download it from:
+8.  Except for H2, one has to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
+    distributions do not include a JDBC driver for the database for license issues. One may download it from:
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL](http://jdbc.postgresql.org/)
     -   [Firebird](http://www.firebirdsql.org/en/jdbc-driver/)
@@ -415,7 +416,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     Installation as deployment is limited to JDBC 4-compliant driver consisting of **one** JAR.
 
     For installation as a core module, `$DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-<database>.zip`
-    already provides a module definition file `module.xml`. You just need to extract the ZIP file into
+    already provides a module definition file `module.xml`. Just extract the ZIP file into
     $WILDFLY_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
 
         > cd $WILDFLY_HOME
@@ -472,7 +473,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=<driver-name>:add(driver-name=<driver-name>,driver-module-name=<module-name>)
 
-    You may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
+    One may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
     defined in the module definition file `module.xml` of the JDBC driver, e.g.:
 
         [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
@@ -497,12 +498,12 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     -  Microsoft SQL Server: `jdbc:sqlserver://<host>:1433;databaseName=<database-name>`
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the two
-    commands to add the JDBC driver and creating the Data Source. You have to replace `<host>`, `<database-name>`,
+    commands to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`,
     `<user-name>` and `<user-password>` by their actual values before executing it:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-11. <a name="h2-create-tables"></a>If you are using H2 as database, you have now to create tables and indexes using
+11. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
     the H2 Console:
 
     1. Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
@@ -528,12 +529,13 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
         [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient --entries=java:/jms/queue/RSClient
 
-    There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing that commands, which you
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing these commands, which one
     may just execute:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-13. One of the differences between the default configurations of Wildfly 9 and 10 is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. Hence to make Wildfly 10 behave like default in Wildfly 9, we need to adjust the managed-executor-services configuration using JBoss CLI as given below:
+13. One of the differences between the default configurations of Wildfly 9 and 10 is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. 
+Hence to make Wildfly 10 behave like default in Wildfly 9, adjust the managed-executor-services configuration using JBoss CLI as given below:
 
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)
@@ -542,7 +544,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=queue-length,value=0)
 
 14. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
-    configuration in the LDAP Server. You may specify a different Device Name by system property
+    configuration in the LDAP Server. One may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
@@ -566,7 +568,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
     Verify that the Web UI is accessable at [http://localhost:8080/dcm4chee-arc/ui2](http://localhost:8080/dcm4chee-arc/ui).
 
-    You may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
+    One may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x-psql.ear
 

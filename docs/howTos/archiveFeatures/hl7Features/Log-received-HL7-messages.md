@@ -3,7 +3,7 @@ One can enable this feature if logging of the HL7 messages is required by the ap
 
 ## Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -25,7 +25,7 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and/or [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 Note : In case of any error, it would be logged to both path locations (if configured).
 

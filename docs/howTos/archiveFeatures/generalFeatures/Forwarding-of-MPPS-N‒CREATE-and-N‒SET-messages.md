@@ -1,6 +1,17 @@
-You may configure forwarding of MPPS N-CREATE and N-SET messages to one or several remote Application Entities on Device level - to forward MPPS messages received by **any** Application Entity of the Archive - or on Application Entity level - to forward MPPS messages received by **this** Application Entity of the Archive.
+## Overview
 
-You may either
+One may configure forwarding of MPPS N-CREATE and N-SET messages to one or several remote Application Entities on 
+-Device level - to forward MPPS messages received by **any** Application Entity of the Archive. 
+OR
+-Application Entity level - to forward MPPS messages received by **this** Application Entity of the Archive.
+
+## Configuration
+
+### Using Archive UI
+
+### Using LDAP
+
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -35,10 +46,9 @@ Device Entry (e.g.: `dicomDeviceName=dcm4chee-arc`) or an Application Entity Ent
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-**Note:** You have also to configure [remote Application Entities](Remote-Application-Entities)
-for the specified AE Titles of MPPS Forward Destinations.
+**Note:** Also configure [remote Application Entities](Remote-Application-Entities) for the specified AE Titles of MPPS Forward Destinations.
 
-You may also modify the default configuration for retries of failed attempts to forward MPPS messages, by changing values of attributes of the Queue Entry `dcmQueueName=MPPSSCU` 
+One may also modify the default configuration for retries of failed attempts to forward MPPS messages, by changing values of attributes of the Queue Entry `dcmQueueName=MPPSSCU` 
 - by creating a LDIF file (e.g.):
 
         dn: dcmQueueName=MPPSSCU,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -68,4 +78,4 @@ One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/lat
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.

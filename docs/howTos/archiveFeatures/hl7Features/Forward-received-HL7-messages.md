@@ -3,7 +3,7 @@ DCM4CHEE Archive, if configured for this feature, implements the auto forwarding
 
 ### Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -26,7 +26,7 @@ Note :
 
 1. One has to configure the HL7 receive destinations in LDAP for _**each hl7FwdApplicationName**_ defined in the rule.
 
-2. dcmProperty specifies the conditions which need to match in order to use this feature. For eg, we set it to MSH-9=ADT^A28^ADT_A05. This can take values as any of the message header elements, as indicated in the example. It could also take values as below :
+2. `dcmProperty` specifies the conditions which need to match in order to use this feature. For eg, set it to `MSH-9=ADT^A28^ADT_A05`. This can take values as any of the message header elements, as indicated in the example. It could also take values as below :
 
          SendingHostName[!]=<regex> 
          SendingApplicationEntityTitle[!]=<regex> 
@@ -36,7 +36,7 @@ Note :
 
 One may refer to [HL7 Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7ForwardRule.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing 
 

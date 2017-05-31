@@ -21,15 +21,15 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.9.0 to 5.10.0). So you do not need to update the database schema
+of the version number (e.g. from 5.9.0 to 5.10.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.10.0 to 5.10.2). For upgrading from an older version which second component of the version
-number in not the previous number, you have first to update the data base schema to the previous
+number in not the previous number, one has to first update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
 
 ### H2
-You have to start Wildfly before updating the tables using the H2 console. Access the console at
+One has to start Wildfly before updating the tables using the H2 console. Access the console at
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
@@ -136,11 +136,11 @@ Update LDAP Schema
 Update LDAP Data
 ----------------
 
-If you made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
-Archive devices - to the provided default configuraton, you have to adjust the provided `update-data-VERSION.ldif` files
-in `$DCM4CHEE_ARC/ldap` accordingly to your changes, before applying them, using the LDIF import function of
+If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
+Archive devices - to the provided default configuraton, one has to adjust the provided `update-data-VERSION.ldif` files
+in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.9.2 to 5.10.2, you have to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.9.2 to 5.10.2, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.9.2.ldif
@@ -148,7 +148,7 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.1.ldif
 ```
-before you can update the LDAP configuration for the current version by:
+before one can update the LDAP configuration for the current version by:
 ```
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.2.ldif
 Enter LDAP Password:
@@ -172,11 +172,11 @@ add: dcmObjectStorageID
 dcmObjectStorageID: fs1
 -
 ```
-If you changed the default Storage ID `fs1`, you may either adjust `update-config-5.10.2.ldif` before applying it yourself,
-or apply your change afterwards again - either directly in LDAP or using the UI.
+If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
+or apply one's change afterwards again - either directly in LDAP or using the UI.
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
-previous versions than v5.6.0 you may import default user/passwords `user/user` and `admin/admin` by
+previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
 
 ```
 > $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/default-users.ldif
@@ -189,7 +189,7 @@ adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
 ```
 
 Since v5.8.0, [realm management permissions are granted](https://github.com/dcm4che/dcm4chee-arc-light/issues/494)
-to the `admin` user. For upgrading from previous versions than v5.8.0 you may grant these permissions by
+to the `admin` user. For upgrading from previous versions than v5.8.0 one may grant these permissions by
 
 ```
 > $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/realm-management.ldif
@@ -202,7 +202,7 @@ adding new entry "cn=manage-authorization,ou=realm-management,dc=dcm4che,dc=org"
 ```
 
 Since v5.9.0, [role auditlog](https://github.com/dcm4che/dcm4chee-arc-light/issues/534) is assigned
-to the `admin` user. For upgrading from previous versions than v5.9.0 you may assign this role by
+to the `admin` user. For upgrading from previous versions than v5.9.0 one may assign this role by
 
 ```
 > $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/auditlog-group-ldif

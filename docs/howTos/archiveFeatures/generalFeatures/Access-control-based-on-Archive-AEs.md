@@ -6,13 +6,13 @@ sent by the other Application Entities.
 ## Configuration
 
 ### Using Archive UI
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
 `DCM4CHEE` from the dropdown of `Network AEs`.
-2. Next click on `Edit extension` of `Archive Network AE`. As per your application needs enter values in fields `Store Access Control ID`
+2. Next click on `Edit extension` of `Archive Network AE`. As per one's application needs enter values in fields `Store Access Control ID`
 and `Access Control ID` and click `Save`.
 
 ### Using LDAP
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -46,7 +46,7 @@ You may either
 
 One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 
@@ -58,5 +58,5 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
         storescu -c DCM4CHEE2@localhost:11112 /path_to_study2.dcm
 
-3. Go to archive UI and select `DCM4CHEE1` in the AE dropdown and query studies, you will notice that only `study1` is seen, but not `study2`.
-Similarly, select `DCM4CHEE2` in the AE dropdown and query studies, you will notice that only `study2` is seen, but not `study1`.
+3. Go to archive UI and select `DCM4CHEE1` in the AE dropdown and query studies, one will notice that only `study1` is seen, but not `study2`.
+Similarly, select `DCM4CHEE2` in the AE dropdown and query studies, one will notice that only `study2` is seen, but not `study1`.

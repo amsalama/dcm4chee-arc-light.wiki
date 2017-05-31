@@ -13,7 +13,7 @@ This use case is applicable for the below two scenarios :
 2. Only some out of all stored instances of a study are referenced in MPPS.
 ````
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -43,13 +43,13 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### MPPS Not Supported by Modality
 
 ![ian-mpps-notSupported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-notSupported.puml)
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -73,7 +73,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 Note : Current sample archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
 
@@ -81,7 +81,7 @@ Note : Current sample archive ldap configuration already has the IANSCU queue ob
 
 ![ian-export-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-triggered.puml)
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -109,7 +109,7 @@ You may either
 
 One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 

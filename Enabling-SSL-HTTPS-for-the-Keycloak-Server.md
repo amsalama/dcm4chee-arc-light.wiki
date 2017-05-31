@@ -2,7 +2,7 @@ Please first follow [Secured Archive Installation](https://github.com/dcm4che/dc
 
 ### Allow validation for any host name
 
-This use case applies if you want to validate any host trying to connect to secured version of dcm4chee archive over https.
+This use case applies for validation of _**any**_ host trying to connect to secured version of dcm4chee archive over https.
 
 Following configuration is required in $WILDFLY_HOME/standalone/configuration/dcm4chee-arc.xml
 
@@ -41,16 +41,16 @@ Following configuration is required in $WILDFLY_HOME/standalone/configuration/dc
         <truststore-password>secret</truststore-password>
         <allow-any-hostname>true</allow-any-hostname>
 
-Restart your wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect you to login page. 
+Restart wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect to login page. 
 
-Note : You may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
+Note : One may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
 
 
 ### Allow validation for specific host name
 
-This use case applies if you want to validate a specific host trying to connect to secured version of dcm4chee archive over https.
+This use case applies for validation of a _**specific**_ host trying to connect to secured version of dcm4chee archive over https.
 
-1. Generate your own self signed certificate and keystore as shown below : 
+1. Generate one's own self signed certificate and keystore as shown below : 
 
    Generate keystore
 
@@ -84,12 +84,12 @@ This use case applies if you want to validate a specific host trying to connect 
 
             keytool -export -storepass secret -file mykey.cer -keystore mykey.jks
 
-   Place this newly created mykey.jks and mykey.cer files in your jboss location $WILDFLY_HOME/standalone/configuration/dcm4chee-arc
+   Place this newly created mykey.jks and mykey.cer files in jboss location $WILDFLY_HOME/standalone/configuration/dcm4chee-arc
 
 2. LDAP Configuration : On dcm4chee-arc device level change the values of following attributes : 
 
             dcmKeystoreURL : ${jboss.server.config.url}/dcm4chee-arc/mykey.jks
-            dcmKeystorePin : secret (Note : password you used while generating the keystore)
+            dcmKeystorePin : secret (Note : password that was used while generating the keystore)
             userCertificate;binary : <Load the certificate mykey.cer>
 
 3. Following configuration is required in $WILDFLY_HOME/standalone/configuration/dcm4chee-arc.xml
@@ -128,6 +128,6 @@ This use case applies if you want to validate a specific host trying to connect 
         <truststore>${jboss.server.config.dir}/dcm4chee-arc/mykey.jks</truststore>
         <truststore-password>secret</truststore-password>
 
-Restart your wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect you to login page. 
+Restart wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect to login page. 
 
-Note : You may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
+Note : One may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_

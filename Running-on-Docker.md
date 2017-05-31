@@ -8,26 +8,26 @@ Repository | Tag(s) | Description
 
 ## Docker Installation
 
-Docker’s installation method differs based on your platforms. You’ll want to review
-[Docker’s Installation](https://docs.docker.com/installation/#installation) guides for your respective platform.
+Docker’s installation method differs based on one's platforms. Review
+[Docker’s Installation](https://docs.docker.com/installation/#installation) guides for one's respective platform.
 
-To make things unified across the various platforms, you may map `dockerhost` to the ip of where your
+To make things unified across the various platforms, one may map `dockerhost` to the ip of where one's
 docker instance is running.
 
-By default on Linux that will be `127.0.0.1`, so you would add the following line to your `/etc/hosts` file:
+By default on Linux that will be `127.0.0.1`, so one would add the following line to one's `/etc/hosts` file:
 
     127.0.0.1 dockerhost
 
-But on OSX and Windows it will be a unique IP you can get by running `boot2docker ip` (i.e. `192.168.59.122`).
+But on OSX and Windows it will be a unique IP that one can get by running `boot2docker ip` (i.e. `192.168.59.122`).
 In that case the following should be added:
 
     192.168.59.122 dockerhost
 
-From now on you can use `dockerhost` in all your applications and get to it no matter what OS you are running on.
+From now on one can use `dockerhost` in all of one's applications and get to it no matter what OS one is running on.
 
 ## Run OpenLDAP Server
 
-Before running the Archive container, you have to start a container providing the LDAP server, e.g:
+Before running the Archive container, start a container providing the LDAP server, e.g:
 ```bash
 > $docker run --name slapd \
            -p 389:389 \
@@ -51,7 +51,7 @@ Before running the Archive container, you have to start a container providing th
 
 ## Run PostgreSQL Server
 
-Before running the Archive container, you have to start a container providing the database server, e.g:
+Before running the Archive container, start a container providing the database server, e.g:
 ```bash
 > $docker run --name postgres \
            -p 5432:5432 \
@@ -64,8 +64,8 @@ Before running the Archive container, you have to start a container providing th
 
 ## (Optional) Run Elastic Stack
 
-If you want to store DCM4CHEE Archive 5's System logs and Audit Messages in [Elasticsearch](https://www.elastic.co/products/elasticsearch)
-you have to also start containers providing [Elasticsearch, Logstash and Kibana](https://www.elastic.co/products):
+If one wants to store DCM4CHEE Archive 5's System logs and Audit Messages in [Elasticsearch](https://www.elastic.co/products/elasticsearch)
+one has to also start containers providing [Elasticsearch, Logstash and Kibana](https://www.elastic.co/products):
 
 ### Run Elasticsearch
 
@@ -100,7 +100,7 @@ you have to also start containers providing [Elasticsearch, Logstash and Kibana]
 
 ## Run DCM4CHEE Archive 5
 
-You may choose between
+One may choose between
 - a not secured version (Tag Name: `5.10.2`),
 - a version with secured UI and secured RESTful services (Tag Name: `5.10.2-secure`),
 - a version with secured UI, but not secured RESTful services (Tag Name: `5.10.2-secure-ui`),
@@ -111,7 +111,7 @@ You may choose between
 - a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI,
   but not secured RESTful services (Tag Name: `5.10.2-logstash-secure-ui`).
 
-You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the _PostgreSQL_ (alias:`db`) container:
+One has to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the _PostgreSQL_ (alias:`db`) container:
 ```bash
 > $docker run --name dcm4chee-arc \
            -p 8080:8080 \
@@ -134,8 +134,8 @@ You have to link the archive container with the _OpenLDAP_ (alias:`ldap`) and th
            -d dcm4che/dcm4chee-arc-psql:5.10.2-secure-ui
 ```
 
-If you want to store DCM4CHEE Archive 5's System logs and Audit Messages in
-[Elasticsearch](https://www.elastic.co/products/elasticsearch), you also have to link the archive container
+If one wants to store DCM4CHEE Archive 5's System logs and Audit Messages in
+[Elasticsearch](https://www.elastic.co/products/elasticsearch), one has to also link the archive container
 with the _Logstash_ (alias:`logstash`) container:
 ```bash
 > $docker run --name dcm4chee-arc \
@@ -162,7 +162,7 @@ with the _Logstash_ (alias:`logstash`) container:
 
 ## Use Docker Compose
 
-Alternatively you may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting and linking
+Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting and linking
 the containers, by specifying the services in a configuration file `docker-compose.yml` (e.g.):
 
 ````yaml

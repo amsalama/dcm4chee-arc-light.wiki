@@ -4,7 +4,7 @@ This feature can be enabled to store the text reports in incoming HL7 ORU^R01 me
 
 Configuration
 -------------
-You may either
+One may either
 - create LDIF file
 
             version: 1
@@ -29,16 +29,17 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
 
-Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception will be thrown with Acknowledge status as _**AE**_. Also pull the latest dcm4chee-arc-light code to get the updated stylesheets and  build your project. Then re-import the `dcm4chee-arc-conf-data-5.x.zip` in the `dicomVendorData` attribute on `dcm4chee-arc` device level.
+Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception will be thrown with Acknowledge status as _**AE**_. Also pull 
+the latest dcm4chee-arc-light code to get the updated stylesheets and build the project. Then re-import the `dcm4chee-arc-conf-data-5.x.zip` in the `dicomVendorData` attribute on `dcm4chee-arc` device level.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 Testing
 -------
-We shall test this feature using dcm4che tools and archive UI.
+Test this feature using dcm4che tools and archive UI.
 
 1. Send a HL7 ORU^R01 message to archive
 
          hl7snd -c localhost:2575  /path_to_msg.hl7
 
-2. Query for studies from Archive UI, and in the results you will find it with Modality description as SR. You can expand to object level and verify te attributes of object from file with the HL7 message that you sent to the archive.
+2. Query for studies from Archive UI, and it is seen in the results with Modality description as SR. Expand to object level and verify te attributes of object from file with the HL7 message that was sent to the archive.

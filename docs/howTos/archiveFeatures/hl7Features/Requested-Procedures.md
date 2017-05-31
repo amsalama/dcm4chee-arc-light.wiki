@@ -5,7 +5,7 @@ One can use this feature when there is need to notify the configured HL7 receive
 
 Common configuration for MPPS or Study receive triggered notification : 
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -56,9 +56,9 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-Note : Ensure that device for HL7 Receiver (HL7RCV|DCM4CHEE) is configured in your LDAP.
+Note : Ensure that device for HL7 Receiver (HL7RCV|DCM4CHEE) is configured in one's LDAP.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing
 
@@ -78,7 +78,7 @@ One can test this feature using dcm4che tools.
 
             mppsscu  -c  DCM4CHEE@localhost:11112  /mpps.dcm
 
-4. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the OMG^O19 notification has been received.
+4. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.
 
 **Study receive Triggered**
 
@@ -90,4 +90,4 @@ One can test this feature using dcm4che tools.
 
             storescu  -c  DCM4CHEE@localhost:11112  /study.dcm
 
-3. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, you will see in the hl7rcv tool window that the OMG^O19 notification has been received.
+3. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.

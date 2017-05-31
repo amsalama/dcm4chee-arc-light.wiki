@@ -6,18 +6,21 @@ when the value set in deleter threshold has been reached.
 
 ## Configuration for Deletion
 
+- Configure a Storage as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Generic-Storage), if none are present in 
+archive device extension.
+
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`.
-2. Enter values in fields `Purge Storage Polling Interval`, `Purge Storage Fetch Size` and `Delete Study Batch Size` as required by your 
+2. Enter values in fields `Purge Storage Polling Interval`, `Purge Storage Fetch Size` and `Delete Study Batch Size` as required by one's 
 application needs and click `Save`.
-3. Next go to the archive device extension's `Child Objects` and select a storage from `Storage Descriptor` for which you want to enable this feature.
-Enter value for field `Deleter Threshold`. You may add more than one `Deleter Threshold` and click `Save`.
+3. Next go to the archive device extension's `Child Objects` and select a storage from `Storage Descriptor` for which this feature needs to be enable this feature.
+Enter value for field `Deleter Threshold`. One may add more than one `Deleter Threshold` and click `Save`.
 
 ### Using LDAP
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -65,7 +68,7 @@ Above example shows that one may add one or more deleter thresholds depending on
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 Below is log snippet once this feature is activated (i.e. on auto deletion after the configured intervals)
 ````
@@ -80,13 +83,13 @@ Below is log snippet once this feature is activated (i.e. on auto deletion after
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`.
-2. Enter values in fields `Maximum Access Time Staleness` as required by your application needs and click `Save`.
+2. Enter values in fields `Maximum Access Time Staleness` as required by one's application needs and click `Save`.
 
 ### Using LDAP
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -103,7 +106,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 By setting this property system checks the difference between the current accessed time and this value (in above example set to 5 hours). If the difference is larger than the last study access time only then the access time in study table is updated. The benefit of setting this property is that, for eg. if a study has 10000 instances then the access time in study table is updated only once instead of 10000 times, which also saves the expensive db operations.
-The value of this property can be set as required by your application.
+The value of this property can be set as required by one's application.

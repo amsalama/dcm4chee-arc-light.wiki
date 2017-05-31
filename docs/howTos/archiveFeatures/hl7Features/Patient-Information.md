@@ -10,7 +10,7 @@ This feature allows the user to synchronize other systems (capable of receiving 
 
 Configuration
 -------------
-You may either
+One may either
 - create LDIF file
 
            version: 1
@@ -37,4 +37,5 @@ Testing
 
         hl7rcv -b 2576
 
-2. Trigger any of the above RESTful services to the archive and check in the hl7rcv tool window. You will see that corresponding ADT messages have been received.
+2. Trigger any of the above RESTful services to the archive and check in the hl7rcv tool window. It can be seen that corresponding ADT messages 
+have been received.

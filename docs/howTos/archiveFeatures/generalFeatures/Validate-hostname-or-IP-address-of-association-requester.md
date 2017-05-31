@@ -2,7 +2,7 @@
 This feature can be used if one needs to validate the hostnames or IP addresses of systems requesting association to the archive.
 
 ### Configuration
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -17,12 +17,13 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) or [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing
-One can test this feature using dcm4che tools. Below we test C-STORE association
+One can test this feature using dcm4che tools. Below C-STORE association is tested.
 
-1. If you import the sample-config.ldif in your LDAP, it contains `dicomDeviceName=storescu`. Default value set to `dicomHostName` is `localhost`. Change that value to the hostname or IP address from where you would be storing the study.
+1. If sample-config.ldif was imported in one's LDAP, then it contains `dicomDeviceName=storescu`. Default value set to `dicomHostName` is `localhost`. 
+Change that value to the hostname or IP address of the system from where the studies will be stored.
 
         version: 1
         dn: cn=dicom,dicomDeviceName=storescu,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -30,6 +31,6 @@ One can test this feature using dcm4che tools. Below we test C-STORE association
         replace: dicomHostname
         dicomHostname: host1
 
-Once you reload the archive with the above configuration, send study (from host1) to the archive using `storescu` tool
+Once the archive configuration is reloaded, send study (from host1) to the archive using `storescu` tool
 
         storescu -c DCM4CHEE@<host_or_ip_dcm4chee-archive>:11112  /path_to_study.dcm

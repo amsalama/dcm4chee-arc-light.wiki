@@ -6,14 +6,14 @@ By enabling this feature, the user exports previous entities (eg. previous Serie
 
 #### Using Archive UI
 
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`. Go to the archive device extension's `Child Objects` and select an export rule from `Export Rule` 
 dropdown on which this feature needs to be enabled.
 2. Set value for field `Export Previous Entity` as `True` and click `Save`.
 
 #### Using LDAP
 
-You may either
+One may either
 - create LDIF file
 
             version: 1
@@ -33,7 +33,7 @@ One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/n
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing
 One can test this feature using Archive UI and dcm4che tools.
@@ -46,5 +46,5 @@ One can test this feature using Archive UI and dcm4che tools.
 
          storescu -c DCM4CHEE@localhost:11112  /path_to_changed_object.dcm
 
-3. Using archive UI, in the `Queues` tab, you shall see that the previous entity has been exported as well.
+3. Using archive UI, in the `Queues` tab, check that the previous entity has been exported as well.
 [[images/export_previos_entity.png]]

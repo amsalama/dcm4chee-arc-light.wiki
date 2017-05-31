@@ -1,14 +1,14 @@
-You may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` by either:
+One may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` by either:
 
 Using Archive UI
 ----------------
-1. Go to Menu -> Configuration. You will see the Devices page. Click on the `Edit device` icon for the `dcm4chee-arc` device.
-2. Go to `Child Objects` and select the application entity whose AE Title you want to change. 
+1. Go to `Menu -> Configuration`, then on `Devices` page, click on the `Edit device` icon for the `dcm4chee-arc` device.
+2. Go to `Child Objects` and select the application entity whose AE Title is to be changed. 
 3. Change the value in the `AE Title` field and click on Save.
 
 Using LDAP
 ----------
-
+One may 
 - create a LDIF file (e.g.):
 
         version: 1
@@ -25,12 +25,12 @@ Using LDAP
 
 - or use the _Rename Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
-You should also rename the corresponding entry in the Unique AE Titles Registry (e.g.):
+One should also rename the corresponding entry in the Unique AE Titles Registry (e.g.):
 
-    dn: dicomAETitle=DCM4CHEE,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
-    changetype: moddn
-    newrdn: dicomAETitle=MY_AE
-    deleteoldrdn: 1
-    newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dicomAETitle=DCM4CHEE,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: moddn
+        newrdn: dicomAETitle=MY_AE
+        deleteoldrdn: 1
+        newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.

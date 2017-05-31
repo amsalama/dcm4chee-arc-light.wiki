@@ -2,7 +2,8 @@
 
 This feature enables configuration of an external DICOM archive for long term storage of studies. The feature can be divided in two parts :  
 
-1. Forward the studies to external archive, do Storage Commit and constrain the deletion of studies on original archive (whose objects are retrievable from external archive) if usable space fell below configurable threshold. 
+1. Forward the studies to external archive, do Storage Commit and constrain the delete objects of studies on original archive 
+which are retrievable from external archive if usable space fell below configurable threshold. 
 
   ![forward-stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-stgcmt.puml)
 
@@ -15,59 +16,25 @@ This feature enables configuration of an external DICOM archive for long term st
 
 ### For the first part of the feature
 
-You may
+- Configure auto-deletion of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-anciently-accessed-studies).
+Just add an extra attribute/field-value on `Storage system` using archive UI (`External Retrieve AET`) or using LDAP (`dcmExternalRetrieveAET`)
+and its value should be the _**AE title of the system from where the objects can be retrieved**_.
+- Configure auto-forwarding of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances).
+Just add an extra attribute/field-value on `Export Rule` using archive UI (`Property`) or using LDAP (`dcmProperty`) and set its value as 
+`SendingApplicationEntityTitle!=<AE title>`. The `<AE title>` is the value as explained in the point above. 
 
-- create a LDIF file (e.g.):
-
-        version: 1
-        dn: cn=Forward to STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        objectClass: dcmExportRule
-        cn: Forward to STORESCP
-        dcmEntity: Series
-        dcmExporterID: STORESCP
-        dcmDuration: PT1M
-        dcmProperty: SendingApplicationEntityTitle!=DCMQRSCP
-        -
-        
-        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        objectClass: dcmExporter
-        dcmExporterID: STORESCP
-        dcmQueueName: Export1
-        dcmURI: dicom:DCMQRSCP
-        dcmStgCmtSCP: DCMQRSCP
-        dicomAETitle: DCM4CHEE
-        dicomDescription: Export to STORESCP
-        -
-        	
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPurgeStorageFetchSize
-        dcmPurgeStorageFetchSize: 100
-        -
-        	
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmDeleteStudyBatchSize
-        dcmDeleteStudyBatchSize: 10
-        -
-
-        dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        objectClass: dcmStorage
-        dcmStorageID: fs1
-        dcmURI: file:///Z:/
-        dcmDeleterThreshold: 400MB
-        dcmDigestAlgorithm: MD5
-        dcmExternalRetrieveAET: DCMQRSCP
-        dcmInstanceAvailability: ONLINE
-        dcmProperty: pathFormat={now,date,yyyy/MM/dd}/{0020000D,hash}/{0020000E,hash}/{00080018,hash}
-        dcmProperty: checkMountFile=NO_MOUNT
-        -
-
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 ### For the second part of the feature
 
-You may
+#### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive Device`. 
+2. Enter value in field `External Retrieve AE Destination` as `DCM4CHEE` and click `Save`.
+
+#### Using LDAP
+
+One may
 
 - create a LDIF file (e.g.):
 
@@ -80,17 +47,16 @@ You may
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-One can refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1), [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1), [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) and [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes. 
+One can refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand 
+the description of attribute. 
 
-Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
-
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 
 ### For the first part of the feature : 
 
-1. Export the studies and do storage commit. For testing purpose we use the dcmqrscp tool which supports the storage commitment.
+1. Export the studies and do storage commit. For testing purpose the dcmqrscp tool is used which supports the storage commitment.
 
   a. Start the dcmqrscp tool
  
@@ -111,7 +77,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
          iuid=1.3.51.0.7.1265535119.17104.33870.32953.8838.26602.20894 - ?
          tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-  c. After the duration configured in export rule, you can see in the dcmqrscp tool window that the objects exported have been stored and also the storage commitment has been done. Log snippet : 
+  c. After the duration configured in export rule, check in the dcmqrscp tool window that the objects exported have been stored and also the storage commitment has been done. Log snippet : 
 
         13:05:08,719 INFO  - DCMQRSCP<-DCM4CHEE(1) << 1:C-STORE-RSP[pcid=5, status=0H
           cuid=1.2.840.10008.5.1.4.1.1.1 - Computed Radiography Image Storage

@@ -2,7 +2,7 @@
 
 #### Using Archive UI
 
-1. Go to `Menu->Configuration`. You will see the Devices page. Click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`.
 2. Next go to the archive device extension's `Child Objects` and click on `+` to add an `Archive Compression Rule`. Enter values for
 mandatory fields `Name` and `DICOM Transfer Syntax UID` and any other optional fields and click `Save`.
@@ -57,4 +57,4 @@ One can configure Lossy and Lossless compression types as shown below.
 
 One may refer to [Archive Compression Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html#id1) to understand the description of the attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.

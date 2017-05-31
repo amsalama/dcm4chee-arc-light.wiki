@@ -59,7 +59,7 @@ the previous version, e.g.:
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
            -d dcm4che/postgres-dcm4chee:9.6-9
 ````
-If using [Docker Composite](https://docs.docker.com/compose/) you have to adjust the version tags of the images
+If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
 ```
 > $ docker-compose up -d slapd postgres
@@ -82,23 +82,23 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 ### Update LDAP configuration
 
-If you did not make structural changes to the provided default configuraton - e.g. by adding/removing
-Network Application Entities or by configuring multiple Archive devices - applying the provided update scripts
+If one did not make structural changes to the provided default configuration - e.g. by adding/removing
+Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
 should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.2,
-you have to apply the update scripts for the previous versions, e.g.:
+apply the update scripts for the previous versions, e.g.:
 ```
 > $ docker exec slapd-container-name update-data 5.9.2
 > $ docker exec slapd-container-name update-data 5.9.3
 > $ docker exec slapd-container-name update-data 5.10.0
 > $ docker exec slapd-container-name update-data 5.10.1
 ```
-before you can update the LDAP configuration the current version by:
+before one can update the LDAP configuration the current version by:
 ```
 > $ docker exec slapd-container-name update-data 5.10.2
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
-If you made structural changes to the provided default configuraton, you have to adjust the provided LDIF files -
+If one made structural changes to the provided default configuration, then adjust the provided LDIF files -
 extracting them from the container:
 ```
 > $ docker cp slapd-container-name:/etc/ldap/data /tmp
@@ -125,7 +125,7 @@ extracting them from the container:
 /tmp/data/update-config-5.10.1.ldif
 /tmp/data/update-config-5.10.2.ldif
 ```
-accordingly to your changes, before applying them yourself. E.g:
+according to one's changes, before applying them oneself. E.g:
 ```
 > $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.2.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
@@ -147,11 +147,11 @@ add: dcmObjectStorageID
 dcmObjectStorageID: fs1
 -
 ```
-If you changed the default Storage ID `fs1`, you may either adjust `update-config-5.10.2.ldif` before applying it yourself,
-or apply your change afterwards again - either directly in LDAP or using the UI.
+If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
+or apply one's change afterwards again - either directly in LDAP or using the UI.
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
-previous versions than v5.6.0 you may import default user/passwords `user/user` and `admin/admin` by
+previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
 
 ```
 > $ docker exec slapd-container-name init-users
@@ -164,7 +164,7 @@ adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
 ```
 
 Since v5.8.0, [realm management permissions are granted](https://github.com/dcm4che/dcm4chee-arc-light/issues/494)
-to the `admin` user. For upgrading from previous versions than v5.8.0 you may grant these permissions by
+to the `admin` user. For upgrading from previous versions than v5.8.0 one may grant these permissions by
 
 ```
 > $ docker exec slapd-container-name init-realm-management
@@ -176,7 +176,7 @@ adding new entry "cn=manage-authorization,ou=realm-management,dc=dcm4che,dc=org"
 ```
 
 Since v5.9.0, [role auditlog](https://github.com/dcm4che/dcm4chee-arc-light/issues/534) is assigned
-to the `admin` user. For upgrading from previous versions than v5.9.0 you may assign this role by
+to the `admin` user. For upgrading from previous versions than v5.9.0 one may assign this role by
 
 ```
 > $ docker exec slapd-container-name init-auditlog-group
@@ -191,13 +191,13 @@ Optionally backup database into a text file, by
 ```
 > $ docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.7.x to 5.10.x, you have to
+To update from an older version than the most-recent previous version, e.g. from 5.7.x to 5.10.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.8-psql.sql'
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.9-psql.sql'
 ```
-before you can update PostgreSQL to the current version by:
+before one can update PostgreSQL to the current version by:
 ```
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
 ALTER TABLE

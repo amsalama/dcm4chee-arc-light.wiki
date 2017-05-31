@@ -1,8 +1,8 @@
 ### Overview
-Using this feature is beneficial when your application would be receiving thousands of studies in archive daily amounting to millions of records in few months or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instance records which are to be purged.
+Using this feature is beneficial when the archive would be receiving thousands of studies daily amounting to millions of records in few months or if there's a constraint on size/speed of the database. To use this feature one needs to accumulate the metadata on series level which will accumulate the metadata of all instances of series to a zip file which would be used later for query/retrieve of instance records which are to be purged.
 
 ### Configuration
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -57,7 +57,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Testing
 One can test this feature using the archive UI and dcm4che tools as shown below :
@@ -69,4 +69,4 @@ One can test this feature using the archive UI and dcm4che tools as shown below 
 2. After waiting for the configured delays of `dcmSeriesMetadataDelay` and `dcmPurgeInstanceRecordsDelay`; using archive UI, one can verify value of the private attribute `Instance Record Purge State of Series` on series level to be `PURGED` as shown below.
 [[images/instance_purge_state.png]]
 
-Note : If your application is already containing millions of studies and you want to accumulate the metadata and purge the instance records from DB then you may update the `series.metadata_update_time` and `series.inst_purge_time` table columns for the above feature to take effect.
+Note : If the archive is already containing millions of studies and one wants to accumulate the metadata and purge the instance records from DB then one may update the `series.metadata_update_time` and `series.inst_purge_time` table columns for the above feature to take effect.

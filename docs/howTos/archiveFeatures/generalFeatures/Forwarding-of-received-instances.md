@@ -1,8 +1,13 @@
+## Overview
+
+This feature can be enabled to auto forward the DICOM objects as they are received in the DCM4CHEE archive. It is useful when one wants to 
+back up the studies on central archive for long term purposes.
+
 ![forward-series.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-series.puml)
 
 ## Configuration
 
-To configure forwarding of received instances you have to add one or several _Export Rules_
+To configure forwarding of received instances add one or several _Export Rules_
 - on Device level - to forward instances received by **any** Application Entity of the Archive
 
 OR
@@ -16,47 +21,52 @@ Coming soon
 
 ### Using LDAP
 
-You may adjust following  [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif):
-````
-version: 1
-# Sample configuration for forwarding of received instances
+One may adjust following  [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-export.ldif):
 
-# The Export Rule specifies on which entity level the export shall be triggered, how long the export shall be
-# delayed after the receive of the last instance of the entity, and optionally additional conditions which
-# have to be matched by the instance to trigger the export
-dn: cn=Forward to STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-objectClass: dcmExportRule
-cn: Forward to STORESCP
-dcmEntity: Series
-dcmDuration: PT1M
-dcmExporterID: DCM4CHEE:STORESCP
-# Only export CT and MR Series received by DCM4CHEE from FORWARD between Monday and Friday
-#dcmProperty: ReceivingApplicationEntityTitle=DCM4CHEE
-#dcmProperty: SendingApplicationEntityTitle=FORWARD
-#dcmProperty: Modality=CT|MR
-#dcmSchedule: dayOfWeek=1-5
+        version: 1
+        # Sample configuration for forwarding of received instances
+        
+        # The Export Rule specifies on which entity level the export shall be triggered, how long the export shall be
+        # delayed after the receive of the last instance of the entity, and optionally additional conditions which
+        # have to be matched by the instance to trigger the export
+        dn: cn=Forward to STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmExportRule
+        cn: Forward to STORESCP
+        dcmEntity: Series
+        dcmDuration: PT1M
+        dcmExporterID: DCM4CHEE:STORESCP
+        # Only export CT and MR Series received by DCM4CHEE from FORWARD between Monday and Friday
+        #dcmProperty: ReceivingApplicationEntityTitle=DCM4CHEE
+        #dcmProperty: SendingApplicationEntityTitle=FORWARD
+        #dcmProperty: Modality=CT|MR
+        #dcmSchedule: dayOfWeek=1-5
+        
+        # The Exporter object, referenced by the Export Rule via the Exporter ID, specifies the type and destination
+        # of the export, which local AE shall perform the forward, and which JMS Queue shall be used to queue Export
+        # Tasks ready to be performed, and optionally to defer the export to specified times
+        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmExporter
+        dcmExporterID: DCM4CHEE:
+        dcmURI: dicom
+        dicomAETitle: DCM4CHEE
+        dcmQueueName: Export1
+        dicomDescription: Generic DICOM Exporter (Unrejected Instances & Rejection Notes except Retention Expired)
+        # defer export after business hours (between 6 pm and 6 am, or at any time on Saturday and Sunday)
+        #dcmSchedule: hour=18-6 dayOfWeek=*
+        #dcmSchedule: hour=* dayOfWeek=0,6
 
-# The Exporter object, referenced by the Export Rule via the Exporter ID, specifies the type and destination
-# of the export, which local AE shall perform the forward, and which JMS Queue shall be used to queue Export
-# Tasks ready to be performed, and optionally to defer the export to specified times
-dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-objectClass: dcmExporter
-dcmExporterID: DCM4CHEE:
-dcmURI: dicom
-dicomAETitle: DCM4CHEE
-dcmQueueName: Export1
-dicomDescription: Generic DICOM Exporter (Unrejected Instances & Rejection Notes except Retention Expired)
-# defer export after business hours (between 6 pm and 6 am, or at any time on Saturday and Sunday)
-#dcmSchedule: hour=18-6 dayOfWeek=*
-#dcmSchedule: hour=* dayOfWeek=0,6
-````
 and import it to the LDAP Server by using the _ldapadd_ command line utility or the _LDIF Import..._ function of
 [Apache Directory Studio](https://directory.apache.org/studio/) - or directly use its _New Entry..._ function
 to create corresponding _Export Rule_ and _Exporter_ entries.
 
-One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) and [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+Note that some of the attributes in the above example have been commented out; these only show the possible configurations 
+(one may choose to add them or set with different values based on one's application needs) related to schedules and properties.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exportRule.html#id1) and 
+[Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description 
+of attributes.
+
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Verification
 

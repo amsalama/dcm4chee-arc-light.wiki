@@ -4,7 +4,7 @@ This feature helps the user of a non image-aware system like an EHR, PHR or RIS,
 
 ## Configuration
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -26,10 +26,10 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing
 
-Once the configuration is reloaded you will be able to see the `eye` icon against the patient and/or study by expanding the `3 vertical dots` icon against each of the patient/study as shown below.
+Once the configuration is reloaded one will be able to see the `eye` icon against the patient and/or study by expanding the `3 vertical dots` icon against each of the patient/study as shown below.
 
 [[images/invoke-image-display.png]]

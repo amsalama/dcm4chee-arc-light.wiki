@@ -10,7 +10,7 @@ Storage commitment can be triggered once the objects have been stored to the arc
 
 For the Storage Commitment test remote application entity STORESCU needs to be configured because it starts accepting association requests with STORESCU as called AE Title for receiving the storage commitment results. Refer [[Remote Application Entities]]
 
-You may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
+One may modify the default configuration for retries of failed attempts to return Storage Commitment Results by changing values of attributes of the Queue Entry `dcmQueueName=StgCmtSCP`
 - by creating a LDIF file (e.g.):
 
         version: 1
@@ -44,7 +44,7 @@ One may refer to [Queue Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/lat
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 #### Verification
 
@@ -94,7 +94,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects has been completed successfully.
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -118,7 +118,7 @@ One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/
 
 Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above ldif example.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 #### Verification
 
@@ -128,7 +128,7 @@ Go to the Control tab in archive UI and reload your Archive configuration.
 
 ##### Procedure
 
-1. Add (as shown below) to your $dcm4che-tools/etc/dcmqrscp/ae.properties 
+1. Add (as shown below) to one's $dcm4che-tools/etc/dcmqrscp/ae.properties 
 
              DCM4CHEE=localhost:11112
 

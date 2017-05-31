@@ -3,15 +3,15 @@ Register a new application entity on an existing device or on a new device.
 
 Using Archive UI
 ----------------
-1. Go to `Menu -> Configuration`. You will see the Devices page. Select `AE list` tab which displays the complete list of configured AE titles.
+1. Go to `Menu -> Configuration`, then on `Devices` page, select `AE list` tab which displays the complete list of configured AE titles.
 Click on `+` to register a new application entity.
-2. You may register the new application entity on by creating a new device or by selecting an existing device. 
-3. By default the network connection information is populated. You may choose to keep the values same or change them. 
+2. One may register the new application entity on by creating a new device or by selecting an existing device. 
+3. By default the network connection information is populated. One may choose to keep the values same or change them. 
 Add an `AE Title` and select a `Network Connection Reference` and click `Apply`.
 
 Using LDAP
 ----------
-By adjusting following [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-device.ldif):
+One may adjust following [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-device.ldif):
 
     version: 1
     # LDIF for adding a Device providing one Application Entity available on one Network connection
@@ -71,6 +71,6 @@ or the _LDIF Import..._ function of [Apache Directory Studio](https://directory.
 
 One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html#id1) to understand the description of attributes
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 See also [DICOM Part 15: Data Model Component Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)

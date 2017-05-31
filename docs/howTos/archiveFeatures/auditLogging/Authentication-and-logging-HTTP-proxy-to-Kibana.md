@@ -6,7 +6,7 @@ Configuration
 -------------
 ### Wildfly
 
-In your undertow subsystem in the default-server section in your wildfly configuration add the following : 
+In undertow subsystem in the default-server section in wildfly configuration add the following : 
 
 ````
   ..........
@@ -32,7 +32,7 @@ In your undertow subsystem in the default-server section in your wildfly configu
 
 ### LDAP
 
-You may either
+One may either
 - create LDIF file
 
             version: 1
@@ -47,11 +47,11 @@ You may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ### Hosts file
 
-Add the following to your `hosts` file
+Add the following to `hosts` file
 
                127.0.0.1       localhost
                127.0.0.1       arr-proxy
@@ -60,7 +60,7 @@ Add the following to your `hosts` file
 This feature can be secured using Keycloak similar to the secured version of Archive UI and RESTful services. 
 Before doing the below changes for Keycloak, please refer [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
 
-1. Login to your Keycloak Admin Console and note down the `Public-Key` of the `Dcm4che` realm. This is needed in Step 4.
+1. Login to Keycloak Admin Console and note down the `Public-Key` of the `Dcm4che` realm. This is needed in Step 4.
 
 2. Create a new Client `dcm4chee-arr-proxy` in `Dcm4che` realm
 
@@ -72,11 +72,11 @@ Before doing the below changes for Keycloak, please refer [Secured Archive Insta
 
 3. Create a new role `auditlog` and assign this role to the `admin` user from the Role Mappings tab.
 
-4. Run the below cli scripts to add this configuration to your wildfly.
+4. Run the below cli scripts to add this configuration to wildfly.
 
          /subsystem=keycloak/secure-deployment=dcm4chee-arr-proxy-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arr-proxy,realm-public-key=<Public-Key>,auth-server-url=http://localhost:8080/auth)
          /subsystem=keycloak/secure-deployment=dcm4chee-arr-proxy-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-      Note that for the value of `auth-server-url` you need to have the ip address or hostname of the machine on which the keycloak is running.
+      Note that for the value of `auth-server-url` the ip address or hostname of the machine on which the keycloak is running is needed.
 
-5. Restart your wildfly. `http://arr-proxy:8080` should now redirect you to login page. Once login is successful user is redirected to Kibana.
+5. Restart wildfly. `http://arr-proxy:8080` should now redirect to login page. Once login is successful user is redirected to Kibana.

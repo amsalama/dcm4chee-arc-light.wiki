@@ -8,7 +8,7 @@ Note that default-config.ldif and sample-config.ldif already have the below conf
 
 ### Archive
 
-You may either
+One may either
 - create a LDIF file (e.g.):
 
         version: 1
@@ -58,7 +58,7 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 ### Logstash
 
-You may 
+One may 
  - create a LDIF file (e.g.):
 
         version: 1
@@ -88,16 +88,17 @@ You may
 
 One may refer to [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload your Archive configuration.
+Go to the Control tab in archive UI and reload the Archive configuration.
 
 ## Testing 
 
-We shall test audit message for one of the events. 
+Test audit message for one of the events. 
 
-1. Query studies from archive UI. In your `$WILDFLY_HOME/standalone/data/audit-spool/Audit_Logger` location you will find the corresponding spool file ready for audit.
+1. Query studies from archive UI. In `$WILDFLY_HOME/standalone/data/audit-spool/Audit_Logger` location, the corresponding spool file is ready for audit.
 
 2. Start the syslogd tool 
 
         syslogd --udp -b 514
 
-3. After the audit polling interval is reached you will find the corresponding audit message sent out in an xml file in the location from where you started the syslogd tool. Sample [audit message](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/syslog6034198682365500431.xml) for query studies.
+3. After the audit polling interval is reached, the corresponding audit message sent out in an xml file in the location from where the syslogd tool was started. 
+Sample [audit message](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/syslog6034198682365500431.xml) for query studies.
