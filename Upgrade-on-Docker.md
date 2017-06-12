@@ -84,17 +84,17 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.2,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.3,
 apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec slapd-container-name update-data 5.9.2
 > $ docker exec slapd-container-name update-data 5.9.3
 > $ docker exec slapd-container-name update-data 5.10.0
 > $ docker exec slapd-container-name update-data 5.10.1
+> $ docker exec slapd-container-name update-data 5.10.2
 ```
 before one can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.2
+> $ docker exec slapd-container-name update-data 5.10.3
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -124,6 +124,7 @@ extracting them from the container:
 /tmp/data/update-config-5.10.0.ldif
 /tmp/data/update-config-5.10.1.ldif
 /tmp/data/update-config-5.10.2.ldif
+/tmp/data/update-config-5.10.3.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```
@@ -185,7 +186,7 @@ adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.10.0 to 5.10.2).
+(e.g. from 5.10.0 to 5.10.3).
 
 Optionally backup database into a text file, by
 ```
@@ -229,7 +230,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.2-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.3-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -239,12 +240,12 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 10.1
-dcm4che/dcm4chee-arc-psql                                   5.10.1                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-10.1               ea5e03ffc25b        5 weeks ago         178 MB
+> $ docker images | grep 10.2
+dcm4che/dcm4chee-arc-psql                                   5.10.2                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-10.2               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
-Untagged: dcm4che/dcm4chee-arc-psql:5.10.1
+Untagged: dcm4che/dcm4chee-arc-psql:5.10.2
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
 Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
 Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d
