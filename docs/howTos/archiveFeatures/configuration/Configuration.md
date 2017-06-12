@@ -1,6 +1,7 @@
 Device
 ------
 - [[Remote Application Entities]]
+- [[HL7 Receiver]]
 
 Archive Device
 --------------

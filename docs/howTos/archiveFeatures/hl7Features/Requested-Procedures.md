@@ -1,7 +1,27 @@
-### Overview
-One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. These changes in requested procedures may be triggered by MPPS or when study is received. One needs to note that if this notification is to be sent on Study Receive trigger, then there should be modality worklist entries referencing this study already in the archive.
+## Overview
+One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. 
+These changes in requested procedures may be triggered by MPPS or when study is received. One needs to note that, if this notification 
+is to be sent on Study Receive trigger, then there should be modality worklist entries referencing this study already in the archive.
 
-### Configuration
+## Configuration
+
+Refer [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension` 
+of `Archive Device`.
+2. Enter values in fields `HL7 Procedure Status Update Task Polling Interval`, `HL7 Procedure Status Update Tasks Fetch Size`, 
+`HL7 ADT Sending Application` and `HL7 ADT Receiving Application` as shown below.
+3. As explained above, if one wants this synchronization to be done on :
+
+    a. MPPS trigger : Set values for fields `HL7 Procedure Status Update Timeout` and `HL7 Procedure Status Update On Timeout`.
+    
+    b. Study Receive trigger : Set value for field `HL7 Procedure Status Update Delay`
+    
+  and click `Save`.
+
+### Using LDAP
 
 Common configuration for MPPS or Study receive triggered notification : 
 
@@ -54,13 +74,12 @@ One may either
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
-
-Note : Ensure that device for HL7 Receiver (HL7RCV|DCM4CHEE) is configured in one's LDAP.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and 
+[Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
 Go to the Control tab in archive UI and reload the Archive configuration.
 
-### Testing
+## Testing
 
 One can test this feature using dcm4che tools.
 

@@ -4,8 +4,8 @@
 
 1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`.
-2. Next go to the archive device extension's `Child Objects` and click on `+` to add an `Archive Compression Rule`. Enter values for
-mandatory fields `Name` and `DICOM Transfer Syntax UID` and any other optional fields and click `Save`.
+2. Next go to the archive device extension's `Child Objects` and click on `+` to add an `Archive Compression Rule`. Enter values in fields 
+`Name` and `DICOM Transfer Syntax UID` and any other optional fields and click `Save`.
 
 #### Using LDAP
 

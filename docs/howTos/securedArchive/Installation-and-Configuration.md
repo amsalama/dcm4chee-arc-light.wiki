@@ -81,6 +81,16 @@ Installation and Configuration
 
 12. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
 
+ a. For versions 5.10.1 or older
+  
+            Client Id : dcm4chee-arc-ui
+            Valid Redirect UIs : /dcm4chee-arc/ui/*
+            Admin URL : /dcm4chee-arc/ui/
+            Access Type : Confidential
+            Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
+
+ b. For versions 5.10.2 or newer
+ 
             Client Id : dcm4chee-arc-ui
             Valid Redirect UIs : /dcm4chee-arc/ui2/*
             Admin URL : /dcm4chee-arc/ui2/
@@ -98,19 +108,20 @@ Installation and Configuration
 14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. _**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one needs to also refer to the section [Keycloak User Storage Federation](#keycloak-user-storage-federation)
 
 15. Note that this point is an alternative to point 14.                                                      
-    a. Add a 2 new Roles
+
+ a. Add a 2 new Roles
 
             Role name : admin
             Role name : user
 
-    b. Add a 2 new Users
+ b. Add a 2 new Users
 
             Username : user
-            Under the Role Mappings tab, map the _**user**_ role to this newly created user. 
+            Under the Role Mappings tab, map the 'user' role to this newly created user. 
             Under the Credentials tab, set the Password for this user.
 
             Username : admin
-            Under the Role Mappings tab, map the _**user**_ and _**admin**_ roles to this newly created user. 
+            Under the Role Mappings tab, map the 'user' and 'admin' roles to this newly created user. 
             Under the Credentials tab, set the Password for this user.
 
 16. In the Events section, under the Config tab in Events Config, add _**dcm4che-rest**_ as an Event Listener and save it.
@@ -123,15 +134,30 @@ Installation and Configuration
 
 19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI
 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+ a. For versions 5.10.1 or older
+ 
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+
+ b. For versions 5.10.2 or newer
+ 
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
 20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services
 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-21. http://localhost:8080/dcm4chee-arc/ui2 should now redirect to Keycloak user login page.
+21. Access Keycloak user login page to start using secured archive.
+
+ a. For versions 5.10.1 or older
+ 
+    http://localhost:8080/dcm4chee-arc/ui
+
+ b. For versions 5.10.2 or newer
+
+    http://localhost:8080/dcm4chee-arc/ui2
 
 
 Keycloak User Storage Federation

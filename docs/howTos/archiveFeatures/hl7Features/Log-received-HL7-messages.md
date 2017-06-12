@@ -1,7 +1,18 @@
 ## Overview
-One can enable this feature if logging of the HL7 messages is required by the application. Enabling this feature will log the unparsed HL7 messages to a location configured by user. It also provide user to log the unparsed HL7 messages which were not successfully accepted by the archive.
+One can enable this feature if logging of the HL7 messages is required by the application. Enabling this feature will log the unparsed HL7 messages to a location configured by user. 
+It also provides the user to log the unparsed HL7 messages which were not successfully accepted by the archive.
 
 ## Configuration
+
+Note that the below configuration can be done on archive device extension level or on archive HL7 application extension level.
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension` 
+of `Archive Device`.
+2. Enter values in fields `HL7 Log File Pattern` and `HL7 Error Log File Pattern` as shown below. Click `Save`.
+
+### Using LDAP
 
 One may either
 - create a LDIF file (e.g.):
@@ -21,9 +32,10 @@ One may either
 		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or HL7 Application Extension level (e.g.: `hl7ApplicationName=*`) in the Archive Configuration. 
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/). 
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and/or [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and/or 
+[Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
 
 Go to the Control tab in archive UI and reload the Archive configuration.
 

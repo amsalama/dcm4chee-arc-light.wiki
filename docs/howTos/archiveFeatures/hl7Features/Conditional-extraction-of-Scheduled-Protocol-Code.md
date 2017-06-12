@@ -1,9 +1,18 @@
-Overview
---------
+## Overview
+
 This feature can be enabled when one wants to extract the Scheduled Protocol code in OBR segment field 4 either from  component 1 or component 4 in the incoming HL7 Order message.
 
-Configuration
--------------
+## Configuration
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select `*` from
+`HL7 Applications`.
+2. Go to `Èxtensions` and click on `Edit extension` of `Archive HL7 Application`. Select a value from the `HL7 Schedule Protocol Code in Order`
+dropdown as required by one's application needs and click `Save`.
+
+### Using LDAP
+
 One may either
 - create LDIF file
 
@@ -24,8 +33,8 @@ Note : Pull the latest dcm4chee-arc-light code to get the updated stylesheets an
 
 Go to the Control tab in archive UI and reload the Archive configuration.
 
-Testing
--------
+## Testing
+
 Test this feature using dcm4che tools and archive UI.
 
 1. Send a HL7 Order message to archive

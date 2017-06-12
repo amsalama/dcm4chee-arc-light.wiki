@@ -23,7 +23,7 @@ TM | HHMMSS.FFFFFF | nullify
 
 1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
 `Edit extension` of `Archive Device`. Go to the archive device extension's `Child Objects` and click on `+` to add a new `Archive Attribute Coercion`.
-2. Enter values for mandatory fields `Name`, `DIMSE` and `DICOM Transfer Role` and any other optional fields. It is also 
+2. Enter values in fields `Name`, `DIMSE` and `DICOM Transfer Role` and any other optional fields. It is also 
 advisable to enter value for `URI` which contains the path to the stylesheet that would be used for this feature and click `Save`.
 
 ### Using LDAP

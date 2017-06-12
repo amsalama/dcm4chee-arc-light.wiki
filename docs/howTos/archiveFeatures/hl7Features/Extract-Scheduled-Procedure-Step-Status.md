@@ -1,7 +1,31 @@
-### Overview
-This feature helps the user to configure scheduled procedure step status for incoming Modality Worklist HL7 Order feed messages. 
+## Overview
 
-### Configuration
+This feature helps the user to configure scheduled procedure step status for incoming Modality Worklist HL7 Order feed messages. 
+Following Scheduled Procedure Step Statuses are currently supported by the archive :
+
+- SCHEDULED
+- ARRIVED
+- READY
+- STARTED
+- DEPARTED
+- CANCELLED
+- DISCONTINUED
+- COMPLETED
+
+## Configuration
+
+Note that the HL7 Order SPS Status can be configured on Archive Device level or on Archive HL7 Application Extension level. Below configuration that is
+explained is on Archive Device level.
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive device`. Go to `Child Objects` and click on `+` of `SPS Status for HL7 Order`.
+2. Select value from `Scheduled Procedure Step Status code` field and select possible values for `HL7 Order Control Status` field
+as required by your application and click on `Save`.
+
+### Using LDAP
+
 One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
         version: 1
@@ -40,7 +64,7 @@ Note :
 
 Go to the Control tab in archive UI and reload the Archive configuration.
 
-### Testing
+## Testing
 
 1. Send an order feed message to archive using hl7snd tool
 

@@ -18,7 +18,7 @@ Using Archive UI
 1. Go to `Menu -> Configuration`, then on `Devices` page, click on `Edit Device` symbol of `dcm4chee-arc` device.
 2. Go to `Extensions` and click on `Edit Extension` of `Archive Device`.
 3. Then next go to its `Child Objects` and click on `+ (Add)` of the `Storage Descriptor` field.
-4. Enter values for mandatory fields `Storage ID` and `Storage URI`. One may choose to add values in other fields as well as required. Click on Save.
+4. Enter values in fields `Storage ID` and `Storage URI`. One may choose to add values in other fields as well as required. Click on Save.
 5. Depending on one's application needs, one may choose to reference this storage on Archive device level for storing series metadata
 and/or reference this storage on Application Entity level for storing metadata and/or object storage.
 6. To reference the storage on Archive device level for `Series Metadata Storage` purpose, go back to the `Device` page

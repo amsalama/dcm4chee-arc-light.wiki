@@ -1,7 +1,20 @@
-### Overview
-DCM4CHEE Archive, if configured for this feature, implements the auto forwarding of incoming HL7 messages to other HL7 receiving systems. This can be used in the cases when some HL7 sender is configured or has the ability to send HL7 messages only to one system (in this case DCM4CHEE Archive), then DCM4CHEE Archive can forward to same to multiple other systems who need these HL7 messages.
+## Overview
+DCM4CHEE Archive, if configured for this feature, implements the auto forwarding of incoming HL7 messages to other HL7 receiving systems. This can be used in the 
+cases when a configured HL7 sender has the ability to send HL7 messages only to one system (in this case DCM4CHEE Archive), then DCM4CHEE Archive can forward the same 
+to multiple HL7 receivers.
 
-### Configuration
+## Configuration
+
+Note that the HL7 Forward Rule can be configured on Archive Device level or on Archive HL7 Application Extension level. Below configuration that is
+explained is on Archive Device level. Refer [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
+
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension`
+of `Archive Device`. Go to its `Child Objects` and add a new `HL7 Forward Rule`.
+2. Enter values in fields `Name` and `HL7 Forward Application Name` and click `Save`.
+
+### Using LDAP
 
 One may either
 - create a LDIF file (e.g.):
@@ -24,9 +37,8 @@ One may either
 
 Note : 
 
-1. One has to configure the HL7 receive destinations in LDAP for _**each hl7FwdApplicationName**_ defined in the rule.
-
-2. `dcmProperty` specifies the conditions which need to match in order to use this feature. For eg, set it to `MSH-9=ADT^A28^ADT_A05`. This can take values as any of the message header elements, as indicated in the example. It could also take values as below :
+- One may add multiple `hl7FwdApplicationName` for each of the configured HL7 receivers.
+- `dcmProperty` specifies the conditions which need to match in order to use this feature. For eg, set it to `MSH-9=ADT^A28^ADT_A05`. This can take values as any of the message header elements, as indicated in the example. It could also take values as below :
 
          SendingHostName[!]=<regex> 
          SendingApplicationEntityTitle[!]=<regex> 
@@ -38,9 +50,9 @@ One may refer to [HL7 Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/lat
 
 Go to the Control tab in archive UI and reload the Archive configuration.
 
-### Testing 
+## Testing 
 
-One can test this feature on local systems using dcm4che tools and sample-config.ldif
+One can test this feature on local systems using dcm4che tools. 
 
 1. Start the HL7 receiver
 
