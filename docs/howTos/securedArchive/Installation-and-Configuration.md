@@ -81,7 +81,7 @@ Installation and Configuration
 
 12. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
 
- a. For versions 5.10.1 or older
+    - For versions 5.10.1 or older
   
             Client Id : dcm4chee-arc-ui
             Valid Redirect UIs : /dcm4chee-arc/ui/*
@@ -89,7 +89,7 @@ Installation and Configuration
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
 
- b. For versions 5.10.2 or newer
+    - For versions 5.10.2 or newer
  
             Client Id : dcm4chee-arc-ui
             Valid Redirect UIs : /dcm4chee-arc/ui2/*
@@ -109,12 +109,12 @@ Installation and Configuration
 
 15. Note that this point is an alternative to point 14.                                                      
 
- a. Add a 2 new Roles
+    - Add a 2 new Roles
 
             Role name : admin
             Role name : user
 
- b. Add a 2 new Users
+    - Add a 2 new Users
 
             Username : user
             Under the Role Mappings tab, map the 'user' role to this newly created user. 
@@ -134,15 +134,15 @@ Installation and Configuration
 
 19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI
 
- a. For versions 5.10.1 or older
+    - For versions 5.10.1 or older
  
-        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
-        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
- b. For versions 5.10.2 or newer
+    - For versions 5.10.2 or newer
  
-        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
-        /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
 20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services
 
@@ -151,13 +151,13 @@ Installation and Configuration
 
 21. Access Keycloak user login page to start using secured archive.
 
- a. For versions 5.10.1 or older
+    - For versions 5.10.1 or older
  
-    http://localhost:8080/dcm4chee-arc/ui
+        http://localhost:8080/dcm4chee-arc/ui
 
- b. For versions 5.10.2 or newer
+    - For versions 5.10.2 or newer
 
-    http://localhost:8080/dcm4chee-arc/ui2
+        http://localhost:8080/dcm4chee-arc/ui2
 
 
 Keycloak User Storage Federation
