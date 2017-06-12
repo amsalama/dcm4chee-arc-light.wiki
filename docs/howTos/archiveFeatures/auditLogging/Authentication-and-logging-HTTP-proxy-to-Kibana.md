@@ -39,7 +39,7 @@ One may either
             dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
             changetype: modify
             add: dcmAuditRecordRepositoryURL
-            dcmAuditRecordRepositoryURL: http://archive2:5601
+            dcmAuditRecordRepositoryURL: http://kibana:5601
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 

@@ -100,5 +100,5 @@ Test audit message for one of the events.
 
         syslogd --udp -b 514
 
-3. After the audit polling interval is reached, the corresponding audit message sent out in an xml file in the location from where the syslogd tool was started. 
+3. After the audit polling interval is reached, the corresponding audit message sent out in an xml format in the location from where the syslogd tool was started. 
 Sample [audit message](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/syslog6034198682365500431.xml) for query studies.
