@@ -1,6 +1,8 @@
 Overview
 --------
-DCM4CHEE archive has a proxy available which can be enabled to proxy requests to Kibana which is being used as an audit record repository. By enabling it, user can restrict the access to Kibana for authenticated users (in case of secured version of archive) and also ensure that requests to Kibana are always over archive as the proxy. An audit log message is recorded for this event as well.
+DCM4CHEE archive has a proxy available which can be enabled to proxy requests to Kibana which is being used as an audit record repository. 
+By enabling it, user can restrict the access to Kibana for authenticated users (in case of secured version of archive) and also ensure that requests to 
+Kibana are always over archive as the proxy. An audit log message is recorded for this event as well.
 
 Configuration
 -------------
@@ -39,7 +41,7 @@ One may either
             dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
             changetype: modify
             add: dcmAuditRecordRepositoryURL
-            dcmAuditRecordRepositoryURL: http://kibana:5601
+            dcmAuditRecordRepositoryURL: http://<kibana-host>:<kibana-port>
 
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
@@ -55,6 +57,8 @@ Add the following to `hosts` file
 
                127.0.0.1       localhost
                127.0.0.1       arr-proxy
+               
+Restart wildfly. `http://arr-proxy:8080` should now redirect to Kibana.
 
 ### Secured Version of this feature
 This feature can be secured using Keycloak similar to the secured version of Archive UI and RESTful services. 
