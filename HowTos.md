@@ -1,4 +1,5 @@
 - [[Archive Features]]
-- [[Secured Archive]]
+- [[Configuration]]
 - [[MESA Tests]]
+- [[Secured Archive]]
 - [[TLS Handhshake Tests]]

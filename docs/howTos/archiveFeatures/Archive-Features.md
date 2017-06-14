@@ -1,5 +1,4 @@
+- [[Audit Logging]]
 - [[General Features]]
 - [[HL7 Related Features]]
-- [[Configuration]]
-- [[Audit Logging]]
 - [[RESTful Services]]
