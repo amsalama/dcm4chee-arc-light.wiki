@@ -31,7 +31,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Note : Pull the latest dcm4chee-arc-light code to get the updated stylesheets and  build the project. Then re-import the `dcm4chee-arc-conf-data-5.x.zip` in the `dicomVendorData` attribute on `dcm4chee-arc` device level.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ## Testing
 

@@ -57,4 +57,4 @@ One can configure Lossy and Lossless compression types as shown below.
 
 One may refer to [Archive Compression Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html#id1) to understand the description of the attributes.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.

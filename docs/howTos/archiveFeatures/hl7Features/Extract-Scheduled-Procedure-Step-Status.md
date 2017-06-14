@@ -62,7 +62,7 @@ Note :
 
 - _hl7OrderControlStatus_ attribute value should be the _ORC1_ORC5_ fields of the HL7 message that is being sent. If the values in the HL7 message are different from those configured in the _hl7OrderControlStatus_, then MWL item is not created/updated in the archive. A log message will be generated indicating the same. 
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ## Testing
 

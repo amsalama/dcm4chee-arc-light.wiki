@@ -36,7 +36,7 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 Note : `dcmHideSPSWithStatusFromMWL:COMPLETED` in above LDAP configuration is deleted only for testing purpose so that user can verify that the status is really changed to COMPLETED for the modality worklist entries. One may revert back this LDAP change after the testing is done.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ### Testing
 One can test this feature using archive UI and dcm4che tools.

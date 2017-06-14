@@ -26,7 +26,7 @@ One may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 Verify the changes in the outgoing [audit messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages) 
 and/or the Wildfly system server logs.

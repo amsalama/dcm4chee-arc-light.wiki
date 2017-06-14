@@ -33,7 +33,7 @@ One may refer to [Export Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/n
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ### Testing
 One can test this feature using Archive UI and dcm4che tools.

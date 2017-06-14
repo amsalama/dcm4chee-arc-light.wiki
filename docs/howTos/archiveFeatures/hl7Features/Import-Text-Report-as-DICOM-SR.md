@@ -49,7 +49,7 @@ Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception 
 Add `dicomVendorData` attribute on `dcm4chee-arc` device level, its value should be the zip file (dcm4chee-arc-conf-data-5.x.x.zip) which 
 one can get from the distribution package under `ldap` folder.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ## Testing
 

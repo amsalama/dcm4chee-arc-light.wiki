@@ -56,7 +56,7 @@ Note :
 - For testing purpose _storescu_ dcm4che tool is configured against the attribute _hl7OrderScheduledStationDeviceReference_ in the _Test Scheduled Station_ configuration as can be seen above. One can change the value of this attribute but ensure that the device is present in one's LDAP configuration. If not present, then one needs to add the device and then reference it in the _hl7OrderScheduledStation_
 - For testing the above configuration, an order feed message containing _modality_ as _CR_ is sent to the archive. Note that if priority is not set, then mwl item will also have the _unknown device_ details set against it.
 
-Go to the Control tab in archive UI and reload the Archive configuration.
+Go to the Control tab in archive UI and reload the configuration.
 
 ## Testing
 
