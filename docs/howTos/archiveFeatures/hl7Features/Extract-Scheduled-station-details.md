@@ -9,9 +9,8 @@ If the incoming HL7 order message is of type ORM^O01 (HL7v2.3), one may make use
 
 ### Using Archive UI
 
-1. By default, the configuration already has an `unknown` device, which would be used as default scheduled station when the information 
-related to the Scheduled Station Name and AE Title is not present in incoming HL7 order messages.
-2. 
+Note : By default, the configuration already has an `unknown` device, which would be used as default scheduled station when the information related to the Scheduled Station Name and AE Title is not present in incoming HL7 order messages or when there are no hl7OrderScheduledStation rules defined. Refer Note 9 on page 109 of [specification](http://ihe.net/uploadedFiles/Documents/Eye_Care/IHE_EyeCare_TF_Vol2.pdf)
+
 
 ### Using LDAP
 
