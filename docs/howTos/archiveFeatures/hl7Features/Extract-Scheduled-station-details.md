@@ -10,7 +10,9 @@ If the incoming HL7 order message is of type ORM^O01 (HL7v2.3), one may make use
 ### Using Archive UI
 
 Note : By default, the configuration already has an `unknown` device, which would be used as default scheduled station when the information related to the Scheduled Station Name and AE Title is not present in incoming HL7 order messages or when there are no hl7OrderScheduledStation rules defined. Refer Note 9 on page 109 of [specification](http://ihe.net/uploadedFiles/Documents/Eye_Care/IHE_EyeCare_TF_Vol2.pdf)
-
+1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+`Edit extension` of `Archive device`. Go to `Child Objects` and click on `+` of `Scheduled Station for HL7 Order`.
+2. Enter values for mandatory fields `Name` and `Scheduled Station Device Reference` and any other optional fields and click `Save`.
 
 ### Using LDAP
 
