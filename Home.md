@@ -6,6 +6,7 @@
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
 - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
 - [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
+- [[SQL Scripts for PostgreSQL]]
 - [[SQL Scripts for Oracle]]
 - [[SQL Scripts for SQL Server]]
 - [RESTful Services defined by DICOM](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger-dicom.json)
