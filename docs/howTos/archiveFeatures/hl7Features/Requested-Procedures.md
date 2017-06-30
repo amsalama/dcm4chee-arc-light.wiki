@@ -9,7 +9,7 @@ Refer [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Rece
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension` 
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` 
 of `Archive Device`.
 2. Enter values in fields `HL7 Procedure Status Update Task Polling Interval`, `HL7 Procedure Status Update Tasks Fetch Size`, 
 `HL7 ADT Sending Application` and `HL7 ADT Receiving Application` as shown below.
@@ -19,14 +19,13 @@ of `Archive Device`.
     
     b. Study Receive trigger : Set value for field `HL7 Procedure Status Update Delay`
     
-  and click `Save`.
+and `Save`.
 
 ### Using LDAP
 
 Common configuration for MPPS or Study receive triggered notification : 
 
-One may either
-- create a LDIF file (e.g.):
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -68,7 +67,6 @@ One may either
         add: hl7PSUDelay
         hl7PSUDelay: TRUE
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
 

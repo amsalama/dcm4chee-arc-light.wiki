@@ -7,10 +7,10 @@ but only the ones configured have the access to do so.
 ## Configuration
 
 ### Using Archive UI
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Child objects` and select
 `DCM4CHEE` from the dropdown of `Network AEs`.
-2. Go to `Extensions` and click on `+` of `dcm4che Network AE Attributes` and add value in `Accepted Calling AE Title` field
-and click `Save`. 
+2. Go to `Extensions` and select `+` for adding `dcm4che Network AE Attributes` and add value in `Accepted Calling AE Title` field
+and `Save`. 
 
 ### Using LDAP
 One may either

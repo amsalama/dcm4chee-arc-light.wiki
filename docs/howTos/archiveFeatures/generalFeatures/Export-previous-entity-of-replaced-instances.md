@@ -6,10 +6,10 @@ By enabling this feature, the user exports previous entities (eg. previous Serie
 
 #### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on 
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and  
 `Edit extension` of `Archive Device`. Go to the archive device extension's `Child Objects` and select an export rule from `Export Rule` 
 dropdown on which this feature needs to be enabled.
-2. Set value for field `Export Previous Entity` as `True` and click `Save`.
+2. Set value for field `Export Previous Entity` as `True` and `Save`.
 
 #### Using LDAP
 

@@ -10,14 +10,21 @@ explained is on Archive Device level. Refer [HL7 Receiver](https://github.com/dc
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension`
-of `Archive Device`. Go to its `Child Objects` and add a new `HL7 Forward Rule`.
-2. Enter values in fields `Name` and `HL7 Forward Application Name` and click `Save`.
+1. Select the level on which the feature needs to be configured : 
+    - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. Go to `Child Objects` 
+    and select `+` for adding `HL7 Forward Rule`. 
+    - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
+    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
+    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. Go to `Child Objects` and select `+` for adding 
+    `HL7 Forward Rule`.
+2. Enter values in fields `Name` and `HL7 Forward Application Name` and `Save`.
 
 ### Using LDAP
 
-One may either
-- create a LDIF file (e.g.):
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+- To configure on Archive device level,
+
 
         version: 1
         dn: cn=Forward to HL7RCV|DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -33,7 +40,23 @@ One may either
         dcmProperty: MSH-9=ADT^A28^ADT_A05
         -
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+- To configure on Archive HL7 application extension level,
+
+
+        version: 1
+        dn: cn=Forward to HL7RCV|DCM4CHEE,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: hl7ForwardRule
+        cn: Forward to HL7RCV|DCM4CHEE
+        hl7FwdApplicationName: HL7RCV|DCM4CHEE
+        dcmProperty: MSH-3=FORWARD
+        -
+        
+        dn: cn=Forward to HL7RCV|DCM4CHEE,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: MSH-9=ADT^A28^ADT_A05
+        -
+
 
 Note : 
 

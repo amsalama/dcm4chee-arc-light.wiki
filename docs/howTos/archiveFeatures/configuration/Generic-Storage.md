@@ -15,19 +15,19 @@ reference one for each type of storage purpose. This can be seen in sample confi
 Using Archive UI
 ----------------
 
-1. Go to `Menu -> Configuration`, then on `Devices` page, click on `Edit Device` symbol of `dcm4chee-arc` device.
-2. Go to `Extensions` and click on `Edit Extension` of `Archive Device`.
-3. Then next go to its `Child Objects` and click on `+ (Add)` of the `Storage Descriptor` field.
-4. Enter values in fields `Storage ID` and `Storage URI`. One may choose to add values in other fields as well as required. Click on Save.
+1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit Device` of `dcm4chee-arc` device.
+2. Go to `Extensions` and `Edit Extension` of `Archive Device`.
+3. Then next go to its `Child Objects` and `+ (Add)` a `Storage Descriptor`.
+4. Enter values in fields `Storage ID` and `Storage URI`. One may choose to add values in other fields as well as required and `Save`.
 5. Depending on one's application needs, one may choose to reference this storage on Archive device level for storing series metadata
 and/or reference this storage on Application Entity level for storing metadata and/or object storage.
 6. To reference the storage on Archive device level for `Series Metadata Storage` purpose, go back to the `Device` page
-and click on `Edit Device` symbol of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit Extension` of `Archive Device`.
-Click on `+ (Add)` of the `Series Metadata Storage ID` field. Enter the value of Storage ID that was used while creating the Storage Descriptor
+and use `Edit Device` of `dcm4chee-arc` device. Go to `Extensions` and `Edit Extension` of `Archive Device`.
+`+ (Add)` a `Series Metadata Storage ID`. Enter the value of Storage ID that was used while creating the Storage Descriptor
 in Step 4.
 7. To reference the storage on Application Entity level for `Object Storage` and/or `Metadata Storage` purpose, go back to `dcm4chee-arc` device level 
-and click on `Child Objects`. Select the `AE` which should reference this storage from `Network AEs`. Go to its `Extensions` and 
-click on `Edit Extension` of `Archive Network AE` field. Click on `+ (Add)` of `Object Storage ID` and/or `Metadata Storage ID` fields
+and go to `Child Objects`. Select the `AE` which should reference this storage from `Network AEs`. Go to its `Extensions` and 
+`Edit Extension` of `Archive Network AE` field. `+ (Add)` a `Object Storage ID` and/or `Metadata Storage ID` fields
 Enter the value of Storage ID that was used while creating the Storage Descriptor in Step 4.
 
 

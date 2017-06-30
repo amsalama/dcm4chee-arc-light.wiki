@@ -1,26 +1,25 @@
 ## Overview
 
-This feature can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DICOM SRs in the archive.
+The Report Manager transmits verified Structured Reports as unsolicited HL7 observations to the archive. This feature 
+can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DICOM SRs in the archive.
 
 ## Configuration
 
+- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child Objects` and select an option 
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select an option 
 from `HL7 Applications`.
-2. Add value `ORU^R01` in `Accepted Message Type` if not present already and click `Save`. 
-3. Next got to its `Èxtensions` and click on `Edit extension` of `Archive HL7 Application`. Enter value `DCM4CHEE` in `AE Title` field
-and click `Save`.
+2. Add value `ORU^R01` in `Accepted Message Type` if not present already and `Save`. 
+3. Next got to its `Extensions` and `Edit extension` of `Archive HL7 Application`. Enter value `DCM4CHEE` in `AE Title` field
+and `Save`.
 4. By default on archive device extension level, `HL7 Import Report Template URI` is already present, if absent the one may add value to this field
 as `${jboss.server.temp.url}/dcm4chee-arc/hl7-oru2dsr.xsl`.
-5. Ensure that the stylesheets are present in your wildfly, by checking the `Vendor Device Data` field on device level. Go to `Devices` 
-page, click on `Edit` of `dcm4chee-arc` device, `Upload` indicates that one does not have the stylesheets; one can find it in the 
-distribution package under `ldap` folder as a zip file (dcm4chee-arc-conf-data-5.x.x.zip). 
 
 ### Using LDAP
 
-One may either
-- create LDIF file
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
         version: 1
         dn: hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -38,16 +37,14 @@ One may either
 	    add: hl7AcceptedMessageType
 	    hl7AcceptedMessageType: ORU^R01
 
-     and import it to the LDAP Server by using the ldapmodify command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or Archive HL7 Application level (eg.: `hl7ApplicationName=*`) in the Archive Configuration.
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add 
+attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or Archive HL7 Application level (eg.: `hl7ApplicationName=*`) 
+in the Archive Configuration.
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and 
-[Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
-
-Note : If dicomAETitle is not set in the Archive HL7 Application, HL7 Exception will be thrown with Acknowledge status as _**AE**_. 
-Add `dicomVendorData` attribute on `dcm4chee-arc` device level, its value should be the zip file (dcm4chee-arc-conf-data-5.x.x.zip) which 
-one can get from the distribution package under `ldap` folder.
+[Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) 
+to understand the description of attributes.
 
 Go to the Control tab in archive UI and reload the configuration.
 
@@ -59,4 +56,5 @@ Test this feature using dcm4che tools and archive UI.
 
          hl7snd -c localhost:2575  /path_to_msg.hl7
 
-2. Query for studies from Archive UI, and it is seen in the results with Modality description as SR. Expand to object level and verify te attributes of object from file with the HL7 message that was sent to the archive.
+2. Query for studies from Archive UI, and it is seen in the results with Modality description as SR. Expand to object level and 
+verify te attributes of object from file with the HL7 message that was sent to the archive.

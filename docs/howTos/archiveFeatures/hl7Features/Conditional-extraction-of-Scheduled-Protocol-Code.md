@@ -1,20 +1,41 @@
 ## Overview
 
-This feature can be enabled when one wants to extract the Scheduled Protocol code in OBR segment field 4 either from  component 1 or component 4 in the incoming HL7 Order message.
+This feature can be enabled when one wants to extract the Scheduled Protocol code in OBR segment field 4 either from  
+component 1 or component 4 in the incoming HL7 Order message.
 
 ## Configuration
 
+Note : 
+- One may configure this feature on Archive Device extension level or on Archive HL7 Application Extension level. The values
+configured on Archive HL7 Application Extension level will overwrite values configured on Archive Device level.
+- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select `*` from
-`HL7 Applications`.
-2. Go to `Èxtensions` and click on `Edit extension` of `Archive HL7 Application`. Select a value from the `HL7 Schedule Protocol Code in Order`
-dropdown as required by one's application needs and click `Save`.
+1. Select the level on which the feature needs to be configured : 
+    - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` of 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. 
+    - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and 
+    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
+    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. 
+2. Select a value from dropdown for the field `HL7 Schedule Protocol Code in Order` and `Save`.
 
 ### Using LDAP
 
-One may either
-- create LDIF file
+One may either create LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+- To configure on Archive device level,
+
+
+       version: 1
+            
+       dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+       changetype: modify
+       add: hl7ScheduledProtocolCodeInOrder
+       hl7ScheduledProtocolCodeInOrder: OBR_4_1
+
+- To configure on Archive HL7 application extension level,
+
 
        version: 1
             
@@ -23,13 +44,14 @@ One may either
        add: hl7ScheduledProtocolCodeInOrder
        hl7ScheduledProtocolCodeInOrder: OBR_4_1
 
-     and import it to the LDAP Server by using the ldapmodify command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or Archive HL7 Application level (eg.: `hl7ApplicationName=*`) in the Archive Configuration.
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
+to add attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) or Archive HL7 Application level (eg.: `hl7ApplicationName=*`) 
+in the Archive Configuration.
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.
-
-Note : Pull the latest dcm4chee-arc-light code to get the updated stylesheets and  build the project. Then re-import the `dcm4chee-arc-conf-data-5.x.zip` in the `dicomVendorData` attribute on `dcm4chee-arc` device level.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
+or [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) 
+to understand the description of attribute.
 
 Go to the Control tab in archive UI and reload the configuration.
 

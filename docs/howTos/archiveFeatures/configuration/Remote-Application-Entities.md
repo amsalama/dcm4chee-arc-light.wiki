@@ -4,10 +4,10 @@ Register a new application entity on an existing device or on a new device.
 Using Archive UI
 ----------------
 1. Go to `Menu -> Configuration`, then on `Devices` page, select `AE list` tab which displays the complete list of configured AE titles.
-Click on `+` to register a new application entity.
+Use `+` to register a new application entity.
 2. One may register the new application entity on by creating a new device or by selecting an existing device. 
 3. By default the network connection information is populated. One may choose to keep the values same or change them. 
-Add an `AE Title` and select a `Network Connection Reference` and click `Apply`.
+Add an `AE Title` and select a `Network Connection Reference` and `Apply` it.
 
 Using LDAP
 ----------

@@ -13,14 +13,13 @@ received by the archive :
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension` 
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` 
 of `Archive Device`.
-2. Enter values in fields `HL7 ADT Sending Application` and `HL7 ADT Receiving Application` as shown below. Click `Save`.
+2. Enter values in fields `HL7 ADT Sending Application` and `HL7 ADT Receiving Application` as shown below and `Save`.
 
 ### Using LDAP
 
-One may either
-- create LDIF file
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
            version: 1
            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -32,8 +31,6 @@ One may either
            changetype: modify
            add: hl7ADTReceivingApplication
            hl7ADTReceivingApplication: HL7RCV|DCM4CHEE
-
-     and import it to the LDAP Server by using the ldapmodify command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Archive Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration.
 

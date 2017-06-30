@@ -2,9 +2,9 @@ One may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADM
 
 Using Archive UI
 ----------------
-1. Go to `Menu -> Configuration`, then on `Devices` page, click on the `Edit device` icon for the `dcm4chee-arc` device.
+1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit device` of `dcm4chee-arc` device.
 2. Go to `Child Objects` and select the application entity whose AE Title is to be changed. 
-3. Change the value in the `AE Title` field and click on Save.
+3. Change the value in the `AE Title` field and `Save`.
 
 Using LDAP
 ----------

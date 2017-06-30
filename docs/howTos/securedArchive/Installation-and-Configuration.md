@@ -165,7 +165,7 @@ Keycloak User Storage Federation
 This should be followed only if point 14 was followed in the [Installation and Configuration](#installation-and-configuration) section.
 
 1. Login to Keycloak admin console - http://localhost:8080/auth/. 
-In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provider**_ and select _**ldap**_
+In the _**Dcm4che**_ realm go to _**User Federation**_, then go to _**Add Provider**_ and select _**ldap**_
 
 2. On the following screen that comes up, in the _**Edit Mode**_ dropdown select _**WRITABLE**_
 
@@ -175,15 +175,15 @@ In the _**Dcm4che**_ realm go to _**User Federation**_ and click on _**Add Provi
 
 5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
 
-6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. One may now click on _**Test connection**_ and see that it is successful or not.
+6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. One may now go to _**Test connection**_ and see that it is successful or not.
 
 7. In the _**Bind DN**_, enter _**cn=admin,dc=dcm4che,dc=org**_.
-In _**Bind Credential**_ enter the password one has set for this connection. One can get these values also from properties of one's connection in LDAP. Now click on _**Test authentication**_ and see that it is successful or not.
+In _**Bind Credential**_ enter the password one has set for this connection. One can get these values also from properties of one's connection in LDAP. Use _**Test authentication**_ to check if it is successful or not.
 
-8. Click _**Save**_. One can now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and click on _**Create**_.
+8. _**Save**_ it. One can now see the newly created provider id on top of the page. Go to the _**Mappers**_ tab and select _**Create**_.
 
 9. In the _**Mapper type**_, select _**role-ldap-mapper**_. In the _**Name**_ field, enter _**role**_.
 
-10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. Click Save.
+10. In the _**LDAP Roles DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_ and `Save`.
 
-11. Go back to the created User Federation and click on _**Synchronize all users**_. One should see a success message. One can also verify the _**Roles**_ : _**admin, auditlog**_ and _**user**_. Verify Users : _**admin**_ and _**user**_
+11. Go back to the created User Federation and select _**Synchronize all users**_. One should see a success message. One can also verify the _**Roles**_ : _**admin, auditlog**_ and _**user**_. Verify Users : _**admin**_ and _**user**_

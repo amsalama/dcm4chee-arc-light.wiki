@@ -1,8 +1,10 @@
 Device
 ------
 - [[Audit Record Repository]]
+- [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
 - [[Remote Application Entities]]
+- [[Vendor Data]]
 
 Archive Device
 --------------

@@ -4,18 +4,21 @@ It also provides the user to log the unparsed HL7 messages which were not succes
 
 ## Configuration
 
-Note that the below configuration can be done on archive device extension level or on archive HL7 application extension level.
-
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Extensions` and click on `Edit extension` 
-of `Archive Device`.
-2. Enter values in fields `HL7 Log File Pattern` and `HL7 Error Log File Pattern` as shown below. Click `Save`.
+1. Select the level on which the feature needs to be configured : 
+    - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. 
+    - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
+    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
+    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. 
+2. Enter values in fields `HL7 Log File Pattern` and `HL7 Error Log File Pattern` as shown below and `Save`.
 
 ### Using LDAP
 
-One may either
-- create a LDIF file (e.g.):
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+- To configure on Archive device level,
+
 
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -30,9 +33,23 @@ One may either
         hl7ErrorLogFilePattern: ${jboss.server.data.dir}/hl7-error/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
         -
 		
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+- To configure on Archive HL7 application extension level,
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/). 
+
+        version: 1
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7LogFilePattern
+        hl7LogFilePattern: ${jboss.server.data.dir}/hl7/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
+        -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: hl7ErrorLogFilePattern
+        hl7ErrorLogFilePattern: ${jboss.server.data.dir}/hl7-error/${date,yyyy/MM/dd}/${SerialNo}-${MSH-9}.hl7
+        -
+
+or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/). 
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and/or 
 [Archive HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveHL7Application.html#id1) to understand the description of attributes.

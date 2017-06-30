@@ -6,10 +6,10 @@ sent by the other Application Entities.
 ## Configuration
 
 ### Using Archive UI
-1. Go to `Menu->Configuration`, then on `Devices` page, click on `Edit` of `dcm4chee-arc` device. Go to `Child objects` and select
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Child objects` and select
 `DCM4CHEE` from the dropdown of `Network AEs`.
-2. Next click on `Edit extension` of `Archive Network AE`. As per one's application needs enter values in fields `Store Access Control ID`
-and `Access Control ID` and click `Save`.
+2. Next `Edit extension` of `Archive Network AE`. As per one's application needs enter values in fields `Store Access Control ID`
+and `Access Control ID` and `Save`.
 
 ### Using LDAP
 One may either

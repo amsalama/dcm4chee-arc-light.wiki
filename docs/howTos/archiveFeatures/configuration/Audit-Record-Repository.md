@@ -5,11 +5,11 @@ This page explains how one can an Audit Record Repository
 ### Using Archive UI
 
 1. Go to `Menu -> Configuration`, then on `Devices` page. From `More functions` dropdown select `Create device`.
-Enter value in `Device Name` field and click `Save`.
-2. Go to `Child Objects` and click on `+ Add` of `Network Connections`. Enter values in fields `Name`, `Hostname`, `Port` and click `Save`.
-3. Next click on its `Extensions`, then click on `+` of `dcm4che Network Connection Attributes` to append proprietary attributes. 
-Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and click `Save`.
-5. Next go to the `Extensions` of the newly created device and click on `+` of `Audit Record Repository`. Select the connection for `Network Connection Reference` field and click `Save`.
+Enter value in `Device Name` field and `Save`.
+2. Go to `Child Objects` and `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
+3. Next go to its `Extensions`, then select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. 
+Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
+5. Next go to the `Extensions` of the newly created device and select `+` for adding `Audit Record Repository`. Select the connection for `Network Connection Reference` field and `Save`.
 
 ### Using LDAP
 

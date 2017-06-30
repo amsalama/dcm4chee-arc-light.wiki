@@ -4,4 +4,5 @@
 - [[Forward received HL7 messages]]
 - [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
+- [[Suppress Patient Creation by HL7 Messages]]
 - [[Synchronize external HL7 receivers]]

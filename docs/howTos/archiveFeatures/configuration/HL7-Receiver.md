@@ -5,12 +5,12 @@ This page explains how one can add one or more HL7 receivers to their configurat
 ### Using Archive UI
 
 1. Go to `Menu -> Configuration`, then on `Devices` page, select `Create device` from `More functions` dropdown.
-2. Enter value in field `Device Name` and set value of `installed` to `True`. Click `Save`.
-3. Go to its `Child Objects` and click on `+ Add` of `Network Connections`. Enter values in fields `Name`, `Hostname`, `Port` and click `Save`.
-4. Next click on `Èxtensions`, then click on `+` of `dcm4che Network Connection Attributes` to append proprietary attributes. Select `HL7`
-from `Protocol` dropdown and click `Save`.
-5. Next go back to the `Child Objects` of newly created device and click on `+ Add` of `HL7 Applications`. Enter value in field
-`HL7 Application name` and select a connection for `Network Connection Reference`. Click `Save`.
+2. Enter value in field `Device Name` and set value of `installed` to `True` and `Save`.
+3. Go to its `Child Objects` and `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
+4. Next go to its `Extensions`, select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. Select `HL7`
+from `Protocol` dropdown and `Save`.
+5. Next go back to the `Child Objects` of newly created device and `+ Add` a `HL7 Applications`. Enter value in field
+`HL7 Application name` and select a connection for `Network Connection Reference` and `Save`.
 
 ### Using LDAP
 

@@ -5,12 +5,12 @@ This page explains how one can add an Audit logger to archive device.
 ### Using Archive UI
 1. Go to `Menu -> Configuration`, then on `Devices` page, select the archive device to which Audit logger needs to be added.
 2. In the `Child Objects` of `Network Connections` ensure you have a `syslog` type of connection, else you need to add one.
-3. If no syslog connection is found, click on `+ Add` of `Network Connections`. Enter values in fields `Name`, `Hostname`, `Port` and click `Save`.
-4. Next click on its `Èxtensions`, then click on `+` of `dcm4che Network Connection Attributes` to append proprietary attributes. 
-Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and click `Save`.
-5. Next go to its `Child Objects` and click on `+ Add` of `Audit Logger`. Enter values in fields `Name` and `Audit Record Repository Device Name`.
+3. If no syslog connection is found, `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
+4. Next go to its `Èxtensions`, then select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. 
+Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
+5. Next go to its `Child Objects` and `+ Add` an `Audit Logger`. Enter values in fields `Name` and `Audit Record Repository Device Name`.
 Ensure that the device name referenced in `Audit Record Repository Device Name` has already been added in LDAP, refer [Audit Record Repository](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Record-Repository)
-Select the `syslog` connection for `Network Connection Reference` field and click `Save`.
+Select the `syslog` connection for `Network Connection Reference` field and `Save`.
 
 
 ### Using LDAP

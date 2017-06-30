@@ -43,7 +43,7 @@ Following configuration is required in $WILDFLY_HOME/standalone/configuration/dc
 
 Restart wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect to login page. 
 
-Note : One may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
+Note : One may get message saying _**Your connection is not private**_. Go to _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
 
 
 ### Allow validation for specific host name
@@ -130,4 +130,4 @@ This use case applies for validation of a _**specific**_ host trying to connect 
 
 Restart wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect to login page. 
 
-Note : One may get message saying _**Your connection is not private**_. Click on _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
+Note : One may get message saying _**Your connection is not private**_. Go to _**Advanced**_ and then _**Proceed to localhost(unsafe)**_
