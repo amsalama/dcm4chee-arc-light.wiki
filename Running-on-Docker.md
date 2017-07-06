@@ -6,6 +6,8 @@ Repository | Tag(s) | Description
 [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.2.2-3` | Logstash 5.2.2 for dcm4che-arc 5.x
 [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.10.3`, `5.10.3-secure`, `5.10.3-secure-ui`, `5.10.3-logstash`, `5.10.3-logstash-secure`, `5.10.3-logstash-secure-ui` | dcm4chee-arc 5.x using PostgreSQL as DB
 
+*Nota: `dcm4che/slapd-dcm4chee` tag is of the form `X.X.X-Y.Y` where `X.X.X` is the version of `dcm4che/slapd` and `Y.Y` the version of `dcm4che/dcm4chee-arc-psql`. Be sure `dcm4che/slapd-dcm4chee` and `dcm4che/dcm4chee-arc-psql` tags matches.*
+
 ## Docker Installation
 
 Docker’s installation method differs based on one's platforms. Review
