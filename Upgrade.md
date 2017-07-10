@@ -23,7 +23,7 @@ SQL scripts for updating the database schema from previous versions can be found
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.9.0 to 5.10.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.10.2 to 5.10.3). For upgrading from an older version which second component of the version
+(e.g. from 5.10.3 to 5.10.4). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -140,7 +140,7 @@ If one made structural changes - e.g. by adding/removing Network Application Ent
 Archive devices - to the provided default configuraton, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.9.2 to 5.10.3, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.9.2 to 5.10.4, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.9.2.ldif
@@ -148,10 +148,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.2.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.3.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.3.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.4.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -210,10 +211,16 @@ to the `admin` user. For upgrading from previous versions than v5.9.0 one may as
 adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
 
+Before v5.10.4, if any changes were done to LDAP configuration using Archive UI, then below change needs to be done 
+to remove the [bug](https://github.com/dcm4che/dcm4chee-arc-light/issues/783) from one's existing configuration.
+````
+dn: cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: delete
+````
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.10.3
+Latest version of DCM4CHEE Archive available is 5.10.4
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
