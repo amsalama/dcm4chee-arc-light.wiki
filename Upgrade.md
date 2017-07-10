@@ -211,12 +211,15 @@ to the `admin` user. For upgrading from previous versions than v5.9.0 one may as
 adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
 
-Before v5.10.4, if any changes were done to LDAP configuration using Archive UI, then below change needs to be done 
-to remove the [bug](https://github.com/dcm4che/dcm4chee-arc-light/issues/783) from one's existing configuration.
-````
-dn: cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: delete
-````
+Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
+caused by the insert of an universal Audit Suppress Criteria to existing Audit Loggers of the Archive Device.
+You may either remove that Audit Suppress Criteria from the Audit Logger(s)
+- using the UI in v5.10.4+, or
+- remove the Audit Logger child node directly in LDAP by applying
+    ````
+    dn: cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: delete
+    ````
 
 Update WildFly Deployment
 -------------------------
