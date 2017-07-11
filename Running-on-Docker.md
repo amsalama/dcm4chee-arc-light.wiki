@@ -58,7 +58,7 @@ Before running the Archive container, start a container providing the database s
 > $docker run --name postgres \
            -p 5432:5432 \
            -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs\
+           -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
            -d dcm4che/postgres-dcm4chee:9.6-10
@@ -125,7 +125,7 @@ One has to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the
            -e LDAP_CONFIGPASS=secret \
            -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs\
+           -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
            -e KEYCLOAK_ADMIN_USER=admin \
            -e KEYCLOAK_ADMIN_PASSWORD=admin \
@@ -154,7 +154,7 @@ with the _Logstash_ (alias:`logstash`) container:
            -e LDAP_CONFIGPASS=secret \
            -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs\
+           -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
            -e KEYCLOAK_ADMIN_USER=admin \
            -e KEYCLOAK_ADMIN_PASSWORD=admin \
