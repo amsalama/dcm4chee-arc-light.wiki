@@ -29,40 +29,13 @@ From now on one can use `dockerhost` in all of one's applications and get to it 
 
 ## Run OpenLDAP Server
 
-Before running the Archive container, start a container providing the LDAP server, e.g:
-```bash
-> $docker run --name slapd \
-           -p 389:389 \
-           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
-           -e LDAP_ORGANISATION=dcm4che.org \
-           -e LDAP_ROOTPASS=secret \
-           -e LDAP_CONFIGPASS=secret \
-           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
-           -e AE_TITLE=DCM4CHEE \
-           -e DICOM_HOST=dockerhost \
-           -e DICOM_PORT=11112 \
-           -e HL7_PORT=2575 \
-           -e SYSLOG_HOST=logstash \
-           -e SYSLOG_PORT=8512 \
-           -e SYSLOG_PROTOCOL=UDP \
-           -e STORAGE_DIR=/storage/fs1 \
-           -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
-           -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-10.4
-````
+Before running the Archive container, start a container providing the [LDAP server](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#start-a-slapd-instance)
+
 
 ## Run PostgreSQL Server
 
-Before running the Archive container, start a container providing the database server, e.g:
-```bash
-> $docker run --name postgres \
-           -p 5432:5432 \
-           -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs \
-           -e POSTGRES_PASSWORD=pacs \
-           -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:9.6-10
-````
+Before running the Archive container, start a container providing the [database server](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#start-a-postgres-instance)
+
 
 ## (Optional) Run Elastic Stack
 
@@ -179,7 +152,7 @@ the containers, by specifying the services in a configuration file `docker-compo
 version: "2"
 services:
   slapd:
-    image: dcm4che/slapd-dcm4chee:2.4.40-10.4
+    image: dcm4che/slapd-dcm4chee:2.4.40-10.5
     ports:
       - "389:389"
     env_file: docker-compose.env

@@ -49,7 +49,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-9.3
+           -d dcm4che/slapd-dcm4chee:2.4.40-10.5
 
 > $ docker run --name postgres \
            -p 5432:5432 \
@@ -57,7 +57,7 @@ the previous version, e.g.:
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:9.6-9
+           -d dcm4che/postgres-dcm4chee:9.6-10
 ````
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -91,6 +91,7 @@ apply the update scripts for the previous versions, e.g.:
 > $ docker exec slapd-container-name update-data 5.10.0
 > $ docker exec slapd-container-name update-data 5.10.1
 > $ docker exec slapd-container-name update-data 5.10.2
+> $ docker exec slapd-container-name update-data 5.10.3
 ```
 before one can update the LDAP configuration the current version by:
 ```
