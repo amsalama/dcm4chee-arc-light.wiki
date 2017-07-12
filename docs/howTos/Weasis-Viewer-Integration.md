@@ -4,7 +4,7 @@ This page explains the integration of Weasis viewer with DCM4CHEE archive.
 
 ## Configuration
 
-1. Install Java Webstart, if one doesn't have it already in one's system by `sudo apt-get install icedtea-netx`
+1. Install Java Webstart, if one doesn't have it already in one's system by `sudo apt-get install icedtea-netx` for [UNIX]
 2. Download the latest versions of the [weasis.war](https://sourceforge.net/projects/dcm4che/files/Weasis/) and 
 [weasis-pacs-connector.war](https://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
 3. Open the Wildfly management console in http://localhost:9990/
