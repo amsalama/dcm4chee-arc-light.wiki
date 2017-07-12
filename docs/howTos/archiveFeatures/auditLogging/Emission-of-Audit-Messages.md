@@ -1,6 +1,7 @@
 ## Overview
 
-Enabling emission of audit messages for different DICOM and proprietary services enables the user to keep track of the different events in which the archive is involved. Refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Supported-Audit-Messages-and-Events) for a complete list of audit messages which are emitted by the archive.
+Enabling emission of audit messages for different DICOM and proprietary services enables the user to keep track of the 
+different events in which the archive is involved. Refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Supported-Audit-Messages-and-Events) for a complete list of audit messages which are emitted by the archive.
 
 ## Configuration
 
