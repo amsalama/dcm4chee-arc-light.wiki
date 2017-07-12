@@ -1,0 +1,24 @@
+## Overview
+
+This page explains the integration of Weasis viewer with DCM4CHEE archive.
+
+## Configuration
+
+1. Install Java Webstart, if one doesn't have it already in one's system by `sudo apt-get install icedtea-netx`
+2. Download the latest versions of the [weasis.war](https://sourceforge.net/projects/dcm4che/files/Weasis/) and 
+[weasis-pacs-connector.war](https://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
+3. Open the Wildfly management console in http://localhost:9990/
+4. Select the `Deployments` tab. Add the `.war` files using the `Add` button (Choose Upload a new deployment or select 
+Replace when the file already exists)
+5. The default configuration in weasis-pacs-connector.war is meant to be used with dcm4chee-web3. To override this configuration 
+and to be able to use it with DCM4CHEE archive 5.x versions, download the current `weasis-connector-default.properties` 
+and rename it to `weasis-pacs-connector.properties`. Also download `dicom-dcm4chee.properties` (configuration of the dcm4chee archive)
+6. Copy the files into `wildfly/standalone/configuration`.
+7. In the `dicom-dcm4chee.properties`, comment out `arc.wado.url=${server.base.url}/wado` and add 
+`arc.wado.url=${server.base.url}/dcm4chee-arc/aets/DCM4CHEE/wado`. Also to accept all the syntaxes 
+(otherwise arc-light will uncompress all the images) add `wado.addparams=&transferSyntax=*`
+8. Edit the configuration as needed. For example, dcm4chee may be running on a different computer than Weasis, or the 
+AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee.properties` (Change `arc.host`, `arc.port`, and `arc.aet`).
+9. To activate Weasis in dcm4chee-arc-light user interface (required DCM4CHEE archive version 5.10.2 or higher), you need 
+to configure [Invoke Image Display](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Invoke-Image-Display) in archive.
+10. Once the archive configuration is reloaded, you can view the patient/study in Viewer.
