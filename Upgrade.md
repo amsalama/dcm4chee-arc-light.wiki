@@ -280,3 +280,5 @@ Latest version of DCM4CHEE Archive available is 5.10.4
 10. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
+
+11. If upgrading secured version of archive, then also refer [Upgrade Secured](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
