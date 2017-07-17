@@ -46,4 +46,7 @@ One can test this feature using Archive UI and dcm4che tools.
 
          storescu -c DCM4CHEE@localhost:11112  /path_to_changed_object.dcm
 
-3. Using archive UI, in the `Queues` tab, check that the [previous entity](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_previos_entity.png) has been exported as well.
+3. Using archive UI, on `Monitoring` page in the `Queues` tab, check that the previous entity has been exported as well 
+as shown below :
+
+![export_previos_entity.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_previos_entity.png)

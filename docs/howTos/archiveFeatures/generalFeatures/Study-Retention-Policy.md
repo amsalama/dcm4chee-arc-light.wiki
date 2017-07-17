@@ -74,9 +74,12 @@ One may either
 		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
+to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Study Retention Policy](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/studyRetentionPolicy.html#id1) to understand the description of attributes.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
+and [Study Retention Policy](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/studyRetentionPolicy.html#id1) 
+to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
@@ -88,5 +91,6 @@ Go to the Control tab in archive UI and reload the configuration.
 
           storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
 
-2. Using the user interface of archive, see the [expiration date](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/study_retention_policy.png) 
-set in the private attributes.
+2. Using the user interface of archive, see the expiration date set in the private attributes as shown below :
+
+![study_retention_policy.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/study_retention_policy.png)

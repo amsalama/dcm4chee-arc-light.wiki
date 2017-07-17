@@ -78,5 +78,6 @@ Go to the Control tab in archive UI and reload the configuration.
 
              hl7snd -c localhost:2575 \hl7messages\test.hl7
 
-2. Using the archive UI, check the [scheduled station details](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/mwlHL7_scheduledStation.png) 
-in MWL item attributes.
+2. Using the archive UI, check the scheduled station details in MWL item attributes as shown below :
+
+![mwlHL7_scheduledStation.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/mwlHL7_scheduledStation.png)

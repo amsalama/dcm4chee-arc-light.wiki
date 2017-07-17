@@ -51,7 +51,8 @@ Go to the Control tab in archive UI and reload the configuration.
 ##### Required dcm4che Tools
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
   simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
-- [stgcmtscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stgcmtscu/README.md) implements a Service Class User (SCU) for the Storage Commitment Push Model SOP Class.
+- [stgcmtscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stgcmtscu/README.md) implements a 
+Service Class User (SCU) for the Storage Commitment Push Model SOP Class.
 
 ##### Procedure
 
@@ -86,13 +87,14 @@ Go to the Control tab in archive UI and reload the configuration.
 
 
 3. Once the Storage Commitment is complete, it can be checked on the `Monitoring` page in the `Queues` tab in the 
-[Storage Commitment SCP Tasks queue](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/storage_commitment.png) 
-with status as `Completed`.
+Storage Commitment SCP Tasks queue with status as `Completed` as shown below :
 
+![storage_commitment.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/storage_commitment.png)
 
 ### Export Triggered
 
-If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects has been completed successfully.
+If configured in LDAP to be triggered on export, storage commitment can be sent automatically if the export of objects 
+has been completed successfully.
 
 One may either
 - create a LDIF file (e.g.):
@@ -112,11 +114,14 @@ One may either
 		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) in the Archive Configuration. 
+- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
+to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) in the Archive Configuration. 
 
-One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to understand the description of attributes.
+One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) 
+to understand the description of attributes.
 
-Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above ldif example.
+Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above 
+ldif example.
 
 Go to the Control tab in archive UI and reload the configuration.
 
@@ -136,7 +141,8 @@ Go to the Control tab in archive UI and reload the configuration.
 
              dcmqrscp -b DCMQRSCP:11113 --dicomdir /tmp/DICOMDIR
 
-3. Using the archive user interface, export the objects to STORESCP destination. One can see in the dcmqrscp tool window that the storage commitment is successfully received. Below is a snippet of the request-response logs
+3. Using the archive user interface, export the objects to STORESCP destination. One can see in the dcmqrscp tool window 
+that the storage commitment is successfully received. Below is a snippet of the request-response logs
 
 
          11:45:35,658 INFO  - DCMQRSCP<-DCM4CHEE(2) >> 1:N-ACTION-RQ[pcid=1, actionID=1
@@ -158,5 +164,7 @@ Go to the Control tab in archive UI and reload the configuration.
            tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
 
-3. One may also verify the result by seeing it in the [Storage Commitment SCU Tasks queue](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_triggered_storage_commitment.png) 
-in the Queues tab of the archive UI.
+3. One may also verify the result by seeing it in the Storage Commitment SCU Tasks queue in the Queues tab of the archive 
+UI as shown below :
+
+![export_triggered_storage_commitment.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_triggered_storage_commitment.png)

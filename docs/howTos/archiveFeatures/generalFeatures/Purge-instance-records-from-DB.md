@@ -68,7 +68,11 @@ One can test this feature using the archive UI and dcm4che tools as shown below 
         storescu -c DCM4CHEE@localhost:11112 <path-to.study>
 
 2. After waiting for the configured delays of `dcmSeriesMetadataDelay` and `dcmPurgeInstanceRecordsDelay`; using archive UI, 
-one can [verify](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/instance_purge_state.png) value 
-of the private attribute `Instance Record Purge State of Series` on series level to be `PURGED`.
+one can verify value of the private attribute `Instance Record Purge State of Series` on series level to be `PURGED` as 
+shown below :
 
-Note : If the archive is already containing millions of studies and one wants to accumulate the metadata and purge the instance records from DB then one may update the `series.metadata_update_time` and `series.inst_purge_time` table columns for the above feature to take effect.
+![instance_purge_state.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/instance_purge_state.png) 
+
+Note : If the archive is already containing millions of studies and one wants to accumulate the metadata and purge the 
+instance records from DB then one may update the `series.metadata_update_time` and `series.inst_purge_time` table columns 
+for the above feature to take effect.
