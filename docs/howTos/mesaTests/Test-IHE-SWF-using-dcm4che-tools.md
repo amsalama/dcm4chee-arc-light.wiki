@@ -1,11 +1,11 @@
-## Test IHE Scheduled Workflow using dcm4che utilities
+Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#%5B%7B%22num%22%3A101%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C88%2C703%2C0%5D) using dcm4che utilities
 
 - [Configure the Archive](#configure-the-archive)
 - [Start dicom-tools](#start-dcm4che-tools)
 - [Procedure Scheduled](#procedure-scheduled)
 - [Query Modality Worklist](#query-modality-worklist)
 - [Modality Procedure Step](#modality-procedure-step)
-- [Modality Images Stored](#modality-imagesstored)
+- [Modality Images Stored](#modality-images-stored)
 - [Instance Availability Notification](#instance-availability-notification)
 - [Storage Commitment](#storage-commitment)
 - [Query Image Availability](#query-image-availability)
@@ -1122,7 +1122,7 @@ Test [IHE Transaction RAD-8 Modality Images Stored](http://ihe.net/uploadedFiles
 
 Test [IHE Transaction RAD-49 Instance Availability Notification](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#%5B%7B%22num%22%3A229%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C88%2C560%2C0%5D)
 
-- Verify if the Archive sent an IAN message to the started _ianscp_ instance - triggered by previous [Modality Images Stored](#modality-imagesstored).
+- Verify if the Archive sent an IAN message to the started _ianscp_ instance - triggered by previous [Modality Images Stored](#modality-images-stored).
  ```
  $ ianscp -b OF_IAN:12104
  :
