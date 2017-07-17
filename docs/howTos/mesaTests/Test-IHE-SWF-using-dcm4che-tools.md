@@ -1093,7 +1093,7 @@
       ```
       
    - Verify in the Archive UI that the images were stored:
-      [[/images/created-mwlitem.png|stored-images.png]]
+      [[/images/stored-images.png|stored-images.png]]
 
    - Verify if the Archive sent - after a delay up to one minute - an IAN message to the started _ianscp_ instance 
      ```
@@ -1947,7 +1947,7 @@
      ```
 
    - Verify in the Archive UI that the Patient name for the Study changed:
-     [[/images/created-mwlitem.png|updated-patient.png]]
+     [[/images/updated-patient.png|updated-patient.png]]
 
 9. Test [IHE Transaction RAD-15 Retrieve Images]()
 
