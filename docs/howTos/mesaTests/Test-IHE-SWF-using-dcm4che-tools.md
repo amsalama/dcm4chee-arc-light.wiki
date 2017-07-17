@@ -1,4 +1,4 @@
-Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#%5B%7B%22num%22%3A101%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C88%2C703%2C0%5D) using dcm4che utilities
+Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf#%5B%7B%22num%22%3A101%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C88%2C703%2C0%5D) using dcm4che utilities:
 
 - [Configure the Archive](#configure-the-archive)
 - [Start dicom-tools](#start-dcm4che-tools)
