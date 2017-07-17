@@ -49,5 +49,5 @@ One can test this feature using archive UI and dcm4che tools.
 
           storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
 
-3. After waitng for the configured delay, verify the `Scheduled Procedure Step Status` of the modality worklist entries using the archive user interface.
-[[images/update-mwl-status.png]]
+3. After waitng for the configured delay, [verify](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/update-mwl-status.png) 
+the `Scheduled Procedure Step Status` of the modality worklist entries using the archive user interface.

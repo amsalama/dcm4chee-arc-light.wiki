@@ -88,5 +88,5 @@ Go to the Control tab in archive UI and reload the configuration.
 
           storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
 
-2. Using the user interface of archive, see the expiration date set in the private attributes as shown in screenshot below
-[[images/study_retention_policy.png]]
+2. Using the user interface of archive, see the [expiration date](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/study_retention_policy.png) 
+set in the private attributes.

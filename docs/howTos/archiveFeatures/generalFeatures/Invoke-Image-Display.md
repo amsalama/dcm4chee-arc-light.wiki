@@ -48,6 +48,4 @@ Go to the Control tab in archive UI and reload the configuration.
 ## Testing
 
 Once the configuration is reloaded one will be able to see the `eye` icon against the patient and/or study by expanding the 
-`3 vertical dots` icon against each of the patient/study as shown below.
-
-[[images/invoke-image-display.png]]
+`3 vertical dots` icon against each of the [patient/study](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/invoke-image-display.png)

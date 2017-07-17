@@ -113,9 +113,8 @@ Remote application entity STORESCP needs to be configured, as it acts as a desti
                iuid=1.3.12.2.1107.5.8.2.485251.834849.68674954.2000021711414489 - ?
                tsuid=1.2.840.10008.1.2.4.80 - JPEG-LS Lossless Image Compression
 
-4. Once the export forwarding is complete, the status in the Export1 queue changes to Completed. Below is a snapshot of how it looks like below on the Archive UI page : 
-
-[[images/forwarding_of_instances.png]]
+4. Once the export forwarding is complete, the status in the [Export1 queue](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/forwarding_of_instances.png) 
+changes to `Completed` as can be seen on the `Monitoring` page in the `Queues` tab. 
 
 
 Export Triggered Features

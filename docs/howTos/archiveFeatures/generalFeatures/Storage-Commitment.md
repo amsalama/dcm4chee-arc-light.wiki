@@ -85,9 +85,9 @@ Go to the Control tab in archive UI and reload the configuration.
              tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
 
-3. Once the Storage Commitment is complete, it can be checked in the Queues tab in the StgCmtSCP queue with status as Completed as shown below
-
-[[images/storage_commitment.png]]
+3. Once the Storage Commitment is complete, it can be checked on the `Monitoring` page in the `Queues` tab in the 
+[Storage Commitment SCP Tasks queue](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/storage_commitment.png) 
+with status as `Completed`.
 
 
 ### Export Triggered
@@ -158,6 +158,5 @@ Go to the Control tab in archive UI and reload the configuration.
            tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
 
-3. One may also verify the result by seeing it in the Storage Commitment SCU Tasks queue in the Queues tab of the archive UI as shown below :
-
-[[images/export_triggered_storage_commitment.png]]
+3. One may also verify the result by seeing it in the [Storage Commitment SCU Tasks queue](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_triggered_storage_commitment.png) 
+in the Queues tab of the archive UI.
