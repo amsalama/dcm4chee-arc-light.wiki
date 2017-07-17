@@ -1,2 +1,3 @@
 - [[Run MESA Image Manager Tests]]
 - [[Run MESA Report Repository Tests]]
+- [[Test IHE SWF using dcm4che-tools]]
