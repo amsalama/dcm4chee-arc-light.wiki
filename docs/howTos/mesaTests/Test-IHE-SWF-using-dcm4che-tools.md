@@ -20,10 +20,10 @@ Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/D
 
   AE Title | Connection | IHE Actor | dcm4che utility
   -- | -- | -- | --
-  MODALITY | dicom-tools:10104 | Acquisition Modality | _stgcmtscu_
-  OF_MPPS | dicom-tools:11104 | Department System Scheduler/Order Filler (MPPS SCP) | _mppsscp_
-  OF_IAN | dicom-tools:12104 | Department System Scheduler/Order Filler (IAN SCP) | _ianscp_
-  WORKSTATION | dicom-tools:13104 | Image Display (STORE SCP) | _storescp_
+  MODALITY | dcm4che-tools:10104 | Acquisition Modality | _stgcmtscu_
+  OF_MPPS | dcm4che-tools:11104 | Department System Scheduler/Order Filler (MPPS SCP) | _mppsscp_
+  OF_IAN | dcm4che-tools:12104 | Department System Scheduler/Order Filler (IAN SCP) | _ianscp_
+  WORKSTATION | dcm4che-tools:13104 | Image Display (STORE SCP) | _storescp_
 
 - Configure [forward of received MPPS messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-MPPS-N%E2%80%92CREATE-and-N%E2%80%92SET-messages) to OF_MPPS.
 - Configure [Instance Available Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification) to OF_IAN.
