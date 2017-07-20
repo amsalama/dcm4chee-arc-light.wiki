@@ -5,16 +5,20 @@ the archive for various purposes like processing of HL7 messages, coercion of ob
 
 ### Using Archive UI
 
-- Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Use `Upload` against the 
-field `Vendor Device Data` and select the `vendor-data.zip` file that is available in the release. 
-One can find it in the distribution package under `ldap` folder as a zip file (vendor-data.zip).
-If one's archive device already has `Vendor Device Data`, one may always keep it updated simply by deleting (using the `X` against this field) 
-and uploading the latest version that one has from the release.
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. 
+2. If one's device does not have the vendor data, one can see the `Upload` button against the field `Vendor Device Data`.
+Use `Upload` to select the `vendor-data.zip` file that is available in the release. One can find this zip file in the 
+distribution package under `ldap` folder as `vendor-data.zip`.
+3. If `Download` button is seen i.e Vendor data already present in device configuration, then one has the option to update 
+the stylesheets in two ways :
+  - Complete update for new release : Delete existing vendor data (using the `X` against Vendor Data field) and upload the 
+  latest version that one has from the release. (Recommended)
+  - Partial Update : Download the existing vendor data as zip file and update the stylesheet that one wants to change.
+  Next, delete existing vendor data (using the `X` against Vendor Data field) and upload the updated zip file back to the device.
 
 ### Using LDAP
 
 One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
-Replace `5.x.x` below with the latest version number of archive that one has.
 
     version: 1
     
