@@ -1,6 +1,4 @@
-## Overview
-
-This page explains the integration of Weasis viewer with DCM4CHEE archive.
+Integration of Weasis viewer with DCM4CHEE archive 5.x
 
 ## Configuration
 
@@ -11,8 +9,9 @@ This page explains the integration of Weasis viewer with DCM4CHEE archive.
 4. Select the `Deployments` tab. Add the `.war` files using the `Add` button (Choose Upload a new deployment or select 
 Replace when the file already exists)
 5. The default configuration in weasis-pacs-connector.war is meant to be used with dcm4chee-web3. To override this configuration 
-and to be able to use it with DCM4CHEE archive 5.x versions, download the current `weasis-connector-default.properties` 
-and rename it to `weasis-pacs-connector.properties`. Also download `dicom-dcm4chee.properties` (configuration of the dcm4chee archive)
+and to be able to use it with DCM4CHEE archive 5.x versions, [download](https://github.com/nroduit/weasis-pacs-connector/tree/master/src/main/resources) 
+the current `weasis-connector-default.properties` and rename it to `weasis-pacs-connector.properties`. Also download 
+`dicom-dcm4chee.properties` (configuration of the dcm4chee archive)
 6. Copy the files into `wildfly/standalone/configuration`.
 7. In the `dicom-dcm4chee.properties`, comment out `arc.wado.url=${server.base.url}/wado` and add 
 `arc.wado.url=${server.base.url}/dcm4chee-arc/aets/DCM4CHEE/wado`. Also to accept all the syntaxes 
