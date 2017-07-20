@@ -8,7 +8,9 @@ Note :
 The values configured on Archive Application Entity Extension level will supplement values configured on Archive Device level.
 - The use case mentioned below is that one wants to ensure that incoming DICOM objects to the archive from a 
 particular application entity always has an issuer of patient ID. If it is missing, then the value configured in the 
-stylesheet shall be applied to all the objects coming from this particular application entity.
+stylesheet shall be applied to all the objects coming from this particular application entity. Once the configuration for 
+attribute coercion is done, ensure that the [Vendor Data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) 
+is updated as well.
 
 ### Using Archive UI
 
