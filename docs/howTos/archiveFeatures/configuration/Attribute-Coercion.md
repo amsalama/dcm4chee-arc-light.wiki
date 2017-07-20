@@ -15,13 +15,13 @@ stylesheet shall be applied to all the objects coming from this particular appli
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
     `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. Go to `Child Objects` 
-    and select `+` for adding `Attribute Coercionr`. 
+    and select `+` for adding `Attribute Coercion`. 
     - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
     `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the Network AE for which the Attribute Coercion 
     needs to be configured. Go to `Extensions` and `Edit extension` of `Archive Network AE`. Go to `Child Objects` and 
     select `+` for adding `Attribute Coercion`.
 2. Add values in the fields `Name`, `DIMSE`, `DICOM Transfer Role` as per one's requirements. One may choose to add optional 
-fields like AE Title, SOP Class etc as well for the attribute coercion rule to be more specific. One may also use the 
+fields like `AE Title`, `SOP Class` etc as well for the attribute coercion rule to be more specific. One may also use the 
 `URI` field to point to the stylesheet which should be used for this attribute coercion rule and `Save`.
 
 ### Using LDAP
@@ -30,30 +30,30 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
 - To configure on Archive device level,
 
 
-    version: 1
-    
-    dn: cn=Ensure PID Issuer,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    objectClass: dcmArchiveAttributeCoercion
-    cn: Ensure PID Issuer
-    dcmDIMSE: C_STORE_RQ
-    dicomTransferRole: SCU
-    dcmAETitle: TESTAET
-    dcmNoKeywords: TRUE
-    dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
+        version: 1
+        
+        dn: cn=Ensure PID Issuer,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmArchiveAttributeCoercion
+        cn: Ensure PID Issuer
+        dcmDIMSE: C_STORE_RQ
+        dicomTransferRole: SCU
+        dcmAETitle: TESTAET
+        dcmNoKeywords: TRUE
+        dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
     
 - To configure on Archive application entity extension level,
 
 
-    version: 1
-    
-    dn: cn=Ensure PID Issuer,dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    objectClass: dcmArchiveAttributeCoercion
-    cn: Ensure PID Issuer
-    dcmDIMSE: C_STORE_RQ
-    dicomTransferRole: SCU
-    dcmAETitle: TESTAET
-    dcmNoKeywords: TRUE
-    dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
+        version: 1
+        
+        dn: cn=Ensure PID Issuer,dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmArchiveAttributeCoercion
+        cn: Ensure PID Issuer
+        dcmDIMSE: C_STORE_RQ
+        dicomTransferRole: SCU
+        dcmAETitle: TESTAET
+        dcmNoKeywords: TRUE
+        dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
 
 
 
