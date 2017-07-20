@@ -3,4 +3,5 @@
 - [[MESA Tests]]
 - [[Secured Archive]]
 - [[TLS Handhshake Tests]]
+- [[Compare Studies in Archive with CSV Entries]]
 - [[Weasis Viewer Integration]]
