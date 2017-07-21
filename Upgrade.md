@@ -143,16 +143,17 @@ Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of O
 version than the most-recent previous version, e.g. from 5.9.2 to 5.10.4, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.9.2.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.9.3.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.0.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.1.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.2.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-config-5.10.3.ldif
+> $ cd $DCM4CHEE_ARC/ldap
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.9.2.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.9.3.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.2.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.3.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/update-data-5.10.4.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-data-5.10.4.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
