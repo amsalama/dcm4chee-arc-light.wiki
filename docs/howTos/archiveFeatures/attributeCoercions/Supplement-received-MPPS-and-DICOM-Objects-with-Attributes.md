@@ -129,4 +129,4 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
    ````
    - Using archive UI, verify in the Patient's attributes.
    - Alternatively, one may start the `mppsscp` tool and configure a forward destination in archive device `dcmFwdMppsDestination`
-   and verify in the attributes of the received MPPS object.
+   and verify in the attributes of the [forwarded MPPS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-MPPS-N‒CREATE-and-N‒SET-messages).
