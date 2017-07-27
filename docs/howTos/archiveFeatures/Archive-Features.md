@@ -1,4 +1,5 @@
 - [[Audit Logging]]
+- [[Attribute Coercions]]
 - [[General Features]]
 - [[HL7 Related Features]]
 - [[RESTful Services]]
