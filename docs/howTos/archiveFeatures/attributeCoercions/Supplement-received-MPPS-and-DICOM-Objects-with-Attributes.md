@@ -98,7 +98,6 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         cn: Supplement Composite
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCU
-        dcmAETitle: SUPPLEMENT_COMPOSITE
         dcmSupplementFromDeviceReference: dicomDeviceName=storescu,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         
         version: 1
@@ -108,7 +107,6 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         cn: Supplement MPPS
         dcmDIMSE: N_CREATE_RQ
         dicomTransferRole: SCU
-        dcmAETitle: SUPPLEMENT_MPPS
         dcmSOPClass: 1.2.840.10008.3.1.2.3.3
         dcmSupplementFromDeviceReference: dicomDeviceName=mppsscu,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 
