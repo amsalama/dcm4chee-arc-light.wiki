@@ -4,22 +4,28 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | --- | --- |
 | Archive Start/Stop | [Application Activity](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.1) |
 | Export Instances | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
+| Export Study, Series, Instance from External Archive | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
+| [Import Text Report (HL7 ORU^R01)](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=286) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Instances Stored | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
-| Patient Service | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
-| Procedure Service (MWL/HL7 Order messages) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
+| Patient Service (Changes done by UI/HL7 messages) | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
+| Procedure Service (Changes done by UI/HL7 Order messages) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | Provide Authentication & Logging HTTP Proxy to Kibana | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
-| Query Instances | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
-| QIDO Query | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
+| Query Instances (C-FIND) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
+| [QIDO Query](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.7) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
 | Rejection Note Stored (Only some instances of study rejected) | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
 | Rejection Note Stored (All instances of study rejected) | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
+| Reject Study from External Archive | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
+| Reject Series, Instance from External Archive | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
 | Retrieve Instances | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Retrieve Audit Event or Syslog Search | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
 | Storage Commitment | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
+| [STOW-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Study Deleted (by scheduler or UI) | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8) |
 | Study Service (Update Study attributes) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | TLS Node-Authentication failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | Update Study/Series Expiration Dates | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
-| User authentication | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
-| WADO Retrieve | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
-| XDSI Provide & Register (RAD-68) | [Export](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.4) | 
-| XDSI Retrieve Imaging Document Set (RAD-69) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) | 
+| User authentication by Keycloak | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
+| [WADO-URI](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.2) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
+| [WADO-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.5) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
+| [XDSI Provide & Register (RAD-68)](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=163) | [Export](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.4) | 
+| [XDSI Retrieve Imaging Document Set (RAD-69)](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=183) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) | 
