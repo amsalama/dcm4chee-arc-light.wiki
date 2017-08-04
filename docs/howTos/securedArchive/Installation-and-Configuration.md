@@ -75,11 +75,10 @@ Installation and Configuration
             http://localhost:8080/auth
             User/Password :  admin/admin
 
-11. Add a new Realm
+11. Add a new Realm and note down its `Public key` from the `Keys` tab (This will be required in Steps 19 & 20)
 
             Name : dcm4che
-            Note down its Public-Key (This will be required in Steps 19 & 20)
-
+            
 12. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
 
     - For versions 5.10.1 or older
@@ -106,13 +105,16 @@ Installation and Configuration
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
-14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. _**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one needs to also refer to the section [Keycloak User Storage Federation](#keycloak-user-storage-federation)
+14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. 
+_**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one 
+needs to also refer to the section [Keycloak User Storage Federation](#keycloak-user-storage-federation)
 
 15. Note that this point is an alternative to point 14.                                                      
 
-    - Add a 2 new Roles
+    - Add a 3 new Roles
 
             Role name : admin
+            Role name : auditlog
             Role name : user
 
     - Add a 2 new Users
@@ -122,18 +124,19 @@ Installation and Configuration
             Under the Credentials tab, set the Password for this user.
 
             Username : admin
-            Under the Role Mappings tab, map the 'user' and 'admin' roles to this newly created user. 
+            Under the Role Mappings tab, map the 'user', 'auditlog' and 'admin' roles to this newly created user. 
             Under the Credentials tab, set the Password for this user.
 
 16. In the Events section, under the Config tab in Events Config, add _**dcm4che-rest**_ as an Event Listener and save it.
 
-17. One may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation/_edit#setup-wildfly) : Step nos. 4-14
+17. One may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly) : Step nos. 4-14
 
 18. Restart Wildfly and deploy secured version of DCM4CHEE archive
 
             [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql-secure-ui.ear
 
-19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI
+19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI, replace below the `5.x` with 
+the version number that one has built. Replace also <Public-Key> and <Secret-Key> with values from steps 11 and 12 respectively.
 
     - For versions 5.10.1 or older
  
@@ -145,7 +148,8 @@ Installation and Configuration
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
             /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services
+20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services, replace below the `5.x` with 
+the version number that one has built. Replace also <Public-Key> and <Secret-Key> with values from steps 11 and 13 respectively.
 
         /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
         /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
