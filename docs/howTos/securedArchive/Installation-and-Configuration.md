@@ -3,7 +3,7 @@ which explains configuration related to Wildfly/Keycloak
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, Wildfly-10.1.0.Final, Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final
+1. Get the latest Java 8, Wildfly-10.1.0.Final, [Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final](http://www.keycloak.org/archive/downloads-2.4.0.html)
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
