@@ -55,9 +55,10 @@ Installation and Configuration
             </subsystem>
             ...........
 
-7. Build the dcm4chee-arc-light project using -P secure-ui flag as below (Note : One may use -P secure flag while building the project if one needs secure version of RESTful services as well.)
+7. Build the dcm4chee-arc-light project using `-Dsecure=ui` as below (Note : Use `-Dsecure=all` to build secure version of RESTful services as well.)
 
-            mvn clean install -P secure-ui
+            mvn clean
+            mvn install -Dsecure=ui
 
 8. Update the DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
