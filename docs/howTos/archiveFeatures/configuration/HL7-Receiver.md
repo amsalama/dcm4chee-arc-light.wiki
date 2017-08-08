@@ -1,4 +1,6 @@
-This page explains how one can add one or more HL7 receivers to their configuration.
+This page explains how one can add one or more HL7 receivers to their configuration. HL7 receivers are needed if one wants 
+to make use of features [Forward received HL7 messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-received-HL7-messages) 
+and [Synchronize external HL7 Receivers](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Synchronize-external-HL7-Receivers)
 
 ## Configuration
 
@@ -7,10 +9,11 @@ This page explains how one can add one or more HL7 receivers to their configurat
 1. Go to `Menu -> Configuration`, then on `Devices` page, select `Create device` from `More functions` dropdown.
 2. Enter value in field `Device Name` and set value of `installed` to `True` and `Save`.
 3. Go to its `Child Objects` and `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
-4. Next go to its `Extensions`, select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. Select `HL7`
-from `Protocol` dropdown and `Save`.
-5. Next go back to the `Child Objects` of newly created device and `+ Add` a `HL7 Applications`. Enter value in field
-`HL7 Application name` and select a connection for `Network Connection Reference` and `Save`.
+4. Next go to its `Extensions`, select `+` for adding `Network Connection Extension` to append proprietary dcm4che attributes. 
+Select `HL7` from `Protocol` dropdown and `Save`.
+5. Next `Extensions` of newly created device and `Edit extension` of `Device Extension`. Go to the `Child Objects` and 
+`+ Add` a `HL7 Applications`. Enter value in field `HL7 Application name` and select a connection for 
+`Network Connection Reference` and `Save`.
 
 ### Using LDAP
 

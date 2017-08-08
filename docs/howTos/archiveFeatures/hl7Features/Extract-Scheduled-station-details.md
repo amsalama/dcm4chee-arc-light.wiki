@@ -17,12 +17,12 @@ The values configured on Archive HL7 Application Extension level will overwrite 
 
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. Go to `Child Objects` 
-    and select `+` for adding `Scheduled Station for HL7 Order`. 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. Go to `Child Objects` and select `+` for adding `Scheduled Station for HL7 Order`. 
     - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
-    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
-    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. Go to `Child Objects` and select `+` for adding 
-    `Scheduled Station for HL7 Order`.
+    `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
+    and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
+    of `Archive HL7 Application`. Go to `Child Objects` and select `+` for adding `Scheduled Station for HL7 Order`.
 2. Enter values for mandatory fields `Name` and `Scheduled Station Device Reference` and any other optional fields and `Save`.
 
 ### Using LDAP

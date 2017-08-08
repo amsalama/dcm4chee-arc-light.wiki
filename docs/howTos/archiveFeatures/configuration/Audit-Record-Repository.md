@@ -1,15 +1,20 @@
-This page explains how one can an Audit Record Repository 
+This page explains how one can an Audit Record Repository. An Audit Record Repository is required if one wants to make use of 
+[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) features.
 
 ## Configuration
+
+Ensure that [Audit logger](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logger) is configured as well.
 
 ### Using Archive UI
 
 1. Go to `Menu -> Configuration`, then on `Devices` page. From `More functions` dropdown select `Create device`.
 Enter value in `Device Name` field and `Save`.
 2. Go to `Child Objects` and `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
-3. Next go to its `Extensions`, then select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. 
-Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
-5. Next go to the `Extensions` of the newly created device and select `+` for adding `Audit Record Repository`. Select the connection for `Network Connection Reference` field and `Save`.
+3. Next go to its `Extensions`, then select `+` for adding `Network Connection Extension` to append proprietary dcm4che 
+attributes. Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
+5. Next go to the `Extensions` of the newly created device and `Edit extension` of `Device extension`. Again go to its 
+`Extensions` and select `+` for adding `Audit Record Repository`. Select the connection for `Network Connection Reference` 
+field and `Save`.
 
 ### Using LDAP
 

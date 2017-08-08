@@ -8,10 +8,12 @@ It also provides the user to log the unparsed HL7 messages which were not succes
 
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. 
     - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
-    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
-    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. 
+    `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
+    and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
+    of `Archive HL7 Application`. 
 2. Enter values in fields `HL7 Log File Pattern` and `HL7 Error Log File Pattern` as shown below and `Save`.
 
 ### Using LDAP

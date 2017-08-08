@@ -18,10 +18,12 @@ configured on Archive HL7 Application Extension level will overwrite values conf
 
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` of 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. 
     - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and 
-    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
-    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. 
+    `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
+    and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
+    of `Archive HL7 Application`. 
 2. Add values of HL7 message types for which one wants to suppress patient creation in field `HL7 No Patient Create Message Type` 
 and `Save`.
 

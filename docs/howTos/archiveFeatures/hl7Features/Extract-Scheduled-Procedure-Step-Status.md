@@ -26,12 +26,12 @@ _hl7OrderControlStatus_, then MWL item is not created/updated in the archive. A 
 
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` of 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. Go to `Child Objects` 
-    and select `+` for adding `SPS Status for HL7 Order`. 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. Go to `Child Objects` and select `+` for adding `SPS Status for HL7 Order`. 
     - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and 
-    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the HL7 application for which this feature needs to be configured.
-    Go to `Extensions` and `Edit extension` of `Archive HL7 Application`. Go to `Child Objects` and select `+` for adding 
-    `SPS Status for HL7 Order`.
+    `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
+    and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
+    of `Archive HL7 Application`. Go to `Child Objects` and select `+` for adding `SPS Status for HL7 Order`.
 2. Select value from `Scheduled Procedure Step Status code` field and select possible values for `HL7 Order Control Status` 
 field as required by your application and `Save`.
 

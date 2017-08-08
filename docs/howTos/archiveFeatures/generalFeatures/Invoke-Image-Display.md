@@ -12,7 +12,7 @@ integration with archive.
 ### Using Archive UI
 
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and 
-`Edit extension` of `Archive device`.
+`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive device`.
 2. Add values for the following two attributes :
 - Invoke Image Display Patient URL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
 - Invoke Image Display Study URL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}

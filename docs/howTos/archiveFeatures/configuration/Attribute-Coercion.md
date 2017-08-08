@@ -16,12 +16,12 @@ is updated as well.
 
 1. Select the level on which the feature needs to be configured : 
     - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Archive device`. Go to `Child Objects` 
-    and select `+` for adding `Attribute Coercion`. 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. Go to `Child Objects` and select `+` for adding `Attribute Coercion`. 
     - To configure on Archive Application Entity extension level, go to `Menu->Configuration`, then on `Devices` page and  
     `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the Network AE for which the Attribute Coercion 
-    needs to be configured. Go to `Extensions` and `Edit extension` of `Archive Network AE`. Go to `Child Objects` and 
-    select `+` for adding `Attribute Coercion`.
+    needs to be configured. Go to `Extensions` and `Edit extension` of `Network AE Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive Network AE`. Go to `Child Objects` and select `+` for adding `Attribute Coercion`.
 2. Add values in the fields `Name`, `DIMSE`, `DICOM Transfer Role` as per one's requirements. One may choose to add optional 
 fields like `AE Title`, `SOP Class` etc as well for the attribute coercion rule to be more specific. One may also use the 
 `URI` field to point to the stylesheet which should be used for this attribute coercion rule and `Save`.

@@ -1,15 +1,20 @@
-This page explains how one can add an Audit logger to archive device. 
+This page explains how one can add an Audit logger to archive device. An Audit logger is required if one wants to make use of 
+[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) features.
 
 ## Configuration
 
 ### Using Archive UI
 1. Go to `Menu -> Configuration`, then on `Devices` page, select the archive device to which Audit logger needs to be added.
 2. In the `Child Objects` of `Network Connections` ensure you have a `syslog` type of connection, else you need to add one.
-3. If no syslog connection is found, `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
-4. Next go to its `Èxtensions`, then select `+` for adding `dcm4che Network Connection Attributes` to append proprietary attributes. 
+    
+    a. If no syslog connection is found, `+ Add` a `Network Connection`. Enter values in fields `Name`, `Hostname`, `Port` and `Save`.
+    
+    b. Next go to its `Èxtensions`, then select `+` for adding `Network Connection Extension` to append proprietary dcm4che attributes. 
 Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
-5. Next go to its `Child Objects` and `+ Add` an `Audit Logger`. Enter values in fields `Name` and `Audit Record Repository Device Name`.
-Ensure that the device name referenced in `Audit Record Repository Device Name` has already been added in LDAP, refer [Audit Record Repository](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Record-Repository)
+3. Next go back to the archive device's `Extensions` and `Edit extension` of `Device Extension`. Go to its `Child Objects` 
+and `+ Add` an `Audit Logger`. Enter values in fields `Name` and `Audit Record Repository Device Name`. Ensure that the device 
+name referenced in `Audit Record Repository Device Name` has already been added in LDAP, refer 
+[Audit Record Repository](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Record-Repository).
 Select the `syslog` connection for `Network Connection Reference` field and `Save`.
 
 

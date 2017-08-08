@@ -8,7 +8,7 @@ This feature when configured would query an external RESTful service for storage
 
 #### Using Archive UI
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and  
-`Edit extension` of `Archive Device`.
+`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`.
 2. Enter values in fields `Store Permission Service URL`, `Store Permission Service Response Pattern`, `Store Permission Cache Stale Timeout`,
 `Store Permission Cache Size`, `Store Permission Service Expiration Date Pattern`, `Store Permission Service Error Comment Pattern` and
 `Store Permission Service Error Code Pattern` as required by one's application needs and `Save`.

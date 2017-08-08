@@ -12,11 +12,12 @@ archive device extension.
 ### Using Archive UI
 
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and  
-`Edit extension` of `Archive Device`.
-2. Enter values in fields `Purge Storage Polling Interval`, `Purge Storage Fetch Size` and `Delete Study Batch Size` as required by one's 
-application needs and `Save`.
-3. Next go to the archive device extension's `Child Objects` and select a storage from `Storage Descriptor` for which this feature needs to be enable this feature.
-Enter value for field `Deleter Threshold`. One may add more than one `Deleter Threshold` and `Save`.
+`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`.
+2. Enter values in fields `Purge Storage Polling Interval`, `Purge Storage Fetch Size` and `Delete Study Batch Size` as 
+required by one's application needs and `Save`.
+3. Next go to the archive device extension's `Child Objects` and select a storage from `Storage Descriptor` for which this 
+feature needs to be enable this feature. Enter value for field `Deleter Threshold`. One may add more than one 
+`Deleter Threshold` and `Save`.
 
 ### Using LDAP
 

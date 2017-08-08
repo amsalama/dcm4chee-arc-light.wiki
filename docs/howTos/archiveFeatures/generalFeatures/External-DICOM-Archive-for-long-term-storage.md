@@ -29,7 +29,7 @@ Just add an extra attribute/field-value on `Export Rule` using archive UI (`Prop
 #### Using Archive UI
 
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and  
-`Edit extension` of `Archive Device`. 
+`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`. 
 2. Enter value in field `External Retrieve AE Destination` as `DCM4CHEE` and `Save`.
 
 #### Using LDAP

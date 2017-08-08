@@ -9,13 +9,13 @@ can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DIC
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select an option 
-from `HL7 Applications`.
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and 
+`Edit extension` of `Device Extension`. Go to `Child Objects` and select an option from `HL7 Applications`.
 2. Add value `ORU^R01` in `Accepted Message Type` if not present already and `Save`. 
-3. Next got to its `Extensions` and `Edit extension` of `Archive HL7 Application`. Enter value `DCM4CHEE` in `AE Title` field
-and `Save`.
-4. By default on archive device extension level, `HL7 Import Report Template URI` is already present, if absent the one may add value to this field
-as `${jboss.server.temp.url}/dcm4chee-arc/hl7-oru2dsr.xsl`.
+3. Next got to its `Extensions` and `Edit extension` of `Archive HL7 Application`. Enter value `DCM4CHEE` in `AE Title` 
+field and `Save`.
+4. By default on archive device extension level, `HL7 Import Report Template URI` is already present, if absent the one 
+may add value to this field as `${jboss.server.temp.url}/dcm4chee-arc/hl7-oru2dsr.xsl`.
 
 ### Using LDAP
 
