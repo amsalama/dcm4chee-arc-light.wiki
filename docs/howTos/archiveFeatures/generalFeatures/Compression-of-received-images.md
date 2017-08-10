@@ -48,6 +48,13 @@ One can configure Lossy and Lossless compression types as shown below.
            dicomTransferSyntax: 1.2.840.10008.1.2.4.70
            dcmImageWriteParam: maxPixelValueError=0.0
            dcmProperty: SendingApplicationEntityTitle=JPEG_LOSSLESS
+           
+           dn: cn=JPEG 2000 Lossless,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           objectClass: dcmArchiveCompressionRule
+           cn: JPEG 2000 Lossless
+           dicomTransferSyntax: 1.2.840.10008.1.2.4.90
+           dcmImageWriteParam: maxPixelValueError=0.0
+           dcmProperty: SendingApplicationEntityTitle=JPEG_2000
 
 * The AE Title of modality sending the images to archive can be configured against __*SendingApplicationEntityTitle*__. 
 * The properties of an image can be defined against __*dcmProperty*__.
