@@ -62,7 +62,7 @@ Restart wildfly. `http://arr-proxy:8080` should now redirect to Kibana.
 
 ### Secured Version of this feature
 This feature can be secured using Keycloak similar to the secured version of Archive UI and RESTful services. 
-Before doing the below changes for Keycloak, please refer [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
+Before doing the below changes for Keycloak, refer [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
 
 1. Login to Keycloak Admin Console and note down the `Public-Key` of the `Dcm4che` realm. This is needed in Step 4.
 

@@ -1,4 +1,4 @@
-Please refer [Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade) for upgrading Database/LDAP 
+Refer [Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade) for upgrading Database/LDAP 
 and also Wildfly.
 
 Before you can start accessing the secured archive, change the version numbers in the names of secure-deployments 

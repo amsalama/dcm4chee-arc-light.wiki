@@ -1,4 +1,4 @@
-Please first follow [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
+Follow [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) first.
 
 ### Allow validation for any host name
 

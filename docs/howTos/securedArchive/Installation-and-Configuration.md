@@ -1,4 +1,4 @@
-Please follow the [LDAP/Database and related configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation) first. This page is just to guide with new installation of secured version of archive
+Follow the [LDAP/Database and related configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation) first. This page is just to guide with new installation of secured version of archive
 which explains configuration related to Wildfly/Keycloak
 
 Installation and Configuration
@@ -106,7 +106,7 @@ Installation and Configuration
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
 14. One may directly import the _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_ and _**users**_. 
-_**Please note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one 
+_**Note that either of point 14 or point 15 should be followed and not both.**_ If point 14 is followed then one 
 needs to also refer to the section [Keycloak User Storage Federation](#keycloak-user-storage-federation)
 
 15. Note that this point is an alternative to point 14.                                                      
