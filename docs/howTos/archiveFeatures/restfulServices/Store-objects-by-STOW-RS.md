@@ -37,8 +37,15 @@ stowrs -m PatientName=John^Doe -u http://localhost:8080/dcm4chee-arc/aets/DCM4CH
 stowrs -u http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies
 object1.dcm object2.dcm
 ````
-Note that currently the tool can support sending of multiple DICOM files at a time to the archive. But for bulkdata, current version of tool supports sending only one bulkdata file at a time. Supported bulkdata extensions are `pdf, jpg, jpeg, mpg, mpg2` and `mpeg`. See `stowrs --help` for more information.
+Note that currently the tool can support sending of multiple DICOM files at a time to the archive. But for bulkdata, 
+current version of tool supports sending only one bulkdata file at a time. Supported bulkdata extensions are `pdf, jpg, jpeg, mpg, mpg2` and `mpeg`. 
+See `stowrs --help` for more information.
 
 Using Archive UI
 ----------------
-Coming soon in future release
+
+1. To upload bulkdata (pdf, images and videos), this can be done on study level. One can find this option when clicked against 
+the study on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study.
+
+2. To upload DICOM objects, go to `More functions` and select `Upload DICOM objects` to select any number of DICOM objects 
+that needs to be uploaded. 
