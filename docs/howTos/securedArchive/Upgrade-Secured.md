@@ -1,10 +1,10 @@
 Refer [Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade) for upgrading Database/LDAP 
 and also Wildfly.
 
-Before you can start accessing the secured archive, change the version numbers in the names of secure-deployments 
+1. Before you can start accessing the secured archive, change the version numbers in the names of secure-deployments 
 in the keycloak subsystem in the wildfly configuration file as shown below : 
 
-- If upgrading to version 5.10.2 or newer : 
+   - If upgrading to version 5.10.2 or newer : 
 
 
          <subsystem xmlns="urn:jboss:domain:keycloak:1.1">
@@ -19,7 +19,7 @@ in the keycloak subsystem in the wildfly configuration file as shown below :
             </secure-deployment>
         </subsystem>
         
-To
+   To
 
          <subsystem xmlns="urn:jboss:domain:keycloak:1.1">
             <secure-deployment name="dcm4chee-arc-ui2-5.x.new-secure.war">
@@ -34,7 +34,8 @@ To
         </subsystem>
 
         
-If upgrading to version 5.10.1 or older :         
+   - If upgrading to version 5.10.1 or older :         
+
 
          <subsystem xmlns="urn:jboss:domain:keycloak:1.1">
             <secure-deployment name="dcm4chee-arc-ui-5.x.old-secure.war">
@@ -48,7 +49,7 @@ If upgrading to version 5.10.1 or older :
             </secure-deployment>
         </subsystem>
 
-To
+   To
        
         <subsystem xmlns="urn:jboss:domain:keycloak:1.1">
             <secure-deployment name="dcm4chee-arc-ui-5.x.new-secure.war">
@@ -62,7 +63,7 @@ To
             </secure-deployment>
         </subsystem>
 
-- If upgrading to version 5.10.5 or newer, then in the Wildfly configuration file, add following system properties just 
+2. If upgrading to version 5.10.5 or newer, then in the Wildfly configuration file, add following system properties just 
 below the list of extensions
 
 
@@ -71,7 +72,7 @@ below the list of extensions
             <property name="realm-name" value="dcm4che"/>
         </system-properties>
         
-   Also, one needs to change the value of `spec-descriptor-property-replacement` 
+  Also, one needs to change the value of `spec-descriptor-property-replacement` 
       
   change
   

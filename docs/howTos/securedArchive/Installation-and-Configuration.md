@@ -134,7 +134,7 @@ Installation and Configuration
             
 13. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
 
-    - For versions 5.10.1 or older
+   - For versions 5.10.1 or older
   
  
             Client Id : dcm4chee-arc-ui
@@ -168,7 +168,7 @@ needs to also refer to the section [Keycloak User Storage Federation](#keycloak-
 
 16. Note that this point is an alternative to point 15.                                                      
 
-    - Add a 3 new Roles
+   - Add a 3 new Roles
 
  
             Role name : admin
