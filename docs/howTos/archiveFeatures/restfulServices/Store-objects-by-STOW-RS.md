@@ -44,8 +44,8 @@ See `stowrs --help` for more information.
 Using Archive UI
 ----------------
 
-1. To upload bulkdata (pdf, images and videos), this can be done on study level. One can find this option when clicked against 
-the study on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study.
+1. To upload bulkdata (pdf, images and videos), this can be done on study level or on MWL level. One can find this option when clicked against 
+the study/MWL on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study.
 
 2. To upload DICOM objects, go to `More functions` and select `Upload DICOM objects` to select any number of DICOM objects 
 that needs to be uploaded. 
