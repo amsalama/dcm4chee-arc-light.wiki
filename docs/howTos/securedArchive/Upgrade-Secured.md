@@ -72,16 +72,17 @@ below the list of extensions
             <property name="realm-name" value="dcm4che"/>
         </system-properties>
         
-  Also, one needs to change the value of `spec-descriptor-property-replacement` 
+  - Also, one needs to change the value of `spec-descriptor-property-replacement` 
       
-  change
+   change
   
+    
          <subsystem xmlns="urn:jboss:domain:ee:4.0">
                      <spec-descriptor-property-replacement>false</spec-descriptor-property-replacement>
                      ........
          </subsystem> 
 
-  to 
+   to 
   
          <subsystem xmlns="urn:jboss:domain:ee:4.0">
                      <spec-descriptor-property-replacement>true</spec-descriptor-property-replacement>
