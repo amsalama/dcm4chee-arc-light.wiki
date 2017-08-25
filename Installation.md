@@ -365,7 +365,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
           (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
 2.  The Java EE 7 Full Profile configuration can be used as base configuration. To preserve the original
     WildFly configuration one may copy the original configuration file for JavaEE 7 Full Profile:
@@ -528,6 +528,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
         [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient --entries=java:/jms/queue/RSClient
+        [standalone@localhost:9990 /] jms-queue add --queue-address=CMoveSCU --entries=java:/jms/queue/CMoveSCU
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing these commands, which one
     may just execute:

@@ -49,7 +49,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.40-10.5
+           -d dcm4che/slapd-dcm4chee:2.4.44-10.5
 
 > $ docker run --name postgres \
            -p 5432:5432 \
@@ -84,7 +84,7 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.4,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.5,
 apply the update scripts for the previous versions, e.g.:
 ```
 > $ docker exec slapd-container-name update-data 5.9.3
@@ -92,10 +92,11 @@ apply the update scripts for the previous versions, e.g.:
 > $ docker exec slapd-container-name update-data 5.10.1
 > $ docker exec slapd-container-name update-data 5.10.2
 > $ docker exec slapd-container-name update-data 5.10.3
+> $ docker exec slapd-container-name update-data 5.10.4
 ```
 before one can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.4
+> $ docker exec slapd-container-name update-data 5.10.5
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -198,7 +199,7 @@ You may either remove that Audit Suppress Criteria from the Audit Logger(s)
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.10.0 to 5.10.4).
+(e.g. from 5.10.0 to 5.10.5).
 
 Optionally backup database into a text file, by
 ```
@@ -240,7 +241,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.4-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -251,7 +252,7 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 ## (Optional) purge docker images of previous version
 ```
 > $ docker images | grep 10.3
-dcm4che/dcm4chee-arc-psql                                   5.10.3                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/dcm4chee-arc-psql                                   5.10.4                    18de70d7e0e6        5 weeks ago         552 MB
 dcm4che/slapd-dcm4chee                                      2.4.40-10.3               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
