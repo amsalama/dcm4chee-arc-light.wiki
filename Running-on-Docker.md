@@ -49,14 +49,14 @@ you have to install Docker on each of the hosts.
 2. Create a user-defined bridge network
 
     ```
-    $ docker network create dcm4chee
+    $ docker network create dcm4chee_default
     ```
 
 3. Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee --name ldap \
+    $ docker run --network=dcm4chee_default --name ldap \
                -p 389:389 \
                -v /etc/localtime:/etc/localtime \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
@@ -106,7 +106,7 @@ you have to install Docker on each of the hosts.
 
     Launch a container providing the database server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee --name db \
+    $ docker run --network=dcm4chee_default --name db \
                -p 5432:5432 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
@@ -140,7 +140,7 @@ you have to install Docker on each of the hosts.
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee --name arc \
+    $ docker run --network=dcm4chee_default --name arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -234,17 +234,17 @@ you have to install Docker on each of the hosts.
 6. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@dcm4chee-arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.04s (=2ms/file)
-    12:06:39,161 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to dcm4chee-arc:11112
-    12:06:39,165 INFO  - Established connection Socket[addr=dcm4chee-arc/172.18.0.4,port=11112,localport=52786]
-    12:06:39,172 DEBUG - /172.18.0.5:52786->dcm4chee-arc/172.18.0.4:11112(1): enter state: Sta4 - Awaiting transport connection opening to complete
+    12:06:39,161 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to arc:11112
+    12:06:39,165 INFO  - Established connection Socket[addr=arc/172.18.0.4,port=11112,localport=52786]
+    12:06:39,172 DEBUG - /172.18.0.5:52786->arc/172.18.0.4:11112(1): enter state: Sta4 - Awaiting transport connection opening to complete
     12:06:39,173 INFO  - STORESCU->DCM4CHEE(1) << A-ASSOCIATE-RQ
     :
     12:06:39,758 INFO  - STORESCU->DCM4CHEE(1) >> A-RELEASE-RP
-    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1): close Socket[addr=dcm4chee-arc/172.18.0.4,port=11112,localport=52786]
+    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1): close Socket[addr=arc/172.18.0.4,port=11112,localport=52786]
     12:06:39,758 DEBUG - STORESCU->DCM4CHEE(1): enter state: Sta1 - Idle
     Sent 16 objects (=2.027MB) in 0.575s (=3.525MB/s)
     ```
@@ -272,7 +272,7 @@ you have to install Docker on each of the hosts.
 
     You may delete the created bridge network by
     ```
-    $ docker network rm dcm4chee
+    $ docker network rm dcm4chee_default
     ```
 
 ## Use docker-compose to run minimum set of archive components on a single host
