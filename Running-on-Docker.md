@@ -1,41 +1,389 @@
 ## Docker images
 Repository | Tag(s) | Description
 --- | --- | ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.40-10.4` | slapd with schemas and default configuration for dcm4chee-arc 5.x
-[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-10`, `9.6-10` | PostgreSQL 9.4/9.6 for dcm4che-arc 5.x
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.2.2-3` | Logstash 5.2.2 for dcm4che-arc 5.x
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.10.4`, `5.10.4-secure`, `5.10.4-secure-ui`, `5.10.4-logstash`, `5.10.4-logstash-secure`, `5.10.4-logstash-secure-ui` | dcm4chee-arc 5.x using PostgreSQL as DB
+[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.44-10.5` | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
+[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-10`, `9.6-10` | PostgreSQL 9.4/9.6 for dcm4che Archive 5
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.5.1-3` | Logstash 5.5.1 for dcm4che Archive 5.x
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.10.5`, `5.10.5-secure`, `5.10.5-secure-ui`, `5.10.5-logstash`, `5.10.5-logstash-secure`, `5.10.5-logstash-secure-ui` | Wildfly 10 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
+[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `3.2.1-1`, `3.2.1-1-logstash` | Keycloak 3.2.1
+[dcm4che/keycloak-proxy](https://hub.docker.com/r/dcm4che/keycloak-proxy) | `3.2.1-1` | Keycloak Proxy 3.2.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
+[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.10.5` | dcm4che Library and Tools 
 
-*Note: `dcm4che/slapd-dcm4chee` tag is of the form `X.X.X-Y.Y` where `X.X.X` is the tag of `dcm4che/slapd` and `Y.Y` the tag of `dcm4che/dcm4chee-arc-psql`. Be sure `dcm4che/slapd-dcm4chee` and `dcm4che/dcm4chee-arc-psql` tags matches.*
+
+**Note:** `dcm4che/slapd-dcm4chee` tag is of the form `X.X.X-Y.Y` where `X.X.X` is the version of the included
+OpenLDAP server (slapd) and `Y.Y` the minor and patch version number of the included schemas and default configuration,
+which have to match with the version of the used Archive docker image.
 
 ## Docker Installation
 
 Docker’s installation method differs based on one's platforms. Review
 [Docker’s Installation](https://docs.docker.com/installation/#installation) guides for one's respective platform.
 
-To make things unified across the various platforms, one may map `dockerhost` to the ip of where one's
-docker instance is running.
+If you want to distribute the individual archive components provided by above Docker images over several hosts,
+you have to install Docker on each of the hosts.
 
-By default on Linux that will be `127.0.0.1`, so one would add the following line to one's `/etc/hosts` file:
+## Run minimum set of archive components on a single host
 
-    127.0.0.1 dockerhost
+1. (Optional) Create system groups and users with particular group and user IDs used by the archive components
+    on the host:
+    ```
+    $ sudo -i
+    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+    # groupadd -r postgres-dcm4che --gid=999 && useradd -r -g postgres-dcm4che --uid=999 postgres-dcm4che
+    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+    # exit
+    ```
+    Otherwise listed information of directory and files created by the containers in bind mounted host
+    directories will show the numerical user and group IDs as owner information. E.g.:
+    ```console
+    $ sudo ls -l /var/local/dcm4chee-arc/wildfly/
+    total 20
+    -rw-r--r-- 1 1023 1023    0 Sep  3 22:34 chown.done
+    drwxr-sr-x 4 1023 1023 4096 Sep  3 22:34 configuration
+    drwxr-sr-x 9 1023 1023 4096 Sep  3 22:34 data
+    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 deployments
+    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
+    drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
+    ```
 
-But on OSX and Windows it will be a unique IP that one can get by running `boot2docker ip` (i.e. `192.168.59.122`).
-In that case the following should be added:
+2. Create a user-defined bridge network
 
-    192.168.59.122 dockerhost
+    ```
+    $ docker network create dcm4chee-arc
+    ```
 
-From now on one can use `dockerhost` in all of one's applications and get to it no matter what OS one is running on.
+3. Start OpenLDAP Server
 
-## Run OpenLDAP Server
+    Launch a container providing the LDAP server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee-arc --name ldap \
+               -p 389:389 \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
+               -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
+               -d dcm4che/slapd-dcm4chee:2.4.44-10.5
+    ```
+    
+    Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
+    external LDAP clients, like [Apache LDAP Directory Studio](http://directory.apache.org/studio/). It is not required
+    for running the Archive, because the Archive container connects the LDAP port of the LDAP server container over the
+    created bridge network.
+    
+    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
+    container timezone is UTC.
+    
+    Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/ldap` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d`
+    takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
+    are initialized on first container start-up if they are not already present in the specified host directories. That
+    ensures that changes on the Archive configuration does not get lost on deletion and re-creation of the OpenLDAP
+    Server container.
+    
+    The initialized LDAP data and OpenLDAP server configuration can be adjusted by setting 
+    [environment variables](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee/blob/master/README.md#environment-variables).
+    E.g.:
+    ```
+    -e LDAP_BASE_DN=dc=ihe,dc=net \
+    -e LDAP_ROOTPASS=mypass \
+    -e ARCHIVE_DEVICE_NAME=central-archive \
+    -e AE_TITLE=CENTRAL \
+    -e ARCHIVE_HOST=central-archive \
+    -e DICOM_PORT=10104 \
+    -e HL7_PORT=12575
+    -e STORAGE_DIR=/storage/fs1
+    ```
+    will use
+    - `dc=ihe,dc=net` (default: `dc=dcm4che,dc=org`) as database suffix (or base DN) of the LDAP directory,
+    - `mypass` (default: `secret`) as root password for accessing the LDAP directory,
+    - `central-archive` (default: `dcm4chee-arc`) as Archive _Device Name_,
+    - `CENTRAL` (default: `DCM4CHEE`) as primary _Application Entity Title_ of the Archive,
+    - `central-archive` (default: `127.0.0.1`) as hostname of the Archive,
+    - `10104` (default: `11112`) as listening port for DICOM connections to the Archive,
+    - `12575` (default: `2575`) as listening port for the HL7 receiver of the Archive,
+    - `/storage/fs1` (default: `/opt/wildfly/standalone/data/fs1`) as path to the directory - inside of the Archive
+      container - where the Archive stores received DICOM objects.
 
-Before running the Archive container, start a container providing the [LDAP server](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#start-a-slapd-instance)
+4. Start PostgreSQL Server
 
+    Launch a container providing the database server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee-arc --name db \
+               -p 5432:5432 \
+               -e POSTGRES_DB=pacsdb \
+               -e POSTGRES_USER=pacs \
+               -e POSTGRES_PASSWORD=pacs \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
+               -d dcm4che/postgres-dcm4chee:9.6-10
+    ```
 
-## Run PostgreSQL Server
+    Publishing PostgreSQL Server port `5432` from the container to the host by `-p 5432:5432` enables to access the
+    PostgreSQL Server also by external PostgreSQL clients. It is not required for running the Archive, because the
+    Archive container connects the Server port of the PostgreSQL Server container over the created bridge network.
+    
+    The [environment variables](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables):
+    ```
+    -e POSTGRES_DB=pacsdb \
+    -e POSTGRES_USER=pacs \
+    -e POSTGRES_PASSWORD=pacs \
+    ```
+    set the name of the database, a user and its password.
+    
+    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
+    container timezone is UTC.
+    
+    Bind mount `-v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data` takes care to store the database in the
+    specified host directory. It is initialized on first container start-up if it is not already present in the
+    specified host directory. That ensures that the data does not get lost on deletion and re-creation of the
+    PostgreSQL Server container.
 
-Before running the Archive container, start a container providing the [database server](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#start-a-postgres-instance)
+5. Start Wildfly with deployed dcm4che Archive 5 application
 
+    Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee-arc --name dcm4chee-arc \
+               -p 8080:8080 \
+               -p 8443:8443 \
+               -p 9990:9990 \
+               -p 11112:11112 \
+               -p 2575:2575 \
+               -e POSTGRES_DB=pacsdb \
+               -e POSTGRES_USER=pacs \
+               -e POSTGRES_PASSWORD=pacs \
+               -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
+               -d dcm4che/dcm4chee-arc-psql:5.10.5
+    ```
+
+    ```
+    -p 8080:8080 \
+    -p 8443:8443 \
+    -p 9990:9990 \
+    -p 11112:11112 \
+    -p 2575:2575 \
+    ```
+    publishes the http (`8080`) and https (`8443`) port of the web server and the http port (`9990`) of the web console
+    of WildFly, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application from the container to the host
+    to enable external http(s) clients, DICOM applications and HL7 senders to connect to WildFly and the Archive
+    application.
+
+    The environment variables:
+    ```
+    -e POSTGRES_DB=pacsdb \
+    -e POSTGRES_USER=pacs \
+    -e POSTGRES_PASSWORD=pacs \
+    ```
+    set database name, user and its password to connect to the PostgreSQL server, which have to match with the values
+    specified for the PostgreSQL Server container. Otherwise the Archive application will fail to connect to the
+    PostgreSQL server.
+    
+    If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` or `ARCHIVE_DEVICE_NAME` for the
+    LDAP server container, you have to set that environment variables also for the Archive container. Otherwise
+    the Archive application will fail to connect to the LDAP Server or will not find its configuration in the
+    LDAP directory. 
+
+    `-e WILDFLY_WAIT_FOR: ldap:389 db:5432` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL
+    are listening on the specified ports, which prevents error on restart of all containers caused by failures to
+    connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and the PostgreSQL are ready
+    to accept connections.
+
+    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
+    container timezone is UTC.
+    
+    Bind mount `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone` takes care to store the Wildfly server
+    configuration in the specified host directory. It is initialized on first container start-up if it is not already
+    present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
+    of the Archive Server container.
+    
+    If you set the environment variable `STORAGE_DIR` for the LDAP server container, which specifies the path to the
+    directory where the Archive stores received DICOM objects, you should also bind mount that directory to a host
+    directory, to ensure that the stored DICOM objects does not get lost on deletion and re-creation of the Archive
+    Server container. E.g. if `STORAGE_DIR=/storage/fs1` you may bind mount `-v /var/local/dcm4chee-arc/storage:/storage`.
+    You also have to take care that the system user running WilfFly in the Archive container has write access to that
+    directory, either by creating the directory and changing its owner to that system user:
+    ```
+    $ sudo -i
+    # mkdir -p /var/local/dcm4chee-arc/storage
+    # chown 1023:1023 /var/local/dcm4chee-arc/storage
+    # exit
+    ``` 
+    or by appending the default value of environment variable `WILDFLY_CHOWN=/opt/wildfly/standalone` with the path of
+    the bind mounted directory (e.g. `WILDFLY_CHOWN="/opt/wildfly/standalone /storage"`).
+    
+    The default of `STORAGE_DIR=/opt/wildfly/standalone/data/fs1` of the LDAP container specifies a sub-directory of
+    `/opt/wildfly/standalone` and is therefore already mapped out from the container to a host directory by
+    `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone`.
+
+    For further available environment variables of the Archive container see
+    https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables.
+
+    Check the Wildfly server log if the Archive started successfully:
+    ```console
+    $ tail -f /var/local/dcm4chee-arc/wildfly/log/server.log 
+    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 64) WFLYUT0021: Registered web context: /dcm4chee-arc
+    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 73) WFLYUT0021: Registered web context: /dcm4chee-arc/ui2
+    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 81) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
+    2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
+    2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
+    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.10.5-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.10.5-psql.ear")
+    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:9990/management
+    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:9990
+    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
+    ```  
+
+6. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
+
+    ```console
+    $ docker run --rm --network=dcm4chee-arc dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@dcm4chee-arc:11112 /opt/dcm4che/etc/testdata/dicom
+    Scanning files to send
+    ................
+    Scanned 16 files in 0.04s (=2ms/file)
+    12:06:39,161 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to dcm4chee-arc:11112
+    12:06:39,165 INFO  - Established connection Socket[addr=dcm4chee-arc/172.18.0.4,port=11112,localport=52786]
+    12:06:39,172 DEBUG - /172.18.0.5:52786->dcm4chee-arc/172.18.0.4:11112(1): enter state: Sta4 - Awaiting transport connection opening to complete
+    12:06:39,173 INFO  - STORESCU->DCM4CHEE(1) << A-ASSOCIATE-RQ
+    :
+    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1) >> A-RELEASE-RP
+    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1): close Socket[addr=dcm4chee-arc/172.18.0.4,port=11112,localport=52786]
+    12:06:39,758 DEBUG - STORESCU->DCM4CHEE(1): enter state: Sta1 - Idle
+    Sent 16 objects (=2.027MB) in 0.575s (=3.525MB/s)
+    ```
+
+    The received images should show up in the UI of the Archive at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
+    `https://<docker-host>:8442/dcm4chee-arc/ui2`:
+    [[/images/received_ct_images.png]]
+
+7. You may stop all 3 containers by:
+
+    ```
+    $ docker stop ldap db dcm4chee-arc
+    ```
+
+    and start all 3 containers again by:
+
+    ```
+    $ docker start ldap db dcm4chee-arc
+    ```
+
+8. You may delete the stopped containers by
+    ```
+    $ docker rm -v ldap db dcm4chee-arc
+    ```
+
+    You may delete the created bridge network by
+    ```
+    $ docker network rm dcm4chee-arc
+    ```
+
+## Use docker-compose to run minimum set of archive components on a single host
+
+Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
+
+1. Specify the services in a configuration file `docker-compose.yml` (e.g.):
+
+    ````yaml
+    version: "3"
+    services:
+      ldap:
+        image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        ports:
+          - "389:389"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
+          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+      db:
+        image: dcm4che/postgres-dcm4chee:9.6-10
+        ports:
+          - "5432:5432"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+      dcm4chee-arc:
+        image: dcm4che/dcm4chee-arc-psql:5.10.5
+        ports:
+          - "8080:8080"
+          - "8443:8443"
+          - "9990:9990"
+          - "11112:11112"
+          - "2575:2575"
+        env_file: docker-compose.env
+        environment:
+          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+          WILDFLY_WAIT_FOR: ldap:389 db:5432
+        depends_on:
+          - ldap
+          - db
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
+          - /var/local/dcm4chee-arc/storage:/storage
+    ````
+
+2. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+    ````INI
+    STORAGE_DIR=/storage/fs1
+    POSTGRES_DB=pacsdb
+    POSTGRES_USER=pacs
+    POSTGRES_PASSWORD=pacs
+    ````
+
+3. Create and start the 3 containers by invoking
+    ```console
+    /tmp$ docker-compose up -d
+    Creating network "tmp_default" with the default driver
+    Creating tmp_db_1 ... 
+    Creating tmp_ldap_1 ... 
+    Creating tmp_ldap_1
+    Creating tmp_db_1 ... done
+    Creating tmp_dcm4chee-arc_1 ... 
+    Creating tmp_dcm4chee-arc_1 ... done
+    ```
+    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+
+4. You may stop all 3 containers by:
+
+    ```console
+    /tmp$ docker-compose stop
+    Stopping tmp_dcm4chee-arc_1 ... done
+    Stopping tmp_db_1           ... done
+    Stopping tmp_ldap_1         ... done
+    ```
+
+    and start all 3 containers again by:
+
+    ```console
+    /tmp$ docker-compose start
+    Starting db           ... done
+    Starting ldap         ... done
+    Starting dcm4chee-arc ... done
+    ```
+
+5. You may stop and delete all 3 containers by
+    ```console
+    /tmp$ docker-compose down
+    Stopping tmp_dcm4chee-arc_1 ... done
+    Stopping tmp_db_1           ... done
+    Stopping tmp_ldap_1         ... done
+    Removing tmp_dcm4chee-arc_1 ... done
+    Removing tmp_db_1           ... done
+    Removing tmp_ldap_1         ... done
+    Removing network tmp_default
+    ```
+
+## Run all archive components with secured UI on a single host
+<TODO>
+
+## Use docker-compose to run all archive components with secured UI on a single host
+<TODO>
+
+## Run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
+<TODO>
+
+## Use docker-compose to run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
+<TODO>
 
 ## (Optional) Run Elastic Stack
 
@@ -49,7 +397,7 @@ one has to also start containers providing [Elasticsearch, Logstash and Kibana](
            -p 9200:9200 \
            -p 9300:9300 \
            -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-           -d elasticsearch:5.2.2
+           -d elasticsearch:5.5.1
 ```
 
 ### Run Logstash
@@ -61,7 +409,7 @@ one has to also start containers providing [Elasticsearch, Logstash and Kibana](
            -p 8514:8514 \
            -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
            --link elasticsearch:elasticsearch \
-           -d dcm4che/logstash-dcm4chee:5.2.2-3
+           -d dcm4che/logstash-dcm4chee:5.5.1-3
 ```
 
 ### Run Kibana
@@ -70,21 +418,38 @@ one has to also start containers providing [Elasticsearch, Logstash and Kibana](
 > $docker run --name kibana \
            -p 5601:5601 \
            --link elasticsearch:elasticsearch \
-           -d kibana:5.2.2
+           -d kibana:5.5.1
 ```
+
+## (Optional) Run Keyclock Server
+
+Before running a secured version Archive container, start a container providing the Keycloak Authentication server.
+- a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
+  to Logstash (Tag Name: `5.10.5-logstash`),
+
+
+```bash
+> $docker run --name kibana \
+           -p 5601:5601 \
+           --link slapd:ldap \
+           --link logstash:logstash \
+           -d dcm4che/keycloak:3.2.1-1-logstash
+```
+
+
 
 ## Run DCM4CHEE Archive 5
 
 One may choose between
-- a not secured version (Tag Name: `5.10.4`),
-- a version with secured UI and secured RESTful services (Tag Name: `5.10.4-secure`),
-- a version with secured UI, but not secured RESTful services (Tag Name: `5.10.4-secure-ui`),
+- a not secured version (Tag Name: `5.10.5`),
+- a version with secured UI and secured RESTful services (Tag Name: `5.10.5-secure`),
+- a version with secured UI, but not secured RESTful services (Tag Name: `5.10.5-secure-ui`),
 - a not secured version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
-  to emit System logs to Logstash (Tag Name: `5.10.4-logstash`),
+  to emit System logs to Logstash (Tag Name: `5.10.5-logstash`),
 - a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI
-  and secured RESTful services (Tag Name: `5.10.4-logstash-secure`) and
+  and secured RESTful services (Tag Name: `5.10.5-logstash-secure`) and
 - a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI,
-  but not secured RESTful services (Tag Name: `5.10.4-logstash-secure-ui`).
+  but not secured RESTful services (Tag Name: `5.10.5-logstash-secure-ui`).
 
 One has to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the _PostgreSQL_ (alias:`db`) container:
 ```bash
@@ -106,7 +471,7 @@ One has to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.4-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
 ```
 
 If one wants to store DCM4CHEE Archive 5's System logs and Audit Messages in
@@ -132,7 +497,7 @@ with the _Logstash_ (alias:`logstash`) container:
            --link slapd:ldap \
            --link postgres:db \
            --link logstash:logstash \
-           -d dcm4che/dcm4chee-arc-psql:5.10.4-logstash-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
 ```
 
 ## Use Docker Compose
@@ -163,7 +528,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
   elasticsearch:
-    image: elasticsearch:5.2.2
+    image: elasticsearch:5.5.1
     ports:
       - "9200:9200"
       - "9300:9300"
@@ -172,7 +537,7 @@ services:
       - /etc/localtime:/etc/localtime
       - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
   kibana:
-    image: kibana:5.2.2
+    image: kibana:5.5.1
     ports:
       - "5601:5601"
     links:
@@ -181,7 +546,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   logstash:
-    image: dcm4che/logstash-dcm4chee:5.2.2-3
+    image: dcm4che/logstash-dcm4chee:5.5.1-3
     ports:
       - "12201:12201/udp"
       - "8514:8514/udp"
@@ -192,7 +557,7 @@ services:
       - /etc/timezone:/etc/timezone
       - /etc/localtime:/etc/localtime
   dcm4chee-arc:
-    image: dcm4che/dcm4chee-arc-psql:5.10.4-logstash-secure-ui
+    image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ports:
       - "8080:8080"
       - "9990:9990"
