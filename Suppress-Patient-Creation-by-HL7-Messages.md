@@ -3,9 +3,9 @@ This feature can be used if one wants to suppress the creation of patients in th
 If this feature is enabled, the processing of messages will be done only for the already existing patients in the archive.
 This can be explained as mentioned below : 
 
-- If creation is suppressed for ADT messages, patient updates/merge will be processed only for existing patients.
-- If creation of Patients is also suppressed for Order Message Types ORM^01, OMI^O21 or OMG^O19, MWL entries will only be created for existing Patients
-- If creation of Patients is also suppressed for ORU^R01, reports will only be imported for existing Patients
+- If creation needs to be suppressed for ADT messages, patient updates/merge will be processed only for existing patients.
+- If creation of Patients needs to be also suppressed for Order Message Types ORM^01, OMI^O21 or OMG^O19, MWL entries will only be created for existing Patients
+- If creation of Patients needs to be also suppressed for ORU^R01, reports will only be imported for existing Patients
 
 The suppression of Patient creation is logged in the server.log. 
 
