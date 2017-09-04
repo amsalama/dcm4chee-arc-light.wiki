@@ -184,8 +184,8 @@ you have to install Docker on each of the hosts.
 
     `-e WILDFLY_WAIT_FOR: ldap:389 db:5432` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL
     are listening on the specified ports, which prevents error on restart of all containers caused by failures to
-    connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and the PostgreSQL are ready
-    to accept connections.
+    connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and PostgreSQL are ready to
+    accept connections.
 
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
