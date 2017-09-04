@@ -249,8 +249,8 @@ you have to install Docker on each of the hosts.
     Sent 16 objects (=2.027MB) in 0.575s (=3.525MB/s)
     ```
 
-    The received images should show up in the UI of the Archive at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
-    `https://<docker-host>:8443/dcm4chee-arc/ui2`:
+    The received images should show up in the UI of the Archive at http://localhost:8080/dcm4chee-arc/ui2 or
+    https://localhost:8443/dcm4chee-arc/ui2:
     [[/images/received_ct_images.png]]
 
 7. You may stop all 3 containers by:
