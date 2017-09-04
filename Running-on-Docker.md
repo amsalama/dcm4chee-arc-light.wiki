@@ -281,7 +281,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 
 1. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
-    ````yaml
+    ```yaml
     version: "3"
     services:
       ldap:
@@ -320,19 +320,19 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
-    ````
+    ```
 
 2. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
-    ````INI
+    ```INI
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
-    ````
+    ```
 
 3. Create and start the 3 containers by invoking
     ```console
-    /tmp$ docker-compose up -d
+    $ docker-compose up -d
     Creating network "tmp_default" with the default driver
     Creating tmp_db_1 ... 
     Creating tmp_ldap_1 ... 
@@ -346,7 +346,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 4. You may stop all 3 containers by:
 
     ```console
-    /tmp$ docker-compose stop
+    $ docker-compose stop
     Stopping tmp_dcm4chee-arc_1 ... done
     Stopping tmp_db_1           ... done
     Stopping tmp_ldap_1         ... done
@@ -355,7 +355,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     and start all 3 containers again by:
 
     ```console
-    /tmp$ docker-compose start
+    $ docker-compose start
     Starting db           ... done
     Starting ldap         ... done
     Starting dcm4chee-arc ... done
@@ -363,7 +363,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 
 5. You may stop and delete all 3 containers by
     ```console
-    /tmp$ docker-compose down
+    $ docker-compose down
     Stopping tmp_dcm4chee-arc_1 ... done
     Stopping tmp_db_1           ... done
     Stopping tmp_ldap_1         ... done
@@ -374,16 +374,16 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
 
 ## Run all archive components with secured UI on a single host
-<TODO>
+\<TODO>
 
 ## Use docker-compose to run all archive components with secured UI on a single host
-<TODO>
+\<TODO>
 
 ## Run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
-<TODO>
+\<TODO>
 
 ## Use docker-compose to run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
-<TODO>
+\<TODO>
 
 ## (Optional) Run Elastic Stack
 
