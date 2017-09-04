@@ -49,14 +49,14 @@ you have to install Docker on each of the hosts.
 2. Create a user-defined bridge network
 
     ```
-    $ docker network create dcm4chee-arc
+    $ docker network create dcm4chee
     ```
 
 3. Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee-arc --name ldap \
+    $ docker run --network=dcm4chee --name ldap \
                -p 389:389 \
                -v /etc/localtime:/etc/localtime \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
@@ -106,7 +106,7 @@ you have to install Docker on each of the hosts.
 
     Launch a container providing the database server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee-arc --name db \
+    $ docker run --network=dcm4chee --name db \
                -p 5432:5432 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
@@ -140,7 +140,7 @@ you have to install Docker on each of the hosts.
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee-arc --name dcm4chee-arc \
+    $ docker run --network=dcm4chee --name arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -234,7 +234,7 @@ you have to install Docker on each of the hosts.
 6. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee-arc dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@dcm4chee-arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@dcm4chee-arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.04s (=2ms/file)
@@ -256,23 +256,23 @@ you have to install Docker on each of the hosts.
 7. You may stop all 3 containers by:
 
     ```
-    $ docker stop ldap db dcm4chee-arc
+    $ docker stop ldap db arc
     ```
 
     and start all 3 containers again by:
 
     ```
-    $ docker start ldap db dcm4chee-arc
+    $ docker start ldap db arc
     ```
 
 8. You may delete the stopped containers by
     ```
-    $ docker rm -v ldap db dcm4chee-arc
+    $ docker rm -v ldap db arc
     ```
 
     You may delete the created bridge network by
     ```
-    $ docker network rm dcm4chee-arc
+    $ docker network rm dcm4chee
     ```
 
 ## Use docker-compose to run minimum set of archive components on a single host
@@ -301,7 +301,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
         volumes:
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
-      dcm4chee-arc:
+      arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5
         ports:
           - "8080:8080"
@@ -332,45 +332,45 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 
 3. Create and start the 3 containers by invoking
     ```console
-    $ docker-compose up -d
-    Creating network "tmp_default" with the default driver
-    Creating tmp_db_1 ... 
-    Creating tmp_ldap_1 ... 
-    Creating tmp_ldap_1
-    Creating tmp_db_1 ... done
-    Creating tmp_dcm4chee-arc_1 ... 
-    Creating tmp_dcm4chee-arc_1 ... done
+    $ docker-compose -p dcm4chee up -d
+    Creating network "dcm4chee_default" with the default driver
+    Creating dcm4chee_ldap_1 ... 
+    Creating dcm4chee_db_1 ... 
+    Creating dcm4chee_ldap_1
+    Creating dcm4chee_db_1 ... done
+    Creating dcm4chee_arc_1 ... 
+    Creating dcm4chee_arc_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
 4. You may stop all 3 containers by:
 
     ```console
-    $ docker-compose stop
-    Stopping tmp_dcm4chee-arc_1 ... done
-    Stopping tmp_db_1           ... done
-    Stopping tmp_ldap_1         ... done
+    $ docker-compose -p dcm4chee stop
+    Stopping dcm4chee_arc_1  ... done
+    Stopping dcm4chee_db_1   ... done
+    Stopping dcm4chee_ldap_1 ... done
     ```
 
     and start all 3 containers again by:
 
     ```console
-    $ docker-compose start
-    Starting db           ... done
-    Starting ldap         ... done
-    Starting dcm4chee-arc ... done
+    $ docker-compose -p dcm4chee start
+    Starting db   ... done
+    Starting ldap ... done
+    Starting arc  ... done
     ```
 
 5. You may stop and delete all 3 containers by
     ```console
-    $ docker-compose down
-    Stopping tmp_dcm4chee-arc_1 ... done
-    Stopping tmp_db_1           ... done
-    Stopping tmp_ldap_1         ... done
-    Removing tmp_dcm4chee-arc_1 ... done
-    Removing tmp_db_1           ... done
-    Removing tmp_ldap_1         ... done
-    Removing network tmp_default
+    $ docker-compose -p dcm4chee down
+    Stopping dcm4chee_arc_1  ... done
+    Stopping dcm4chee_db_1   ... done
+    Stopping dcm4chee_ldap_1 ... done
+    Removing dcm4chee_arc_1  ... done
+    Removing dcm4chee_db_1   ... done
+    Removing dcm4chee_ldap_1 ... done
+    Removing network dcm4chee_default
     ```
 
 ## Run all archive components with secured UI on a single host
