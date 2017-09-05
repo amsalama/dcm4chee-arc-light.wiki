@@ -29,7 +29,7 @@ you have to install Docker on each of the hosts.
     ```
     $ sudo -i
     # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-    # groupadd -r postgres-dcm4che --gid=999 && useradd -r -g postgres-dcm4che --uid=999 postgres-dcm4che
+    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
     # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
     # exit
     ```
@@ -162,10 +162,10 @@ you have to install Docker on each of the hosts.
     -p 11112:11112 \
     -p 2575:2575 \
     ```
-    publishes the http (`8080`) and https (`8443`) port of the web server and the http port (`9990`) of the web console
-    of WildFly, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application from the container to the host
-    to enable external http(s) clients, DICOM applications and HL7 senders to connect to WildFly and the Archive
-    application.
+    publishes the http (`8080`) and https (`8443`) port of the web server and the http port (`9990`) of the
+    WildFly Administration Console, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application from the
+    container to the host to enable external http(s) clients, DICOM applications and HL7 senders to connect to WildFly
+    and the Archive application.
 
     The environment variables:
     ```
@@ -182,7 +182,7 @@ you have to install Docker on each of the hosts.
     the Archive application will fail to connect to the LDAP Server or will not find its configuration in the
     LDAP directory. 
 
-    `-e WILDFLY_WAIT_FOR: ldap:389 db:5432` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL
+    `-e WILDFLY_WAIT_FOR="ldap:389 db:5432"` delays the start of WildFly until OpenLDAP slapd and the PostgreSQL
     are listening on the specified ports, which prevents error on restart of all containers caused by failures to
     connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and PostgreSQL are ready to
     accept connections.
@@ -279,7 +279,10 @@ you have to install Docker on each of the hosts.
 
 Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
-1. Specify the services in a configuration file `docker-compose.yml` (e.g.):
+1. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
+    descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+
+2. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
     ```yaml
     version: "3"
@@ -322,7 +325,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /var/local/dcm4chee-arc/storage:/storage
     ```
 
-2. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+3. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
@@ -330,7 +333,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     POSTGRES_PASSWORD=pacs
     ```
 
-3. Create and start the 3 containers by invoking
+4. Create and start the 3 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
@@ -343,7 +346,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. You may stop all 3 containers by:
+5. You may stop all 3 containers by:
 
     ```console
     $ docker-compose -p dcm4chee stop
@@ -361,7 +364,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Starting arc  ... done
     ```
 
-5. You may stop and delete all 3 containers by
+6. You may stop and delete all 3 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1  ... done
@@ -374,6 +377,142 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
 
 ## Run all archive components with secured UI on a single host
+
+1. Ensure that there is a hostname entry in your DNS server for the docker host.
+
+2. (Optional) Create system groups and users with particular group and user IDs used by the archive components
+    on the host:
+    ```
+    $ sudo -i
+    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+    # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+    # exit
+    ```
+
+3. Create a user-defined bridge network
+
+    ```
+    $ docker network create dcm4chee_default
+    ```
+
+4. Start OpenLDAP Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+
+5. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+
+6. Start Keycloak Authentication Server
+
+    Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_default --name keycloak \
+               -p 8880:8880 \
+               -p 8843:8843 \
+               -p 8990:8990 \
+               -e HTTP_PORT=8880 \
+               -e HTTPS_PORT=8843 \
+               -e MANAGEMENT_HTTP_PORT=8990 \
+               -e KEYCLOAK_WAIT_FOR=ldap:389 \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
+               -d dcm4che/keycloak:3.2.1-1
+    ```
+
+    ```
+    -p 8880:8880 \
+    -p 8843:8843 \
+    -p 8990:8990 \
+    ```
+    publishes the http (`8880`) and https (`8843`) port of Keycloak and the http port (`8990`) of the
+    WildFly Administration Console from the container to the host to enable external http(s) clients to WildFly.
+
+    That port numbers are set by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak#environment-variables):
+    ```
+    -e HTTP_PORT=8880 \
+    -e HTTPS_PORT=8843 \
+    -e MANAGEMENT_HTTP_PORT=8990 \
+     ```
+    to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
+
+    If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for theLDAP server container, you have to set
+    that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
+    Server. 
+
+    `-e KEYCLAOK_WAIT_FOR=ldap:389` delays the start of Keycloak until OpenLDAP is listening on the specified port,
+    which prevents error on restart of all containers caused by failures to connect LDAP by Keycloak, before
+    OpenLDAP slapd is ready to accept connections.
+
+    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
+    container timezone is UTC.
+    
+    Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone` takes care to store the Keycloak server
+    configuration in the specified host directory. It is initialized on first container start-up if it is not already
+    present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
+    of the Keycloak Server container.
+
+    For further available environment variables of the Keycloak container see
+    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
+
+    Check the Keycloak server log if Keycloak started successfully:
+    ```console
+    $ tail -f /var/local/dcm4chee-arc/keycloak/log/server.log 
+    2017-09-05 12:04:10,812 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002210: Adding provider singleton org.keycloak.services.util.ObjectMapperResolver from Application class org.keycloak.services.resources.KeycloakApplication
+    2017-09-05 12:04:10,812 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.WelcomeResource from Application class org.keycloak.services.resources.KeycloakApplication
+    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.RealmsResource from Application class org.keycloak.services.resources.KeycloakApplication
+    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.ServerVersionResource from Application class org.keycloak.services.resources.KeycloakApplication
+    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.admin.AdminRoot from Application class org.keycloak.services.resources.KeycloakApplication
+    2017-09-05 12:04:10,892 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 57) WFLYUT0021: Registered web context: /auth
+    2017-09-05 12:04:10,914 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "keycloak-server.war" (runtime-name : "keycloak-server.war")
+    2017-09-05 12:04:10,979 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:8990/management
+    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:8990
+    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
+    ```  
+
+7. Start Wildfly with deployed dcm4che Archive 5 application with secured UI
+
+    Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_default --name arc \
+               -p 8080:8080 \
+               -p 8443:8443 \
+               -p 9990:9990 \
+               -p 11112:11112 \
+               -p 2575:2575 \
+               -e POSTGRES_DB=pacsdb \
+               -e POSTGRES_USER=pacs \
+               -e POSTGRES_PASSWORD=pacs \
+               -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
+               -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
+               -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
+    ```
+    which differs from [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host)
+    only by
+    - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
+      the docker host, which must be resolvable by your DNS server - and
+    - `-d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui` - to select the Docker image for the Archive with secured UI.
+
+    If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
+    set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
+    to Keycloak for user authorization will fail.
+
+    If you want to run more than one Archive container, you have to specify different values for environment variable
+    `UI_CLIENT_ID` (default: `dcm4chee-arc-ui`), and register each of the Archive UIs in Keycloak.
+
+8. Register the Archive UI as [OIDC Client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) in Keycloak
+
+   Sign in with Username/Password `admin`/`admin` at the Security Admin Console of Keycloak at
+   `https://<docker-host>:8843/auth/admin/dcm4che/console`. Replace _<docker-host>_ by the hostname of the docker host
+   - and if you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the Keycloak and the
+   Archive Container also `dcm4che` by the specified realm name - in the URL.
+
+   To create an OIDC client go to the Clients left menu item. On this page you’ll see a Create button on the right.
+   This will bring you to the Add Client page. Enter `dcm4chee-arc-ui` - or the value you specified for environment
+   variable UI_CLIENT_ID` for the Archive container - as _Client ID_ and `https://<docker-host>:8443/dcm4chee-arc/ui2`
+   as _Root URL_ and click the Save button at the bottom.
+   [[/images/keycloak-client-dcm4chee-arc-ui.png]]
+
 \<TODO>
 
 ## Use docker-compose to run all archive components with secured UI on a single host
