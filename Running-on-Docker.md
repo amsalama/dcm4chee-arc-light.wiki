@@ -10,7 +10,7 @@ Repository | Tag(s) | Description
 [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.10.5` | dcm4che Library and Tools 
 
 
-#####Notes:
+##### Notes:
 1. `dcm4che/slapd-dcm4chee` tag is of the form `X.X.X-Y.Y` where `X.X.X` is the version of the included
 OpenLDAP server (slapd) and `Y.Y` the minor and patch version number of the included schemas and default configuration,
 which have to match with the version of the used Archive docker image.
