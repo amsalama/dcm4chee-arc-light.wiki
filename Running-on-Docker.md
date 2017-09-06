@@ -285,7 +285,7 @@ you have to install Docker on each of the hosts.
 Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
 1. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+    descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
 
 2. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
@@ -402,9 +402,9 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     $ docker network create dcm4chee_default
     ```
 
-4. Start OpenLDAP Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+4. Start OpenLDAP Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
 
-5. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+5. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
 
 6. Start Keycloak Authentication Server
 
@@ -492,7 +492,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
     ```
-    which differs from [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host)
+    which differs from [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
@@ -526,11 +526,11 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     sign in with User/Password `admin`/`admin` or `user`/`user`.
 
     Every user can change her password and other account settings via `Edit Account` in the `Sign-in Tools` in the
-    upper right corner of the Archive UI. Users with 'admin' role find there also a link `Admin Realm` to the
+    upper right corner of the Archive UI. Users with `admin` role find there also a link `Admin Realm` to the
     Realm Admin Console of Keycloak.
 
 9. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
-    as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single host).
+    as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
 
 10. You may stop all 4 containers by:
 
@@ -561,7 +561,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 1. Ensure that there is a hostname entry in your DNS server for the docker host.
 
 2. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single host).
+    descripted for [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single-host).
 
 3. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
@@ -622,7 +622,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
-        ```
+    ```
 
 4. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
@@ -649,7 +649,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
 6. Register the Archive UI as OIDC client in Keycloak as descripted for
-    [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single host).
+    [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single-host).
 
 7. You may stop all 4 containers by:
 
