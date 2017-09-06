@@ -29,7 +29,7 @@ you have to install Docker on each of the hosts.
 
 ## [[Run minimum set of archive components on a single host]]
 ## [[Run all archive components with secured UI on a single host]]
-## [[Run all archive components with secured UI and storing System and Audit logs in Elasticsearch]]
+## [[Run all archive components with secured UI and storing System and Audit logs in Elasticsearch on a single host]]
 ## Web Service URLs
 - Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
 
