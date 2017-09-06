@@ -285,7 +285,7 @@ you have to install Docker on each of the hosts.
 Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
 1. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+    descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
 2. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
@@ -402,7 +402,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     $ docker network create dcm4chee_default
     ```
 
-4. Start OpenLDAP Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+4. Start OpenLDAP Server as descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
 5. Start Keycloak Authentication Server
 
@@ -472,7 +472,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
-6. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+6. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
 7. Start Wildfly with deployed dcm4che Archive 5 application with secured UI
 
@@ -493,7 +493,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
     ```
-    which differs from [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host)
+    which differs from [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
@@ -531,7 +531,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Realm Admin Console of Keycloak.
 
 9. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
-    as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+    as descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
 10. You may stop all 4 containers by:
 
@@ -562,7 +562,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 1. Ensure that there is a hostname entry in your DNS server for the docker host.
 
 2. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single-host).
+    descripted for [Run all archive components with secured UI on a single host](#run-all-archive-components-with-secured-ui-on-a-single-host).
 
 3. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
@@ -638,31 +638,51 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 5. Create and start the 4 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-
+    Creating network "dcm4chee_default" with the default driver
+    Creating dcm4chee_db_1 ... 
+    Creating dcm4chee_ldap_1 ... 
+    Creating dcm4chee_db_1
+    Creating dcm4chee_ldap_1 ... done
+    Creating dcm4chee_keycloak_1 ... 
+    Creating dcm4chee_keycloak_1 ... done
+    Creating dcm4chee_arc_1 ... 
+    Creating dcm4chee_arc_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
 6. Register the Archive UI as OIDC client in Keycloak as descripted for
-    [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single-host).
+    [Run all archive components with secured UI on a single host](#run-all-archive-components-with-secured-ui-on-a-single-host).
 
 7. You may stop all 4 containers by:
-
     ```console
     $ docker-compose -p dcm4chee stop
-
+    Stopping dcm4chee_arc_1      ... done
+    Stopping dcm4chee_keycloak_1 ... done
+    Stopping dcm4chee_ldap_1     ... done
+    Stopping dcm4chee_db_1       ... done
     ```
 
     and start all 4 containers again by:
-
     ```console
     $ docker-compose -p dcm4chee start
-
+    Starting db       ... done
+    Starting ldap     ... done
+    Starting keycloak ... done
+    Starting arc      ... done
     ```
 
 8. You may stop and delete all 4 containers by
     ```console
     $ docker-compose -p dcm4chee down
-
+    Stopping dcm4chee_arc_1      ... done
+    Stopping dcm4chee_keycloak_1 ... done
+    Stopping dcm4chee_ldap_1     ... done
+    Stopping dcm4chee_db_1       ... done
+    Removing dcm4chee_arc_1      ... done
+    Removing dcm4chee_keycloak_1 ... done
+    Removing dcm4chee_ldap_1     ... done
+    Removing dcm4chee_db_1       ... done
+    Removing network dcm4chee_default
     ```
 
 ## Run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
@@ -670,7 +690,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 1. Ensure that there is a hostname entry in your DNS server for the docker host.
 
 2. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run all archive components with secured UI on a single host](#Run-all-archive-components-with-secured-UI-on-a-single-host).
+    descripted for [Run all archive components with secured UI on a single host](#run-all-archive-components-with-secured-ui-on-a-single-host).
 
     You will propably not be able to create a system group and user matching the elasticsearch user and group of the
     Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
@@ -772,7 +792,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
-    which differs from [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host)
+    which differs from [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host)
     only by
     ```
     -e SYSLOG_HOST=logstash
@@ -780,8 +800,6 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     -e SYSLOG_PROTOCOL=TLS
     ```
     which specifies to emit audit logs to the Logstash container, using TLS (default: UDP).
-    System logs are always emitted via UDP using [Wildfly's Logstash/Gelf Loggers](http://logging.paluch.biz/examples/wildfly.html).
-
 
 8. Start Keycloak Authentication Server
 
@@ -799,11 +817,12 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
-    which differs from [Run all archive components with secured UI on a single host](#Run-all-set-of-archive-components-with-secured-UI-on-a-single-host)
+    which differs from [Run all archive components with secured UI on a single host](#run-all-set-of-archive-components-with-secured-ui-on-a-single-host)
     by
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
-    - `-d dcm4che/keycloak:3.2.1-1-logstash` - to select the Docker image for emitting system and audit logs to logstash.
+    - `-d dcm4che/keycloak:3.2.1-1-logstash` - to select the Docker image for Keycloak with pre-configured
+      [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs to Logstash.
 
 9. Start Keycloak Proxy Server securing Kibana
 
@@ -840,7 +859,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-10. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+10. Start PostgreSQL Server as descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
 11. Start Wildfly with deployed dcm4che Archive 5 application with secured UI
 
@@ -861,15 +880,16 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
-    which differs from [Run all archive components with secured UI on a single host](#Run-all-set-of-archive-components-with-secured-UI-on-a-single-host)
+    which differs from [Run all archive components with secured UI on a single host](#run-all-set-of-archive-components-with-secured-ui-on-a-single-host)
     only by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
     - `-d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui` - to select the Docker image for the Archive with
-      secured UI **and for emitting system and audit logs to Logstash**.
+      secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
+      to Logstash.
 
 12. Register the Archive UI as OIDC client in Keycloak as descripted for
-    [Run all archive components with secured UI on a single host](#Run-all-set-of-archive-components-with-secured-UI-on-a-single-host)
+    [Run all archive components with secured UI on a single host](#run-all-set-of-archive-components-with-secured-ui-on-a-single-host)
 
 13. Register the Keyclock Proxy as OIDC client in Keycloak
 
@@ -892,23 +912,23 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     will redirect you to the Log in page of Keycloak. You may sign in with User/Password `admin`/`admin`.
 
 14. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
-    as descripted for [Run minimum set of archive components on a single host](#Run-minimum-set-of-archive-components-on-a-single-host).
+    as descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
 
-15. You may stop all 7 containers by:
-
-    ```
-    $ docker stop elasticsearch kibana logstash ldap keycloak keyclock-proxy db arc
-    ```
-
-    and start all 7 containers again by:
+15. You may stop all 8 containers by:
 
     ```
-    $ docker start elasticsearch kibana logstash ldap keycloak keyclock-proxy db arc
+    $ docker stop elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
+    ```
+
+    and start all 8 containers again by:
+
+    ```
+    $ docker start elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
 
 16. You may delete the stopped containers by
     ```
-    $ docker rm -v elasticsearch kibana logstash ldap keycloak keyclock-proxy db arc
+    $ docker rm -v elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
 
     You may delete the created bridge network by
@@ -917,240 +937,221 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
 
 ## Use docker-compose to run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
-\<TODO>
 
-## (Optional) Run Elastic Stack
+Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 8 containers:
 
-If one wants to store DCM4CHEE Archive 5's System logs and Audit Messages in [Elasticsearch](https://www.elastic.co/products/elasticsearch)
-one has to also start containers providing [Elasticsearch, Logstash and Kibana](https://www.elastic.co/products):
+1. Ensure that there is a hostname entry in your DNS server for the docker host.
 
-### Run Elasticsearch
+2. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
+    descripted for [Run all archive components with secured UI on a single host](#run-all-archive-components-with-secured-ui-on-a-single-host).
 
-```bash
-> $docker run --name elasticsearch \
-           -p 9200:9200 \
-           -p 9300:9300 \
-           -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-           -d elasticsearch:5.5.1
-```
+3. Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
-### Run Logstash
+    ```yaml
+    version: "3"
+    services:
+      elasticsearch:
+        image: elasticsearch:5.5.1
+        ports:
+          - "9200:9200"
+          - "9300:9300"
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
+      kibana:
+        image: kibana:5.5.1
+        ports:
+          - "5601:5601"
+        depends_on:
+          - elasticsearch
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+      logstash:
+        image: dcm4che/logstash-dcm4chee:5.5.1-3
+        ports:
+          - "12201:12201/udp"
+          - "8514:8514/udp"
+          - "8514:8514"
+        depends_on:
+          - elasticsearch
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+      ldap:
+        image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        ports:
+          - "389:389"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
+          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+      keycloak:
+        image: dcm4che/keycloak:3.2.1-1-logstash
+        ports:
+          - "8880:8880"
+          - "8843:8843"
+          - "8990:8990"
+        env_file: docker-compose.env
+        environment:
+          HTTP_PORT: 8880
+          HTTPS_PORT: 8843
+          MANAGEMENT_HTTP_PORT: 8990
+          KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
+        depends_on:
+          - ldap
+          - logstash
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
+      keycloak-proxy:
+        image: dcm4che/keycloak-proxy:3.2.1-1
+        ports:
+          - "8601:8601"
+          - "8643:8643"
+        env_file: docker-compose.env
+        environment:
+          HTTP_PORT: 8601
+          HTTPS_PORT: 8643
+        depends_on:
+          - kibana
+          - keycloak
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+      db:
+        image: dcm4che/postgres-dcm4chee:9.6-10
+        ports:
+          - "5432:5432"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+      arc:
+        image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+        ports:
+          - "8080:8080"
+          - "8443:8443"
+          - "9990:9990"
+          - "11112:11112"
+          - "2575:2575"
+        env_file: docker-compose.env
+        environment:
+          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+          WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+        depends_on:
+          - ldap
+          - keycloak
+          - db
+          - logstash
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
+          - /var/local/dcm4chee-arc/storage:/storage
+    ```
 
-```bash
-> $docker run --name logstash \
-           -p 12201:12201/udp \
-           -p 8514:8514/udp \
-           -p 8514:8514 \
-           -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-           --link elasticsearch:elasticsearch \
-           -d dcm4che/logstash-dcm4chee:5.5.1-3
-```
+4. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+    ```INI
+    SYSLOG_HOST=logstash
+    SYSLOG_PORT=8514
+    SYSLOG_PROTOCOL=TLS
+    STORAGE_DIR=/storage/fs1
+    POSTGRES_DB=pacsdb
+    POSTGRES_USER=pacs
+    POSTGRES_PASSWORD=pacs
+    AUTH_SERVER_URL=https://<docker-host>:8843/auth
+    ```
+    you have to replace _<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-### Run Kibana
+5. Create and start the 8 containers by invoking
+    ```console
+    $ docker-compose -p dcm4chee up -d
+    Creating network "dcm4chee_default" with the default driver
+    Creating dcm4chee_db_1 ... 
+    Creating dcm4chee_ldap_1 ... 
+    Creating dcm4chee_elasticsearch_1 ... 
+    Creating dcm4chee_db_1
+    Creating dcm4chee_ldap_1
+    Creating dcm4chee_elasticsearch_1 ... done
+    Creating dcm4chee_kibana_1 ... 
+    Creating dcm4chee_ldap_1 ... done
+    Creating dcm4chee_logstash_1
+    Creating dcm4chee_logstash_1 ... done
+    Creating dcm4chee_kibana_1 ... done
+    Creating dcm4chee_keycloak_1 ... done
+    Creating dcm4chee_keycloak-proxy_1 ... 
+    Creating dcm4chee_arc_1 ... 
+    Creating dcm4chee_keycloak-proxy_1
+    Creating dcm4chee_arc_1 ... done
+    ```
+    in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-```bash
-> $docker run --name kibana \
-           -p 5601:5601 \
-           --link elasticsearch:elasticsearch \
-           -d kibana:5.5.1
-```
+6. Register the Archive UI as OIDC client in Keycloak as descripted for
+    [Run all archive components with secured UI on a single host](#run-all-archive-components-with-secured-ui-on-a-single-host).
 
-## (Optional) Run Keyclock Server
+7. Register the Keyclock Proxy as OIDC client in Keycloak as descripted for
+    [Run all archive components with secured UI and storing System and Audit logs in Elasticsearch on a single host](#run-all-archive-components-with-secured-ui-and-storing-system-and-audit-logs-in-elasticsearch-on-a-single-host).
 
-Before running a secured version Archive container, start a container providing the Keycloak Authentication server.
-- a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
-  to Logstash (Tag Name: `5.10.5-logstash`),
+8. You may stop all 8 containers by:
+    ```console
+    $ docker-compose -p dcm4chee stop
+    Stopping dcm4chee_arc_1            ... done
+    Stopping dcm4chee_keycloak-proxy_1 ... done
+    Stopping dcm4chee_keycloak_1       ... done
+    Stopping dcm4chee_kibana_1         ... done
+    Stopping dcm4chee_logstash_1       ... done
+    Stopping dcm4chee_elasticsearch_1  ... done
+    Stopping dcm4chee_db_1             ... done
+    Stopping dcm4chee_ldap_1           ... done
+    ```
 
+    and start all 8 containers again by:
+    ```console
+    $ docker-compose -p dcm4chee start
+    Starting db             ... done
+    Starting elasticsearch  ... done
+    Starting kibana         ... done
+    Starting ldap           ... done
+    Starting logstash       ... done
+    Starting keycloak       ... done
+    Starting keycloak-proxy ... done
+    Starting arc            ... done
+    ```
 
-```bash
-> $docker run --name kibana \
-           -p 5601:5601 \
-           --link slapd:ldap \
-           --link logstash:logstash \
-           -d dcm4che/keycloak:3.2.1-1-logstash
-```
-
-
-
-## Run DCM4CHEE Archive 5
-
-One may choose between
-- a not secured version (Tag Name: `5.10.5`),
-- a version with secured UI and secured RESTful services (Tag Name: `5.10.5-secure`),
-- a version with secured UI, but not secured RESTful services (Tag Name: `5.10.5-secure-ui`),
-- a not secured version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
-  to emit System logs to Logstash (Tag Name: `5.10.5-logstash`),
-- a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI
-  and secured RESTful services (Tag Name: `5.10.5-logstash-secure`) and
-- a version with pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) and with secured UI,
-  but not secured RESTful services (Tag Name: `5.10.5-logstash-secure-ui`).
-
-One has to link the archive container with the _OpenLDAP_ (alias:`ldap`) and the _PostgreSQL_ (alias:`db`) container:
-```bash
-> $docker run --name dcm4chee-arc \
-           -p 8080:8080 \
-           -p 9990:9990 \
-           -p 11112:11112 \
-           -p 2575:2575 \
-           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
-           -e LDAP_ROOTPASS=secret \
-           -e LDAP_CONFIGPASS=secret \
-           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
-           -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs \
-           -e POSTGRES_PASSWORD=pacs \
-           -e JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
-           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
-           -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -v /var/local/dcm4chee-arc/storage:/storage \
-           --link slapd:ldap \
-           --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
-```
-
-If one wants to store DCM4CHEE Archive 5's System logs and Audit Messages in
-[Elasticsearch](https://www.elastic.co/products/elasticsearch), one has to also link the archive container
-with the _Logstash_ (alias:`logstash`) container:
-```bash
-> $docker run --name dcm4chee-arc \
-           -p 8080:8080 \
-           -p 9990:9990 \
-           -p 11112:11112 \
-           -p 2575:2575 \
-           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
-           -e LDAP_ROOTPASS=secret \
-           -e LDAP_CONFIGPASS=secret \
-           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
-           -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs \
-           -e POSTGRES_PASSWORD=pacs \
-           -e JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
-           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
-           -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -v /var/local/dcm4chee-arc/storage:/storage \
-           --link slapd:ldap \
-           --link postgres:db \
-           --link logstash:logstash \
-           -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
-```
-
-## Use Docker Compose
-
-Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting and linking
-the containers, by specifying the services in a configuration file `docker-compose.yml` (e.g.):
-
-````yaml
-version: "2"
-services:
-  slapd:
-    image: dcm4che/slapd-dcm4chee:2.4.40-10.5
-    ports:
-      - "389:389"
-    env_file: docker-compose.env
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-      - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
-      - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
-  postgres:
-    image: dcm4che/postgres-dcm4chee:9.6-10
-    ports:
-      - "5432:5432"
-    env_file: docker-compose.env
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-      - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
-  elasticsearch:
-    image: elasticsearch:5.5.1
-    ports:
-      - "9200:9200"
-      - "9300:9300"
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-      - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
-  kibana:
-    image: kibana:5.5.1
-    ports:
-      - "5601:5601"
-    links:
-      - elasticsearch:elasticsearch
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-  logstash:
-    image: dcm4che/logstash-dcm4chee:5.5.1-3
-    ports:
-      - "12201:12201/udp"
-      - "8514:8514/udp"
-      - "8514:8514"
-    links:
-      - elasticsearch:elasticsearch
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-  dcm4chee-arc:
-    image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
-    ports:
-      - "8080:8080"
-      - "9990:9990"
-      - "11112:11112"
-      - "2575:2575"
-    env_file: docker-compose.env
-    environment:
-      WILDFLY_CHOWN: /opt/wildfly/standalone /storage
-      WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
-      SSL_REQUIRED: external
-      AUTH_SERVER_URL: /auth
-    links:
-      - slapd:ldap
-      - postgres:db
-      - logstash:logstash
-    volumes:
-      - /etc/timezone:/etc/timezone
-      - /etc/localtime:/etc/localtime
-      - /var/local/dcm4chee-arc/storage:/storage
-      - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
-````
-
-and environment in the referenced file `docker-compose.env` (e.g.):
-
-````INI
-LDAP_BASE_DN=dc=dcm4che,dc=org
-LDAP_ORGANISATION=dcm4che.org
-LDAP_ROOTPASS=secret
-LDAP_CONFIGPASS=secret
-ARCHIVE_DEVICE_NAME=dcm4chee-arc
-AE_TITLE=DCM4CHEE
-DICOM_HOST=localhost
-DICOM_PORT=11112
-HL7_PORT=2575
-SYSLOG_HOST=logstash
-SYSLOG_PORT=8514
-SYSLOG_PROTOCOL=TLS
-STORAGE_DIR=/storage/fs1
-POSTGRES_DB=pacsdb
-POSTGRES_USER=pacs
-POSTGRES_PASSWORD=pacs
-````
-
-and starting them by
-```bash
-> $docker-compose up -d
-````
+9. You may stop and delete all 8 containers by
+    ```console
+    $ docker-compose -p dcm4chee down
+    Stopping dcm4chee_arc_1            ... done
+    Stopping dcm4chee_keycloak-proxy_1 ... done
+    Stopping dcm4chee_keycloak_1       ... done
+    Stopping dcm4chee_kibana_1         ... done
+    Stopping dcm4chee_logstash_1       ... done
+    Stopping dcm4chee_elasticsearch_1  ... done
+    Stopping dcm4chee_db_1             ... done
+    Stopping dcm4chee_ldap_1           ... done
+    Removing dcm4chee_arc_1            ... done
+    Removing dcm4chee_keycloak-proxy_1 ... done
+    Removing dcm4chee_keycloak_1       ... done
+    Removing dcm4chee_kibana_1         ... done
+    Removing dcm4chee_logstash_1       ... done
+    Removing dcm4chee_elasticsearch_1  ... done
+    Removing dcm4chee_db_1             ... done
+    Removing dcm4chee_ldap_1           ... done
+    Removing network dcm4chee_default
+    ```
 
 ## Web Service URLs
-- Archive UI: <http://localhost:8080/dcm4chee-arc/ui2> - if secured, login with
+- Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
 
     Username | Password | Role
     --- | --- | ---
     `user` | `user` | `user`
     `admin` | `admin` | `user` + `admin`
-- Wildfly Administration Console: <http://localhost:9990>, login with Username: `admin`, Password: `admin`.
-- Kibana UI: <http://localhost:5601>
-- DICOM QIDO-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
-- DICOM STOW-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
-- DICOM WADO-RS Base URL: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs>
-- DICOM WADO-URI: <http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado>
-- IHE XDS-I Retrieve Imaging Document Set: <http://localhost:8080/dcm4chee-arc/xdsi/ImagingDocumentSource>
+- Wildfly Administration Console: `http://<docker-host>:9990`, login with Username: `admin`, Password: `admin`.
+- DICOM QIDO-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
+- DICOM STOW-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
+- DICOM WADO-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
+- DICOM WADO-URI: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/wado`
+- IHE XDS-I Retrieve Imaging Document Set: `http://<docker-host>:8080/dcm4chee-arc/xdsi/ImagingDocumentSource`
