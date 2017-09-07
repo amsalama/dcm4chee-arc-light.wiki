@@ -1,4 +1,4 @@
-## Run all archive components with secured UI and storing System and Audit logs in [Elasticsearch](https://www.elastic.co/products/elasticsearch) on a single host
+## Run all archive components with secured UI and storing System and Audit logs to [Elastic Stack](https://www.elastic.co/products) on a single host
 
 1. Ensure that there is a hostname entry in your DNS server for the docker host.
 
@@ -405,7 +405,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     [[Run all archive components with secured UI on a single host]].
 
 7. Register the Keyclock Proxy as OIDC client in Keycloak as descripted for
-    [Run all archive components with secured UI and storing System and Audit logs in Elasticsearch on a single host](#run-all-archive-components-with-secured-ui-and-storing-system-and-audit-logs-in-elasticsearch-on-a-single-host).
+    [Run all archive components with secured UI and storing System and Audit logs to Elastic Stack on a single host](#run-all-archive-components-with-secured-ui-and-storing-system-and-audit-logs-to-elastic-stack-on-a-single-host).
 
 8. You may stop all 8 containers by:
     ```console
