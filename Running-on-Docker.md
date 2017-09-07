@@ -30,7 +30,7 @@ you have to install Docker on each of the hosts.
 ## [[Run minimum set of archive components on a single host]]
 ## [[Run all archive components with secured UI on a single host]]
 ## [[Run all archive components with secured UI and storing System and Audit logs to Elastic Stack on a single host]]
-## [[Distribute archive components with secured UI and Elastic Stack over several hosts w/o Docker Swarm]]
+## [[Distribute archive components with secured UI and Elastic Stack over several hosts without Docker Swarm]]
 ## [[Distribute archive components with secured UI and Elastic Stack over several hosts using Docker Swarm]]
 ## Web Service URLs
 - Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
