@@ -19,7 +19,7 @@
     $ docker network create dcm4chee_default
     ```
 
-4. ##### Start OpenLDAP Server as descripted for [[Run minimum set of archive components on a single host]].
+4. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-openldap-server).
 
 5. ##### Start Keycloak Authentication Server
 
@@ -89,7 +89,7 @@
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
-6. ##### Start PostgreSQL Server as descripted for [[Run minimum set of archive components on a single host]].
+6. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-postgresql-server).
 
 7. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
 
@@ -110,7 +110,7 @@
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
     ```
-    which differs from [[Run minimum set of archive components on a single host]]
+    which differs from [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
@@ -147,7 +147,7 @@
     upper right corner of the Archive UI. Users with `admin` role find there also a link `Admin Realm` to the
     Realm Admin Console of Keycloak.
 
-9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4che-dcm4che-tools).
+9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
 10. ##### You may stop all 4 containers by:
     ```

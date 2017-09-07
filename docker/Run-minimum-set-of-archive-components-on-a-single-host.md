@@ -2,6 +2,7 @@
 
 1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components on the host
 
+    E.g.:
     ```
     $ sudo -i
     # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
@@ -9,6 +10,7 @@
     # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
     # exit
     ```
+
     Otherwise listed information of directory and files created by the containers in bind mounted host
     directories will show the numerical user and group IDs as owner information. E.g.:
     ```console
