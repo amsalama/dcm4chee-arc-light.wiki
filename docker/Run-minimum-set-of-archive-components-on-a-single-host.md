@@ -1,7 +1,7 @@
 ## Run minimum set of archive components on a single host
 
-1. (Optional) Create system groups and users with particular group and user IDs used by the archive components
-    on the host:
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components on the host
+
     ```
     $ sudo -i
     # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
@@ -22,13 +22,13 @@
     drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
     ```
 
-2. Create a user-defined bridge network
+2. ##### Create a user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-3. Start OpenLDAP Server
+3. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
@@ -78,7 +78,7 @@
     - `/storage/fs1` (default: `/opt/wildfly/standalone/data/fs1`) as path to the directory - inside of the Archive
       container - where the Archive stores received DICOM objects.
 
-4. Start PostgreSQL Server
+4. ##### Start PostgreSQL Server
 
     Launch a container providing the database server into the created network, e.g:
     ```
@@ -112,7 +112,7 @@
     specified host directory. That ensures that the data does not get lost on deletion and re-creation of the
     PostgreSQL Server container.
 
-5. Start Wildfly with deployed dcm4che Archive 5 application
+5. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -207,7 +207,7 @@
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
     ```  
 
-6. (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
+6. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
     $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
@@ -229,7 +229,7 @@
     https://localhost:8443/dcm4chee-arc/ui2:
     [[/images/received_ct_images.png]]
 
-7. You may stop all 3 containers by:
+7. ##### You may stop all 3 containers by:
 
     ```
     $ docker stop ldap db arc
@@ -241,7 +241,7 @@
     $ docker start ldap db arc
     ```
 
-8. You may delete the stopped containers by
+8. ##### You may delete the stopped containers by
     ```
     $ docker rm -v ldap db arc
     ```
@@ -255,10 +255,9 @@
 
 Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
-1. (Optional) Create system groups and users with particular group and user IDs used by the archive components as
-    descripted for [Run minimum set of archive components on a single host](#run-minimum-set-of-archive-components-on-a-single-host).
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-components-on-the-host).
 
-2. Specify the services in a configuration file `docker-compose.yml` (e.g.):
+2. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
 
     ```yaml
     version: "3"
@@ -301,7 +300,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /var/local/dcm4chee-arc/storage:/storage
     ```
 
-3. Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
@@ -309,7 +308,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     POSTGRES_PASSWORD=pacs
     ```
 
-4. Create and start the 3 containers by invoking
+4. ##### Create and start the 3 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
@@ -322,7 +321,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-5. You may stop all 3 containers by:
+5. ##### You may stop all 3 containers by:
 
     ```console
     $ docker-compose -p dcm4chee stop
@@ -340,7 +339,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Starting arc  ... done
     ```
 
-6. You may stop and delete all 3 containers by
+6. ##### You may stop and delete all 3 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1  ... done
