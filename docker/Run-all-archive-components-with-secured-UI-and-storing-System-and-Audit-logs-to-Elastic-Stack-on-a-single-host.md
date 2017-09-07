@@ -192,7 +192,7 @@
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
-    which differs from [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-pplication-with-secured-ui).
+    which differs from [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui).
     only by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
