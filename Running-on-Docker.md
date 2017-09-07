@@ -3,10 +3,10 @@ Repository | Tag(s) | Description
 --- | --- | ---
 [dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.44-10.5` | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-10`, `9.6-10` | PostgreSQL 9.4/9.6 for dcm4che Archive 5
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.5.1-3` | Logstash 5.5.1 for dcm4che Archive 5.x
 [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.10.5`, `5.10.5-secure`, `5.10.5-secure-ui`, `5.10.5-logstash`, `5.10.5-logstash-secure`, `5.10.5-logstash-secure-ui` | Wildfly 10 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
 [dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `3.2.1-1`, `3.2.1-1-logstash` | Keycloak 3.2.1
 [dcm4che/keycloak-proxy](https://hub.docker.com/r/dcm4che/keycloak-proxy) | `3.2.1-1` | Keycloak Proxy 3.2.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `5.5.1-3` | Logstash 5.5.1 for dcm4che Archive 5.x
 [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.10.5` | dcm4che Library and Tools 
 
 
@@ -30,6 +30,8 @@ you have to install Docker on each of the hosts.
 ## [[Run minimum set of archive components on a single host]]
 ## [[Run all archive components with secured UI on a single host]]
 ## [[Run all archive components with secured UI and storing System and Audit logs in Elasticsearch on a single host]]
+## [[Distribute archive components with secured UI and Elastic Stack over several hosts w/o Docker Swarm]]
+## [[Distribute archive components with secured UI and Elastic Stack over several hosts using Docker Swarm]]
 ## Web Service URLs
 - Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
 
