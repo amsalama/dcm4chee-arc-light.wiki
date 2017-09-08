@@ -1,5 +1,3 @@
-## Run minimum set of archive services on a single host
-
 [[/images/min-archive-services.png]]
 
 1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host

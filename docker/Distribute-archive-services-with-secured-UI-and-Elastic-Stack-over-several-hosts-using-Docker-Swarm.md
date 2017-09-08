@@ -1,8 +1,6 @@
-## Distribute archive services with secured UI and [Elastic Stack](https://www.elastic.co/products) over several hosts using [Docker Swarm](https://docs.docker.com/engine/swarm/)
-
 E.g. Distribute archive services over 3 nodes:
 
-[[images/distribute-archive-services.png]]
+[[/images/distribute-archive-services.png]]
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
 
