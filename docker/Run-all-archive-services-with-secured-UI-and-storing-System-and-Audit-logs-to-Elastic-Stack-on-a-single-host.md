@@ -1,6 +1,6 @@
 ## Run all archive services with secured UI and storing System and Audit logs to [Elastic Stack](https://www.elastic.co/products) on a single host
 
-[[images/secured-archive-with-elk-services.png]]
+[[/images/secured-archive-with-elk-services.png]]
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
