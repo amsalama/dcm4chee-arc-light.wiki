@@ -406,8 +406,8 @@ E.g. Distribute archive services over 3 nodes:
     are and Logstash are listening on the specified ports.
 
     `-e WILDFLY_CHOWN="/opt/wildfly/standalone /storage"` takes care that the system user running WilfFly in the
-    Archive container has write access to the Wildfly configuration and the Archive Storage directory
-    - specified by `-e STORAGE_DIR=/storage/fs1` of the LDAP container.    
+    Archive container has write access to the Wildfly configuration and the Archive Storage directory - as specified by
+    `-e STORAGE_DIR=/storage/fs1` of the LDAP container.
 
     `-e AUTH_SERVER_URL=https://<archive-node>:8843/auth` - you have to replace _<archive-node>_ by the hostname of
     the Archive Node, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
@@ -432,8 +432,9 @@ E.g. Distribute archive services over 3 nodes:
     and re-creation of the Archive Server container.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage` takes care that received
-    DICOM objects are actually stored in the specified host directory to ensure that the stored DICOM objects
-    does not get lost on deletion and re-creation of the Archive Server container.
+    DICOM objects stored to `/storage/fs1`  - as specified by `-e STORAGE_DIR=/storage/fs1` of the LDAP container -
+    are actually stored in the specified host directory to ensure that the stored DICOM objects does not get lost on
+    deletion and re-creation of the Archive Server container.
 
 15. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
