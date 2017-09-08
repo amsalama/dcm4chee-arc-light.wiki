@@ -1,8 +1,10 @@
-## Run all archive components with secured UI and storing System and Audit logs to [Elastic Stack](https://www.elastic.co/products) on a single host
+## Run all archive services with secured UI and storing System and Audit logs to [Elastic Stack](https://www.elastic.co/products) on a single host
+
+[[images/secured-archive-with-elk-services.png]]
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components as descripted in [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-components-on-the-host).
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
     You will propably not be able to create a system group and user matching the elasticsearch user and group of the
     Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
@@ -13,7 +15,7 @@
     groupadd: GID '102' already exists
     ```
 
-3. ##### Create a user-defined bridge network
+3. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
@@ -104,7 +106,7 @@
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
-    which differs from [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-openldap-server)
+    which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     only by
     ```
     -e SYSLOG_HOST=logstash
@@ -129,7 +131,7 @@
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
-    which differs from [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#start-keycloak-authentication-server)
+    which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server)
     by
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
@@ -157,7 +159,7 @@
     publishes the http (`8601`) and https (`8643`) port of the Keycloak Proxy from the container to the host to enable
     connections from external http(s) clients to the Keycloak Proxy.
 
-    That port numbers are set by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables):
+    That port numbers are set by:
     ```
     -e HTTP_PORT=8601 \
     -e HTTPS_PORT=8643 \
@@ -168,12 +170,15 @@
     the docker host, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
+    For further available environment variables of the Keycloak Proxy container see
+    https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables.
+
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-10. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-postgresql-server).
+10. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
-11. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
+11. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -192,7 +197,7 @@
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
-    which differs from [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
+    which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
     only by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
@@ -200,7 +205,7 @@
       secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
       to Logstash.
 
-12. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+12. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
 13. ##### Register the Keyclock Proxy as OIDC client in Keycloak
 
@@ -222,7 +227,7 @@
     Sign out, before verifying that accessing Kibana at `http://<docker-host>:8601` or `https://<docker-host>:8643`
     will redirect you to the Log in page of Keycloak. You may sign in with User/Password `admin`/`admin`.
 
-14. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+14. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
 15. ##### You may stop all 8 containers by:
 
@@ -252,7 +257,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components as descripted in [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-components-on-the-host).
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 3. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
     ```yaml
@@ -264,17 +269,13 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - "9200:9200"
           - "9300:9300"
         volumes:
-          - /etc/timezone:/etc/timezone
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
         image: kibana:5.5.1
-        ports:
-          - "5601:5601"
         depends_on:
           - elasticsearch
         volumes:
-          - /etc/timezone:/etc/timezone
           - /etc/localtime:/etc/localtime
       logstash:
         image: dcm4che/logstash-dcm4chee:5.5.1-3
@@ -285,7 +286,6 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
         depends_on:
           - elasticsearch
         volumes:
-          - /etc/timezone:/etc/timezone
           - /etc/localtime:/etc/localtime
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
@@ -396,7 +396,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-6. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive components with secured UI on a single host](Run-all-archive-components-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+6. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
 7. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
 

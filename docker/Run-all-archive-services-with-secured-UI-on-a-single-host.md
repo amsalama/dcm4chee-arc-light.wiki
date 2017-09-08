@@ -1,8 +1,10 @@
-## Run all archive components with secured UI on a single host
+## Run all archive services with secured UI on a single host
+
+[[images/secured-archive-services.png]]
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components on the host
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
     ```
     $ sudo -i
@@ -13,13 +15,13 @@
     # exit
     ```
 
-3. ##### Create a user-defined bridge network
+3. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-4. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-openldap-server).
+4. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
 
 5. ##### Start Keycloak Authentication Server
 
@@ -47,7 +49,7 @@
     WildFly Administration Console from the container to the host to enable connections from external http(s) clients
     to WildFly.
 
-    That port numbers are set by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak#environment-variables):
+    That port numbers are set by:
     ```
     -e HTTP_PORT=8880 \
     -e HTTPS_PORT=8843 \
@@ -63,6 +65,9 @@
     which prevents error on restart of all containers caused by failures to connect LDAP by Keycloak, before
     OpenLDAP slapd is ready to accept connections.
 
+    For further available environment variables of the Keycloak container see
+    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
+
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
     
@@ -70,9 +75,6 @@
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Keycloak Server container.
-
-    For further available environment variables of the Keycloak container see
-    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
 
     Check the Keycloak server log if Keycloak started successfully:
     ```console
@@ -89,7 +91,7 @@
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
-6. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-postgresql-server).
+6. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
 7. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
 
@@ -110,7 +112,7 @@
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
     ```
-    which differs from [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
+    which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
@@ -147,7 +149,7 @@
     upper right corner of the Archive UI. Users with `admin` role find there also a link `Admin Realm` to the
     Realm Admin Console of Keycloak.
 
-9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive components on a single host](Run-minimum-set-of-archive-components-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
 10. ##### You may stop all 4 containers by:
     ```
@@ -176,7 +178,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
 
 1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-components-on-the-host).
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 3. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
     ```yaml

@@ -1,1 +1,0 @@
-## Distribute archive components with secured UI and [Elastic Stack](https://www.elastic.co/products) over several hosts without [Docker Swarm](https://docs.docker.com/engine/swarm/)

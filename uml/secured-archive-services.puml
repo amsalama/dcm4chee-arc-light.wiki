@@ -1,0 +1,14 @@
+@startuml
+node "Docker Host" {
+[Archive] --> [PostgreSQL]
+[Archive] --> [OpenLDAP]
+[Archive] <-> [Keycloak]
+[Keycloak] --> [OpenLDAP]
+}
+() "HTTP(s)" as HTTP1
+() "HTTP(s)" as HTTP2
+HL7 -- Archive
+DICOM -- Archive
+HTTP1 -- Archive
+HTTP2 -- Keycloak
+@enduml

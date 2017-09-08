@@ -1,0 +1,10 @@
+@startuml
+node "Docker Host" {
+[Archive] --> [PostgreSQL]
+[Archive] --> [OpenLDAP]
+}
+() "HTTP(s)" as HTTP1
+HL7 -- Archive
+DICOM -- Archive
+HTTP1 -- Archive
+@enduml

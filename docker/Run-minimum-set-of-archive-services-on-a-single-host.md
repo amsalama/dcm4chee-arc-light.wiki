@@ -1,6 +1,8 @@
-## Run minimum set of archive components on a single host
+## Run minimum set of archive services on a single host
 
-1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components on the host
+[[/images/min-archive-services.png]]
+
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
     E.g.:
     ```
@@ -24,7 +26,7 @@
     drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
     ```
 
-2. ##### Create a user-defined bridge network
+2. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
@@ -98,13 +100,15 @@
     PostgreSQL Server also by external PostgreSQL clients. It is not required for running the Archive, because the
     Archive container connects the Server port of the PostgreSQL Server container over the created bridge network.
     
-    The [environment variables](https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables):
     ```
     -e POSTGRES_DB=pacsdb \
     -e POSTGRES_USER=pacs \
     -e POSTGRES_PASSWORD=pacs \
     ```
     set the name of the database, a user and its password.
+    
+    For further available environment variables of the PostgreSQL container see
+    https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables.
     
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
@@ -257,7 +261,7 @@
 
 Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
-1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive components as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-components-on-the-host).
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 2. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
 

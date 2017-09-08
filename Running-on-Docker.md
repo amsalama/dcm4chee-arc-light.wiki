@@ -24,14 +24,14 @@ PostgreSQL docker image.
 Docker’s installation method differs based on one's platforms. Review
 [Docker’s Installation](https://docs.docker.com/installation/#installation) guides for one's respective platform.
 
-If you want to distribute the individual archive components provided by above Docker images over several hosts,
+If you want to distribute the individual archive services provided by above Docker images over several hosts,
 you have to install Docker on each of the hosts.
 
-## [[Run minimum set of archive components on a single host]]
-## [[Run all archive components with secured UI on a single host]]
-## [[Run all archive components with secured UI and storing System and Audit logs to Elastic Stack on a single host]]
-## [[Distribute archive components with secured UI and Elastic Stack over several hosts without Docker Swarm]]
-## [[Distribute archive components with secured UI and Elastic Stack over several hosts using Docker Swarm]]
+## [[Run minimum set of archive services on a single host]]
+## [[Run all archive services with secured UI on a single host]]
+## [[Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host]]
+## [[Distribute archive services with secured UI and Elastic Stack over several hosts without Docker Swarm]]
+## [[Distribute archive services with secured UI and Elastic Stack over several hosts using Docker Swarm]]
 ## Web Service URLs
 - Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
 
