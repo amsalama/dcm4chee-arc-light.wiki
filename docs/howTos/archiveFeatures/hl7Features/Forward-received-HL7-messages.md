@@ -37,7 +37,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         dn: cn=Forward to HL7RCV|DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: MSH-9=ADT^A28^ADT_A05
+        dcmProperty: MSH-8=ADT^A28^ADT_A05
         -
 
 - To configure on Archive HL7 application extension level,
