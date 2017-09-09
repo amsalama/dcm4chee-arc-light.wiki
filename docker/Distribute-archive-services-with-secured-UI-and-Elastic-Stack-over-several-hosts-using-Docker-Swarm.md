@@ -728,7 +728,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
 
 6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
 
-7. ##### You may stop services as described [above](#you-may-stop-service-by).
+7. ##### You may stop services as described [above](#you-may-stop-services-by).
 
 8. ##### You may remove all 8 services from the swarm by
     ```console
