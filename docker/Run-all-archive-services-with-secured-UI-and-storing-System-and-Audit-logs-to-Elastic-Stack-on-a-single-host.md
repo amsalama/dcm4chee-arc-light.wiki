@@ -326,7 +326,6 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - kibana
           - keycloak
         volumes:
-          - /etc/timezone:/etc/timezone
           - /etc/localtime:/etc/localtime
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
