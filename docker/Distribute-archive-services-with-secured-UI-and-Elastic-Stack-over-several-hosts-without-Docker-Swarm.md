@@ -285,7 +285,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
     ```
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-compose.env).
+2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-composeenv-eg).
 
 3. ##### Create and start the 8 containers by invoking
     ```console
@@ -341,7 +341,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     You have to replace _\<db-node>_ and _\<elk-node>_  by the hostnames of the Database and Elastic Stack node.
 
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-compose.env).
+2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-composeenv-eg).
 
 3. ##### Create and start the 2 containers by invoking
     ```console
