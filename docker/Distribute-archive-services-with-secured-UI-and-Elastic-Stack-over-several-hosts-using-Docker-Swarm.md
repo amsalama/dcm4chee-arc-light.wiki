@@ -606,7 +606,6 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           HTTP_PORT: 8601
           HTTPS_PORT: 8643
         volumes:
-          - /etc/timezone:/etc/timezone
           - /etc/localtime:/etc/localtime
         deploy:
           placement:
