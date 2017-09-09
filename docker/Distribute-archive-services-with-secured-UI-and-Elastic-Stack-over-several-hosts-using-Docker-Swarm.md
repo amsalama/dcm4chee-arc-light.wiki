@@ -1,117 +1,125 @@
-E.g. Distribute archive services over 3 nodes:
+### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes
 
 [[/images/distribute-archive-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
+##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
 
-    - at the Archive Node, e.g.:
-        ```
-        $ sudo -i
-        # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-        # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
-        # exit
-        ```
-    - at the Database Node, e.g.:
-       ```
-        $ sudo -i
-        # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-        # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-        # exit
-        ```
-    - at the Elastic Stack Node:
-        You will propably not be able to create a system group and user matching the elasticsearch user and group of the
-        Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-        on your host:
-    
-        ```console 
-        $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-        groupadd: GID '102' already exists
-        ```
+###### On the Archive Node
+```
+$ sudo -i
+# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+# groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+# exit
+```
+###### On the Database Node
+```
+$ sudo -i
+# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+# exit
+```
 
-3. ##### Create bind mounted host directories
+###### On the Elastic Stack Node
 
-    - at the Archive Node, e.g.:
-        ```
-        $ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
-        $ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
-        $ sudo mkdir -p /var/local/dcm4chee-arc/storage
-        ```
-    - at the Database Node, e.g.:
-        ```
-        $ sudo mkdir -p /var/local/dcm4chee-arc/ldap
-        $ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
-        $ sudo mkdir -p /var/local/dcm4chee-arc/db
-        ```
-    - at the Elastic Stack Node:
-        ```
-        $ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
-        ```
+You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
+on your host:
 
-4. ##### Create a swarm
+```console 
+$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
+groupadd: GID '102' already exists
+```
 
-    Run the following command to create a new swarm on any of the nodes:
-    ```
-    $ docker swarm init --advertise-addr <NODE-IP>
-    ```
-    E.g.:
-    ```console
-    $ docker swarm init --advertise-addr 192.168.99.100
-    Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
-    
-    To add a worker to this swarm, run the following command:
-    
-        docker swarm join \
-        --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
-        192.168.99.100:2377
-    
-    To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
-    ```
+##### Create host directories for bind mounts
 
-5. ##### Create worker nodes joined to the existing swarm
+###### On the Archive Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
+$ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
+$ sudo mkdir -p /var/local/dcm4chee-arc/storage
+```
 
-    On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
-    create a worker node joined to the existing swarm, e.g.:
-    ```
-    $ docker swarm join \
-    --token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+###### On the Database Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/ldap
+$ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
+$ sudo mkdir -p /var/local/dcm4chee-arc/db
+```
+
+###### On the Elastic Stack Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
+```
+
+##### Create a swarm
+
+Run the following command to create a new swarm on any of the nodes:
+```
+$ docker swarm init --advertise-addr <NODE-IP>
+```
+E.g.:
+```console
+$ docker swarm init --advertise-addr 192.168.99.100
+Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join \
+    --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
     192.168.99.100:2377
-    
-    This node joined a swarm as a worker.
-    ```
-    
-    To view a list of nodes in the swarm run `$ docker node ls` from the manager node
-    (= where you created the swarm), e.g.:
-    ```console
-    $ docker node ls
-    ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
-    jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
-    o5xraaz2lhxe8bhmjt22mzzka *   gunter-nb           Ready               Active              Leader
-    rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
-    ```
 
-6. ##### Create an overlay network
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+```
+
+On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
+create a worker node joined to the swarm, e.g.:
+```
+$ docker swarm join \
+--token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+192.168.99.100:2377
+
+This node joined a swarm as a worker.
+```
+
+To view a list of nodes in the swarm run `$ docker node ls` from the manager node
+(= where you created the swarm), e.g.:
+```console
+$ docker node ls
+ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
+jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
+o5xraaz2lhxe8bhmjt22mzzka *   arc-node            Ready               Active              Leader
+rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
+```
+
+Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-docker-stack) alternatively:
+
+### [Use Docker Service](https://docs.docker.com/engine/reference/commandline/service/)
+
+1. ##### Create an overlay network
 
     Create an overlay network on the manager node:
     ```
     $ docker network create --driver overlay dcm4chee_default
     ```
 
-7. ##### Start Elasticsearch
+2. ##### Deploy Elasticsearch to the swarm
 
     Create a Swarm Service running Elasticsearch on the Elastic Stack node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name elasticsearch \
-               --constraint 'node.hostname == elk-node' \
+               --constraint 'node.hostname == <elk-node>' \
                -p 9200:9200 \
                -p 9300:9300 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,dst=/usr/share/elasticsearch/data \
                -d elasticsearch:5.5.1
     ```
+
+    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
 
     ```
     -p 9200:9200 \
@@ -129,17 +137,19 @@ E.g. Distribute archive services over 3 nodes:
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Elasticsearch container.
 
-8. ##### Start Kibana
+3. ##### Deploy Kibana to the swarm
 
     Create a Swarm Service running Kibana on the Elastic Stack node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name kibana \
-               --constraint 'node.hostname == elk-node' \
+               --constraint 'node.hostname == <elk-node>' \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                -d kibana:5.5.1
     ```
+
+    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
     to clients outside the swarm.
@@ -150,20 +160,22 @@ E.g. Distribute archive services over 3 nodes:
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
     the container. Otherwise the container timezone is UTC.
 
-9. ##### Start Logstash
+4. ##### Deploy Logstash to the swarm
 
     Create a Swarm Service running Logstash on the Elastic Stack node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name logstash \
-               --constraint 'node.hostname == elk-node' \
+               --constraint 'node.hostname == <elk-node>' \
                -p 12201:12201/udp \
                -p 8514:8514/udp \
                -p 8514:8514 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                -d dcm4che/logstash-dcm4chee:5.5.1-3
     ```
+
+    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
 
     ```
     -p 12201:12201/udp \
@@ -177,14 +189,14 @@ E.g. Distribute archive services over 3 nodes:
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
     the container. Otherwise the container timezone is UTC.
 
-10. ##### Start OpenLDAP Server
+5. ##### Deploy OpenLDAP Server to the swarm
 
     Create a Swarm Service running the LDAP server on the Database node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name ldap \
-               --constraint 'node.hostname == db-node' \
+               --constraint 'node.hostname == <db-node>' \
                -p 389:389 \
                -e STORAGE_DIR=/storage/fs1 \
                -e SYSLOG_HOST=logstash \
@@ -195,6 +207,8 @@ E.g. Distribute archive services over 3 nodes:
                --mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
+
+    You have to replace _<db-node>_ by the hostname of the Database node.
 
     `-p 389:389` publishes ldap port `389` to LDAP clients outside the swarm. It is not required for running the Archive,
     because the Archive container connects the LDAP port of the LDAP server container over the created overlay network.
@@ -218,14 +232,14 @@ E.g. Distribute archive services over 3 nodes:
     start-up if they are not already present in the specified host directories. That ensures that changes on the
     Archive configuration does not get lost on deletion and re-creation of the OpenLDAP Server container.
 
-11. ##### Start Keycloak Authentication Server
+6. ##### Deploy Keycloak Authentication Server to the swarm
 
     Create a Swarm Service running preconfigured Keycloak Authentication Server on the Archive node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name keycloak \
-               --constraint 'node.hostname == gunter-nb' \
+               --constraint 'node.hostname == <arc-node>' \
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
@@ -237,6 +251,8 @@ E.g. Distribute archive services over 3 nodes:
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
+
+    You have to replace _<arc-node>_  by the hostname of the Archive node.
 
     ```
     -p 8880:8880 \
@@ -272,22 +288,24 @@ E.g. Distribute archive services over 3 nodes:
     For further available environment variables of the Keycloak container see
     https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
 
-12. ##### Start Keycloak Proxy Server securing Kibana
+7. ##### Deploy Keycloak Proxy Server securing Kibana to the swarm
 
     Create a Swarm Service running Keycloak Proxy Server securing Kibana on the Elastic Stack node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name keycloak-proxy \
-               --constraint 'node.hostname == elk-node' \
+               --constraint 'node.hostname == <elk-node>' \
                -p 8601:8601 \
                -p 8643:8643 \
                -e HTTP_PORT=8601 \
                -e HTTPS_PORT=8643 \
-               -e AUTH_SERVER_URL=https://gunter-nb:8843/auth \
+               -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
+
+    You have to replace _<arc-node>_, and _<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
 
     ```
     -p 8601:8601 \
@@ -302,7 +320,7 @@ E.g. Distribute archive services over 3 nodes:
      ```
     to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
 
-    `-e AUTH_SERVER_URL=https://<archive-node>:8843/auth` - you have to replace _<archive-node>_ by the hostname of
+    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _<arc-node>_ by the hostname of
     the Archive Node, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
@@ -312,14 +330,14 @@ E.g. Distribute archive services over 3 nodes:
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
     the container. Otherwise the container timezone is UTC.
 
-13. ##### Start PostgreSQL Server
+8. ##### Deploy PostgreSQL Server to the swarm
 
     Create a Swarm Service running PostgreSQL on the Database node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name db \
-               --constraint 'node.hostname == db-node' \
+               --constraint 'node.hostname == <db-node>' \
                -p 5432:5432 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
@@ -328,6 +346,8 @@ E.g. Distribute archive services over 3 nodes:
                --mount type=bind,src=/var/local/dcm4chee-arc/db,dst=/var/lib/postgresql/data \
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
+
+    You have to replace _<db-node>_ by the hostname of the Database node.
 
     `-p 5432:5432` publishes the PostgreSQL Server port to PostgreSQL clients outside the swarm. It is not required for
     running the Archive, because the Archive container connects the Server port of the PostgreSQL Server container over
@@ -351,14 +371,14 @@ E.g. Distribute archive services over 3 nodes:
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the PostgreSQL Server container.
 
-14. ##### Start Wildfly with deployed dcm4che Archive 5
+9. ##### Deploy Wildfly with dcm4che Archive 5 to the swarm
 
     Create a Swarm Service running Wildfly with deployed dcm4che Archive 5 application on the Archive node, e.g:
     ```
     $ docker service create \
                --network dcm4chee_default \
                --name arc \
-               --constraint 'node.hostname == gunter-nb' \
+               --constraint 'node.hostname == <arc-node>' \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -369,12 +389,14 @@ E.g. Distribute archive services over 3 nodes:
                -e POSTGRES_PASSWORD=pacs \
                -e WILDFLY_WAIT_FOR='ldap:389 db:5432 logstash:8514' \
                -e WILDFLY_CHOWN='/opt/wildfly/standalone /storage' \
-               -e AUTH_SERVER_URL=https://gunter-nb:8843/auth \
+               -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount tye=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
                --mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
+
+    You have to replace _<arc-node>_  by the hostname of the Archive node.
 
     ```
     -p 8080:8080 \
@@ -409,7 +431,7 @@ E.g. Distribute archive services over 3 nodes:
     Archive container has write access to the Wildfly configuration and the Archive Storage directory - as specified by
     `-e STORAGE_DIR=/storage/fs1` of the LDAP container.
 
-    `-e AUTH_SERVER_URL=https://<archive-node>:8843/auth` - you have to replace _<archive-node>_ by the hostname of
+    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _<arc-node>_ by the hostname of
     the Archive Node, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
@@ -436,13 +458,7 @@ E.g. Distribute archive services over 3 nodes:
     are actually stored in the specified host directory to ensure that the stored DICOM objects does not get lost on
     deletion and re-creation of the Archive Server container.
 
-15. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
-
-16. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
-
-17. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
-
-18. ##### List services by:
+10. ##### List services and containers
 
     ```console
     $ docker service ls
@@ -461,43 +477,20 @@ E.g. Distribute archive services over 3 nodes:
     $ docker service ps elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ID                  NAME                  IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE                   ERROR                       PORTS
     76janjrnoca8        elasticsearch.1       elasticsearch:5.5.1                                   elk-node            Running             Running 4 minutes ago                                
-    nqfj2jw1zosw        arc.1                 dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui   gunter-nb           Running             Running 4 minutes ago                                       
+    nqfj2jw1zosw        arc.1                 dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui   arc-node            Running             Running 4 minutes ago                                       
     9w2osm5k7dqy        db.1                  dcm4che/postgres-dcm4chee:9.6-10                      db-node             Running             Running about a minute ago                                  
     829g3b2jtm5m        keycloak-proxy.1      dcm4che/keycloak-proxy:3.2.1-1                        elk-node            Running             Running about a minute ago                                  
-    117jw1w92pjr        keycloak.1            dcm4che/keycloak:3.2.1-1-logstash                     gunter-nb           Running             Running 4 minutes ago                                       
+    117jw1w92pjr        keycloak.1            dcm4che/keycloak:3.2.1-1-logstash                     arc-node            Running             Running 4 minutes ago                                       
     x0f08a5i4x4q        ldap.1                dcm4che/slapd-dcm4chee:2.4.44-10.5                    db-node             Running             Running about a minute ago                                  
     mxbin0wv2h7s        logstash.1            dcm4che/logstash-dcm4chee:5.5.1-3                     elk-node            Running             Running about a minute ago                                  
     qfj2x7ny6p0d        kibana.1              kibana:5.5.1                                          elk-node            Running             Running about a minute ago                                  
     ```
 
-18. ##### Stop services by:
+11. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
-    ```console
-    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 keycloak=0 keycloak-proxy=0 db=0 arc=0
-    elasticsearch scaled to 0
-    kibana scaled to 0
-    logstash scaled to 0
-    ldap scaled to 0
-    keycloak scaled to 0
-    keycloak-proxy scaled to 0
-    db scaled to 0
-    arc scaled to 0
-    ```
+12. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
 
-    and start services again by:
-
-    ```console
-    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 keycloak=1 keycloak-proxy=1 db=1 arc=1
-    elasticsearch scaled to 1
-    kibana scaled to 1
-    logstash scaled to 1
-    ldap scaled to 1
-    keycloak scaled to 1
-    keycloak-proxy scaled to 1
-    db scaled to 1
-    ```
-
-19. ##### Delete services by
+13. ##### You may delete services from the swarm by
     ```
     $ docker service rm elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
@@ -507,20 +500,236 @@ E.g. Distribute archive services over 3 nodes:
     $ docker network rm dcm4chee_default
     ```
 
-20. #### Shutdown the swarm
+14. ##### You may delete the swarm by
 
     Run on each of the 2 worker nodes;
     ```console
     $ docker swarm leave
     Node left the swarm.
     ```
-
+    
     Run on the manager node:
     ```console
     $ docker swarm leave -f
     Node left the swarm.
     ```
- 
+
+## Use [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/)
+
+Alternatively to [Docker Service](#use-docker-service) one may use
+[Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/) to deploy all 8 services:
+
+1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
+    ```yaml
+    version: "3"
+    services:
+      elasticsearch:
+        image: elasticsearch:5.5.1
+        ports:
+          - "9200:9200"
+          - "9300:9300"
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
+        deploy:
+          placement:
+            constraints: [node.hostname == <elk-node>]
+        networks:
+          - default
+      kibana:
+        image: kibana:5.5.1
+        ports:
+          - "5601:5601"
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+        deploy:
+          placement:
+            constraints: [node.hostname == <elk-node>]
+        networks:
+          - default
+      logstash:
+        image: dcm4che/logstash-dcm4chee:5.5.1-3
+        ports:
+          - "12201:12201/udp"
+          - "8514:8514/udp"
+          - "8514:8514"
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+        deploy:
+          placement:
+            constraints: [node.hostname == <elk-node>]
+        networks:
+          - default
+      ldap:
+        image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        ports:
+          - "389:389"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
+          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+        deploy:
+          placement:
+            constraints: [node.hostname == <db-node>]
+        networks:
+          - default
+      keycloak:
+        image: dcm4che/keycloak:3.2.1-1-logstash
+        ports:
+          - "8880:8880"
+          - "8843:8843"
+          - "8990:8990"
+        env_file: docker-compose.env
+        environment:
+          HTTP_PORT: 8880
+          HTTPS_PORT: 8843
+          MANAGEMENT_HTTP_PORT: 8990
+          KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
+        deploy:
+          placement:
+            constraints: [node.hostname == <arc-node>]
+        networks:
+          - default
+      keycloak-proxy:
+        image: dcm4che/keycloak-proxy:3.2.1-1
+        ports:
+          - "8601:8601"
+          - "8643:8643"
+        env_file: docker-compose.env
+        environment:
+          HTTP_PORT: 8601
+          HTTPS_PORT: 8643
+        volumes:
+          - /etc/timezone:/etc/timezone
+          - /etc/localtime:/etc/localtime
+        deploy:
+          placement:
+            constraints: [node.hostname == <elk-node>]
+        networks:
+          - default
+      db:
+        image: dcm4che/postgres-dcm4chee:9.6-10
+        ports:
+          - "5432:5432"
+        env_file: docker-compose.env
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+        deploy:
+          placement:
+            constraints: [node.hostname == <db-node>]
+        networks:
+          - default
+      arc:
+        image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+        ports:
+          - "8080:8080"
+          - "8443:8443"
+          - "9990:9990"
+          - "11112:11112"
+          - "2575:2575"
+        env_file: docker-compose.env
+        environment:
+          WILDFLY_CHOWN: /opt/wildfly/standalone /storage
+          WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
+        depends_on:
+          - ldap
+          - keycloak
+          - db
+          - logstash
+        volumes:
+          - /etc/localtime:/etc/localtime
+          - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
+          - /var/local/dcm4chee-arc/storage:/storage
+        deploy:
+          placement:
+            constraints: [node.hostname == <arc-node>]
+        networks:
+          - default
+    networks:
+      default:
+    ```
+
+    You have to replace _<arc-node>_, _<db-node>_ and _<elk-node>_  by the hostnames of the Archive, Database
+    and Elastic Stack node.
 
 
+2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+    ```INI
+    SYSLOG_HOST=logstash
+    SYSLOG_PORT=8514
+    SYSLOG_PROTOCOL=TLS
+    STORAGE_DIR=/storage/fs1
+    POSTGRES_DB=pacsdb
+    POSTGRES_USER=pacs
+    POSTGRES_PASSWORD=pacs
+    AUTH_SERVER_URL=https://<arc-node>:8843/auth
+    ```
+    you have to replace _<arc-node>_ by the hostname of the Archive node, which must be resolvable by your DNS server.
 
+3. ##### Deploy all 8 services to the swarm by
+    ```console
+    $ docker stack deploy -c docker-compose.yml dcm4chee
+    Creating network dcm4chee_default
+    Creating service dcm4chee_elasticsearch
+    Creating service dcm4chee_kibana
+    Creating service dcm4chee_logstash
+    Creating service dcm4chee_ldap
+    Creating service dcm4chee_keycloak
+    Creating service dcm4chee_keycloak-proxy
+    Creating service dcm4chee_db
+    Creating service dcm4chee_arc
+    ```
+
+4. ##### List services and containers
+    ```console
+    $ docker stack services dcm4chee
+    ID                  NAME                      MODE                REPLICAS            IMAGE                                                 PORTS
+    0nlodmc3exg4        dcm4chee_keycloak-proxy   replicated          1/1                 dcm4che/keycloak-proxy:3.2.1-1                        *:8601->8601/tcp,*:8643->8643/tcp
+    7jr7svjz7vur        dcm4chee_elasticsearch    replicated          1/1                 elasticsearch:5.5.1                                   *:9200->9200/tcp,*:9300->9300/tcp
+    7xqwpuddf36m        dcm4chee_keycloak         replicated          1/1                 dcm4che/keycloak:3.2.1-1-logstash                     *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp
+    a308pzkzyeut        dcm4chee_arc              replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui   *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp
+    d59jgiu9ummi        dcm4chee_ldap             replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-10.5                    *:389->389/tcp
+    lxh9h2oaoe9a        dcm4chee_logstash         replicated          1/1                 dcm4che/logstash-dcm4chee:5.5.1-3                     *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
+    o5m1k5jn5od9        dcm4chee_kibana           replicated          1/1                 kibana:5.5.1                                          *:5601->5601/tcp
+    vu5ufiv4cixx        dcm4chee_db               replicated          1/1                 dcm4che/postgres-dcm4chee:9.6-10                      *:5432->5432/tcp
+    ```
+    
+    ```console
+    $ docker stack ps dcm4chee
+    ID                  NAME                        IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
+    lq3sahd5akg0        dcm4chee_keycloak-proxy.1   dcm4che/keycloak-proxy:3.2.1-1                        elk-node            Running             Running 6 minutes ago                       
+    6w9sacdo2ik7        dcm4chee_keycloak.1         dcm4che/keycloak:3.2.1-1-logstash                     arc-node            Running             Running 3 minutes ago                       
+    wzuwieytbjjt        dcm4chee_ldap.1             dcm4che/slapd-dcm4chee:2.4.44-10.5                    db-node             Running             Running 3 minutes ago                       
+    odxv7xanq173        dcm4chee_logstash.1         dcm4che/logstash-dcm4chee:5.5.1-3                     elk-node            Running             Running 6 minutes ago                       
+    x6mphxjcp6fd        dcm4chee_kibana.1           kibana:5.5.1                                          elk-node            Running             Running 6 minutes ago                       
+    bx5wr396bvhh        dcm4chee_elasticsearch.1    elasticsearch:5.5.1                                   elk-node            Running             Running 6 minutes ago                       
+    589p3yv4vlus        dcm4chee_arc.1              dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui   arc-node            Running             Running 4 minutes ago                       
+    xeh6u4zg205u        dcm4chee_db.1               dcm4che/postgres-dcm4chee:9.6-10                      db-node             Running             Running 4 minutes ago                       
+    ```
+
+5. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+
+6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
+
+7. ##### You may remove all 8 services from the swarm by
+    ```console
+    $ docker stack rm dcm4chee
+    Removing service dcm4chee_arc
+    Removing service dcm4chee_db
+    Removing service dcm4chee_kibana
+    Removing service dcm4chee_elasticsearch
+    Removing service dcm4chee_logstash
+    Removing service dcm4chee_keycloak
+    Removing service dcm4chee_ldap
+    Removing service dcm4chee_keycloak-proxy
+    Removing network dcm4chee_default
+    ```
+
+8. ##### You may delete the swarm as described [above](#you-may-delete-the-swarm-by).

@@ -1,36 +1,42 @@
+### Minimum Set of Archive services
+
 [[/images/min-archive-services.png]]
 
-1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
-    E.g.:
-    ```
-    $ sudo -i
-    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-    # exit
-    ```
+E.g.:
+```
+$ sudo -i
+# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+# exit
+```
 
-    Otherwise listed information of directory and files created by the containers in bind mounted host
-    directories will show the numerical user and group IDs as owner information. E.g.:
-    ```console
-    $ sudo ls -l /var/local/dcm4chee-arc/wildfly/
-    total 20
-    -rw-r--r-- 1 1023 1023    0 Sep  3 22:34 chown.done
-    drwxr-sr-x 4 1023 1023 4096 Sep  3 22:34 configuration
-    drwxr-sr-x 9 1023 1023 4096 Sep  3 22:34 data
-    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 deployments
-    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
-    drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
-    ```
+Otherwise listed information of directory and files created by the containers in bind mounted host
+directories will show the numerical user and group IDs as owner information. E.g.:
+```console
+$ sudo ls -l /var/local/dcm4chee-arc/wildfly/
+total 20
+-rw-r--r-- 1 1023 1023    0 Sep  3 22:34 chown.done
+drwxr-sr-x 4 1023 1023 4096 Sep  3 22:34 configuration
+drwxr-sr-x 9 1023 1023 4096 Sep  3 22:34 data
+drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 deployments
+drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
+drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
+```
 
-2. ##### Create an user-defined bridge network
+Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+
+### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
+
+1 ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-3. ##### Start OpenLDAP Server
+2 ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
@@ -80,7 +86,7 @@
     - `/storage/fs1` (default: `/opt/wildfly/standalone/data/fs1`) as path to the directory - inside of the Archive
       container - where the Archive stores received DICOM objects.
 
-4. ##### Start PostgreSQL Server
+3. ##### Start PostgreSQL Server
 
     Launch a container providing the database server into the created network, e.g:
     ```
@@ -116,7 +122,7 @@
     specified host directory. That ensures that the data does not get lost on deletion and re-creation of the
     PostgreSQL Server container.
 
-5. ##### Start Wildfly with deployed dcm4che Archive 5 application
+4. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -211,7 +217,7 @@
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
     ```  
 
-6. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
+5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
     $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
@@ -233,7 +239,7 @@
     https://localhost:8443/dcm4chee-arc/ui2:
     [[/images/received_ct_images.png]]
 
-7. ##### You may stop all 3 containers by:
+6. ##### You may stop all 3 containers by:
 
     ```
     $ docker stop ldap db arc
@@ -245,7 +251,7 @@
     $ docker start ldap db arc
     ```
 
-8. ##### You may delete the stopped containers by
+7. ##### You may delete the stopped containers by
     ```
     $ docker rm -v ldap db arc
     ```
@@ -255,9 +261,10 @@
     $ docker network rm dcm4chee_default
     ```
 
-## Use docker-compose
+## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
+Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+[Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
 1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 

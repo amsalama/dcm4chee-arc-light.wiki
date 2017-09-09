@@ -1,25 +1,31 @@
+### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
+
 [[/images/secured-archive-with-elk-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
+##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
-    You will propably not be able to create a system group and user matching the elasticsearch user and group of the
-    Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-    on your host:
+You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
+on your host:
 
-    ```console 
-    $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-    groupadd: GID '102' already exists
-    ```
+```console 
+$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
+groupadd: GID '102' already exists
+```
 
-3. ##### Create an user-defined bridge network
+Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+
+### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
+
+1. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-4. ##### Start Elasticsearch
+2. ##### Start Elasticsearch
 
     Launch a container providing Elasticsearch into the created network, e.g:
     ```
@@ -47,7 +53,7 @@
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Elasticsearch container.
 
-5. ##### Start Kibana
+3. ##### Start Kibana
 
     Launch a container providing Kibana into the created network, e.g:
     ```
@@ -65,7 +71,7 @@
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-6. ##### Start Logstash
+4. ##### Start Logstash
 
     Launch a container providing Logstash into the created network, e.g:
     ```
@@ -90,7 +96,7 @@
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-7. ##### Start OpenLDAP Server
+5. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
@@ -113,7 +119,7 @@
     ```
     which specifies to emit audit logs to the Logstash container, using TLS (default: UDP).
 
-8. ##### Start Keycloak Authentication Server
+6. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -136,7 +142,7 @@
     - `-d dcm4che/keycloak:3.2.1-1-logstash` - to select the Docker image for Keycloak with pre-configured
       [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs to Logstash.
 
-9. ##### Start Keycloak Proxy Server securing Kibana
+7. ##### Start Keycloak Proxy Server securing Kibana
 
     Launch a container providing Keycloak Proxy Server securing Kibana into the created network, e.g:
     ```
@@ -174,9 +180,9 @@
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-10. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
+8. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
-11. ##### Start Wildfly with deployed dcm4che Archive 5 application
+9. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -203,9 +209,9 @@
       secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
       to Logstash.
 
-12. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+10. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
-13. ##### Register the Keyclock Proxy as OIDC client in Keycloak
+11. ##### Register the Keyclock Proxy as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _<docker-host>_ by the hostname of
@@ -225,9 +231,7 @@
     Sign out, before verifying that accessing Kibana at `http://<docker-host>:8601` or `https://<docker-host>:8643`
     will redirect you to the Log in page of Keycloak. You may sign in with User/Password `admin`/`admin`.
 
-14. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
-
-15. ##### You may stop all 8 containers by:
+12. ##### You may stop all 8 containers by:
 
     ```
     $ docker stop elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
@@ -239,7 +243,7 @@
     $ docker start elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
 
-16. ##### You may delete the stopped containers by
+13. ##### You may delete the stopped containers by
     ```
     $ docker rm -v elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
@@ -249,15 +253,12 @@
     $ docker network rm dcm4chee_default
     ```
 
-## Use docker-compose
+## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 8 containers:
+Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+[Docker Compose](https://docs.docker.com/compose/) to take care for starting all 8 containers:
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
-
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
-
-3. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
+1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
     ```yaml
     version: "3"
     services:
@@ -358,7 +359,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /var/local/dcm4chee-arc/storage:/storage
     ```
 
-4. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     SYSLOG_HOST=logstash
     SYSLOG_PORT=8514
@@ -371,7 +372,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     you have to replace _<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-5. ##### Create and start the 8 containers by invoking
+3. ##### Create and start the 8 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
@@ -394,11 +395,11 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-6. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-7. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
+5. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
 
-8. ##### You may stop all 8 containers by:
+6. ##### You may stop all 8 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1            ... done
@@ -424,7 +425,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Starting arc            ... done
     ```
 
-9. ##### You may stop and delete all 8 containers by
+7. ##### You may stop and delete all 8 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1            ... done

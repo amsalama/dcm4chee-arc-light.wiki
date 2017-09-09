@@ -1,27 +1,33 @@
+### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server
+
 [[/images/secured-archive-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
+##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
-    ```
-    $ sudo -i
-    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-    # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
-    # exit
-    ```
+```
+$ sudo -i
+# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+# groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+# exit
+```
 
-3. ##### Create an user-defined bridge network
+Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+
+### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
+
+1. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-4. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
+2. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
 
-5. ##### Start Keycloak Authentication Server
+3. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
@@ -89,9 +95,9 @@
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
-6. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
+4. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
-7. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
+5. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -123,7 +129,7 @@
     If you want to run more than one Archive container, you have to specify different values for environment variable
     `UI_CLIENT_ID` (default: `dcm4chee-arc-ui`), and register each of the Archive UIs in Keycloak.
 
-8. ##### Register the Archive UI as OIDC client in Keycloak
+6. ##### Register the Archive UI as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _<docker-host>_ by the hostname of
@@ -147,9 +153,9 @@
     upper right corner of the Archive UI. Users with `admin` role find there also a link `Admin Realm` to the
     Realm Admin Console of Keycloak.
 
-9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+7. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
-10. ##### You may stop all 4 containers by:
+8. ##### You may stop all 4 containers by:
     ```
     $ docker stop ldap keycloak db arc
     ```
@@ -160,7 +166,7 @@
     $ docker start ldap keycloak db arc
     ```
 
-11. ##### You may delete the stopped containers by
+9. ##### You may delete the stopped containers by
     ```
     $ docker rm -v ldap keycloak db arc
     ```
@@ -170,15 +176,12 @@
     $ docker network rm dcm4chee_default
     ```
 
-## Use docker-compose
+## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 4 containers:
+Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+[Docker Compose](https://docs.docker.com/compose/) to take care for starting all 4 containers:
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
-
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
-
-3. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
+1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
     ```yaml
     version: "3"
     services:
@@ -238,7 +241,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
           - /var/local/dcm4chee-arc/storage:/storage
     ```
 
-4. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
@@ -248,7 +251,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     you have to replace _<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-5. ##### Create and start the 4 containers by invoking
+3. ##### Create and start the 4 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
@@ -263,9 +266,9 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-6. ##### Register the Archive UI as OIDC client in Keycloak as descripted for [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as descripted for [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-7. ##### You may stop all 4 containers by:
+5. ##### You may stop all 4 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1      ... done
@@ -283,7 +286,7 @@ Alternatively one may use [Docker Compose](https://docs.docker.com/compose/) to 
     Starting arc      ... done
     ```
 
-8. ##### You may stop and delete all 4 containers by
+6. ##### You may stop and delete all 4 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1      ... done
