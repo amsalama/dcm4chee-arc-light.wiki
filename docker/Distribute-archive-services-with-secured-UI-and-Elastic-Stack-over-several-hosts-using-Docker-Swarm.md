@@ -490,7 +490,16 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
 12. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
 
-13. ##### You may delete services from the swarm by
+13. ##### You may stop services by
+    ```
+    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 keycloak=0 keycloak-proxy=0 db=0 arc=0
+    ```
+    and re-start services by
+    ```
+    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 keycloak=1 keycloak-proxy=1 db=1 arc=1
+    ```
+
+14. ##### You may delete services from the swarm by
     ```
     $ docker service rm elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
     ```
@@ -500,7 +509,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     $ docker network rm dcm4chee_default
     ```
 
-14. ##### You may delete the swarm by
+15. ##### You may delete the swarm by
 
     Run on each of the 2 worker nodes;
     ```console
@@ -719,7 +728,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
 
 6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
 
-7. ##### You may remove all 8 services from the swarm by
+7. ##### You may stop services as described [above](#you-may-stop-service-by).
+
+8. ##### You may remove all 8 services from the swarm by
     ```console
     $ docker stack rm dcm4chee
     Removing service dcm4chee_arc
@@ -733,4 +744,4 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     Removing network dcm4chee_default
     ```
 
-8. ##### You may delete the swarm as described [above](#you-may-delete-the-swarm-by).
+9. ##### You may delete the swarm as described [above](#you-may-delete-the-swarm-by).
