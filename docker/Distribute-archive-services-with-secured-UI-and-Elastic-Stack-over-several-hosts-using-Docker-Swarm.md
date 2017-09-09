@@ -6,92 +6,92 @@
 
 ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
 
-    ###### On the Archive Node
-    ```
-    $ sudo -i
-    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-    # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
-    # exit
-    ```
-    ###### On the Database Node
-    ```
-    $ sudo -i
-    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-    # exit
-    ```
-    
-    ###### On the Elastic Stack Node
-    
-    You will propably not be able to create a system group and user matching the elasticsearch user and group of the
-    Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-    on your host:
+###### On the Archive Node
+```
+$ sudo -i
+# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+# groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+# exit
+```
+###### On the Database Node
+```
+$ sudo -i
+# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+# exit
+```
 
-    ```console 
-    $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-    groupadd: GID '102' already exists
-    ```
+###### On the Elastic Stack Node
+
+You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
+on your host:
+
+```console 
+$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
+groupadd: GID '102' already exists
+```
 
 ##### Create host directories for bind mounts
 
-    ###### On the Archive Node
-    ```
-    $ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
-    $ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
-    $ sudo mkdir -p /var/local/dcm4chee-arc/storage
-    ```
-    
-    ###### On the Database Node
-    ```
-    $ sudo mkdir -p /var/local/dcm4chee-arc/ldap
-    $ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
-    $ sudo mkdir -p /var/local/dcm4chee-arc/db
-    ```
-    
-    ###### On the Elastic Stack Node
-    ```
-    $ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
-    ```
+###### On the Archive Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
+$ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
+$ sudo mkdir -p /var/local/dcm4chee-arc/storage
+```
+
+###### On the Database Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/ldap
+$ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
+$ sudo mkdir -p /var/local/dcm4chee-arc/db
+```
+
+###### On the Elastic Stack Node
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
+```
 
 ##### Create a swarm
 
-    Run the following command to create a new swarm on any of the nodes:
-    ```
-    $ docker swarm init --advertise-addr <NODE-IP>
-    ```
-    E.g.:
-    ```console
-    $ docker swarm init --advertise-addr 192.168.99.100
-    Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
-    
-    To add a worker to this swarm, run the following command:
-    
-        docker swarm join \
-        --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
-        192.168.99.100:2377
-    
-    To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
-    ```
-    
-    On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
-    create a worker node joined to the swarm, e.g.:
-    ```
-    $ docker swarm join \
-    --token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+Run the following command to create a new swarm on any of the nodes:
+```
+$ docker swarm init --advertise-addr <NODE-IP>
+```
+E.g.:
+```console
+$ docker swarm init --advertise-addr 192.168.99.100
+Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join \
+    --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
     192.168.99.100:2377
-    
-    This node joined a swarm as a worker.
-    ```
-    
-    To view a list of nodes in the swarm run `$ docker node ls` from the manager node
-    (= where you created the swarm), e.g.:
-    ```console
-    $ docker node ls
-    ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
-    jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
-    o5xraaz2lhxe8bhmjt22mzzka *   arc-node            Ready               Active              Leader
-    rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
-    ```
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+```
+
+On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
+create a worker node joined to the swarm, e.g.:
+```
+$ docker swarm join \
+--token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+192.168.99.100:2377
+
+This node joined a swarm as a worker.
+```
+
+To view a list of nodes in the swarm run `$ docker node ls` from the manager node
+(= where you created the swarm), e.g.:
+```console
+$ docker node ls
+ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
+jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
+o5xraaz2lhxe8bhmjt22mzzka *   arc-node            Ready               Active              Leader
+rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
+```
 
 Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-docker-stack) alternatively:
 
