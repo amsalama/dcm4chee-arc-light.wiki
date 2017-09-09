@@ -2,9 +2,9 @@
 
 [[/images/secured-archive-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
+##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
     ```
     $ sudo -i

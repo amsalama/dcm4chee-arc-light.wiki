@@ -2,7 +2,7 @@
 
 [[/images/min-archive-services.png]]
 
-1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
     E.g.:
     ```
@@ -30,13 +30,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 ### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
 
-1 ##### Create an user-defined bridge network
+1. ##### Create an user-defined bridge network
 
     ```
     $ docker network create dcm4chee_default
     ```
 
-2 ##### Start OpenLDAP Server
+2. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```

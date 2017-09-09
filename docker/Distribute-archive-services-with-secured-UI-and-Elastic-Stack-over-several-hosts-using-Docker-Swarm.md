@@ -2,9 +2,9 @@
 
 [[/images/distribute-archive-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
+##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
 
     ###### On the Archive Node
     ```
@@ -32,7 +32,7 @@
     groupadd: GID '102' already exists
     ```
 
-3. ##### Create host directories for bind mounts
+##### Create host directories for bind mounts
 
     ###### On the Archive Node
     ```
@@ -53,7 +53,7 @@
     $ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
     ```
 
-4. ##### Create a swarm
+##### Create a swarm
 
     Run the following command to create a new swarm on any of the nodes:
     ```

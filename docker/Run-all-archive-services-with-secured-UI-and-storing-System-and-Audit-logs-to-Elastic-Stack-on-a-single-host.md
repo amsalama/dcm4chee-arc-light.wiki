@@ -2,9 +2,9 @@
 
 [[/images/secured-archive-with-elk-services.png]]
 
-1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
+##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
     You will propably not be able to create a system group and user matching the elasticsearch user and group of the
     Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
