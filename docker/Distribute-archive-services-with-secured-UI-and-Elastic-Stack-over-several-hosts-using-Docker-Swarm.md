@@ -673,7 +673,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ```
     you have to replace _\<arc-node>_ by the hostname of the Archive node, which must be resolvable by your DNS server.
 
-3. ##### Deploy all 8 services to the swarm by
+3. ##### Deploy all 8 services to the swarm by invoking
     ```console
     $ docker stack deploy -c docker-compose.yml dcm4chee
     Creating network dcm4chee_default
@@ -686,6 +686,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     Creating service dcm4chee_db
     Creating service dcm4chee_arc
     ```
+
+    in the directory containing docker-compose.yml and docker-compose.env.
 
 4. ##### List services and containers
     ```console
