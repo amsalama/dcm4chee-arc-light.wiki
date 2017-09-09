@@ -1,19 +1,19 @@
-### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
+###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
 
 [[/images/secured-archive-with-elk-services.png]]
 
-##### Ensure that there is a hostname entry in your DNS server for the docker host.
+1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
-You will propably not be able to create a system group and user matching the elasticsearch user and group of the
-Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-on your host:
-
-```console 
-$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-groupadd: GID '102' already exists
-```
+    You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+    Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
+    on your host:
+    
+    ```console 
+    $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
+    groupadd: GID '102' already exists
+    ```
 
 Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
 

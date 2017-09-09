@@ -1,97 +1,97 @@
-### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes
+###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes:
 
 [[/images/distribute-archive-services.png]]
 
-##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
+1. ##### Ensure that there is a hostname entry in your DNS server for the Archive Node.
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services
 
-###### On the Archive Node
-```
-$ sudo -i
-# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-# groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
-# exit
-```
-###### On the Database Node
-```
-$ sudo -i
-# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-# exit
-```
+    ###### On the Archive Node
+    ```
+    $ sudo -i
+    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+    # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+    # exit
+    ```
+    ###### On the Database Node
+    ```
+    $ sudo -i
+    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+    # exit
+    ```
+    
+    ###### On the Elastic Stack Node
+    
+    You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+    Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
+    on your host:
 
-###### On the Elastic Stack Node
+    ```console 
+    $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
+    groupadd: GID '102' already exists
+    ```
 
-You will propably not be able to create a system group and user matching the elasticsearch user and group of the
-Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-on your host:
+3. ##### Create host directories for bind mounts
 
-```console 
-$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-groupadd: GID '102' already exists
-```
+    ###### On the Archive Node
+    ```
+    $ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
+    $ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
+    $ sudo mkdir -p /var/local/dcm4chee-arc/storage
+    ```
+    
+    ###### On the Database Node
+    ```
+    $ sudo mkdir -p /var/local/dcm4chee-arc/ldap
+    $ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
+    $ sudo mkdir -p /var/local/dcm4chee-arc/db
+    ```
+    
+    ###### On the Elastic Stack Node
+    ```
+    $ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
+    ```
 
-##### Create host directories for bind mounts
+4. ##### Create a swarm
 
-###### On the Archive Node
-```
-$ sudo mkdir -p /var/local/dcm4chee-arc/keycloak
-$ sudo mkdir -p /var/local/dcm4chee-arc/wildfly
-$ sudo mkdir -p /var/local/dcm4chee-arc/storage
-```
-
-###### On the Database Node
-```
-$ sudo mkdir -p /var/local/dcm4chee-arc/ldap
-$ sudo mkdir -p /var/local/dcm4chee-arc/slapd.d
-$ sudo mkdir -p /var/local/dcm4chee-arc/db
-```
-
-###### On the Elastic Stack Node
-```
-$ sudo mkdir -p /var/local/dcm4chee-arc/elasticsearch
-```
-
-##### Create a swarm
-
-Run the following command to create a new swarm on any of the nodes:
-```
-$ docker swarm init --advertise-addr <NODE-IP>
-```
-E.g.:
-```console
-$ docker swarm init --advertise-addr 192.168.99.100
-Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
-
-To add a worker to this swarm, run the following command:
-
-    docker swarm join \
-    --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+    Run the following command to create a new swarm on any of the nodes:
+    ```
+    $ docker swarm init --advertise-addr <NODE-IP>
+    ```
+    E.g.:
+    ```console
+    $ docker swarm init --advertise-addr 192.168.99.100
+    Swarm initialized: current node (dxn1zf6l61qsb1josjja83ngz) is now a manager.
+    
+    To add a worker to this swarm, run the following command:
+    
+        docker swarm join \
+        --token SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
+        192.168.99.100:2377
+    
+    To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+    ```
+    
+    On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
+    create a worker node joined to the swarm, e.g.:
+    ```
+    $ docker swarm join \
+    --token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
     192.168.99.100:2377
-
-To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
-```
-
-On each of the other 2 nodes run the command produced by the `$ docker swarm init` output to
-create a worker node joined to the swarm, e.g.:
-```
-$ docker swarm join \
---token  SWMTKN-1-49nj1cmql0jkz5s954yi3oex3nedyz0fb0xx14ie39trti4wxv-8vxv8rssmk743ojnwacrr2e7c \
-192.168.99.100:2377
-
-This node joined a swarm as a worker.
-```
-
-To view a list of nodes in the swarm run `$ docker node ls` from the manager node
-(= where you created the swarm), e.g.:
-```console
-$ docker node ls
-ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
-jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
-o5xraaz2lhxe8bhmjt22mzzka *   arc-node            Ready               Active              Leader
-rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
-```
+    
+    This node joined a swarm as a worker.
+    ```
+    
+    To view a list of nodes in the swarm run `$ docker node ls` from the manager node
+    (= where you created the swarm), e.g.:
+    ```console
+    $ docker node ls
+    ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS
+    jill34qzqqz9x5zlo5vg69sq4     elk-node            Ready               Active              
+    o5xraaz2lhxe8bhmjt22mzzka *   arc-node            Ready               Active              Leader
+    rw89dvm047372gswfmzp0v0vh     db-node             Ready               Active              
+    ```
 
 Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-docker-stack) alternatively:
 
@@ -119,7 +119,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d elasticsearch:5.5.1
     ```
 
-    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
+    You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
 
     ```
     -p 9200:9200 \
@@ -149,7 +149,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d kibana:5.5.1
     ```
 
-    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
+    You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
     to clients outside the swarm.
@@ -175,7 +175,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/logstash-dcm4chee:5.5.1-3
     ```
 
-    You have to replace _<elk-node>_  by the hostname of the Elastic Stack node.
+    You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
 
     ```
     -p 12201:12201/udp \
@@ -208,7 +208,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
 
-    You have to replace _<db-node>_ by the hostname of the Database node.
+    You have to replace _\<db-node>_ by the hostname of the Database node.
 
     `-p 389:389` publishes ldap port `389` to LDAP clients outside the swarm. It is not required for running the Archive,
     because the Archive container connects the LDAP port of the LDAP server container over the created overlay network.
@@ -252,7 +252,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
 
-    You have to replace _<arc-node>_  by the hostname of the Archive node.
+    You have to replace _\<arc-node>_  by the hostname of the Archive node.
 
     ```
     -p 8880:8880 \
@@ -305,7 +305,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
 
-    You have to replace _<arc-node>_, and _<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
+    You have to replace _\<arc-node>_, and _\<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
 
     ```
     -p 8601:8601 \
@@ -320,7 +320,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
      ```
     to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
 
-    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _<arc-node>_ by the hostname of
+    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _\<arc-node>_ by the hostname of
     the Archive Node, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
@@ -347,7 +347,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
 
-    You have to replace _<db-node>_ by the hostname of the Database node.
+    You have to replace _\<db-node>_ by the hostname of the Database node.
 
     `-p 5432:5432` publishes the PostgreSQL Server port to PostgreSQL clients outside the swarm. It is not required for
     running the Archive, because the Archive container connects the Server port of the PostgreSQL Server container over
@@ -396,7 +396,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
 
-    You have to replace _<arc-node>_  by the hostname of the Archive node.
+    You have to replace _\<arc-node>_  by the hostname of the Archive node.
 
     ```
     -p 8080:8080 \
@@ -431,7 +431,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     Archive container has write access to the Wildfly configuration and the Archive Storage directory - as specified by
     `-e STORAGE_DIR=/storage/fs1` of the LDAP container.
 
-    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _<arc-node>_ by the hostname of
+    `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _\<arc-node>_ by the hostname of
     the Archive Node, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
@@ -656,7 +656,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
       default:
     ```
 
-    You have to replace _<arc-node>_, _<db-node>_ and _<elk-node>_  by the hostnames of the Archive, Database
+    You have to replace _\<arc-node>_, _\<db-node>_ and _\<elk-node>_  by the hostnames of the Archive, Database
     and Elastic Stack node.
 
 
@@ -671,7 +671,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     POSTGRES_PASSWORD=pacs
     AUTH_SERVER_URL=https://<arc-node>:8843/auth
     ```
-    you have to replace _<arc-node>_ by the hostname of the Archive node, which must be resolvable by your DNS server.
+    you have to replace _\<arc-node>_ by the hostname of the Archive node, which must be resolvable by your DNS server.
 
 3. ##### Deploy all 8 services to the swarm by
     ```console

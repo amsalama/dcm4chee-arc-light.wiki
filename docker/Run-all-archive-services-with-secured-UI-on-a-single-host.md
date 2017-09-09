@@ -1,19 +1,19 @@
-### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server
+###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server
 
 [[/images/secured-archive-services.png]]
 
-##### Ensure that there is a hostname entry in your DNS server for the docker host.
+1. ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+2. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
-```
-$ sudo -i
-# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-# groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
-# exit
-```
+    ```
+    $ sudo -i
+    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+    # groupadd -r keycloak-dcm4chee --gid=1029 && useradd -r -g keycloak-dcm4chee --uid=1029 keycloak-dcm4chee
+    # exit
+    ```
 
 Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
 

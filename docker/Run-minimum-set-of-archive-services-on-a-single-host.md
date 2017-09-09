@@ -1,30 +1,30 @@
-### Minimum Set of Archive services
+###### Minimum Set of Archive services
 
 [[/images/min-archive-services.png]]
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
-E.g.:
-```
-$ sudo -i
-# groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
-# groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
-# groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
-# exit
-```
-
-Otherwise listed information of directory and files created by the containers in bind mounted host
-directories will show the numerical user and group IDs as owner information. E.g.:
-```console
-$ sudo ls -l /var/local/dcm4chee-arc/wildfly/
-total 20
--rw-r--r-- 1 1023 1023    0 Sep  3 22:34 chown.done
-drwxr-sr-x 4 1023 1023 4096 Sep  3 22:34 configuration
-drwxr-sr-x 9 1023 1023 4096 Sep  3 22:34 data
-drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 deployments
-drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
-drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
-```
+    E.g.:
+    ```
+    $ sudo -i
+    # groupadd -r slapd-dcm4chee --gid=1021 && useradd -r -g slapd-dcm4chee --uid=1021 slapd-dcm4chee
+    # groupadd -r postgres-dcm4chee --gid=999 && useradd -r -g postgres-dcm4chee --uid=999 postgres-dcm4chee
+    # groupadd -r dcm4chee-arc --gid=1023 && useradd -r -g dcm4chee-arc --uid=1023 dcm4chee-arc
+    # exit
+    ```
+    
+    Otherwise listed information of directory and files created by the containers in bind mounted host
+    directories will show the numerical user and group IDs as owner information. E.g.:
+    ```console
+    $ sudo ls -l /var/local/dcm4chee-arc/wildfly/
+    total 20
+    -rw-r--r-- 1 1023 1023    0 Sep  3 22:34 chown.done
+    drwxr-sr-x 4 1023 1023 4096 Sep  3 22:34 configuration
+    drwxr-sr-x 9 1023 1023 4096 Sep  3 22:34 data
+    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 deployments
+    drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
+    drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
+    ```
 
 Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
 
