@@ -170,7 +170,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
      ```
     to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
 
-    `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
+    `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
     the docker host, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
     logged in users to Keycloak's Login Page.
 
@@ -214,7 +214,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 11. ##### Register the Keyclock Proxy as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _<docker-host>_ by the hostname of
+    `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
@@ -369,7 +369,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     POSTGRES_PASSWORD=pacs
     AUTH_SERVER_URL=https://<docker-host>:8843/auth
     ```
-    you have to replace _<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 3. ##### Create and start the 8 containers by invoking
     ```console

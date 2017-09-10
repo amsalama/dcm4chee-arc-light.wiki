@@ -149,7 +149,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 4. ##### Register the Archive UI as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
-    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _<arc-node>_ by the hostname of
+    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
@@ -166,14 +166,14 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 5. #### Register the Keyclock Proxy as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
-    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _<arc-node>_ by the hostname of
+    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
     [Create an OIDC client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) with 
     `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
-    and `https://<elk-node>:8643` as `Root URL` - you have to replace _<elk-node>_ by the hostname of
+    and `https://<elk-node>:8643` as `Root URL` - you have to replace _\<elk-node>_ by the hostname of
     the Elastic Stack Node.
 
     If you want to be able to access Kibana also at `http://<elk-node>:8601`, you have to add
@@ -354,6 +354,6 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
 5. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).

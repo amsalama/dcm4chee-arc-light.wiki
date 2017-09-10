@@ -118,7 +118,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
-    - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _<docker-host>_ by the hostname of
+    - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
     - `-d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui` - to select the Docker image for the Archive with secured UI.
 
@@ -132,7 +132,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 6. ##### Register the Archive UI as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _<docker-host>_ by the hostname of
+    `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
@@ -249,7 +249,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     POSTGRES_PASSWORD=pacs
     AUTH_SERVER_URL=https://<docker-host>:8843/auth
     ```
-    you have to replace _<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 3. ##### Create and start the 4 containers by invoking
     ```console

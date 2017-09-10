@@ -485,10 +485,45 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     mxbin0wv2h7s        logstash.1            dcm4che/logstash-dcm4chee:5.5.1-3                     elk-node            Running             Running about a minute ago                                  
     qfj2x7ny6p0d        kibana.1              kibana:5.5.1                                          elk-node            Running             Running about a minute ago                                  
     ```
+11. ##### Register the Archive UI as OIDC client in Keycloak
 
-11. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
+    the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
+    Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-12. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
+    [Create an OIDC client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) with 
+    `dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
+    and `https://<arc-node>:8443/dcm4chee-arc/ui2` as `Root URL`.
+
+    If you want to be able to access the Archive UI also at `http://<arc-node>:8080/dcm4chee-arc/ui2`, you have to
+    add `http://<arc-node>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` in the client `Settings` tab:
+
+    [[/images/keycloak-client-dcm4chee-arc-ui.png]]
+
+
+12. #### Register the Keyclock Proxy as OIDC client in Keycloak
+
+    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
+    the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
+    Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
+    the URL.
+
+    [Create an OIDC client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) with 
+    `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
+    and `https://<arc-node>:8643` as `Root URL`.
+    
+    If the hostname of Elastic Stack node is also - additionally to the hostname of the Archive node - resolvable by
+    your DNS server - you may also specify `https://<elk-node>:8643` as `Root URL` - replacing _\<elk-node>_ by the
+    hostname of the Elastic Stack node. 
+
+    If you want to be able to access Kibana also at `http://<arc-node>:8601` - respectively `http://<elk-node>:8601` -,
+    you have to add `http://<arc-node>:8601/*` - respectively `http://<elk-node>:8601/*` - as `Valid Redirect URI` in
+    the client `Settings` tab:
+ 
+    [[/images/keycloak-client-kibana.png]]
+
 
 13. ##### You may stop services by
     ```
@@ -724,9 +759,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     xeh6u4zg205u        dcm4chee_db.1               dcm4che/postgres-dcm4chee:9.6-10                      db-node             Running             Running 4 minutes ago                       
     ```
 
-5. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+5. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#register-the-keyclock-proxy-as-oidc-client-in-keycloak)
+6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
 
 7. ##### You may stop services as described [above](#you-may-stop-services-by).
 
