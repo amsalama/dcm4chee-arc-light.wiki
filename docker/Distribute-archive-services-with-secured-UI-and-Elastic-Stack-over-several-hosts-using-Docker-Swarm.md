@@ -514,8 +514,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
     and `https://<arc-node>:8643` as `Root URL`.
     
-    If the hostname of Elastic Stack node is also - additionally to the hostname of the Archive node - resolvable by
-    your DNS server - you may also specify `https://<elk-node>:8643` as `Root URL` - replacing _\<elk-node>_ by the
+    If the hostname of the Elastic Stack node is also - additionally to the hostname of the Archive node - resolvable
+    by your DNS server - you may also specify `https://<elk-node>:8643` as `Root URL` - replacing _\<elk-node>_ by the
     hostname of the Elastic Stack node. 
 
     If you want to be able to access Kibana also at `http://<arc-node>:8601` - respectively `http://<elk-node>:8601` -,
