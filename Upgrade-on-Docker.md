@@ -11,7 +11,7 @@ postgres
 slapd
 ```
 or using [Docker Composite](https://docs.docker.com/compose/)
-```
+```console
 > $ docker-compose down
 Stopping dcm4cheearcpsql_dcm4chee-arc_1 ... done
 Stopping dcm4cheearcpsql_postgres_1 ... done
@@ -61,7 +61,7 @@ the previous version, e.g.:
 ````
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
-```
+```console
 > $ docker-compose up -d slapd postgres
 Creating dcm4cheearcpsql_postgres_1
 Creating dcm4cheearcpsql_slapd_1
@@ -130,7 +130,7 @@ extracting them from the container:
 /tmp/data/update-config-5.10.4.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
-```
+```console
 > $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.2.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
@@ -157,7 +157,7 @@ or apply one's change afterwards again - either directly in LDAP or using the UI
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
 previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
 
-```
+```console
 > $ docker exec slapd-container-name init-users
 modifying entry "olcDatabase={1}hdb,cn=config"
 adding new entry "ou=users,dc=dcm4che,dc=org"
@@ -170,7 +170,7 @@ adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
 Since v5.8.0, [realm management permissions are granted](https://github.com/dcm4che/dcm4chee-arc-light/issues/494)
 to the `admin` user. For upgrading from previous versions than v5.8.0 one may grant these permissions by
 
-```
+```console
 > $ docker exec slapd-container-name init-realm-management
 adding new entry "ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=create-client,ou=realm-management,dc=dcm4che,dc=org"
@@ -182,7 +182,7 @@ adding new entry "cn=manage-authorization,ou=realm-management,dc=dcm4che,dc=org"
 Since v5.9.0, [role auditlog](https://github.com/dcm4che/dcm4chee-arc-light/issues/534) is assigned
 to the `admin` user. For upgrading from previous versions than v5.9.0 one may assign this role by
 
-```
+```console
 > $ docker exec slapd-container-name init-auditlog-group
 adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
@@ -192,10 +192,21 @@ caused by the insert of an universal Audit Suppress Criteria to existing Audit L
 You may either remove that Audit Suppress Criteria from the Audit Logger(s)
 - using the UI in v5.10.4+, or
 - remove the Audit Logger child node directly in LDAP by
-    ````
+    ````console
     > $ docker exec slapd-container-name fix#783
     deleting entry "cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
     ````
+
+In v5.10.5, Keycloak was upgraded to 3.2.1.Final, which Realm Adminstration Console provides additional operations.
+When upgrading from before v5.10.5, grant additional realm management permissions for these operations to the `admin`
+user by
+````console
+> $ docker exec slapd-container-name add-query-permissions
+adding new entry "cn=query-users,ou=realm-management,dc=dcm4che,dc=org"
+adding new entry "cn=query-groups,ou=realm-management,dc=dcm4che,dc=org"
+adding new entry "cn=query-realms,ou=realm-management,dc=dcm4che,dc=org"
+adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
+````
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
@@ -219,6 +230,16 @@ ALTER TABLE
 ```
 
 ## Run new version of DCM4CHEE Archive 5
+
+In v5.10.5, Keycloak was removed from the Archive Docker Images, but is now provided by a separate Docker image
+[#916](https://github.com/dcm4che/dcm4chee-arc-light/issues/916). So you have now start it separate from the
+Archive as described in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server).
+
+In v5.10.5, the Audit Record Reposity Proxy was removed from the Archive Docker Image, and the Keycloak Proxy is
+provided as replacement by a separate Docker image [#917](https://github.com/dcm4che/dcm4chee-arc-light/issues/917).
+So you have now start it separate from the Archive as described in
+[Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-keycloak-proxy-server-securing-kibana).
+
 Run new version of DCM4CHEE Archive 5, mounting the same host directories as used with the previous version, e.g.:
 ```
 > $ docker run --name dcm4chee-arc \
@@ -253,7 +274,7 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 ```
 > $ docker images | grep 10.3
 dcm4che/dcm4chee-arc-psql                                   5.10.4                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-10.3               ea5e03ffc25b        5 weeks ago         178 MB
+dcm4che/slapd-dcm4chee                                      2.4.40-10.4               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
 Untagged: dcm4che/dcm4chee-arc-psql:5.10.3
