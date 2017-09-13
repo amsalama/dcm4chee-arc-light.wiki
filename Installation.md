@@ -257,10 +257,12 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     To create these objects, you have to use the databases root account and
     to enter your LDAP admin password as specified during installation
 
-       > ldapmodify -x -W -D cn=admin,dc=dcm4che,dc=org -H ldapi:/// -f slapd_setup_basic.ldif
+        > ldapmodify -x -W -D cn=admin,dc=dcm4che,dc=org -H ldapi:/// -f slapd_setup_basic.ldif
 
-    **Note:** In order to change the root password on CentOS7 use dn:
-    olcDatabase={2}hdb,cn=config instead of dn: olcDatabase={0}config,cn=config.
+    **Note:** In order to proceed the commands on CentOS7 use
+    dn:olcDatabase={2}hdb,cn=config
+    instead of
+    dn: olcDatabase={0}config,cn=config.
 
 ### OpenDJ
 1.  Copy LDAP schema files for OpenDJ from DCM4CHEE Archive distribution to
