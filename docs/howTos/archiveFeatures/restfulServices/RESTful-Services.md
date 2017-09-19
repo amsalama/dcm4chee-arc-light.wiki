@@ -1,5 +1,5 @@
 - [[Imaging Object Change Management]]
-- [[IOCM-RS triggered sychronization of other archive]]
+- [[RESTful-triggered-sychronization-of-other-archive]]
 - [[Pre fetch of WADO objects]]
 - [[Store objects by STOW-RS]]
 
