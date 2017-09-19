@@ -1,4 +1,4 @@
-dcm4chee-arc 5 supports the _IHE Imaging Object Change Management Integration Profile_ as _Image Manager/Image Archive_ (s. [IHE Radiology Technical Framework, Volume 1](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf), p. 251ff).
+dcm4chee-arc 5 supports the _IHE Imaging Object Change Management Integration Profile_ as _Image Manager/Image Archive_ (s. [IHE Radiology Technical Framework, Volume 1](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol1.pdf), p. 234ff).
 
 ## IOCM Configuration Basics
 
