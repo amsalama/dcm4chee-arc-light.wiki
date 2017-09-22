@@ -254,7 +254,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     --log-opt gelf-address=udp://<docker-host>:12201 \
     --log-opt tag=postgres \
     ```
-    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container - and
+    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
 9. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
