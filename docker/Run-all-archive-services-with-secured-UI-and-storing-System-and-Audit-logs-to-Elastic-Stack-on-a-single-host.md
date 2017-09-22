@@ -6,13 +6,29 @@
 
 ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
-You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+You will probably not be able to create a system group and user matching the elasticsearch user and group of the
 Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
 on your host:
 
 ```console 
 $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
 groupadd: GID '102' already exists
+```
+
+##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html)
+
+- [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
+
+``` 
+$ sudo sysctl -w vm.swappiness=1
+$ echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+```
+
+- [Ensure sufficient virtual memory for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html)
+
+``` 
+$ sudo sysctl -w vm.max_map_count=262144
+$ echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
 ```
 
 Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
@@ -30,12 +46,15 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Launch a container providing Elasticsearch into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name elasticsearch \
+               -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
                -p 9200:9200 \
                -p 9300:9300 \
                -v /etc/localtime:/etc/localtime \
                -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
                -d elasticsearch:5.5.1
     ```
+
+    `-e ES_JAVA_OPTS="-Xms512m -Xmx512m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
 
     ```
     -p 9200:9200 \
@@ -89,9 +108,10 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     -p 8514:8514 \
     ```
     publishes the configured GELF Logger (`12201`) and Syslog (`8514`) port of Logstash from the container to the host
-    to enable external applications to also connect to those ports. It is not required for running the Archive, because
-    the containers providing Keycloak, the Keycloak Proxy and the Archive application connects to Logstash over the
-    created bridge network.
+    to enable external applications to also connect to those ports. Publishing the GELF Logger port is also required
+    if other containers have configured the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/)
+    to log to Logstash. Keycloak and the Archive application connects to Logstash over the created bridge network,
+    so they do not rely on that the ports are published to the docker host.
 
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
@@ -101,6 +121,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Launch a container providing the LDAP server into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name ldap \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=slapd \
                -p 389:389 \
                -e SYSLOG_HOST=logstash \
                -e SYSLOG_PORT=8514 \
@@ -111,19 +134,29 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
-    only by
+    by 
     ```
-    -e SYSLOG_HOST=logstash
-    -e SYSLOG_PORT=8514
-    -e SYSLOG_PROTOCOL=TLS
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=slapd \
     ```
-    which specifies to emit audit logs to the Logstash container, using TLS (default: UDP).
+    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
+    ```
+    -e SYSLOG_HOST=logstash \
+    -e SYSLOG_PORT=8514 \
+    -e SYSLOG_PROTOCOL=TLS \
+    ```
+    which specifies to emit logs from the LDAP server container and audit logs from the Keycloak and
+    Archive application to the Logstash container, using TLS (default: UDP).
 
 6. ##### Start Keycloak Authentication Server
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name keycloak \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=keycloak \
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
@@ -137,6 +170,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server)
     by
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=keycloak \
+    ```
+    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
+    ```
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
     - `-d dcm4che/keycloak:3.2.1-1-logstash` - to select the Docker image for Keycloak with pre-configured
@@ -147,6 +187,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Launch a container providing Keycloak Proxy Server securing Kibana into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name keycloak-proxy \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=keycloak-proxy \
                -p 8601:8601 \
                -p 8643:8643 \
                -e HTTP_PORT=8601 \
@@ -155,6 +198,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime \
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=keycloak-proxy \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
     ```
     -p 8601:8601 \
@@ -180,13 +230,40 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
     container timezone is UTC.
 
-8. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
+8. ##### Start PostgreSQL Server
+
+    Launch a container providing the database server into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_default --name db \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=postgres \
+               -p 5432:5432 \
+               -e POSTGRES_DB=pacsdb \
+               -e POSTGRES_USER=pacs \
+               -e POSTGRES_PASSWORD=pacs \
+               -v /etc/localtime:/etc/localtime \
+               -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
+               -d dcm4che/postgres-dcm4chee:9.6-10
+    ```
+
+    which differs from [Run all archive services with secured UI on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
+    by
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=postgres \
+    ```
+    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container - and
 
 9. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name arc \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=dcm4chee-arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -202,7 +279,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
-    only by
+    by
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=dcm4chee-arc \
+    ```
+    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
     - `-d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui` - to select the Docker image for the Archive with
@@ -264,6 +347,12 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     services:
       elasticsearch:
         image: elasticsearch:5.5.1
+        environment:
+          ES_JAVA_OPTS: -Xms512m -Xmx512m
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "9200:9200"
           - "9300:9300"
@@ -272,12 +361,20 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
         image: kibana:5.5.1
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         depends_on:
           - elasticsearch
         volumes:
           - /etc/localtime:/etc/localtime
       logstash:
         image: dcm4che/logstash-dcm4chee:5.5.1-3
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "12201:12201/udp"
           - "8514:8514/udp"
@@ -288,6 +385,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: slapd
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -297,6 +399,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
         image: dcm4che/keycloak:3.2.1-1-logstash
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: keycloak
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -315,6 +422,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       keycloak-proxy:
         image: dcm4che/keycloak-proxy:3.2.1-1
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: keycloak-proxy
         ports:
           - "8601:8601"
           - "8643:8643"
@@ -323,20 +435,33 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           HTTP_PORT: 8601
           HTTPS_PORT: 8643
         depends_on:
+          - logstash
           - kibana
           - keycloak
         volumes:
           - /etc/localtime:/etc/localtime
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: postgres
         ports:
           - "5432:5432"
         env_file: docker-compose.env
+        depends_on:
+          - logstash
         volumes:
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<docker-host>:12201"
+            tag: dcm4chee-arc
         ports:
           - "8080:8080"
           - "8443:8443"
@@ -357,6 +482,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```
+    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI

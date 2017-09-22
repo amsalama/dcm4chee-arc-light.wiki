@@ -23,13 +23,29 @@ $ sudo -i
 
 ###### On the Elastic Stack Node
 
-You will propably not be able to create a system group and user matching the elasticsearch user and group of the
+You will probably not be able to create a system group and user matching the elasticsearch user and group of the
 Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
 on your host:
 
 ```console 
 $ sudo groupadd -r elasticsearch-dcm4chee --gid=102
 groupadd: GID '102' already exists
+```
+
+##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html) on the Elastic Stack Node
+
+- [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
+
+``` 
+$ sudo sysctl -w vm.swappiness=1
+$ echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+```
+
+- [Ensure sufficient virtual memory for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html)
+
+``` 
+$ sudo sysctl -w vm.max_map_count=262144
+$ echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
 ```
 
 ##### Create host directories for bind mounts
@@ -112,6 +128,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name elasticsearch \
                --constraint 'node.hostname == <elk-node>' \
+               -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
                -p 9200:9200 \
                -p 9300:9300 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
@@ -120,6 +137,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     ```
 
     You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
+
+    `-e ES_JAVA_OPTS="-Xms512m -Xmx512m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
 
     ```
     -p 9200:9200 \
@@ -183,8 +202,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     -p 8514:8514 \
     ```
     publishes the configured GELF Logger (`12201`) and Syslog (`8514`) port of Logstash to clients outside the swarm.
-    It is not required for running the Archive, because the containers providing Keycloak, the Keycloak Proxy and the
-    Archive application connects to Logstash over the created overlay network.
+    Publishing the GELF Logger port is also required if other services have configured the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/)
+    to log to Logstash. Keycloak and the Archive application connects to Logstash over the created overlay network,
+    so they do not rely on that the ports are published.
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
     the container. Otherwise the container timezone is UTC.
@@ -197,6 +217,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name ldap \
                --constraint 'node.hostname == <db-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=slapd \
                -p 389:389 \
                -e STORAGE_DIR=/storage/fs1 \
                -e SYSLOG_HOST=logstash \
@@ -208,7 +231,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
     ```
 
-    You have to replace _\<db-node>_ by the hostname of the Database node.
+    You have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=slapd \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service. 
 
     `-p 389:389` publishes ldap port `389` to LDAP clients outside the swarm. It is not required for running the Archive,
     because the Archive container connects the LDAP port of the LDAP server container over the created overlay network.
@@ -240,6 +270,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name keycloak \
                --constraint 'node.hostname == <arc-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=keycloak \
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
@@ -252,7 +285,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
 
-    You have to replace _\<arc-node>_  by the hostname of the Archive node.
+    You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=keycloak \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service. 
 
     ```
     -p 8880:8880 \
@@ -296,6 +336,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name keycloak-proxy \
                --constraint 'node.hostname == <elk-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=keycloak-proxy \
                -p 8601:8601 \
                -p 8643:8643 \
                -e HTTP_PORT=8601 \
@@ -305,7 +348,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
 
-    You have to replace _\<arc-node>_, and _\<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
+    You have to replace _\<arc-node>_ and _\<elk-node>_  by the hostnames of the Archive and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=keycloak-proxy \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service. 
 
     ```
     -p 8601:8601 \
@@ -338,6 +388,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name db \
                --constraint 'node.hostname == <db-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=postgres \
                -p 5432:5432 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
@@ -347,7 +400,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
 
-    You have to replace _\<db-node>_ by the hostname of the Database node.
+    You have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=postgres \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service. 
 
     `-p 5432:5432` publishes the PostgreSQL Server port to PostgreSQL clients outside the swarm. It is not required for
     running the Archive, because the Archive container connects the Server port of the PostgreSQL Server container over
@@ -379,6 +439,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name arc \
                --constraint 'node.hostname == <arc-node>' \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=dcm4chee-arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -396,7 +459,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
 
-    You have to replace _\<arc-node>_  by the hostname of the Archive node.
+    You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
+
+    ```
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<elk-node>:12201 \
+    --log-opt tag=dcm4chee-arc \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the service. 
 
     ```
     -p 8080:8080 \
@@ -569,19 +639,29 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     services:
       elasticsearch:
         image: elasticsearch:5.5.1
+        deploy:
+          placement:
+            constraints: [node.hostname == <elk-node>]
+        environment:
+          ES_JAVA_OPTS: -Xms512m -Xmx512m
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "9200:9200"
           - "9300:9300"
         volumes:
           - /etc/localtime:/etc/localtime
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
-        deploy:
-          placement:
-            constraints: [node.hostname == <elk-node>]
         networks:
           - default
       kibana:
         image: kibana:5.5.1
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "5601:5601"
         volumes:
@@ -608,6 +688,10 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - default
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -622,6 +706,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - default
       keycloak:
         image: dcm4che/keycloak:3.2.1-1-logstash
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: keycloak
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -642,6 +731,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - default
       keycloak-proxy:
         image: dcm4che/keycloak-proxy:3.2.1-1
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: keycloak-proxy
         ports:
           - "8601:8601"
           - "8643:8643"
@@ -658,6 +752,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - default
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: postgres
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -671,6 +770,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - default
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: dcm4chee-arc
         ports:
           - "8080:8080"
           - "8443:8443"
