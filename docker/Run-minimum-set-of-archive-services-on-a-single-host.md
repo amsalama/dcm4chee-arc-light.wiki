@@ -42,7 +42,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                -p 389:389 \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
@@ -53,8 +54,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     for running the Archive, because the Archive container connects the LDAP port of the LDAP server container over the
     created bridge network.
     
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
     
     Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/ldap` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d`
     takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
@@ -95,7 +96,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
@@ -114,8 +116,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     For further available environment variables of the PostgreSQL container see
     https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables.
     
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
     
     Bind mount `-v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data` takes care to store the database in the
     specified host directory. It is initialized on first container start-up if it is not already present in the
@@ -136,7 +138,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
                -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5
     ```
@@ -173,8 +176,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     connect to LDAP and PostgreSQL by the Archive application, before OpenLDAP slapd and PostgreSQL are ready to
     accept connections.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
     
     Bind mount `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone` takes care to store the Wildfly server
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
@@ -279,7 +282,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       db:
@@ -288,7 +292,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "5432:5432"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5
@@ -306,7 +311,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - ldap
           - db
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```

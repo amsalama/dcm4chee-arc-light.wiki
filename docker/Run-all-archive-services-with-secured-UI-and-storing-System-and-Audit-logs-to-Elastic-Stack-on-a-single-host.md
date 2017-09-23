@@ -49,7 +49,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
                -p 9200:9200 \
                -p 9300:9300 \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
                -d elasticsearch:5.5.1
     ```
@@ -64,8 +65,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to enable external applications to access Elasticsearch. It is not required for running the Archive, because the 
     Logstash and the Kibana container connects to Elasticsearch over the created bridge network.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
     
     Bind mount `-v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data` takes care to store the data
     in the specified host directory. It is initialized on first container start-up if it is not already
@@ -77,7 +78,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Launch a container providing Kibana into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name kibana \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -d kibana:5.5.1
     ```
 
@@ -87,8 +89,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Otherwise web browsers have to access Kibana via the Keycloak Proxy which provides the User Authentication against
     Keycloak and which forwards HTTP requests from authorized users to Kibana over the created bridge network.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
 
 4. ##### Start Logstash
 
@@ -98,7 +100,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 12201:12201/udp \
                -p 8514:8514/udp \
                -p 8514:8514 \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -d dcm4che/logstash-dcm4chee:5.5.1-3
     ```
 
@@ -113,8 +116,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to log to Logstash. Keycloak and the Archive application connects to Logstash over the created bridge network,
     so they do not rely on that the ports are published to the docker host.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
 
 5. ##### Start OpenLDAP Server
 
@@ -128,7 +131,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e SYSLOG_HOST=logstash \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
@@ -164,7 +168,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
                -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
@@ -195,7 +200,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e HTTP_PORT=8601 \
                -e HTTPS_PORT=8643 \
                -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
 
@@ -227,8 +233,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     For further available environment variables of the Keycloak Proxy container see
     https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
 
 8. ##### Start PostgreSQL Server
 
@@ -242,7 +248,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
@@ -274,7 +281,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_PASSWORD=pacs \
                -e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514" \
                -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
@@ -357,7 +365,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "9200:9200"
           - "9300:9300"
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
         image: kibana:5.5.1
@@ -368,7 +377,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
         depends_on:
           - elasticsearch
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
       logstash:
         image: dcm4che/logstash-dcm4chee:5.5.1-3
         logging:
@@ -382,7 +392,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
         depends_on:
           - elasticsearch
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
         logging:
@@ -394,7 +405,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
@@ -418,7 +430,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - ldap
           - logstash
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       keycloak-proxy:
         image: dcm4che/keycloak-proxy:3.2.1-1
@@ -439,7 +452,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - kibana
           - keycloak
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
         logging:
@@ -453,7 +467,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
         depends_on:
           - logstash
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
@@ -478,7 +493,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - db
           - logstash
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```

@@ -132,6 +132,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -p 9200:9200 \
                -p 9300:9300 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,dst=/usr/share/elasticsearch/data \
                -d elasticsearch:5.5.1
     ```
@@ -148,8 +149,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     It is not required for running the Archive, because the Logstash and the Kibana container connects to Elasticsearch
     over the created overlay network.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
     
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,/usr/share/elasticsearch/data` takes care
     to store the data in the specified host directory. It is initialized on first container start-up if it is not already
@@ -165,6 +167,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --name kibana \
                --constraint 'node.hostname == <elk-node>' \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                -d kibana:5.5.1
     ```
 
@@ -176,8 +179,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     Otherwise web browsers have to access Kibana via the Keycloak Proxy which provides the User Authentication against
     Keycloak and which forwards HTTP requests from authorized users to Kibana over the created overlay network.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
 4. ##### Deploy Logstash to the swarm
 
@@ -191,6 +195,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -p 8514:8514/udp \
                -p 8514:8514 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                -d dcm4che/logstash-dcm4chee:5.5.1-3
     ```
 
@@ -206,8 +211,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     to log to Logstash. Keycloak and the Archive application connects to Logstash over the created overlay network,
     so they do not rely on that the ports are published.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
 5. ##### Deploy OpenLDAP Server to the swarm
 
@@ -226,6 +232,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap \
                --mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-10.5
@@ -253,8 +260,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     ```
     specifies to emit audit logs to the Logstash container, using TLS (default: UDP).
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap` and
     `--mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d` takes care to store the LDAP database
@@ -281,6 +289,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e MANAGEMENT_HTTP_PORT=8990 \
                -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1-logstash
     ```
@@ -317,8 +326,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` delays the start of Keycloak until OpenLDAP and Logstash are
     listening on the specified port.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone` takes care to
     store the Keycloak server configuration in the specified host directory. It is initialized on first container
@@ -345,6 +355,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e HTTPS_PORT=8643 \
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                -d dcm4che/keycloak-proxy:3.2.1-1
     ```
 
@@ -377,8 +388,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     For further available environment variables of the Keycloak Proxy container see
     https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
 8. ##### Deploy PostgreSQL Server to the swarm
 
@@ -396,6 +408,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/db,dst=/var/lib/postgresql/data \
                -d dcm4che/postgres-dcm4chee:9.6-10
     ```
@@ -423,8 +436,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     For further available environment variables of the PostgreSQL container see
     https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
     
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/db,dst=/var/lib/postgresql/data` takes care to store the
     database in the specified host directory. It is initialized on first container start-up if it is not already
@@ -454,6 +468,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e WILDFLY_CHOWN='/opt/wildfly/standalone /storage' \
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
+               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount tye=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
                --mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
@@ -515,8 +530,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     For further available environment variables of the Archive container see
     https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables.
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` duplicates your host timezone inside
-    the container. Otherwise the container timezone is UTC.
+    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
+    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
+    Otherwise the container timezone is UTC.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone` takes care to store
     the Wildfly server configuration in the specified host directory. It is initialized on first container start-up if
@@ -652,7 +668,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "9200:9200"
           - "9300:9300"
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
         networks:
           - default
@@ -665,8 +682,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
         ports:
           - "5601:5601"
         volumes:
-          - /etc/timezone:/etc/timezone
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
         deploy:
           placement:
             constraints: [node.hostname == <elk-node>]
@@ -679,8 +696,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "8514:8514/udp"
           - "8514:8514"
         volumes:
-          - /etc/timezone:/etc/timezone
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
         deploy:
           placement:
             constraints: [node.hostname == <elk-node>]
@@ -696,7 +713,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
         deploy:
@@ -722,7 +740,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           MANAGEMENT_HTTP_PORT: 8990
           KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
         deploy:
           placement:
@@ -744,7 +763,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           HTTP_PORT: 8601
           HTTPS_PORT: 8643
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
         deploy:
           placement:
             constraints: [node.hostname == <elk-node>]
@@ -761,7 +781,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "5432:5432"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
         deploy:
           placement:
@@ -791,7 +812,8 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - db
           - logstash
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
         deploy:

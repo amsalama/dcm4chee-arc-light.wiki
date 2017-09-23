@@ -39,7 +39,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
                -e KEYCLOAK_WAIT_FOR=ldap:389 \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:3.2.1-1
     ```
@@ -72,8 +73,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     For further available environment variables of the Keycloak container see
     https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
 
-    Bind mount `-v /etc/localtime:/etc/localtime` duplicates your host timezone inside the container. Otherwise the
-    container timezone is UTC.
+    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
+    host timezone inside the container. Otherwise the container timezone is UTC.
     
     Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone` takes care to store the Keycloak server
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
@@ -112,7 +113,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_PASSWORD=pacs \
                -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
                -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
-               -v /etc/localtime:/etc/localtime \
+               -v /etc/localtime:/etc/localtime:ro \
+               -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
     ```
@@ -191,7 +193,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
@@ -209,7 +212,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
         depends_on:
           - ldap
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
@@ -217,7 +221,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "5432:5432"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
@@ -236,7 +241,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - keycloak
           - db
         volumes:
-          - /etc/localtime:/etc/localtime
+          - /etc/localtime:/etc/localtime:ro
+          - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```
