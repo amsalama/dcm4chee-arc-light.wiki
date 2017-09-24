@@ -278,6 +278,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     services:
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -288,6 +292,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -297,6 +305,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.10.5
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "8080:8080"
           - "8443:8443"

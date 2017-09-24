@@ -189,6 +189,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     services:
       ldap:
         image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -199,6 +203,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
         image: dcm4che/keycloak:3.2.1-1
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -217,6 +225,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       db:
         image: dcm4che/postgres-dcm4chee:9.6-10
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - "5432:5432"
         env_file: docker-compose.env
