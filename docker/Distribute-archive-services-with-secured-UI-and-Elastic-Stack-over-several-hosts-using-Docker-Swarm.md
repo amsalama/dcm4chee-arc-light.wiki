@@ -469,7 +469,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               --mount tye=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
+               --mount type=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
                --mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage \
                -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
     ```
