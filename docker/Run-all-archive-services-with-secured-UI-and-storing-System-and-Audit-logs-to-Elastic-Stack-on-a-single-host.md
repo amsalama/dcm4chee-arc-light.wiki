@@ -181,7 +181,6 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     --log-opt tag=keycloak \
     ```
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
-    ```
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
     - `-d dcm4che/keycloak:3.2.1-1-logstash` - to select the Docker image for Keycloak with pre-configured
