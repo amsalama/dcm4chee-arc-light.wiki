@@ -123,7 +123,7 @@ and / or
 
         dcmProperty: StorageID=wado-metadata
 
-If the storage ids are set (as shown above) then one must also configure the storage descriptors for these ids as explained in [Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Directory). Sample configurations for the _**wado-jpeg**_ and/or _**wado-metadata**_ storage directories are shown below : 
+If the storage ids are set (as shown above) then one must also configure the storage descriptors for these ids as explained in [Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Generic-Storage). Sample configurations for the _**wado-jpeg**_ and/or _**wado-metadata**_ storage directories are shown below : 
 
         dn: dcmStorageID=wado-jpeg,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmStorage
