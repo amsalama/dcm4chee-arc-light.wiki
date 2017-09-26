@@ -377,7 +377,7 @@ and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ld
 7.  One may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
     `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH`.
   
-8.  One may [change the default Storage Directory](Storage-Directory):
+8.  One may [change the default Storage Directory](Generic-Storage):
     `/var/local/dcm4chee-arc/fs1`.
 
 9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
