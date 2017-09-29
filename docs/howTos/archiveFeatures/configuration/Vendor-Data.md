@@ -1,4 +1,4 @@
-This page explains how one can add Vendor data from and archive device. Vendor data pertains to the stylesheets used by 
+This page explains how one can add Vendor data to an archive device. Vendor data pertains to the stylesheets used by 
 the archive for various purposes like processing of HL7 messages, coercion of object attributes to ensure DICOM VR compliance etc.
 
 ## Configuration
