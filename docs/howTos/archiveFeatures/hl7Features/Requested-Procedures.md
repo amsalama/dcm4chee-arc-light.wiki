@@ -1,6 +1,6 @@
 ## Overview
 One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. 
-These changes in requested procedures may be triggered by MPPS or when study is received. One needs to note that, if this notification 
+These changes in requested procedures may be triggered by MPPS or when study is completely received. One needs to note that, if this notification 
 is to be sent on Study Receive trigger, then there should be modality worklist entries referencing this study already in the archive.
 
 ## Configuration
