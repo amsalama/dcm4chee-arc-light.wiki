@@ -129,6 +129,7 @@ extracting them from the container:
 /tmp/data/update-config-5.10.2.ldif
 /tmp/data/update-config-5.10.3.ldif
 /tmp/data/update-config-5.10.4.ldif
+/tmp/data/update-config-5.10.5.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console

@@ -104,6 +104,7 @@ Installation and Configuration
                       ........
           </subsystem>
 
+
 8. Build the dcm4chee-arc-light project using `-Dsecure=ui` as below (Note : Use `-Dsecure=all` to build secure version of RESTful services as well.)
 
 
@@ -153,7 +154,8 @@ Installation and Configuration
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
-14. Create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well)
+14. For archive v5.10.4 or older, one may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well).
+    Note : Securing the RESTful services currently does not work from v5.10.5 onwards due to known [issue](https://github.com/dcm4che/dcm4chee-arc-light/issues/923)
 
 
             Client Id : dcm4chee-arc-rs
