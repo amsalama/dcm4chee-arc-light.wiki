@@ -84,7 +84,7 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.5,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.6,
 apply the update scripts for the previous versions, e.g.:
 ```
 > $ docker exec slapd-container-name update-data 5.9.3
@@ -93,10 +93,11 @@ apply the update scripts for the previous versions, e.g.:
 > $ docker exec slapd-container-name update-data 5.10.2
 > $ docker exec slapd-container-name update-data 5.10.3
 > $ docker exec slapd-container-name update-data 5.10.4
+> $ docker exec slapd-container-name update-data 5.10.5
 ```
 before one can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.5
+> $ docker exec slapd-container-name update-data 5.10.6
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -210,7 +211,7 @@ adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.10.0 to 5.10.5).
+(e.g. from 5.10.0 to 5.10.6).
 
 Optionally backup database into a text file, by
 ```
@@ -231,11 +232,11 @@ ALTER TABLE
 
 ## Run new version of DCM4CHEE Archive 5
 
-In v5.10.5, Keycloak was removed from the Archive Docker Images, but is now provided by a separate Docker image
+From v5.10.5 onwards, Keycloak is removed from the Archive Docker Images, but is now provided by a separate Docker image
 [#916](https://github.com/dcm4che/dcm4chee-arc-light/issues/916). So you have now start it separate from the
 Archive as described in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server).
 
-In v5.10.5, the Audit Record Reposity Proxy was removed from the Archive Docker Image, and the Keycloak Proxy is
+From v5.10.5 onwards, the Audit Record Repository Proxy is removed from the Archive Docker Image, and the Keycloak Proxy is
 provided as replacement by a separate Docker image [#917](https://github.com/dcm4che/dcm4chee-arc-light/issues/917).
 So you have now start it separate from the Archive as described in
 [Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-keycloak-proxy-server-securing-kibana).
@@ -262,7 +263,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -273,11 +274,11 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 ## (Optional) purge docker images of previous version
 ```
 > $ docker images | grep 10.3
-dcm4che/dcm4chee-arc-psql                                   5.10.4                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/dcm4chee-arc-psql                                   5.10.5                    18de70d7e0e6        5 weeks ago         552 MB
 dcm4che/slapd-dcm4chee                                      2.4.40-10.4               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
-Untagged: dcm4che/dcm4chee-arc-psql:5.10.3
+Untagged: dcm4che/dcm4chee-arc-psql:5.10.5
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
 Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
 Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d
