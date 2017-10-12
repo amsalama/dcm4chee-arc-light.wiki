@@ -1,6 +1,33 @@
 ### Overview
 One may use the RESTful service supported by the archive to store objects over the web. This can be done in one of the following ways : 
 
+Using Archive UI
+----------------
+
+1. To upload bulkdata (pdf, images and videos), this can be done on study level or on MWL level. One can find this option when clicked against 
+the study/MWL on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study.
+
+2. To upload DICOM objects, go to `More functions` and select `Upload DICOM objects` to select any number of DICOM objects 
+that needs to be uploaded. 
+
+Using dcm4che tool
+------------------
+Simply use the stowrs tool from dcm4che library. See below examples. 
+
+1. Send stow request to stowRS Receiver with the attribute given and img.jpeg bulkData.
+````
+stowrs -m PatientName=John^Doe -u http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies img.jpeg
+````
+
+2. Send stow request to stowRS Receiver with the given dicom file.
+````
+stowrs -u http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies
+object1.dcm object2.dcm
+````
+Note that currently the tool can support sending of multiple DICOM files at a time to the archive. But for bulkdata, 
+current version of tool supports sending only one bulkdata file at a time. Supported bulkdata extensions are `pdf, jpg, jpeg, mpg, mpg2` and `mpeg`. 
+See `stowrs --help` for more information.
+
 Using curl
 ----------
 
@@ -22,30 +49,3 @@ curl -X POST -H "Content-Type: multipart/related; type=application/dicom+json; b
 ````
 
 Corresponding JPEG data can be verified - [JPEG](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/wado.jpg)
-
-Using dcm4che tool
-------------------
-Simply use the stowrs tool from dcm4che library. See below examples. 
-
-1. Send stow request to stowRS Receiver with the attribute given and img.jpeg bulkData.
-````
-stowrs -m PatientName=John^Doe -u http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies img.jpeg
-````
-
-2. Send stow request to stowRS Receiver with the given dicom file.
-````
-stowrs -u http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies
-object1.dcm object2.dcm
-````
-Note that currently the tool can support sending of multiple DICOM files at a time to the archive. But for bulkdata, 
-current version of tool supports sending only one bulkdata file at a time. Supported bulkdata extensions are `pdf, jpg, jpeg, mpg, mpg2` and `mpeg`. 
-See `stowrs --help` for more information.
-
-Using Archive UI
-----------------
-
-1. To upload bulkdata (pdf, images and videos), this can be done on study level or on MWL level. One can find this option when clicked against 
-the study/MWL on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study.
-
-2. To upload DICOM objects, go to `More functions` and select `Upload DICOM objects` to select any number of DICOM objects 
-that needs to be uploaded. 
