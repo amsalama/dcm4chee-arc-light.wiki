@@ -13,3 +13,6 @@ Archive Device
 - [[Audit Logger]]
 - [[Generic Storage]]
 - [[S3 Storage]]
+
+
+Note : Feature specific configurations have not been explained here. One may refer to [Archive Features](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Features)
