@@ -49,7 +49,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-10.5
+           -d dcm4che/slapd-dcm4chee:2.4.44-10.6
 
 > $ docker run --name postgres \
            -p 5432:5432 \
@@ -274,9 +274,9 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 10.3
+> $ docker images | grep 10.5
 dcm4che/dcm4chee-arc-psql                                   5.10.5                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.40-10.4               ea5e03ffc25b        5 weeks ago         178 MB
+dcm4che/slapd-dcm4chee                                      2.4.44-10.5               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
 Untagged: dcm4che/dcm4chee-arc-psql:5.10.5

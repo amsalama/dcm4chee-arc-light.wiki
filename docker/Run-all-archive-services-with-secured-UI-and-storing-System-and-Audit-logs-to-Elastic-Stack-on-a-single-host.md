@@ -102,7 +102,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8514:8514 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/logstash-dcm4chee:5.5.1-3
+               -d dcm4che/logstash-dcm4chee:5.5.1-4
     ```
 
     ```
@@ -135,7 +135,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-10.5
+               -d dcm4che/slapd-dcm4chee:2.4.44-10.6
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -283,7 +283,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
     by
@@ -295,7 +295,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
-    - `-d dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui` - to select the Docker image for the Archive with
+    - `-d dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui` - to select the Docker image for the Archive with
       secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
       to Logstash.
 
@@ -379,7 +379,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:5.5.1-3
+        image: dcm4che/logstash-dcm4chee:5.5.1-4
         logging:
           driver: json-file
           options:
@@ -394,7 +394,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        image: dcm4che/slapd-dcm4chee:2.4.44-10.6
         logging:
           driver: gelf
           options:
@@ -470,7 +470,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.10.5-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
         logging:
           driver: gelf
           options:

@@ -116,13 +116,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui` - to select the Docker image for the Archive with secured UI.
+    - `-d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui` - to select the Docker image for the Archive with secured UI.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -188,7 +188,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-10.5
+        image: dcm4che/slapd-dcm4chee:2.4.44-10.6
         logging:
           driver: json-file
           options:
@@ -237,7 +237,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.10.5-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
         ports:
           - "8080:8080"
           - "8443:8443"
