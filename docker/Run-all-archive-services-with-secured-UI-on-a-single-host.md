@@ -42,7 +42,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:3.2.1-1
+               -d dcm4che/keycloak:3.2.1-10.6
     ```
 
     ```
@@ -202,7 +202,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:3.2.1-1
+        image: dcm4che/keycloak:3.2.1-10.6
         logging:
           driver: json-file
           options:
