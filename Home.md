@@ -5,7 +5,7 @@
 - [[IHE Integration Statement]]
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
 - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
-- [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
+- [Database Schema](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.11/index.html)
 - [[SQL Scripts for PostgreSQL]]
 - [[SQL Scripts for Oracle]]
 - [[SQL Scripts for SQL Server]]
