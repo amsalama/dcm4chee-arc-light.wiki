@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<database name="pacsdb" schema="public" type="PostgreSQL - 9.5.8">
+<database name="pacsdb" schema="public" type="PostgreSQL - 10.0">
    <tables>
       <table name="code" numRows="0" remarks="" schema="public" type="TABLE">
          <column autoUpdated="false" digits="0" id="0" name="pk" nullable="false" remarks="" size="19" type="int8">
