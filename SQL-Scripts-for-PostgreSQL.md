@@ -12,3 +12,4 @@
 - [update-5.8-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.8-psql.sql)
 - [update-5.9-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.9-psql.sql)
 - [update-5.10-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.10-psql.sql)
+- [update-5.11-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.11-psql.sql)
