@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 10.1.0](http://wildfly.org/downloads)
+- [Wildfly 11.0.0](http://wildfly.org/downloads)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 9.4](http://www.postgresql.org/download>)
@@ -481,19 +481,19 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: "C:\wildfly-10.1.0.Final"
+          JBOSS_HOME: "C:\wildfly-11.0.0.Final"
         
           JAVA: "C:\Program Files\Java\jdk1.8.0_65\bin\java"
         
-          JAVA_OPTS:  "-Dprogram.name=standalone.bat -Xms64M -Xmx512M -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -    Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n"
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n
         
         =========================================================================
         
-        09:22:51,531 INFO  [org.jboss.modules] (main) JBoss Modules version 1.5.1.Final
-        09:22:51,704 INFO  [org.jboss.msc] (main) JBoss MSC version 1.2.6.Final
-        09:22:51,767 INFO  [org.jboss.as] (MSC service thread 1-6) WFLYSRV0049: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) starting
+        09:22:51,531 INFO  [org.jboss.modules] (main) JBoss Modules version 1.6.1.Final
+        09:22:51,704 INFO  [org.jboss.msc] (main) JBoss MSC version 1.2.7.SP1
+        09:22:51,767 INFO  [org.jboss.as] (MSC service thread 1-6) WFLYSRV0049: WildFly Full 11.0.0.Final (WildFly Core 3.0.8.Final) starting
         :
-        09:22:54,094 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 28397ms - Started 1839 of 2270 services (683 services are lazy, passive or on-demand)
+        09:22:54,094 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 11.0.0.Final (WildFly Core 3.0.8.Final) started in 28397ms - Started 1839 of 2270 services (683 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
@@ -565,8 +565,8 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-13. One of the differences between the default configurations of Wildfly 9 and 10 is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. 
-Hence to make Wildfly 10 behave like default in Wildfly 9, adjust the managed-executor-services configuration using JBoss CLI as given below:
+13. One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. 
+Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the managed-executor-services configuration using JBoss CLI as given below:
 
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)

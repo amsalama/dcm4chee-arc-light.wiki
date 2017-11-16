@@ -3,7 +3,7 @@ This page is just to guide with new installation of secured version of archive w
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, Wildfly-10.1.0.Final, [Keycloak-overlay-2.4.0.Final and Keycloak-wildfly-adapter-dist-2.4.0.Final](http://www.keycloak.org/archive/downloads-2.4.0.html)
+1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.0.Final and Keycloak-wildfly-adapter-dist-3.4.0.Final](http://www.keycloak.org/archive/downloads-2.4.0.html)
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
@@ -14,7 +14,7 @@ Installation and Configuration
           (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are      present in the file `dcm4chee-arc/ldap.properties`.**_
+    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
      The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly configuration one may copy the original configuration file for JavaEE 8 Full Profile:
 
@@ -40,7 +40,6 @@ Installation and Configuration
             <subsystem xmlns="urn:jboss:domain:keycloak-server:1.1">
               <web-context>auth</web-context>
                 <providers>
-                   ..........
                    <provider>
                       module:org.dcm4che.audit-keycloak
                    </provider>
@@ -63,7 +62,6 @@ Installation and Configuration
                <subsystem xmlns="urn:jboss:domain:keycloak-server:1.1">
                  <web-context>auth</web-context>
                    <providers>
-                      ..........
                       <provider>
                          module:org.dcm4che.audit-keycloak
                       </provider>
@@ -72,7 +70,7 @@ Installation and Configuration
                    <spi name="eventsListener">
                       <provider name="dcm4che-audit" enabled="true">
                           <properties>
-                             <property name="includes" value="[&quot;LOGIN&quot;, &quot;LOGIN_ERROR&quot;, &quot;LOGOUT&quot;, &quot;LOGOUT_ERROR&quot;]"/>
+                             <property name="include-events" value="[&quot;LOGIN&quot;, &quot;LOGIN_ERROR&quot;, &quot;LOGOUT&quot;, &quot;LOGOUT_ERROR&quot;]"/>
                           </properties>
                        </provider>
                     </spi>
@@ -155,7 +153,6 @@ Installation and Configuration
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
 14. For archive v5.10.4 or older, one may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well).
-    Note : Securing the RESTful services currently does not work from v5.10.5 onwards due to known [issue](https://github.com/dcm4che/dcm4chee-arc-light/issues/923)
 
 
             Client Id : dcm4chee-arc-rs

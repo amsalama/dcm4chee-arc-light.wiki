@@ -74,8 +74,7 @@ below the list of extensions
         
   - Also, one needs to change the value of `spec-descriptor-property-replacement` 
       
-   change
-  
+   change  
     
          <subsystem xmlns="urn:jboss:domain:ee:4.0">
                      <spec-descriptor-property-replacement>false</spec-descriptor-property-replacement>
@@ -88,6 +87,51 @@ below the list of extensions
                      <spec-descriptor-property-replacement>true</spec-descriptor-property-replacement>
                      ........
          </subsystem>
+
+  - Also, `eventsListener` and its `provider` needs to be changed in the `keycloak-server` subsystem section.
+  
+   change
+   
+        <subsystem xmlns="urn:jboss:domain:keycloak-server:1.1">
+              <web-context>auth</web-context>
+                <providers>
+                   <provider>
+                      module:org.dcm4che.audit-keycloak
+                   </provider>
+                </providers>
+                ............
+                <spi name="eventsListener">
+                   <provider name="dcm4che-rest" enabled="true">
+                       <properties>
+                          <property name="includes" value="[&quot;LOGIN&quot;, &quot;LOGIN_ERROR&quot;, &quot;LOGOUT&quot;, &quot;LOGOUT_ERROR&quot;]"/>
+                       </properties>
+                    </provider>
+                 </spi>
+                 ...........
+        </subsystem>
+        ...........
+   
+   to
+   
+        ...........
+        <subsystem xmlns="urn:jboss:domain:keycloak-server:1.1">
+          <web-context>auth</web-context>
+           <providers>
+              <provider>
+                 module:org.dcm4che.audit-keycloak
+              </provider>
+           </providers>
+           ............
+           <spi name="eventsListener">
+              <provider name="dcm4che-audit" enabled="true">
+                  <properties>
+                     <property name="include-events" value="[&quot;LOGIN&quot;, &quot;LOGIN_ERROR&quot;, &quot;LOGOUT&quot;, &quot;LOGOUT_ERROR&quot;]"/>
+                  </properties>
+               </provider>
+            </spi>
+            ...........
+        </subsystem>
+        ...........
 
 Note that one may have just one or more war file names as specified here. 
 - It depends on one's application if one had secured only UI or RESTful servcies as well. Refer points 13-14 in [Installation & Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration).
