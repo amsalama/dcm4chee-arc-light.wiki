@@ -3,7 +3,7 @@ This page is just to guide with new installation of secured version of archive w
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.0.Final and Keycloak-wildfly-adapter-dist-3.4.0.Final](http://www.keycloak.org/archive/downloads-2.4.0.html)
+1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.0.Final and Keycloak-wildfly-adapter-dist-3.4.0.Final](http://www.keycloak.org/archive/downloads-3.4.0.html)
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
