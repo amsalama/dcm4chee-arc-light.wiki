@@ -148,7 +148,7 @@ Installation and Configuration
  
             Client Id : dcm4chee-arc-ui
             Valid Redirect UIs : /dcm4chee-arc/ui2/*
-            Admin URL : /dcm4chee-arc/ui2/
+            Admin URL : http://localhost:8080/dcm4chee-arc/ui2
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
@@ -157,7 +157,6 @@ Installation and Configuration
 
             Client Id : dcm4chee-arc-rs
             Valid Redirect UIs : /dcm4chee-arc/*
-            Admin URL : /dcm4chee-arc
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 21)
 
