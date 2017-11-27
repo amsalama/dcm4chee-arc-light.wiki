@@ -12,3 +12,4 @@
 - [update-5.8-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.8-oracle.sql)
 - [update-5.9-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.9-oracle.sql)
 - [update-5.10-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.10-oracle.sql)
+- [update-5.11-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.11-oracle.sql)

@@ -11,3 +11,4 @@
 - [update-5.8-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.8-sqlserver.sql)
 - [update-5.9-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.9-sqlserver.sql)
 - [update-5.10-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.10-sqlserver.sql)
+- [update-5.11-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.11-sqlserver.sql)
