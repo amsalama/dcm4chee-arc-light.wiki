@@ -621,13 +621,14 @@
          <column autoUpdated="false" digits="0" id="5" name="msg_props" nullable="false" remarks="" size="4000" type="varchar"/>
          <column autoUpdated="false" digits="0" id="6" name="num_failures" nullable="false" remarks="" size="10" type="int4"/>
          <column autoUpdated="false" digits="0" id="7" name="outcome_msg" nullable="true" remarks="" size="255" type="varchar"/>
-         <column autoUpdated="false" digits="6" id="8" name="proc_end_time" nullable="true" remarks="" size="29" type="timestamp"/>
-         <column autoUpdated="false" digits="6" id="9" name="proc_start_time" nullable="true" remarks="" size="29" type="timestamp"/>
-         <column autoUpdated="false" digits="0" id="10" name="queue_name" nullable="false" remarks="" size="255" type="varchar"/>
-         <column autoUpdated="false" digits="6" id="11" name="scheduled_time" nullable="false" remarks="" size="29" type="timestamp"/>
-         <column autoUpdated="false" digits="0" id="12" name="msg_status" nullable="false" remarks="" size="10" type="int4"/>
-         <column autoUpdated="false" digits="6" id="13" name="updated_time" nullable="false" remarks="" size="29" type="timestamp"/>
-         <column autoUpdated="false" digits="0" id="14" name="version" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="8" name="priority" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="9" name="proc_end_time" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="10" name="proc_start_time" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="11" name="queue_name" nullable="false" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="12" name="scheduled_time" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="13" name="msg_status" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="14" name="updated_time" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="15" name="version" nullable="true" remarks="" size="19" type="int8"/>
          <primaryKey column="pk" sequenceNumberInPK="1"/>
          <index name="queue_msg_pkey" unique="true">
             <column ascending="true" name="pk"/>

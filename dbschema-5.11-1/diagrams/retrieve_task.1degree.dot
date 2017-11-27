@@ -32,6 +32,7 @@ digraph "oneDegreeRelationshipsDiagram" {
       <TR><TD PORT="msg_props" COLSPAN="3" ALIGN="LEFT">msg_props</TD></TR>
       <TR><TD PORT="num_failures" COLSPAN="3" ALIGN="LEFT">num_failures</TD></TR>
       <TR><TD PORT="outcome_msg" COLSPAN="3" ALIGN="LEFT">outcome_msg</TD></TR>
+      <TR><TD PORT="priority" COLSPAN="3" ALIGN="LEFT">priority</TD></TR>
       <TR><TD PORT="proc_end_time" COLSPAN="3" ALIGN="LEFT">proc_end_time</TD></TR>
       <TR><TD PORT="proc_start_time" COLSPAN="3" ALIGN="LEFT">proc_start_time</TD></TR>
       <TR><TD PORT="queue_name" COLSPAN="3" BGCOLOR="#f4f7da" ALIGN="LEFT">queue_name</TD></TR>

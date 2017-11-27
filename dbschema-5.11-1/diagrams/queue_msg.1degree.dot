@@ -55,6 +55,7 @@ digraph "oneDegreeRelationshipsDiagram" {
       <TR><TD PORT="msg_props" COLSPAN="2" ALIGN="LEFT">msg_props</TD><TD PORT="msg_props.type" ALIGN="LEFT">varchar[4000]</TD></TR>
       <TR><TD PORT="num_failures" COLSPAN="2" ALIGN="LEFT">num_failures</TD><TD PORT="num_failures.type" ALIGN="LEFT">int4[10]</TD></TR>
       <TR><TD PORT="outcome_msg" COLSPAN="2" ALIGN="LEFT">outcome_msg</TD><TD PORT="outcome_msg.type" ALIGN="LEFT">varchar[255]</TD></TR>
+      <TR><TD PORT="priority" COLSPAN="2" ALIGN="LEFT">priority</TD><TD PORT="priority.type" ALIGN="LEFT">int4[10]</TD></TR>
       <TR><TD PORT="proc_end_time" COLSPAN="2" ALIGN="LEFT">proc_end_time</TD><TD PORT="proc_end_time.type" ALIGN="LEFT">timestamp[29,6]</TD></TR>
       <TR><TD PORT="proc_start_time" COLSPAN="2" ALIGN="LEFT">proc_start_time</TD><TD PORT="proc_start_time.type" ALIGN="LEFT">timestamp[29,6]</TD></TR>
       <TR><TD PORT="queue_name" COLSPAN="2" BGCOLOR="#f4f7da" ALIGN="LEFT">queue_name</TD><TD PORT="queue_name.type" ALIGN="LEFT">varchar[255]</TD></TR>
