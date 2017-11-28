@@ -21,17 +21,6 @@ $ sudo -i
 # exit
 ```
 
-###### On the Elastic Stack Node
-
-You will probably not be able to create a system group and user matching the elasticsearch user and group of the
-Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-on your host:
-
-```console 
-$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-groupadd: GID '102' already exists
-```
-
 ##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html) on the Elastic Stack Node
 
 - [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
@@ -81,7 +70,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:3.2.1-1
+               -d dcm4che/keycloak-proxy:3.4.0-1
     ```
     which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-start-keycloak-proxy-server-securing-kibana)
     by 
@@ -112,7 +101,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-10.6
+               -d dcm4che/slapd-dcm4chee:2.4.44-11.0
     ```
     which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
@@ -132,7 +121,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:9.6-10
+               -d dcm4che/postgres-dcm4chee:10.0-11
     ```
 
     which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-postgresql-server)
@@ -164,7 +153,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:3.2.1-10.6-logstash
+               -d dcm4che/keycloak:3.4.0-11.0-logstash
     ```
     which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'` -
@@ -191,7 +180,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.11.0-logstash-secure-ui
     ```
     which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -248,9 +237,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: elasticsearch:5.5.1
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.0.0
         environment:
           ES_JAVA_OPTS: -Xms512m -Xmx512m
+          TAKE_FILE_OWNERSHIP: 1
         logging:
           driver: json-file
           options:
@@ -263,7 +253,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: kibana:5.5.1
+        image: docker.elastic.co/kibana/kibana-oss:6.0.0
         logging:
           driver: json-file
           options:
@@ -274,7 +264,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:5.5.1-4
+        image: dcm4che/logstash-dcm4chee:6.0.0-4
         logging:
           driver: json-file
           options:
@@ -289,7 +279,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       keycloak-proxy:
-        image: dcm4che/keycloak-proxy:3.2.1-1
+        image: dcm4che/keycloak-proxy:3.4.0-1
         logging:
           driver: gelf
           options:
@@ -344,7 +334,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-10.6
+        image: dcm4che/slapd-dcm4chee:2.4.44-11.0
         logging:
           driver: gelf
           options:
@@ -359,7 +349,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:9.6-10
+        image: dcm4che/postgres-dcm4chee:10.0-11
         logging:
           driver: gelf
           options:
@@ -395,7 +385,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:3.2.1-10.6-logstash
+        image: dcm4che/keycloak:3.4.0-11.0-logstash
         logging:
           driver: gelf
           options:
@@ -416,7 +406,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.11.0-logstash-secure-ui
         logging:
           driver: gelf
           options:

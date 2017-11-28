@@ -42,7 +42,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:3.2.1-10.6
+               -d dcm4che/keycloak:3.4.0-11.0
     ```
 
     ```
@@ -93,7 +93,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     2017-09-05 12:04:10,914 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "keycloak-server.war" (runtime-name : "keycloak-server.war")
     2017-09-05 12:04:10,979 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:8990/management
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:8990
-    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.2.1.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
+    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.4.0.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
 4. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
@@ -116,13 +116,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.11.0-secure-ui
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui` - to select the Docker image for the Archive with secured UI.
+    - `-d dcm4che/dcm4chee-arc-psql:5.11.0-secure-ui` - to select the Docker image for the Archive with secured UI.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -188,7 +188,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-10.6
+        image: dcm4che/slapd-dcm4chee:2.4.44-11.0
         logging:
           driver: json-file
           options:
@@ -202,7 +202,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:3.2.1-10.6
+        image: dcm4che/keycloak:3.4.0-11.0
         logging:
           driver: json-file
           options:
@@ -224,7 +224,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       db:
-        image: dcm4che/postgres-dcm4chee:9.6-10
+        image: dcm4che/postgres-dcm4chee:10.0-11
         logging:
           driver: json-file
           options:
@@ -237,7 +237,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.11.0-secure-ui
         ports:
           - "8080:8080"
           - "8443:8443"

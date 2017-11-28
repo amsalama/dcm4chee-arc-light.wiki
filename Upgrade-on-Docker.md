@@ -49,7 +49,7 @@ the previous version, e.g.:
            -e STORAGE_DIR=/storage/fs1 \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-10.6
+           -d dcm4che/slapd-dcm4chee:2.4.44-11.0
 
 > $ docker run --name postgres \
            -p 5432:5432 \
@@ -57,7 +57,7 @@ the previous version, e.g.:
            -e POSTGRES_USER=pacs\
            -e POSTGRES_PASSWORD=pacs \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:9.6-10
+           -d dcm4che/postgres-dcm4chee:9.6-11
 ````
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -84,20 +84,15 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.9.2 to 5.10.6,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.10.4 to 5.11.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec slapd-container-name update-data 5.9.3
-> $ docker exec slapd-container-name update-data 5.10.0
-> $ docker exec slapd-container-name update-data 5.10.1
-> $ docker exec slapd-container-name update-data 5.10.2
-> $ docker exec slapd-container-name update-data 5.10.3
-> $ docker exec slapd-container-name update-data 5.10.4
 > $ docker exec slapd-container-name update-data 5.10.5
+> $ docker exec slapd-container-name update-data 5.10.6
 ```
 before one can update the LDAP configuration the current version by:
 ```
-> $ docker exec slapd-container-name update-data 5.10.6
+> $ docker exec slapd-container-name update-data 5.11.0
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -130,10 +125,12 @@ extracting them from the container:
 /tmp/data/update-config-5.10.3.ldif
 /tmp/data/update-config-5.10.4.ldif
 /tmp/data/update-config-5.10.5.ldif
+/tmp/data/update-config-5.10.6.ldif
+/tmp/data/update-config-5.11.0.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.10.2.ldif'
+> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.11.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -218,15 +215,15 @@ Optionally backup database into a text file, by
 ```
 > $ docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.7.x to 5.10.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.8.x to 5.11.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.8-psql.sql'
 > $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.9-psql.sql'
+> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
 ```
 before one can update PostgreSQL to the current version by:
 ```
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
+> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.11-psql.sql'
 ALTER TABLE
 :
 ```
@@ -264,7 +261,7 @@ Run new version of DCM4CHEE Archive 5, mounting the same host directories as use
            -v /var/local/dcm4chee-arc/storage:/storage \
            --link slapd:ldap \
            --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.10.6-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.11.0-secure-ui
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```
@@ -274,12 +271,12 @@ Creating dcm4cheearcpsql_dcm4chee-arc_1
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 10.5
-dcm4che/dcm4chee-arc-psql                                   5.10.5                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.44-10.5               ea5e03ffc25b        5 weeks ago         178 MB
+> $ docker images | grep 10.6
+dcm4che/dcm4chee-arc-psql                                   5.10.6                    18de70d7e0e6        5 weeks ago         552 MB
+dcm4che/slapd-dcm4chee                                      2.4.44-10.6               ea5e03ffc25b        5 weeks ago         178 MB
 
 > $ docker rmi 18de70d7e0e6 ea5e03ffc25b
-Untagged: dcm4che/dcm4chee-arc-psql:5.10.5
+Untagged: dcm4che/dcm4chee-arc-psql:5.10.6
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
 Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
 Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d

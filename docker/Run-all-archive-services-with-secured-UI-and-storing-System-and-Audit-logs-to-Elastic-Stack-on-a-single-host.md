@@ -6,15 +6,6 @@
 
 ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
-You will probably not be able to create a system group and user matching the elasticsearch user and group of the
-Elasticsearch container, because the used (u/g)id: `102` is typically already assigned to another system user/group
-on your host:
-
-```console 
-$ sudo groupadd -r elasticsearch-dcm4chee --gid=102
-groupadd: GID '102' already exists
-```
-
 ##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html)
 
 - [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
@@ -47,12 +38,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     $ docker run --network=dcm4chee_default --name elasticsearch \
                -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
+               -e TAKE_FILE_OWNERSHIP=1 \
                -p 9200:9200 \
                -p 9300:9300 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-               -d elasticsearch:5.5.1
+               -d docker.elastic.co/elasticsearch/elasticsearch-oss:6.0.0
     ```
 
     `-e ES_JAVA_OPTS="-Xms512m -Xmx512m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
@@ -80,7 +72,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     $ docker run --network=dcm4chee_default --name kibana \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d kibana:5.5.1
+               -d docker.elastic.co/kibana/kibana-oss:6.0.0
     ```
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
@@ -102,7 +94,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8514:8514 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/logstash-dcm4chee:5.5.1-4
+               -d dcm4che/logstash-dcm4chee:6.0.0-4
     ```
 
     ```
@@ -135,7 +127,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-10.6
+               -d dcm4che/slapd-dcm4chee:2.4.44-11.0
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -171,7 +163,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:3.2.1-10.6-logstash
+               -d dcm4che/keycloak:3.4.0-11.0-logstash
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -183,7 +175,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
-    - `-d dcm4che/keycloak:3.2.1-10.6-logstash` - to select the Docker image for Keycloak with pre-configured
+    - `-d dcm4che/keycloak:3.4.0-11.0-logstash` - to select the Docker image for Keycloak with pre-configured
       [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs to Logstash.
 
 7. ##### Start Keycloak Proxy Server securing Kibana
@@ -201,7 +193,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:3.2.1-1
+               -d dcm4che/keycloak-proxy:3.4.0-1
     ```
 
     ```
@@ -250,7 +242,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:9.6-10
+               -d dcm4che/postgres-dcm4chee:10.0-11
     ```
 
     which differs from [Run all archive services with secured UI on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
@@ -283,7 +275,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.11.0-logstash-secure-ui
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
     by
@@ -295,7 +287,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
-    - `-d dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui` - to select the Docker image for the Archive with
+    - `-d dcm4che/dcm4chee-arc-psql:5.11.0-logstash-secure-ui` - to select the Docker image for the Archive with
       secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
       to Logstash.
 
@@ -353,9 +345,10 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: elasticsearch:5.5.1
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.0.0
         environment:
           ES_JAVA_OPTS: -Xms512m -Xmx512m
+          TAKE_FILE_OWNERSHIP: 1
         logging:
           driver: json-file
           options:
@@ -368,7 +361,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: kibana:5.5.1
+        image: docker.elastic.co/kibana/kibana-oss:6.0.0
         logging:
           driver: json-file
           options:
@@ -379,7 +372,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:5.5.1-4
+        image: dcm4che/logstash-dcm4chee:6.0.0-4
         logging:
           driver: json-file
           options:
@@ -394,7 +387,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-10.6
+        image: dcm4che/slapd-dcm4chee:2.4.44-11.0
         logging:
           driver: gelf
           options:
@@ -409,7 +402,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:3.2.1-10.6-logstash
+        image: dcm4che/keycloak:3.4.0-11.0-logstash
         logging:
           driver: gelf
           options:
@@ -433,7 +426,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       keycloak-proxy:
-        image: dcm4che/keycloak-proxy:3.2.1-1
+        image: dcm4che/keycloak-proxy:3.4.0-1
         logging:
           driver: gelf
           options:
@@ -454,7 +447,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       db:
-        image: dcm4che/postgres-dcm4chee:9.6-10
+        image: dcm4che/postgres-dcm4chee:10.0-11
         logging:
           driver: gelf
           options:
@@ -470,7 +463,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.10.6-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.11.0-logstash-secure-ui
         logging:
           driver: gelf
           options:
