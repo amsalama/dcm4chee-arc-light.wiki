@@ -1,14 +1,19 @@
-Integration of Weasis viewer with DCM4CHEE archive 5.x
+Integration of Weasis viewer with unsecured DCM4CHEE archive 5.x
 
 ## Configuration
 
 1. Install Java Webstart, if one doesn't have it already in one's system by `sudo apt-get install icedtea-netx` for [UNIX]
 2. Download the latest versions of the [weasis.war](https://sourceforge.net/projects/dcm4che/files/Weasis/) and 
 [weasis-pacs-connector.war](https://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
-3. Open the Wildfly management console in http://localhost:9990/
-4. Select the `Deployments` tab. Add the `.war` files using the `Add` button (Choose Upload a new deployment or select 
-Replace when the file already exists)
-5. The default configuration in weasis-pacs-connector.war is meant to be used with dcm4chee-web3. To override this configuration 
+3. Open the Wildfly management console in http://localhost:9990/. Select the `Deployments` tab. Add the Weasis war files 
+using the `Add` button (Choose Upload a new deployment or select `Replace` when the file already exists).
+4. Alternatively one may deploy Weasis war files using JBoss CLI, e.g.:
+
+                                                             
+     [standalone@localhost:9990 /] deploy $WEASIS/weasis.war
+     [standalone@localhost:9990 /] deploy $WEASIS/weasis-pacs-connector.war
+
+5. The default configuration in `weasis-pacs-connector.war` is meant to be used with `dcm4chee-web3`. To override this configuration 
 and to be able to use it with DCM4CHEE archive 5.x versions, [download](https://github.com/nroduit/weasis-pacs-connector/tree/master/src/main/resources) 
 the current `weasis-connector-default.properties` and rename it to `weasis-pacs-connector.properties`. Also download 
 `dicom-dcm4chee.properties` (configuration of the dcm4chee archive)
