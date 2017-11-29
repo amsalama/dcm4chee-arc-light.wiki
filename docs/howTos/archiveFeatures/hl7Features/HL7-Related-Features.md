@@ -1,6 +1,7 @@
 - [[Conditional extraction of Scheduled Protocol Code]]
 - [[Extract Scheduled Procedure Step Status]]
 - [[Extract Scheduled station details]]
+- [[External HL7 Services]]
 - [[Forward received HL7 messages]]
 - [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
