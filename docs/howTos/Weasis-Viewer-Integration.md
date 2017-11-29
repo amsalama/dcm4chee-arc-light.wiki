@@ -8,10 +8,10 @@ Integration of Weasis viewer with unsecured DCM4CHEE archive 5.x
 3. Open the Wildfly management console in http://localhost:9990/. Select the `Deployments` tab. Add the Weasis war files 
 using the `Add` button (Choose Upload a new deployment or select `Replace` when the file already exists).
 4. Alternatively one may deploy Weasis war files using JBoss CLI, e.g.:
-
-                                                             
+````                                                     
      [standalone@localhost:9990 /] deploy $WEASIS/weasis.war
      [standalone@localhost:9990 /] deploy $WEASIS/weasis-pacs-connector.war
+````
 
 5. The default configuration in `weasis-pacs-connector.war` is meant to be used with `dcm4chee-web3`. To override this configuration 
 and to be able to use it with DCM4CHEE archive 5.x versions, [download](https://github.com/nroduit/weasis-pacs-connector/tree/master/src/main/resources) 
