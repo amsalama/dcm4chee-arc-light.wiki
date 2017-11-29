@@ -20,7 +20,8 @@ Ensure that the Remote Application Entity and HL7 Receiver are added as part of 
 
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the device that was created while configuring [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities). 
 Go to `Child objects` and select the required Application Entity from the dropdown of `Network AEs`.
-2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select a HL7 Application for the field `HL7 Application name` and `Save`.
+2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select HL7 Application that was created while 
+configuring [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) for the field `HL7 Application name` and `Save`.
 
 
 ## Testing
