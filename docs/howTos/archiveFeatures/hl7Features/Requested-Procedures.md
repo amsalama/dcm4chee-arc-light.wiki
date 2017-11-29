@@ -5,7 +5,7 @@ is to be sent on Study Receive trigger, then there should be modality worklist e
 
 ## Configuration
 
-Refer [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
+Add a [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
 
 ### Using Archive UI
 

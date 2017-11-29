@@ -6,7 +6,7 @@ to multiple HL7 receivers.
 ## Configuration
 
 Note that the HL7 Forward Rule can be configured on Archive Device level or on Archive HL7 Application Extension level. Below configuration that is
-explained is on Archive Device level. Refer [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
+explained is on Archive Device level. Add a [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
 
 ### Using Archive UI
 
