@@ -23,6 +23,7 @@ Go to `Child objects` and select the required Application Entity from the dropdo
 2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select HL7 Application that was created while 
 configuring [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) for the field `HL7 Application name` and `Save`.
 
+Note : One also needs to add/update [Vendor Data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) to use this feature.
 
 ## Testing
 
