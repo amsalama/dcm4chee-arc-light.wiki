@@ -7,8 +7,7 @@ messages are :
 - ADT^A40 - Change Patient ID
 - ADT^A47 - Merge Patient
 
-Note that the external HL7 application should be part of a device having at least one Application Entity. Standalone 
-devices which just contain HL7 application is not currently supported.
+Note that the external HL7 application should be part of a device having at least one Application Entity because currently patient data is accessible only by DICOM query. Standalone devices which just contain HL7 application is not currently supported.
 
 ## Configuration
 
