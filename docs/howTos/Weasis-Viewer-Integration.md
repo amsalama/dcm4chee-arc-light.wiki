@@ -1,4 +1,6 @@
-Integration of Weasis viewer with unsecured DCM4CHEE archive 5.x
+Integration of Weasis viewer with DCM4CHEE archive 5.x. 
+- To use this feature with secured version of archive (only UI secured), ensure that weasis.war version is 2.6.1 or higher. 
+- For weasis.war version 2.6.0 or lower, one may use this feature with unsecured version of archive.
 
 ## Configuration
 
