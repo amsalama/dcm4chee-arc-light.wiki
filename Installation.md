@@ -420,10 +420,10 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
 
-6.  Install jclouds 1.9.2 libraries as JBoss modules:
+6.  Install jclouds 2.0.2 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.0.2-noguava.zip
 
 7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
