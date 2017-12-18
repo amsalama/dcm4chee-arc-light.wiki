@@ -103,7 +103,7 @@ One can test this feature using dcm4che tools.
          
             hl7rcv -b 2576
 
-2. Send study to archive using storescu tool.
+2. Send study (which has MWL items referenced in archive) to archive using storescu tool.
 
             storescu  -c  DCM4CHEE@localhost:11112  /study.dcm
 
