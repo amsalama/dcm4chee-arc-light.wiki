@@ -22,7 +22,7 @@ explained is on Archive Device level. Add a [HL7 Receiver](https://github.com/dc
 
 ### Using LDAP
 
-One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+One may create a LDIF file and import it to the LDAP Server by using the _ldapmodify_ command line utility shown below, as an example : 
 - To configure on Archive device level,
 
 
