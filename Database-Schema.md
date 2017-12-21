@@ -4,7 +4,7 @@
 - [SQL Scripts for Oracle](#sql-scripts-for-oracle)
 - [SQL Scripts for SQL Server](#sql-scripts-for-sql-server)
 
-##Database Schema for PostgreSQL
+## Database Schema for PostgreSQL
 - [Version 5.12.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.12/index.html)
 - [Version 5.11.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.11-2/index.html)
 - [Version 5.10.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
@@ -14,7 +14,7 @@
 - [Version 5.6.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.6/index.html)
 - [Version 5.5.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.5/index.html)
 
-##SQL Scripts for PostgreSQL
+## SQL Scripts for PostgreSQL
 - [create-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-psql.sql)
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-case-insensitive-index.sql)
@@ -32,7 +32,7 @@
 - [update-5.11-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.11-psql.sql)
 - [update-5.12-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.12-psql.sql)
 
-##SQL Scripts for MySQL
+## SQL Scripts for MySQL
 - [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
 - [drop-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/drop-mysql.sql)
 - [update-5.1-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.1-mysql.sql)
@@ -48,7 +48,7 @@
 - [update-5.11-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.11-mysql.sql)
 - [update-5.12-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.12-mysql.sql)
 
-##SQL Scripts for Oracle
+## SQL Scripts for Oracle
 - [create-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-oracle.sql)
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-case-insensitive-index.sql)
@@ -66,7 +66,7 @@
 - [update-5.11-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.11-oracle.sql)
 - [update-5.12-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.12-oracle.sql)
 
-##SQL Scripts for SQL Server
+## SQL Scripts for SQL Server
 - [create-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-sqlserver.sql)
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-fk-index.sql)
 - [drop-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/drop-sqlserver.sql)
