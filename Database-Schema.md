@@ -30,7 +30,7 @@
 - [update-5.9-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.9-psql.sql)
 - [update-5.10-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.10-psql.sql)
 - [update-5.11-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.11-psql.sql)
-- [update-5.12-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.11-psql.sql)
+- [update-5.12-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.12-psql.sql)
 
 ##SQL Scripts for MySQL
 - [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
@@ -81,4 +81,4 @@
 - [update-5.9-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.9-sqlserver.sql)
 - [update-5.10-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.10-sqlserver.sql)
 - [update-5.11-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.11-sqlserver.sql)
-- [update-5.12-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.11-sqlserver.sql)
+- [update-5.12-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.12-sqlserver.sql)
