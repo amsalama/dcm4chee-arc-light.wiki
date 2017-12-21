@@ -2,7 +2,7 @@ Install DCM4CHEE Archive light 5.x
 ==================================
 Content
 - [Requirements](#requirements)
-- [Download and extract binary distribution package](#Download-and-extract-binary-distribution-package)
+- [Download and extract binary distribution package](#download-and-extract-binary-distribution-package)
 - [Initialize Database](#initialize-database)
   - [H2](#h2)
   - [PostgreSQL](#postgresql)
