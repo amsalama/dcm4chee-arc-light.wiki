@@ -403,10 +403,10 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
     
-3.  Install DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
+3.  Install DCM4CHE libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
 
 4.  Install JAI Image IO 1.2 libraries as JBoss module
     (needed for compression/decompression, does not work on Windows 64 bit
