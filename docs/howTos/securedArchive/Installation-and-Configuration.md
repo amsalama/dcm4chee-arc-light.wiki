@@ -152,7 +152,7 @@ Installation and Configuration
             Access Type : Confidential
             Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
 
-14. For archive v5.10.4 or older, one may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well).
+14. One may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm (Do this step only if one needs secured version of RESTful services as well).
 
 
             Client Id : dcm4chee-arc-rs
