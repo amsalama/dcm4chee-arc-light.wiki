@@ -196,17 +196,17 @@ needs to also refer to the section [Keycloak User Storage Federation](#keycloak-
             [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql-secure-ui.ear
 
 20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI, replace below the `5.x` with 
-the version number that one has built. Replace also <Public-Key> and <Secret-Key> with values from steps 12 and 13 respectively.
+the version number that one has built. Replace also `Public-Key` and `Secret-Key` with values from steps 12 and 13 respectively.
 
     - For versions 5.10.1 or older
  
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
 
     - For versions 5.10.2 or newer
  
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=<Public-Key>,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
+            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=Secret-Key)
 
 21. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure RESTful services, replace below the `5.x` with 
 the version number that one has built. Replace also <Public-Key> and <Secret-Key> with values from steps 12 and 14 respectively.
