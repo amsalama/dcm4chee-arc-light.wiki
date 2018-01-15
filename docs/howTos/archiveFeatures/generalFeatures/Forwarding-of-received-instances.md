@@ -17,7 +17,16 @@ OR
 and also add one _Exporter_ for each destination.
 
 ### Using Archive UI
-Coming soon
+
+1. Go to `Menu->Configuration`, then on `Devices` page click on `More Functions` and select `Create Exporter`. Select the 
+archive device to which Exporter needs to be connected to. Next, by clicking on `Exporter` section, enter the values for
+`Exporter ID`, `URI` and `Queue Name` and one or more optional values and click `Apply`.
+2. If one wants to add more optional values to the `Exporter`, click on `Edit` of the `dcm4chee-arc` device. Go to 
+`Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`. 
+Go to its `Child objects` and select the `Exporter` you just created from the list of `Exporter Descriptor`. You may add 
+values as needed for the optional properties.
+3. To create an `Export Rule`, go back to `Child Objects` of `dcm4chee-arc Archive Device Extension` and click on `+` against 
+the `Export Rule` field. Enter appropriate values and click `Save`.
 
 ### Using LDAP
 
@@ -121,11 +130,13 @@ Remote application entity STORESCP needs to be configured, as it acts as a desti
 
 Export Triggered Features
 -------------------------
-1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered IAN**_ in [Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification)
+1. One may trigger an Instance Availability Notification to be sent to systems on successful export/forwarding of instances 
+then one can follow the steps mentioned in _**Export Triggered IAN**_ in [Instance Availability Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification)
 
-2. One may trigger a Storage Commitment to be sent to systems on successful export/forwarding of instances then one can follow the steps mentioned in _**Export Triggered**_ in [Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+2. One may trigger a Storage Commitment to be sent to systems on successful export/forwarding of instances then one can 
+follow the steps mentioned in _**Export Triggered**_ in [Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
 
 
 Monitoring Export Tasks
 -----------------------
-One may also choose to monitor the export tasks by going to the `Menu`
+One may also choose to monitor the export tasks by going to the `Menu->Monitoring` page and click on `Export` tab.
