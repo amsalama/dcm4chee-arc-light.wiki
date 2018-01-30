@@ -11,6 +11,8 @@ Archive Device
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
 - [[Audit Logger]]
+- [[DICOM Exporter]]
+- [[Export Rule]]
 - [[Generic Storage]]
 - [[S3 Storage]]
 
