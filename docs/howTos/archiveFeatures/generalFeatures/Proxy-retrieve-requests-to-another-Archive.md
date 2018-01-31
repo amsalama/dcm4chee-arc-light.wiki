@@ -80,12 +80,14 @@ Go to the Control tab in archive UI and reload the configuration.
 ## Verification
 
 ### Required dcm4che Tools
+
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
-  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
+  simulating the external object source (e.g. modality) STORESCU, from which objects are being received
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
   simulating the external object destination (e.g. workstation) STORESCP, to which received objects are forwarded
 - [dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) implements a simple image archive
-- [movescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-movescu/README.md) implements both an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class
+- [movescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-movescu/README.md) implements both 
+an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class
 
 ### Procedure
 

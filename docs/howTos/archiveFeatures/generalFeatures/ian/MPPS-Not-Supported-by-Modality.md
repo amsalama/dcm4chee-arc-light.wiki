@@ -1,34 +1,76 @@
 ## Overview
 
+Instance Availability Notification can be sent when Modality Performed Procedure Step is `NOT` supported by a modality. 
+In this case, when the study is completely received and if below configurations are in place, an IAN notification will be sent out.
+
 ![ian-mpps-notSupported.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-notSupported.puml)
 
-One may either
-- create a LDIF file (e.g.):
+
+## Configuration
+
+Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
+for system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
+
+Other properties/fields required for this feature can be configured either by :
+- Using Archive UI - Can be configured either on :  
+    - Archive Device level (Send IAN for instances received by **any** Application Entity of the Archive) : 
+    
+        Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. 
+    Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of 
+    `Archive Device`. Enter values in fields `Ian Destination` (Remote AE Title configured as IAN destination), 
+    `IAN Delay`. To add more than one `IAN Destination` simply click `+ Add`.
+
+    - Archive Application Extension level (Send IAN for instances received by **this** Application Entity of the Archive) : 
+    
+        Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. Go to 
+    `Child Objects` and select an Application Entity from `Network AEs` dropdown. Go to its `Extensions` and 
+    `Edit extension` of `Network AE Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Network AE`. 
+    Enter values in fields `Ian Destination` (Remote AE Title configured as IAN destination) and `IAN Delay`. To add 
+    more than one `IAN Destination` simply click `+ Add`.    
+
+OR
+- Using LDAP - One may either create a LDIF file to add attributes either on : 
+    - Archive Device level (e.g.):
 
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmIanDestination
         dcmIanDestination: IANSCP
-        -
         
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmIanDelay
+        dcmIanDelay: PT5M        
+
+    OR
+    
+    - Archive AE level (e.g.):
+
+        version: 1
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDestination
+        dcmIanDestination: IANSCP
+        
+        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmIanDelay
         dcmIanDelay: PT5M
-        -
-		
+            		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+    
+   OR use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
+to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) 
+of the Archive Configuration.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
-
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
+One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
+or [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1)
+to understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
 Go to the Control tab in archive UI and reload the configuration.
-
-Note : Current sample archive ldap configuration already has the IANSCU queue object under dcm4chee-arc device and also dicomDevice 'ianscp' is configured to act as a destination of MPPS requests.
 
 ## Testing
 
@@ -37,7 +79,7 @@ Note : Current sample archive ldap configuration already has the IANSCU queue ob
 - [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md)
   simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class.
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
-  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received.
+  simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
   
 ### Verification
 
@@ -89,3 +131,16 @@ Note : Current sample archive ldap configuration already has the IANSCU queue ob
 (0000,1000) UI [2.25.231595008744213457665446840453625876754] AffectedSOPInsta
 
 ````
+
+## Monitoring IAN Tasks
+
+Go to the `Menu->Monitoring` page and click on `Queues` tab. 
+- Here you need to select `IAN Tasks` from `Queue` dropdown and may select one or more filters and query for the IAN tasks. 
+You can also just get the `Count` of IAN tasks.
+- You also have the option to `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) 
+or use bulk operations on IAN tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
+- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
+order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
+- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
+to see the option `Cancel all matching tasks` in the `All actions` dropdown.
+- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.

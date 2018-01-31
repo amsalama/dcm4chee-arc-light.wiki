@@ -40,7 +40,7 @@ acting as destination(s). (In the below case `STORESCP` acts as destination.)
 - [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md)
   simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class.
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
-  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received.
+  simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
   simulating the external object destination (e.g. central archive) STORESCP, to which received objects are forwarded.
   
@@ -144,7 +144,8 @@ acting as destination(s). (In the below case `STORESCP` acts as destination.)
 
           ianscp -b IANSCP:11117
 
-2. Export single study/series/object or export multiple studies using the archive UI. Select the `Queued Export` option.
+2. - Export single study/series/object (select the `Queued Export` option) or export multiple studies using the archive UI. 
+  Select the `Exporter` as `STORESCP` and also select the checkbox `IAN without export` and click `Export`.
 
 3. See in the `IANSCP` tool window that the Instance Availability notification has been received.
 
@@ -190,3 +191,16 @@ acting as destination(s). (In the below case `STORESCP` acts as destination.)
 (0000,1000) UI [2.25.301796958404223617751309352997837262621] AffectedSOPInsta
 
 ````
+
+## Monitoring IAN Tasks
+
+Go to the `Menu->Monitoring` page and click on `Queues` tab. 
+- Here you need to select `IAN Tasks` from `Queue` dropdown and may select one or more filters and query for the IAN tasks. 
+You can also just get the `Count` of IAN tasks.
+- You also have the option to `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) 
+or use bulk operations on IAN tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
+- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
+order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
+- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
+to see the option `Cancel all matching tasks` in the `All actions` dropdown.
+- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.

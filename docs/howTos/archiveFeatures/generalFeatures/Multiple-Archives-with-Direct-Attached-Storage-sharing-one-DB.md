@@ -46,7 +46,7 @@ _**Note**_ : The `dcmAltCMoveSCP` attribute can be added also on device level, b
 
 ### Required dcm4che Tools
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
-  simulating the external object source (e.g. modality) STORESCU, from which objects are getting received
+  simulating the external object source (e.g. modality) STORESCU, from which objects are being received
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
   simulating the external object destination (e.g. workstation) STORESCP, to which received objects are forwarded
 - [movescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-movescu/README.md) implements both an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class
