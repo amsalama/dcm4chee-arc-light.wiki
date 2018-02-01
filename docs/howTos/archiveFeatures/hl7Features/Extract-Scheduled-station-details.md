@@ -36,7 +36,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         dn: cn=Default Scheduled Station,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: hl7OrderScheduledStation
         cn: Default Scheduled Station
-        hl7OrderScheduledStationDeviceReference: dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        hl7OrderScheduledStationDeviceReference: dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         
         dn: cn=Test Scheduled Station,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: hl7OrderScheduledStation
@@ -53,7 +53,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         dn: cn=Default Scheduled Station,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: hl7OrderScheduledStation
         cn: Default Scheduled Station
-        hl7OrderScheduledStationDeviceReference: dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        hl7OrderScheduledStationDeviceReference: dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         
         dn: cn=Test Scheduled Station,hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: hl7OrderScheduledStation
@@ -63,12 +63,18 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         dcmRulePriority: 1
 
 
-The _**hl7OrderScheduledStation**_ configuration shown above can be added on archive device level or archive HL7 application extension level. One may refer to [Scheduled Station for HL7 Order](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7OrderScheduledStation.html#id1) to understand description of attributes.
+The _**hl7OrderScheduledStation**_ configuration shown above can be added on archive device level or archive HL7 application 
+extension level. One may refer to [Scheduled Station for HL7 Order](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7OrderScheduledStation.html#id1) 
+to understand description of attributes.
 
 Note : 
 
-- For testing purpose _storescu_ dcm4che tool is configured against the attribute _hl7OrderScheduledStationDeviceReference_ in the _Test Scheduled Station_ configuration as can be seen above. One can change the value of this attribute but ensure that the device is present in one's LDAP configuration. If not present, then one needs to add the device and then reference it in the _hl7OrderScheduledStation_
-- For testing the above configuration, an order feed message containing _modality_ as _CR_ is sent to the archive. Note that if priority is not set, then mwl item will also have the _unknown device_ details set against it.
+- For testing purpose _storescu_ dcm4che tool is configured against the attribute _hl7OrderScheduledStationDeviceReference_ 
+in the _Test Scheduled Station_ configuration as can be seen above. One can change the value of this attribute but ensure 
+that the device is present in one's LDAP configuration. If not present, then one needs to add the device and then reference 
+it in the _hl7OrderScheduledStation_
+- For testing the above configuration, an order feed message containing _modality_ as _CR_ is sent to the archive. 
+Note that if priority is not set, then mwl item will also have the _scheduledstation device_ details set against it.
 
 Go to the Control tab in archive UI and reload the configuration.
 

@@ -1,6 +1,6 @@
 ## Overview
 
-This page explains how one can configure a default scheduled station `Unknown` device required for HL7 order messages processing.
+This page explains how one can create a default scheduled station `scheduledstation` device required for HL7 order messages processing.
 While processing the HL7 order messages, archive requires this default scheduled station device when : 
 
 - the information related to the Scheduled Station Name and AE Title is not present in incoming HL7 order messages. 
@@ -19,21 +19,21 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
      
         version: 1
         
-        dn: dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dicomDevice
-        dicomDeviceName: unknown
+        dicomDeviceName: scheduledstation
         dicomInstalled: TRUE
         
-        dn: cn=dicom,dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: cn=dicom,dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dicomNetworkConnection
         dicomHostname: localhost
         cn: dicom
         dicomPort: 104
         
-        dn: dicomAETitle=UNKNOWN,dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dicomAETitle=SCHEDULEDSTATION,dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dicomNetworkAE
-        dicomAETitle: UNKNOWN
+        dicomAETitle: SCHEDULEDSTATION
         dicomAssociationAcceptor: TRUE
         dicomAssociationInitiator: TRUE
-        dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=unknown,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=scheduledstation,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
  

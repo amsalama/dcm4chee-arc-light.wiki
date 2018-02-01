@@ -203,7 +203,7 @@ Test [IHE Transaction RAD-5 Query Modality Worklist](http://ihe.net/uploadedFile
  (0040,0100) SQ [1 Items] ScheduledProcedureStepSequence
  >Item #1
  >(0008,0060) CS [MR] Modality
- >(0040,0001) AE [UNKNOWN] ScheduledStationAETitle
+ >(0040,0001) AE [SCHEDULEDSTATION] ScheduledStationAETitle
  >(0040,0002) DA [20170717] ScheduledProcedureStepStartDate
  >(0040,0003) TM [090706.076] ScheduledProcedureStepStartTime
  >(0040,0007) LO [SP Action Item X1_A1] ScheduledProcedureStepDescription

@@ -100,21 +100,13 @@ Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `
          (0000,0900) US [0] Status
          (0000,1000) UI [1.3.12.2.1107.5.8.1.12345678.199508041416590861483] AffectedSO
 
-
-4. Once the export forwarding is complete, the status in the Export Queue changes to `Completed` as can be seen on the 
-`Monitoring` page in the `Queues` tab as seen below : 
-
-![forwarding_of_instances.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/forwarding_of_instances.png) 
-
-5. Alternatively, one can also view the Export tasks in `Export` tab in `Monitoring` page. 
-
 ## Export Triggered Additional Features
 
 - Instance Availability Notification : After exporting study/series/objects, send an Instance Availability Notification 
 to one or more system(s). Refer [Export Triggered IAN](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered#rule-based-export-triggered-ian)
 
 - Storage Commitment request : After exporting study/series/objects, send Storage Commitment request to system.
-Refer [Export Triggered Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+Refer [Archive as SCU](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
 
 
 ## Monitoring Export Tasks

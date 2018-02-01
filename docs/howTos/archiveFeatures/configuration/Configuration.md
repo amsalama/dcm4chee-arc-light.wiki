@@ -1,13 +1,20 @@
 Device
 ------
+
 - [[Audit Record Repository]]
 - [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
+
+Following can be configured on `Device` level only.
+
 - [[Remote Application Entities]]
 - [[Vendor Data]]
 
 Archive Device
 --------------
+
+`Archive Device` is an extension to `Device`. Following can be configured on `Archive Device` level only.
+
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
 - [[Audit Logger]]

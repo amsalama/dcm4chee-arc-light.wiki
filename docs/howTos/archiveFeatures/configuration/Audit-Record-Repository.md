@@ -1,9 +1,9 @@
-This page explains how one can an Audit Record Repository. An Audit Record Repository is required if one wants to make use of 
-[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) features.
+## Overview
+
+This page explains how one can add an Audit Record Repository. to make use of [Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) 
+features.
 
 ## Configuration
-
-Ensure that [Audit logger](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logger) is configured as well.
 
 ### Using Archive UI
 
@@ -49,5 +49,8 @@ One may refer [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networkin
 [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1),
 [dcm4che Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkConnection.html#id1) and
 [Audit Record Repository](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditRecordRepository.html#id1) to understand the description of attributes.
+
+Ensure that after creation of an Audit Record Repository as explained above, 
+[Audit logger](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logger) is configured as well.
 
 Go to the Control tab in archive UI and reload the configuration.

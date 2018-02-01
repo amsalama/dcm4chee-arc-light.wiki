@@ -68,7 +68,7 @@ With Queued Export one can also send out :
 to one or more system(s). Refer [Export Triggered IAN](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered#ui-based-export-triggered-ian)
 
 - Storage Commitment request : Without exporting study/series/objects, send Storage Commitment request to system.
-Refer [Export Triggered Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+Refer [Archive as SCU](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
 
 
 ## Monitoring Export Tasks for Queued Export

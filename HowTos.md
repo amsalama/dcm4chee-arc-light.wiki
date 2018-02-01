@@ -2,6 +2,6 @@
 - [[Configuration]]
 - [[MESA Tests]]
 - [[Secured Archive]]
-- [[TLS Handhshake Tests]]
+- [[TLS Handshake Tests]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Weasis Viewer Integration]]
