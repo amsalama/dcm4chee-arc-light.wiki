@@ -3,13 +3,13 @@ This page is just to guide with new installation of secured version of archive w
 
 Installation and Configuration
 ------------------------------
-1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.0.Final and Keycloak-wildfly-adapter-dist-3.4.0.Final](http://www.keycloak.org/archive/downloads-3.4.0.html)
+1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.3.Final and Keycloak-wildfly-adapter-dist-3.4.3.Final](http://www.keycloak.org/archive/downloads-3.4.3.html)
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
 3. Copy configuration files into the WildFly installation:
 
-        > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [UNIX]
+        > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [Unix]
         > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
           (Select D = directory)
 
@@ -30,7 +30,8 @@ Installation and Configuration
 
 5. Run the below command from $WILDFLY_HOME/bin to add Keycloak to Wildfly server configuration
 
-            jboss-cli.sh --file=keycloak-install.cli
+            ./jboss-cli.sh --file=keycloak-install.cli [Unix]
+            jboss-cli.sh --file=keycloak-install.cli [Windows]
 
 6. In the dcm4chee-arc.xml, in the `keycloak-server` subsystem section add `eventsListener` and its provider, as shown below : 
 
