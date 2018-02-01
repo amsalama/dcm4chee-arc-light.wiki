@@ -26,6 +26,7 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | Study Deleted (by scheduler or UI) | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8) |
 | Study Service (Update Study attributes) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | TLS Node-Authentication failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| UI triggered Reschedule/Cancel/Delete of Queue(s)/Export Task(s)/Retrieve Task(s) | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | Update Study/Series Expiration Dates | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | User authentication by Keycloak | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
 | [WADO-URI](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.2) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
