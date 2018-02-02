@@ -1,9 +1,11 @@
 @startuml
+box "ARCHIVE"
 boundary "Archive UI"
 control "Archive RS"
 control "Dicom Exporter"
 database DB
 entity "Archive AE"
+end box
 entity "Destination AE"
 
 "Archive UI" -> "Archive RS": HTTP GET /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/dicom:{destAET}

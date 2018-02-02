@@ -1,15 +1,20 @@
 @startuml
+box "ARCHIVE"
 boundary "Archive UI"
 control "Archive RS"
+control "Archive Queue"
 control "Dicom Exporter"
 database DB
 entity "Archive AE"
+end box
 entity "Destination AE"
 
 "Archive UI" -> "Archive RS": HTTP GET /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/{ExporterID}
-create "Dicom Exporter"
-"Archive RS" -> "Dicom Exporter" : queryLDAP(ExporterID)
-"Archive RS" -> "Dicom Exporter" : export(studyUID)
+"Archive RS" -> "Archive RS" : queryLDAP(ExporterID)
+"Archive RS" -> "Archive Queue" : put message in queue
+"Archive Queue" -> "Archive RS" : success
+"Archive UI" <- "Archive RS": HTTP 202 (Accepted - \n"Command executed successfully")
+"Archive Queue" -> "Dicom Exporter" : export(studyUID)
 "Dicom Exporter" -> DB : query(arcAET,studyUID)
 "Dicom Exporter" <-- DB : matches
 "Dicom Exporter" -> "Archive AE": send(arcAET,matches,destAET)
@@ -22,6 +27,5 @@ end
 "Archive AE" -> "Destination AE": A-RELEASE-RQ
 "Archive AE" <-- "Destination AE": A-RELEASE-RSP
 "Dicom Exporter" <-- "Archive AE": completed: ##
-"Archive RS" <-- "Dicom Exporter": COMPLETED, completed: ##
-"Archive UI" <-- "Archive RS": HTTP 200 (completed: ##)
+"Archive Queue" <-- "Dicom Exporter": COMPLETED, completed: ##
 @enduml
