@@ -1,0 +1,20 @@
+@startuml
+participant USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+database DB
+end box
+"USER" -> "Archive UI": Upload DICOM object(s) \nor Bulkdata (pdf/image/video) \nfrom local system
+"Archive UI" -> "Archive UI": Create MIME Multipart/Related \nmessage. Set correct headers.
+"Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies
+"Archive RS" -> "Archive RS": Process POST request. \nRead request-headers and \nparse MIME Multipart/Related message.
+"Archive RS" -> "Archive RS": Store object(s).
+alt study present in DB
+    "Archive RS" -> "DB": Update study record.
+else study not present in DB
+    "Archive RS" -> "DB": Create study.
+end
+"Archive RS" -> "Archive UI": Response OK(all objects were uploaded)/\nACCEPTED(some but not all were uploaded)/\nConflict(failed to upload all).
+"Archive UI" -> "USER": UI shows message \nif there was Conflict, \nelse it means success.
+@enduml
