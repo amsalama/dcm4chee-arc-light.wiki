@@ -1,0 +1,15 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+database DB
+end box
+"USER" -> "Archive UI": Select filter(s) \nand Query Studies
+"Archive UI" -> "Archive RS": Set Accept Header \nas application/json. \nAppend filters to \nStudy Query URL and \nHTTP GET /dcm4chee-arc/\naets/{arcAET}/rs/studies
+"Archive RS" -> "Archive RS": Process GET request. \nRead filters and \nset them in Study Query predicate.
+"Archive RS" -> "DB": Query database using \nthe built Study Query.
+"DB" -> "Archive RS": Study Results sent back based \non filters.
+"Archive RS" -> "Archive UI": Response OK - list \nof Studies sent in json format.
+"Archive UI" -> "USER": UI shows list \nof Studies.
+@enduml

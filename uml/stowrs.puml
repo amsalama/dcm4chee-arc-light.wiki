@@ -1,5 +1,5 @@
 @startuml
-participant USER
+actor USER
 box "ARCHIVE"
 boundary "Archive UI"
 control "Archive RS"

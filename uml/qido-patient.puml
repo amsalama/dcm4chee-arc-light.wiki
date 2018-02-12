@@ -1,0 +1,15 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+database DB
+end box
+"USER" -> "Archive UI": Select filter(s) \nand Query Patients.
+"Archive UI" -> "Archive RS": Set Accept Header \nas application/json. \nAppend filters to \nPatient Query URL and \nHTTP GET /dcm4chee-arc/\naets/{arcAET}/rs/patients
+"Archive RS" -> "Archive RS": Process GET request. \nRead filters and \nset them in Patient Query predicate.
+"Archive RS" -> "DB": Query database using \nthe built Patient Query.
+"DB" -> "Archive RS": Patient Results sent back based \non filters.
+"Archive RS" -> "Archive UI": Response OK - list \nof Patients sent in json format.
+"Archive UI" -> "USER": UI shows list \nof Patients.
+@enduml

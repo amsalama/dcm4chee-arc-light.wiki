@@ -1,0 +1,15 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+database DB
+end box
+"USER" -> "Archive UI": Query Series \nof a Study.
+"Archive UI" -> "Archive RS": Set Accept Header \nas application/json and \nHTTP GET /dcm4chee-arc/\naets/{arcAET}/rs/studies/\n{StudyInstanceUID}/series
+"Archive RS" -> "Archive RS": Process GET request. \nCreate Series Query predicate.
+"Archive RS" -> "DB": Query database using \nthe built Series Query.
+"DB" -> "Archive RS": Series Results specific to the Study \nsent back based \non filters.
+"Archive RS" -> "Archive UI": Response OK - list \nof Series specific to the Study \nsent in json format.
+"Archive UI" -> "USER": UI shows list \nof Series for the selected \nStudy.
+@enduml
