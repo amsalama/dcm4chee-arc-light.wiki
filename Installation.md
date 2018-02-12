@@ -191,6 +191,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         include         /etc/openldap/schema/dicom.schema
         include         /etc/openldap/schema/dcm4che.schema
         include         /etc/openldap/schema/dcm4chee-archive.schema
+        include         /etc/openldap/schema/dcm4chee-archive-ui.schema
 
 3.  Directory Base DN and Root User DN are specified in `slapd.conf` by
 
@@ -211,6 +212,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4che.ldif
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive.ldif
+        > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive-ui.ldif
 
 2.  Directory Base DN and Root User DN can be modified by changing the values of
     attributes
@@ -307,6 +309,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         $DCM4CHEE_ARC/ldap/apacheds/dicom.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4che.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive.ldif
+        $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive-ui.ldif
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 

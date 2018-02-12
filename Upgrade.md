@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.10.0 to 5.11.0). So one does not need to update the database schema
+of the version number (e.g. from 5.11.0 to 5.12.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.10.5 to 5.10.6). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
@@ -33,15 +33,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.11-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.12-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.11-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.12-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.11-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.12-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.11-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.12-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.11-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.12-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.11-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.12-oracle.sql
 
 ### MS SQL Server
 
@@ -91,6 +91,7 @@ Update LDAP Schema
         > sudo rm "/etc/ldap/slapd.d/cn=config/cn=schema/cn={4}dicom.ldif"
         > sudo rm "/etc/ldap/slapd.d/cn=config/cn=schema/cn={5}dcm4che.ldif"
         > sudo rm "/etc/ldap/slapd.d/cn=config/cn=schema/cn={6}dcm4chee-archive.ldif"
+        > sudo rm "/etc/ldap/slapd.d/cn=config/cn=schema/cn={7}dcm4chee-archive-ui.ldif"
 
 2.  Restart slapd:
 
@@ -101,6 +102,7 @@ Update LDAP Schema
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4che.ldif
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive.ldif
+        > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4chee-archive-ui.ldif
 
 ### OpenDJ
 1.  Replace previous schema files in OpenDJ schema configuration directory by new versions
@@ -130,6 +132,7 @@ Update LDAP Schema
 
         $DCM4CHEE_ARC/ldap/apacheds/dcm4che.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive.ldif
+        $DCM4CHEE_ARC/ldap/apacheds/dcm4chee-archive-ui.ldif
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
@@ -137,26 +140,21 @@ Update LDAP Data
 ----------------
 
 If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
-Archive devices - to the provided default configuraton, one has to adjust the provided `update-data-VERSION.ldif` files
+Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.9.2 to 5.10.6, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.10.4 to 5.12.0, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.9.2.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.9.3.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.0.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.1.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.2.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.3.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.4.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.5.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.6.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.11.0.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-data-5.11.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-data-5.12.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -227,7 +225,7 @@ You may either remove that Audit Suppress Criteria from the Audit Logger(s)
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.11.0
+Latest version of DCM4CHEE Archive available is 5.12.0
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -287,7 +285,7 @@ Latest version of DCM4CHEE Archive available is 5.11.0
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
 
-11. Deploy new DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+11. Deploy new DCM4CHEE Archive 5.x (replace 5.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
