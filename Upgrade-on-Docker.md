@@ -1,82 +1,74 @@
 ## Stop and remove containers with previous version
+```console
+$ docker stop ldap db arc
+ldap
+db
+arc
 ```
-> $ docker stop dcm4chee-arc postgres slapd
-dcm4chee-arc
-postgres
-slapd
-
-> $ docker rm -v dcm4chee-arc postgres slapd
-dcm4chee-arc
-postgres
-slapd
+```console
+$ docker rm -v ldap db arc
+ldap
+db
+arc
 ```
 or using [Docker Composite](https://docs.docker.com/compose/)
 ```console
-> $ docker-compose down
-Stopping dcm4cheearcpsql_dcm4chee-arc_1 ... done
-Stopping dcm4cheearcpsql_postgres_1 ... done
-Stopping dcm4cheearcpsql_slapd_1 ... done
-Removing dcm4cheearcpsql_dcm4chee-arc_1 ... done
-Removing dcm4cheearcpsql_postgres_1 ... done
-Removing dcm4cheearcpsql_slapd_1 ... done
-Removing network dcm4cheearcpsql_default
+$ docker-compose -p dcm4chee-arc down
+Stopping dcm4cheearc_arc_1  ... done
+Stopping dcm4cheearc_db_1   ... done
+Stopping dcm4cheearc_ldap_1 ... done
+Removing dcm4cheearc_arc_1  ... done
+Removing dcm4cheearc_db_1   ... done
+Removing dcm4cheearc_ldap_1 ... done
+Removing network dcm4cheearc_default
 ```
 
 ## Remove previous Wildfly configuration and deployment
 Remove or rename the directory, which was mapped to `/opt/wildfly/standalone`, e.g.:
 ```
-> $ sudo mv /var/local/dcm4chee-arc/wildfly /tmp
+$ sudo mv /var/local/dcm4chee-arc/wildfly /tmp
 ```
 
 ## Run new version of OpenLDAP Server and PostgreSQL Server
 Run new version of OpenLDAP Server and PostgreSQL Server, mounting the same host directories as used with
 the previous version, e.g.:
 ```
-> $ docker run --name slapd \
+$ docker run --network=dcm4chee_default --name ldap \
            -p 389:389 \
-           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
-           -e LDAP_ORGANISATION=dcm4che.org \
-           -e LDAP_ROOTPASS=secret \
-           -e LDAP_CONFIGPASS=secret \
-           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
-           -e AE_TITLE=DCM4CHEE \
-           -e DICOM_HOST=dockerhost \
-           -e DICOM_PORT=11112 \
-           -e HL7_PORT=2575 \
-           -e SYSLOG_HOST=logstash \
-           -e SYSLOG_PORT=8512 \
-           -e SYSLOG_PROTOCOL=UDP \
-           -e STORAGE_DIR=/storage/fs1 \
+           -v /etc/localtime:/etc/localtime:ro \
+           -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
            -d dcm4che/slapd-dcm4chee:2.4.44-12.0
 
-> $ docker run --name postgres \
+$ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
            -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs\
+           -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
+           -v /etc/localtime:/etc/localtime:ro \
+           -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
            -d dcm4che/postgres-dcm4chee:10.0-12
-````
+```
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
 ```console
-> $ docker-compose up -d slapd postgres
-Creating dcm4cheearcpsql_postgres_1
-Creating dcm4cheearcpsql_slapd_1
-
+$ docker-compose -p dcm4chee-arc up -d ldap db
+Creating network "dcm4cheearc_default" with the default driver
+Creating dcm4cheearc_db_1   ... done
+Creating dcm4cheearc_ldap_1 ... done
 ```
 
 ## Update LDAP schema and configuration data
 Optionally backup configuration into a LDIF file, by
 ```console
-> $ docker exec slapd-container-name export-data > config_backup.ldif
+$ docker exec slapd-container-name export-data > config_backup.ldif
 ```
 
 ### Update LDAP schema
 ```console
-> $ docker exec slapd-container-name update-schema
+$ docker exec slapd-container-name update-schema
 modifying entry "cn={4}dicom,cn=schema,cn=config"
 modifying entry "cn={5}dcm4che,cn=schema,cn=config"
 modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
@@ -96,21 +88,21 @@ Network Application Entities or by configuring multiple Archive devices - then a
 should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.10.4 to 5.11.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec slapd-container-name update-data 5.10.5
-> $ docker exec slapd-container-name update-data 5.10.6
-> $ docker exec slapd-container-name update-data 5.11.0
+$ docker exec slapd-container-name update-data 5.10.5
+$ docker exec slapd-container-name update-data 5.10.6
+$ docker exec slapd-container-name update-data 5.11.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-> $ docker exec slapd-container-name update-data 5.12.0
+$ docker exec slapd-container-name update-data 5.12.0
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 If one made structural changes to the provided default configuration, then adjust the provided LDIF files -
 extracting them from the container:
 ```
-> $ docker cp slapd-container-name:/etc/ldap/data /tmp
-> $ ls -1 /tmp/data/update*
+$ docker cp slapd-container-name:/etc/ldap/data /tmp
+$ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.2.0.ldif
 /tmp/data/update-config-5.2.1.ldif
 /tmp/data/update-config-5.3.0.ldif
@@ -141,7 +133,7 @@ extracting them from the container:
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-> $ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.11.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.11.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -168,7 +160,7 @@ Since v5.6.0, user names and passwords for the secured version are stored in LDA
 previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
 
 ```console
-> $ docker exec slapd-container-name init-users
+$ docker exec slapd-container-name init-users
 modifying entry "olcDatabase={1}hdb,cn=config"
 adding new entry "ou=users,dc=dcm4che,dc=org"
 adding new entry "uid=admin,ou=users,dc=dcm4che,dc=org"
@@ -181,7 +173,7 @@ Since v5.8.0, [realm management permissions are granted](https://github.com/dcm4
 to the `admin` user. For upgrading from previous versions than v5.8.0 one may grant these permissions by
 
 ```console
-> $ docker exec slapd-container-name init-realm-management
+$ docker exec slapd-container-name init-realm-management
 adding new entry "ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=create-client,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=impersonation,ou=realm-management,dc=dcm4che,dc=org"
@@ -193,7 +185,7 @@ Since v5.9.0, [role auditlog](https://github.com/dcm4che/dcm4chee-arc-light/issu
 to the `admin` user. For upgrading from previous versions than v5.9.0 one may assign this role by
 
 ```console
-> $ docker exec slapd-container-name init-auditlog-group
+$ docker exec slapd-container-name init-auditlog-group
 adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
 
@@ -203,7 +195,7 @@ You may either remove that Audit Suppress Criteria from the Audit Logger(s)
 - using the UI in v5.10.4+, or
 - remove the Audit Logger child node directly in LDAP by
     ````console
-    > $ docker exec slapd-container-name fix#783
+    $ docker exec slapd-container-name fix#783
     deleting entry "cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
     ````
 
@@ -211,7 +203,7 @@ In v5.10.5, Keycloak was upgraded to 3.2.1.Final, which Realm Adminstration Cons
 When upgrading from before v5.10.5, grant additional realm management permissions for these operations to the `admin`
 user by
 ````console
-> $ docker exec slapd-container-name add-query-permissions
+$ docker exec slapd-container-name add-query-permissions
 adding new entry "cn=query-users,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=query-groups,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=query-realms,ou=realm-management,dc=dcm4che,dc=org"
@@ -224,17 +216,17 @@ Not needed for upgrading from a version which differs only in the third componen
 
 Optionally backup database into a text file, by
 ```
-> $ docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
+$ docker exec postgres-container-name su -c 'pg_dump $POSTGRES_DB' postgres > db_backup.sql
 ```
 To update from an older version than the most-recent previous version, e.g. from 5.9.x to 5.12.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.11-psql.sql'
+$ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.10-psql.sql'
+$ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.11-psql.sql'
 ```
 before one can update PostgreSQL to the current version by:
 ```
-> $ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.12-psql.sql'
+$ docker exec postgres-container-name su -c 'psql $POSTGRES_DB $POSTGRES_USER < /sql/update-5.12-psql.sql'
 ALTER TABLE
 :
 ```
@@ -252,45 +244,43 @@ So you have now start it separate from the Archive as described in
 
 Run new version of DCM4CHEE Archive 5, mounting the same host directories as used with the previous version, e.g.:
 ```
-> $ docker run --name dcm4chee-arc \
+$ docker run --network=dcm4chee_default --name arc \
            -p 8080:8080 \
+           -p 8443:8443 \
            -p 9990:9990 \
            -p 11112:11112 \
            -p 2575:2575 \
-           -e LDAP_BASE_DN=dc=dcm4che,dc=org \
-           -e LDAP_ROOTPASS=secret \
-           -e LDAP_CONFIGPASS=secret \
-           -e ARCHIVE_DEVICE_NAME=dcm4chee-arc \
            -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs\
+           -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
-           -e WILDFLY_ADMIN_USER=admin \
-           -e WILDFLY_ADMIN_PASSWORD=admin \
-           -e JAVA_OPTS="-Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true" \
-           -e WILDFLY_CHOWN="/opt/wildfly/standalone /storage" \
+           -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
+           -v /etc/localtime:/etc/localtime:ro \
+           -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -v /var/local/dcm4chee-arc/storage:/storage \
-           --link slapd:ldap \
-           --link postgres:db \
-           -d dcm4che/dcm4chee-arc-psql:5.12.0-secure-ui
+           -d dcm4che/dcm4chee-arc-psql:5.12.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
-```
-> $ docker-compose up -d dcm4chee-arc
-Creating dcm4cheearcpsql_dcm4chee-arc_1
+```console
+$ docker-compose -p dcm4chee-arc up -d arc
+dcm4cheearc_ldap_1 is up-to-date
+dcm4cheearc_db_1 is up-to-date
+Creating dcm4cheearc_arc_1  ... done
 ```
 
 ## (Optional) purge docker images of previous version
 ```
-> $ docker images | grep 11.0
-dcm4che/dcm4chee-arc-psql                                   5.11-0                    18de70d7e0e6        5 weeks ago         552 MB
-dcm4che/slapd-dcm4chee                                      2.4.44-11.0               ea5e03ffc25b        5 weeks ago         178 MB
+$ docker images | grep 11.0
+dcm4che/dcm4chee-arc-psql                                        5.11.0                   6325cba71d48        2 months ago        763MB
+dcm4che/slapd-dcm4chee                                           2.4.44-11.0              4deeafe1c04d        2 months ago        158MB
 
-> $ docker rmi 18de70d7e0e6 ea5e03ffc25b
+$ docker images | grep 11 | grep postgres
+dcm4che/postgres-dcm4chee                                        10.0-11                  4da907a5ceca        2 months ago        287MB
+
+$ docker rmi 6325cba71d48 4deeafe1c04d 4da907a5ceca
 Untagged: dcm4che/dcm4chee-arc-psql:5.11.0
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe32cdaf1e41318d19f90e98a8c699e38eaba45ad66b048f0491f491d52d5688
-Deleted: sha256:18de70d7e0e65d48e6b84759a7a951d14ae7f52e6cde18babd7f9204b2f5aec0
-Deleted: sha256:febc0170891ac025816697fa18f3f7494bddde65038a4fc746a2d212fa9a259d
-Deleted: sha256:dcda48705c697068a3b76c39eb5c0bb0806adf407acd580ff6d4cd5d1ba2386e
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:2ec3b073fe50ead69c9a84b091ca8d7e905c728c8737c986ce61ff2c20e890f6
+Deleted: sha256:6325cba71d48a93833a241f4bf09ed4e24271e2051b643c455452b2eb0c83ab2
+Deleted: sha256:09ddf24fdc2dc711ddfdb5e5cb0bbcd67b1c70403c3cf65565b6363c5a37bd72
+Deleted: sha256:677fee2d9f06280f158ee486b27e6108091dd46df2892ca5e5d3be7760f35fcd
 :
 ```
