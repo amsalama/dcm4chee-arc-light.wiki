@@ -154,7 +154,7 @@ the previous versions, e.g.:
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-data-5.12.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.12.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
