@@ -12,7 +12,7 @@ Add a [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Rece
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device.Go to `Extensions` and 
 `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`.
 2. Enter values in fields `HL7 Procedure Status Update Task Polling Interval`, `HL7 Procedure Status Update Tasks Fetch Size`, 
-`HL7 ADT Sending Application` and `HL7 ADT Receiving Application` as shown below.
+`HL7 Procedure Status Update Sending Application` and `HL7 Procedure Status Update Receiving Application` as shown below.
 3. As explained above, if one wants this synchronization to be done on :
 
     a. MPPS trigger : Set values for fields `HL7 Procedure Status Update Timeout` and `HL7 Procedure Status Update On Timeout`.
