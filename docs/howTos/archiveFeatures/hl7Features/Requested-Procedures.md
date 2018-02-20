@@ -65,7 +65,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: hl7PSUDelay
-        hl7PSUDelay: TRUE
+        hl7PSUDelay: PT1M
 
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration.
