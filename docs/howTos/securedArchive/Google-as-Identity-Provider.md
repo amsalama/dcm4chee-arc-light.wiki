@@ -25,7 +25,7 @@ to see the archive UI page.
 seen when he/she authenticates with the user/password. This page shows the fields `Username`, `Email`, `First Name`, and `Last Name`.
 Once the fields are updated, user can proceed to see the archive UI page. 
 - This is because by default when you created the Identity Provider, the `First Login Flow` is set as `first broker login`. 
-- If one wishes to skip the `Update Profile` page shown to the user when he/she logs in, one may do so by going to 
+- If one wants to skip the `Update Profile` page shown to the user when he/she logs in, one may do so by going to 
 `Authentication` in `dcm4che` realm. Select `First Broker Login`. The `Review Profile` is `Required`. Go to `Actions`, 
 select `Config`. Default value for `Update Profile on First Login` is `missing`. Change it to `off` and `Save`.
 
