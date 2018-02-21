@@ -27,6 +27,12 @@ and `Save`.
 
 - You may add user(s) in `keycloakIdentityProvider` realm, which will be used for login via this Standalone Keycloak system. 
 
+### Certificate Signing Authority
+
+- Keycloak created a key-pair and automatically generated a self-signed certificate, when you created the realm in Step 4
+of [Standalone Keycloak Installation & Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Standalone-Keycloak-as-Identity-Provider#standalone-keycloak-installation-and-configuration) 
+- To change the default key-pair and certificate to the ones required by your application, refer 
+[Adding an existing keypair and certificate](http://www.keycloak.org/docs/3.0/server_admin/topics/realms/keys.html)
 
 ## Identity Provider Configuration
 
