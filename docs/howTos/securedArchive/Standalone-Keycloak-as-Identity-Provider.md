@@ -8,7 +8,7 @@ create Standalone Keycloak as Identity Provider in `dcm4che` realm.
         docker run --name keycloak -p 8880:8880 -p 8843:8843 -p 8990:8990 -e HTTP_PORT=8880 -e HTTPS_PORT=8843 -e MANAGEMENT_HTTP_PORT=8990 
         -e KEYCLOAK_ADMIN_USER=admin -e KEYCLOAK_ADMIN_PASSWORD=admin -d dcm4che/keycloak:3.4.3-12.0
 
-2. Login to this Standalone Keycloak system and go to `Master` realm.
+2. Login to this Standalone Keycloak system. Replace `<ip>` with the hostname/ip where this Standalone Keycloak system is running. 
 
         http://<ip>:8880/auth
 
