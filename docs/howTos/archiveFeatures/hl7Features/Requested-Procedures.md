@@ -1,9 +1,9 @@
 ## Overview
 One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. 
 These changes in requested procedures may be triggered by MPPS or when study is completely received. 
-- on MPPS trigger : Modality worklist entries referencing the study instance UID present in MPPS should be received by 
+- on MPPS trigger : Modality worklist entries, referencing the study instance UID present in MPPS, should be received by 
 archive before the MPPS is received.
-- on Study Receive trigger : Modality worklist entries referencing this study should be received by archive before the 
+- on Study Receive trigger : Modality worklist entries, referencing this study, should be received by archive before the 
 study is received.
 
 ## Configuration
