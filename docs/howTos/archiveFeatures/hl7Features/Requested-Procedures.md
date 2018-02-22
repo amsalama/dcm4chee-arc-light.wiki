@@ -1,7 +1,10 @@
 ## Overview
 One can use this feature when there is need to notify the configured HL7 receivers about changes of status of requested procedures. 
-These changes in requested procedures may be triggered by MPPS or when study is completely received. One needs to note that, if this notification 
-is to be sent on Study Receive trigger, then there should be modality worklist entries referencing this study already in the archive.
+These changes in requested procedures may be triggered by MPPS or when study is completely received. 
+- on MPPS trigger : Modality worklist entries referencing the study instance UID present in MPPS should be received by 
+archive before the MPPS is received.
+- on Study Receive trigger : Modality worklist entries referencing this study should be received by archive before the 
+study is received.
 
 ## Configuration
 
@@ -79,32 +82,51 @@ Go to the Control tab in archive UI and reload the configuration.
 
 ## Testing
 
-One can test this feature using dcm4che tools.
+### Required dcm4che Tools
+
+- [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
+  simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
+- [hl7snd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-hl7snd/README.md)
+  simulating the HL7 Sender (e.g. DSS/Order Filler), which sends the HL7 messages to archive.
+- [hl7rcv](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-hl7rcv/README.md)
+  simulating the HL7 receiver (e.g. DSS/Order Filler), which receives the HL7 messages.
+- [mppsscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-mppsscu/README.md)
+  simulating the SCU for Modality Performed Procedure Step (MPPS) SOP Class and for the Verification SOP Class.
+
+### Verification
 
 **MPPS Triggered**
 
-1. Start the HL7 receiver using hl7rcv tool.
+1. Send an Order Message to the archive using hl7snd tool.
+
+            hl7snd -c localhost:2575 /path-to-HL7-message
+            
+2. Start the HL7 receiver using hl7rcv tool.
          
             hl7rcv -b 2576
 
-2. Send study to archive using storescu tool.
+3. Send study to archive using storescu tool.
 
             storescu  -c  DCM4CHEE@localhost:11112  /study.dcm
 
-3. Send the MPPS to the archive using mppsscu tool. Ensure that PlacerOrderNumberImagingServiceRequest and FillerOrderNumberImagingServiceRequest are present in the ScheduledStepAttributesSequence in MPPS that is being sent to the archive.
+4. Send the MPPS to the archive using mppsscu tool. Ensure that PlacerOrderNumberImagingServiceRequest and FillerOrderNumberImagingServiceRequest are present in the ScheduledStepAttributesSequence in MPPS that is being sent to the archive.
 
             mppsscu  -c  DCM4CHEE@localhost:11112  /mpps.dcm
 
-4. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.
+5. After the configured _hl7PSUTimeout_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.
 
 **Study receive Triggered**
 
-1. Start the HL7 receiver using hl7rcv tool.
+1. Send an Order Message to the archive using hl7snd tool.
+
+            hl7snd -c localhost:2575 /path-to-HL7-message
+            
+2. Start the HL7 receiver using hl7rcv tool.
          
             hl7rcv -b 2576
 
-2. Send study (which has MWL items referenced in archive) to archive using storescu tool.
+3. Send study (which has MWL items referenced in archive) to archive using storescu tool.
 
             storescu  -c  DCM4CHEE@localhost:11112  /study.dcm
 
-3. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.
+4. After the configured _hl7PSUDelay_ and _hl7PSUTaskPollingInterval_, it can be seen in the hl7rcv tool window that the OMG^O19 notification has been received.
