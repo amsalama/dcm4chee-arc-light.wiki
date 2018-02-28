@@ -1,6 +1,6 @@
 Integration of Weasis viewer with DCM4CHEE archive 5.x. 
 - To use this feature with secured version of archive (only UI secured), ensure that weasis.war version is 2.6.1 or higher. 
-- This feature can not be used with secured version of archive (UI and RESTful both secured); since RESTful services need token sent by Keycloak to validate the requests. Briefly this means, when user authenticates himself using UI, Keycloak sends a token to UI client, and this token is then sent by UI to server whenever user accesses the secured RESTful services over UI. W.r.t Weasis application integrated with dcm4chee-archive, if user uses Weasis to view objects (which in turn calls WADO RESTful services of archive), currently there is no mechanism as to how Weasis shall send this token to archive's WADO RESTful services.
+- This feature can not be used with secured version of archive (UI and RESTful both secured); since RESTful services need token sent by Keycloak to validate the requests. Briefly this means, when user authenticates himself using UI, Keycloak sends a token to UI client, and this token is then sent by UI to server whenever user accesses the secured RESTful services over UI. W.r.t Weasis application integrated with dcm4chee-archive, if user uses Weasis to view objects (which in turn calls WADO RESTful services of archive), currently there is no mechanism as to how Weasis shall send this token to access archive's WADO RESTful services.
 - For weasis.war version 2.6.0 or lower, one may use this feature with unsecured version of archive.
 
 ## Configuration
