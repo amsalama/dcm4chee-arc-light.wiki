@@ -230,19 +230,19 @@ Latest version of DCM4CHEE Archive available is 5.12.0
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > rm -r modules/modules/org/dcm4che
+        > rm -r modules/org/dcm4che
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
 
 2. If upgrading from version 5.6.x or older, update QueryDSL libraries to 4.1.4 as JBoss module:
 
         > cd  $WILDFLY_HOME
-        > rm -r modules/modules/com/querydsl
+        > rm -r modules/com/querydsl
         > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
 
 3. If upgrading from version 5.6.x or older, update jclouds ibraries to 1.9.2 as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > rm -r modules/modules/com/apache/jclouds
+        > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
 
 4. (Re-)Start WildFly in standalone mode with the correct configuration file:
