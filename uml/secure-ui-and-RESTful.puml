@@ -1,0 +1,16 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+end box
+"USER" -> "Archive UI": Access secure UI at \nhttp://<host>:<port>/dcm4chee-arc/ui2. \nEnter login credentials.
+"Archive UI" -> "Keycloak": Send authentication request.
+"Keycloak" -> "Archive UI": Successful authentication. \nAccess and ID Token with \ninformation sent.
+"Archive UI" -> "Archive RS": Access services by passing \nthe Bearer token sent by Keycloak.
+"Archive RS" -> "Keycloak": Send token to be validated to Keycloak \nfor RESTful client.
+"Keycloak" -> "Archive RS": Token validated.
+"Archive RS" -> "Archive UI": Send 200-OK response alongwith required data \nas needed by UI.
+"Archive UI" -> "Archive UI": Prepare Studies \npage using data sent by server.
+"Archive UI" -> "USER": User shown Studies \npage.
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+participant CURL_USER
+box "ARCHIVE"
+control "Archive RS"
+database DB
+end box
+"CURL_USER" -> "Archive RS": Send HTTP GET /dcm4chee-arc/\naets/{arcAET}/rs/studies/<studyUID>
+"Archive RS" -> "Archive RS": Process GET request with path params \nand set them in Query predicate.
+"Archive RS" -> "DB": Query database for matches.
+"DB" -> "Archive RS": Matching results sent back based \non filters.
+"Archive RS" -> "Archive RS": Prepare Http Response. Set Media \nType as multipart/related
+"Archive RS" -> "CURL_USER": Send back the multipart/related object.
+@enduml

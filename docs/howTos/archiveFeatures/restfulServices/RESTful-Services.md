@@ -1,9 +1,10 @@
+- [[External Archive DICOM Services]]
+- [[External Archive HL7 Services]]
+- [[Forward RESTful services to other archive]]
 - [[Imaging Object Change Management]]
-- [[RESTful-triggered-sychronization-of-other-archive]]
 - [[Pre fetch of WADO objects]]
 - [[Store objects by STOW-RS]]
 - [[UI Triggered DICOM Export]]
-
 
 
 One can refer to the complete list of RESTful services supported by the archive as mentioned in 

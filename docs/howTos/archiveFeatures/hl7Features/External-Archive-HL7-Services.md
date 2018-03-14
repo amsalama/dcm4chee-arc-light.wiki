@@ -1,13 +1,14 @@
 ## Overview
 
-This feature enables sending HL7 ADT messages to an external HL7 application using Archive UI. Current supported ADT 
-messages are : 
+This feature enables Primary Archive to use following service on an External Archive and subsequently send HL7 ADT messages 
+to HL7 application configured on External Archive. Current supported ADT messages are : 
 - ADT^A28 - Create Patient 
 - ADT^A31 - Update Patient
 - ADT^A40 - Change Patient ID
 - ADT^A47 - Merge Patient
 
-Note that the external HL7 application should be part of a device having at least one Application Entity because currently patient data is accessible only by DICOM query. Standalone devices which just contain HL7 application is not currently supported.
+Note that the External Archive should have a HL7 application and at least one Application Entity, as patient data is 
+currently accessible only by DICOM query. Standalone devices which contain just HL7 application is not currently supported.
 
 ## Configuration
 
