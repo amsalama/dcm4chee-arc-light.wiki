@@ -16,7 +16,7 @@ The feature can be explained/configured in two parts :
 
 ### Verification
 
-1. For [Store Access Control](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#configuring-directly-on-application-entity) 
+1. For [Store Access Control : Configured on AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#configuring-directly-on-application-entity) 
 - Store study1 to archive using `storescu` tool as shown below 
 
         storescu -c DCM4CHEE1@localhost:11112 /path_to_study1.dcm
@@ -28,7 +28,7 @@ The feature can be explained/configured in two parts :
 - Go to archive UI and select `DCM4CHEE1` in the AE dropdown and query studies, one will notice that only `study1` is seen, but not `study2`.
 Similarly, select `DCM4CHEE2` in the AE dropdown and query studies, one will notice that only `study2` is seen, but not `study1`.
 
-2. For [Store Access Control](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#using-store-access-control-rule)
+2. For [Store Access Control : Configured using Rule](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#using-store-access-control-rule)
 
 - Store study having InstitutionName as `InstitutionAny` to archive using `storescu` tool as shown below 
 
