@@ -1,5 +1,6 @@
 - [[Access control based on Archive AEs]]
 - [[Authorize object storage by external service]]
+- [[Auto Deletion of Rejected Instances]]
 - [[Compression of received images]]
 - [[Deletion of anciently accessed studies]]
 - [[Export previous entity of replaced instances]]

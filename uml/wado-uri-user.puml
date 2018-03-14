@@ -1,0 +1,16 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+database DB
+end box
+"USER" -> "Archive UI": Query to View DICOM object
+"Archive UI" -> "Archive RS": Send HTTP GET /dcm4chee-arc/\naets/{arcAET}/wado?requestType=WADO\n&studyUID=<studyUID>\n&seriesUID=<seriesUID>\n&objectUID=<objectUID>
+"Archive RS" -> "Archive RS": Process GET request. \nRead query params and \nset them in Query predicate.
+"Archive RS" -> "DB": Query database for matches.
+"DB" -> "Archive RS": Matching results sent back based \non filters.
+"Archive RS" -> "Archive RS": Prepare Http Response. Set Media \nType based on type of object
+"Archive RS" -> "Archive UI": Response OK - WADO object sent \nback in required format.
+"Archive UI" -> "USER": UI shows the object based \non the MIME type.
+@enduml
