@@ -6,6 +6,18 @@ One can retain studies/series for specified periods of time and expire them auto
 
 ## Configuration
 
+### Using Archive UI
+
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. `Edit Extension` of `Device Extension`,
+then `Edit Extension` of `Archive Device`.
+2. Configure values for mandatory fields `Reject Expired Studies Polling Interval`, `Reject Expired Studies Polling Start Time`, 
+`Reject Expired Studies AE Title` _**(ensure that you have an Application Entity with Archive AE Extension created with this value, for  Rejection of expired study/Series to work)**_ 
+and optional fields `Reject Expired Studies Fetch Size`, `Reject Expired Series Fetch Size` and `Expire Series Individually`
+as needed. You may or may not change value of field `Allow Rejection For Data Retention Policy Expired` and `Save`. 
+3. Next Go to `Child Objects` and create `Study Retention Policy` as required. See below for example values.
+
+
+### Using LDAP
 One may either
 - create a LDIF file (e.g.):
 
