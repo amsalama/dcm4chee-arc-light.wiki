@@ -5,6 +5,7 @@
 - [SQL Scripts for SQL Server](#sql-scripts-for-sql-server)
 
 ## Database Schema for PostgreSQL
+- [Version 5.13.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.13/index.html)
 - [Version 5.12.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.12/index.html)
 - [Version 5.11.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.11-2/index.html)
 - [Version 5.10.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.10/index.html)
@@ -31,6 +32,7 @@
 - [update-5.10-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.10-psql.sql)
 - [update-5.11-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.11-psql.sql)
 - [update-5.12-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.12-psql.sql)
+- [update-5.13-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/update-5.13-psql.sql)
 
 ## SQL Scripts for MySQL
 - [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
@@ -47,6 +49,7 @@
 - [update-5.10-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.10-mysql.sql)
 - [update-5.11-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.11-mysql.sql)
 - [update-5.12-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.12-mysql.sql)
+- [update-5.13-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.13-mysql.sql)
 
 ## SQL Scripts for Oracle
 - [create-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-oracle.sql)
@@ -65,6 +68,7 @@
 - [update-5.10-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.10-oracle.sql)
 - [update-5.11-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.11-oracle.sql)
 - [update-5.12-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.12-oracle.sql)
+- [update-5.13-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.13-oracle.sql)
 
 ## SQL Scripts for SQL Server
 - [create-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-sqlserver.sql)
@@ -82,3 +86,4 @@
 - [update-5.10-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.10-sqlserver.sql)
 - [update-5.11-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.11-sqlserver.sql)
 - [update-5.12-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.12-sqlserver.sql)
+- [update-5.13-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.13-sqlserver.sql)

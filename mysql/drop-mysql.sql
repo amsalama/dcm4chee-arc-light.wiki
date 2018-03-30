@@ -1,6 +1,9 @@
 alter table content_item drop foreign key FK_gudw6viy7lrf5t5hetw7mbgh5;
 alter table content_item drop foreign key FK_pyrd1nhijag5ct0ee9xqq4h78;
 alter table content_item drop foreign key FK_9kpe6whsov3ur9rph4ih2vi5a;
+alter table diff_task drop foreign key FK_dlrthwe594xvfeta3kyuih3ip;
+alter table diff_task_attrs drop foreign key FK_1sbjtesix8hkq310i84lfg0xi;
+alter table diff_task_attrs drop foreign key FK_72rsx022j2wu9noi6jldvq95r;
 alter table export_task drop foreign key FK_g6atpiywpo2100kn6ovix7uet;
 alter table hl7psu_task drop foreign key FK_pev4urgkk7id2h1ijhv8domjx;
 alter table ian_task drop foreign key FK_1fuh251le2hid2byw90hd1mly;
@@ -48,6 +51,8 @@ alter table verify_observer drop foreign key FK_qjgrn9rfyyt6sv14utk9ijcfq;
 drop table if exists code;
 drop table if exists content_item;
 drop table if exists dicomattrs;
+drop table if exists diff_task;
+drop table if exists diff_task_attrs;
 drop table if exists export_task;
 drop table if exists hl7psu_task;
 drop table if exists ian_task;

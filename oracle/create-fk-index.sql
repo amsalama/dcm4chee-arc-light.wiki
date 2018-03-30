@@ -1,6 +1,8 @@
 create index FK_gudw6viy7lrf5t5hetw7mbgh5 on content_item (code_fk) ;
 create index FK_pyrd1nhijag5ct0ee9xqq4h78 on content_item (name_fk) ;
 create index FK_9kpe6whsov3ur9rph4ih2vi5a on content_item (instance_fk) ;
+--create index FK_dlrthwe594xvfeta3kyuih3ip on diff_task (queue_msg_fk) ;
+create index FK_1sbjtesix8hkq310i84lfg0xi on diff_task_attrs (diff_task_fk) ;
 create index FK_g6atpiywpo2100kn6ovix7uet on export_task (queue_msg_fk) ;
 create index FK_pev4urgkk7id2h1ijhv8domjx on hl7psu_task (mpps_fk) ;
 create index FK_1fuh251le2hid2byw90hd1mly on ian_task (mpps_fk) ;
@@ -22,7 +24,7 @@ create index FK_56r2g5ggptqgcvb3hl11adke2 on patient (resp_person_fk) ;
 create index FK_oo232lt89k1b5h8mberi9v152 on patient_id (issuer_fk) ;
 create index FK_fryhnb2ppb6fcop3jrrfwvnfy on rel_study_pcode (pcode_fk) ;
 create index FK_mnahh8fh77d365m6w2x4x3f4q on rel_study_pcode (study_fk) ;
-create index FK_mxokt1gw5g1e7rc3ssotvuqix on retrieve_task (queue_msg_fk) ;
+--create index FK_mxokt1gw5g1e7rc3ssotvuqix on retrieve_task (queue_msg_fk) ;
 create index FK_oiq81nulcmtg6p85iu31igtf5 on series (inst_code_fk) ;
 create index FK_pu4p7k1o9hleuk9rmxvw2ybj6 on series (metadata_fk) ;
 create index FK_5n4bxxb2xa7bvvq26ao7wihky on series (perf_phys_name_fk) ;

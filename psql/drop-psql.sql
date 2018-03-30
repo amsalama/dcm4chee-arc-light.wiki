@@ -1,6 +1,9 @@
 alter table content_item drop constraint if exists FK_gudw6viy7lrf5t5hetw7mbgh5;
 alter table content_item drop constraint if exists FK_pyrd1nhijag5ct0ee9xqq4h78;
 alter table content_item drop constraint if exists FK_9kpe6whsov3ur9rph4ih2vi5a;
+alter table diff_task drop constraint if exists FK_dlrthwe594xvfeta3kyuih3ip;
+alter table diff_task_attrs drop constraint if exists FK_1sbjtesix8hkq310i84lfg0xi;
+alter table diff_task_attrs drop constraint if exists FK_72rsx022j2wu9noi6jldvq95r;
 alter table export_task drop constraint if exists FK_g6atpiywpo2100kn6ovix7uet;
 alter table hl7psu_task drop constraint if exists FK_pev4urgkk7id2h1ijhv8domjx;
 alter table ian_task drop constraint if exists FK_1fuh251le2hid2byw90hd1mly;
@@ -48,6 +51,8 @@ alter table verify_observer drop constraint if exists FK_qjgrn9rfyyt6sv14utk9ijc
 drop table code cascade;
 drop table content_item cascade;
 drop table dicomattrs cascade;
+drop table diff_task cascade;
+drop table diff_task_attrs cascade;
 drop table export_task cascade;
 drop table hl7psu_task cascade;
 drop table ian_task cascade;
@@ -77,6 +82,7 @@ drop table verify_observer cascade;
 drop sequence code_pk_seq;
 drop sequence content_item_pk_seq;
 drop sequence dicomattrs_pk_seq;
+drop sequence diff_task_pk_seq;
 drop sequence export_task_pk_seq;
 drop sequence hl7psu_task_pk_seq;
 drop sequence ian_task_pk_seq;
