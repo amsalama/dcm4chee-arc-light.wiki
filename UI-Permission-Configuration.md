@@ -8,7 +8,7 @@ With version 5.13.0 of dcm4chee-arc-light (Secured Version) we have build the po
 ### Editing Permissions
 The combination of `UI Action` and `UI Action Parameter` in the Permission Attributes is defining the part in the UI where the permission should apply, the `Accepted User Role` attribute is defining the user roles that the combination is active. `UI Permission Name` is only some name that you can change as you wish. Her you can see a list of all combinations that are defined:
 
-In Open Source Version:
+**In Open Source Version:**
 <table>
 <tr>
     <th>UI Action Value</th>
@@ -357,7 +357,7 @@ In Open Source Version:
 </tr>
 </table>
 
-In Pro Version:
+**In Pro Version:**
 <table>
 <tr>
     <th>UI Action Value</th>
