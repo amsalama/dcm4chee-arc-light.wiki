@@ -39,7 +39,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-12.0
+           -d dcm4che/slapd-dcm4chee:2.4.44-13.0
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -49,7 +49,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:10.0-12
+           -d dcm4che/postgres-dcm4chee:10.0-13
 ```
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -85,16 +85,16 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.10.4 to 5.11.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.10.5 to 5.13.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.10.5
 $ docker exec slapd-container-name update-data 5.10.6
 $ docker exec slapd-container-name update-data 5.11.0
+$ docker exec slapd-container-name update-data 5.12.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.12.0
+$ docker exec slapd-container-name update-data 5.13.0
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -130,31 +130,13 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.10.6.ldif
 /tmp/data/update-config-5.11.0.ldif
 /tmp/data/update-config-5.12.0.ldif
+/tmp/data/update-config-5.13.0.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.11.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.13.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
-
-In v5.10.2, the configuration which Storage System is used by a particular Archive AE changed:
-The LDAP attribute which reference the Storage ID for object storage used by the AE changed from `dcmStorageID` to
-`dcmObjectStorageID`, and it's no longer possible to configure a default Storage ID used for object storage on
-Device level. The corresponding lines in `update-config-5.10.2.ldif` are
-```
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-delete: dcmStorageID
--
-
-dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-add: dcmObjectStorageID
-dcmObjectStorageID: fs1
--
-```
-If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
-or apply one's change afterwards again - either directly in LDAP or using the UI.
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
 previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
@@ -189,6 +171,25 @@ $ docker exec slapd-container-name init-auditlog-group
 adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
 
+In v5.10.2, the configuration which Storage System is used by a particular Archive AE changed:
+The LDAP attribute which reference the Storage ID for object storage used by the AE changed from `dcmStorageID` to
+`dcmObjectStorageID`, and it's no longer possible to configure a default Storage ID used for object storage on
+Device level. The corresponding lines in `update-config-5.10.2.ldif` are
+```
+dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+delete: dcmStorageID
+-
+
+dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+changetype: modify
+add: dcmObjectStorageID
+dcmObjectStorageID: fs1
+-
+```
+If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
+or apply one's change afterwards again - either directly in LDAP or using the UI.
+
 Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
 caused by the insert of an universal Audit Suppress Criteria to existing Audit Loggers of the Archive Device.
 You may either remove that Audit Suppress Criteria from the Audit Logger(s)
@@ -202,13 +203,20 @@ You may either remove that Audit Suppress Criteria from the Audit Logger(s)
 In v5.10.5, Keycloak was upgraded to 3.2.1.Final, which Realm Adminstration Console provides additional operations.
 When upgrading from before v5.10.5, grant additional realm management permissions for these operations to the `admin`
 user by
-````console
+```console
 $ docker exec slapd-container-name add-query-permissions
 adding new entry "cn=query-users,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=query-groups,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=query-realms,ou=realm-management,dc=dcm4che,dc=org"
 adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
-````
+```
+
+Since v5.13.0, [user permissions are configurable](https://github.com/dcm4che/dcm4chee-arc-light/issues/1206).
+For upgrading from previous versions than v5.13.0 one may initiate default permissions by
+```
+$ docker exec slapd-container-name init-ui-config
+$ docker exec slapd-container-name init-ui-permissions
+```
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
@@ -257,7 +265,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.12.0
+           -d dcm4che/dcm4chee-arc-psql:5.13.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -269,15 +277,15 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```
-$ docker images | grep 11.0
-dcm4che/dcm4chee-arc-psql                                        5.11.0                   6325cba71d48        2 months ago        763MB
-dcm4che/slapd-dcm4chee                                           2.4.44-11.0              4deeafe1c04d        2 months ago        158MB
+$ docker images | grep 12.0
+dcm4che/dcm4chee-arc-psql                                        5.12.0                   6325cba71d48        2 months ago        763MB
+dcm4che/slapd-dcm4chee                                           2.4.44-12.0              4deeafe1c04d        2 months ago        158MB
 
-$ docker images | grep 11 | grep postgres
-dcm4che/postgres-dcm4chee                                        10.0-11                  4da907a5ceca        2 months ago        287MB
+$ docker images | grep 12 | grep postgres
+dcm4che/postgres-dcm4chee                                        10.0-12                  4da907a5ceca        2 months ago        287MB
 
 $ docker rmi 6325cba71d48 4deeafe1c04d 4da907a5ceca
-Untagged: dcm4che/dcm4chee-arc-psql:5.11.0
+Untagged: dcm4che/dcm4chee-arc-psql:5.12.0
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:2ec3b073fe50ead69c9a84b091ca8d7e905c728c8737c986ce61ff2c20e890f6
 Deleted: sha256:6325cba71d48a93833a241f4bf09ed4e24271e2051b643c455452b2eb0c83ab2
 Deleted: sha256:09ddf24fdc2dc711ddfdb5e5cb0bbcd67b1c70403c3cf65565b6363c5a37bd72

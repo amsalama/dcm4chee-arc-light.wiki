@@ -350,6 +350,8 @@ Import default configuration into LDAP Server
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
         $DCM4CHEE_ARC/ldap/default-config.ldif
+        $DCM4CHEE_ARC/ldap/init-ui-config.ldif
+        $DCM4CHEE_ARC/ldap/default-ui-permissions.ldif
         $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
     by one's Directory Base DN, e.g.:
@@ -358,6 +360,8 @@ Import default configuration into LDAP Server
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-config.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-ui-config.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-ui-permissions.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
 3.  If there is not already a base entry in the directory data base, import
@@ -368,11 +372,16 @@ Import default configuration into LDAP Server
     data base, import `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import
     function of Apache Directory Studio LDAP Browser.  
 
-5.  Import `$DCM4CHEE_ARC/ldap/default-config.ldif` using the LDIF import function
-    of Apache Directory Studio LDAP Browser.
+5.  Import
+    - `$DCM4CHEE_ARC/ldap/default-config.ldif`
+    - `$DCM4CHEE_ARC/ldap/init-ui-config.ldif`
+    - `$DCM4CHEE_ARC/ldap/default-ui-permissions.ldif`
 
-6.  On dcm4chee-arc device level, one may add new attribute _dicomVendorData_ using the New Attribute function (or   Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) 
-and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
+    using the LDIF import function of Apache Directory Studio LDAP Browser.
+
+6.  On dcm4chee-arc device level, one may add new attribute _dicomVendorData_ using the New Attribute function (or
+    Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) 
+    and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
     `$DCM4CHEE_ARC/ldap/dcm4chee-arc-conf-data-<version>.zip`. This zip file contains
     XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
     and mapping of HL7 fields in incoming HL7 messages. 
@@ -484,19 +493,19 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: "C:\wildfly-11.0.0.Final"
+          JBOSS_HOME: /home/gunter/wildfly-12.0.0.Final
         
-          JAVA: "C:\Program Files\Java\jdk1.8.0_65\bin\java"
+          JAVA: java
         
           JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n
         
         =========================================================================
         
-        09:22:51,531 INFO  [org.jboss.modules] (main) JBoss Modules version 1.6.1.Final
-        09:22:51,704 INFO  [org.jboss.msc] (main) JBoss MSC version 1.2.7.SP1
-        09:22:51,767 INFO  [org.jboss.as] (MSC service thread 1-6) WFLYSRV0049: WildFly Full 11.0.0.Final (WildFly Core 3.0.8.Final) starting
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.7.0.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.3.2.Final
+        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.1.Final
         :
-        09:22:54,094 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 11.0.0.Final (WildFly Core 3.0.8.Final) started in 28397ms - Started 1839 of 2270 services (683 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 12.0.0.Final (WildFly Core 4.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
@@ -562,6 +571,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
         [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient --entries=java:/jms/queue/RSClient
         [standalone@localhost:9990 /] jms-queue add --queue-address=CMoveSCU --entries=java:/jms/queue/CMoveSCU
+        [standalone@localhost:9990 /] jms-queue add --queue-address=DiffTasks --entries=java:/jms/queue/DiffTasks
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing these commands, which one
     may just execute:
