@@ -7,168 +7,25 @@ With version 5.13.0 of dcm4chee-arc-light (Secured Version) we have build the po
 2. Go to `Extensions` and Edit Extension of `Device Extension`, open the `Child Objects` block and click the (first) element (by default called `default`) on the drop-down of the `UI Configuration`, open `Child Objects` and there you can finde the `Permission` part.
 ### Editing Permissions
 The combination of `UI Action` and `UI Action Parameter` in the Permission Attributes is defining the part in the UI where the permission should apply, the `Accepted User Role` attribute is defining the user roles that the combination is active. `UI Permission Name` is only some name that you can change as you wish. Her you can see a list of all combinations that are defined:
+
+In Open Source Version:
 <table>
-  <tr>
+<tr>
     <th>UI Action Value</th>
     <th>Valid UI Action Parameter Value</th>
     <th>Meaning</th>
     <th>Current UI Permission Name</th>
   </tr>
-  <tr>
+<tr>
     <td rowspan="2"><i>menu-studies</i></td>
     <td><i>visible</i></td>
     <td>Controls the Visibility of the Menu Point <b>Studies</b></td>
     <td>Menu - Studies</td>
-  </tr>
-  <tr>
+</tr>
+<tr>
     <td><i>accessible</i></td>
     <td>Controls the Accessibility  of the Menu Point <b>Studies</b></td>
-<td>Menu - Studies</td>
-  </tr>
-
-<tr>
-    <td rowspan="2"><i>menu-lifecycle_management</i></td>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Lifecycle Management</td>
-</tr>
-<tr>
-    <td><i>accessible</i></td>
-    <td></td>
-    <td>Menu - Lifecycle Management</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>menu-audit_record_repository</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Menu - Audit Record Repository</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Menu - Audit Record Repository</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->associations</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Associations</td>
-</tr>
-<tr>
-    <td>visible</td>
-    <td></td>
-    <td>Tab - Monitoring Associations</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->control</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Control</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Monitoring Control</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->export</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Export</td>
-</tr>
-<tr>
-    <td>visible</td>
-    <td></td>
-    <td>Tab - Monitoring Export</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->external_retrieve</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring External Retrieve</td>
-</tr>
-<tr>
-    <td>visible</td>
-    <td></td>
-    <td>Tab - Monitoring External Retrieve</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->storage_commitments</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Storage Commitments</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Monitoring Storage Commitments</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->storage_systems</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Storage Systems</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Monitoring Storage Systems</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-configuration->devices</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Configuration Devices</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Configuration Devices</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-configuration->ae_list</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Configuration Ae List</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Configuration Ae List</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-configuration->hl7_applications</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Configuration Hl7 Applications</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Configuration Hl7 Applications</td>
-</tr>
-<tr>
-    <td rowspan="2"><i>tab-monitoring->queues</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Monitoring Queues</td>
-</tr>
-<tr>
-    <td><i>visible</i></td>
-    <td></td>
-    <td>Tab - Monitoring Queues</td>
-</tr>
-<tr>
-    <td><i>action-devicelist-device_configuration</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Action - Device Configuration</td>
-</tr>
-<tr>
-    <td><i>menu-configuration</i></td>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Configuration</td>
+    <td>Menu - Studies</td>
 </tr>
 <tr>
     <td><i>action-studies-more_function</i></td>
@@ -309,6 +166,160 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
     <td>Action - Studies - Delete MWL</td>
 </tr>
 <tr>
+    <td><i>action-studies-count</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Action - Studies - Count</td>
+</tr>
+<tr>
+    <td><i>action-studies-size</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Action - Studies - Size</td>
+</tr>
+
+<tr>
+    <td><i>menu-configuration</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Menu - Configuration</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-configuration->devices</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Configuration Devices</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Configuration Devices</td>
+</tr>
+
+<tr>
+    <td><i>action-devicelist-device_configuration</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Action - Device Configuration</td>
+</tr>
+
+<tr>
+    <td rowspan="2"><i>tab-configuration->ae_list</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Configuration Ae List</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Configuration Ae List</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-configuration->hl7_applications</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Configuration Hl7 Applications</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Configuration Hl7 Applications</td>
+</tr>
+<tr>
+    <td><i>action-devicelist-device_configuration</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Action - Device Config Actions</td>
+</tr>
+
+<tr>
+    <td><i>menu-monitoring</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Menu - Monitoring</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-monitoring->associations</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Associations</td>
+</tr>
+<tr>
+    <td>visible</td>
+    <td></td>
+    <td>Tab - Monitoring Associations</td>
+</tr>
+
+<tr>
+    <td rowspan="2"><i>tab-monitoring->queues</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Queues</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Monitoring Queues</td>
+</tr>
+
+<tr>
+    <td rowspan="2"><i>tab-monitoring->control</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Control</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Monitoring Control</td>
+</tr>
+
+<tr>
+    <td rowspan="2"><i>tab-monitoring->export</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Export</td>
+</tr>
+<tr>
+    <td>visible</td>
+    <td></td>
+    <td>Tab - Monitoring Export</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-monitoring->external_retrieve</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring External Retrieve</td>
+</tr>
+<tr>
+    <td>visible</td>
+    <td></td>
+    <td>Tab - Monitoring External Retrieve</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-monitoring->storage_commitments</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Storage Commitments</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Monitoring Storage Commitments</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-monitoring->storage_systems</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Tab - Monitoring Storage Systems</td>
+</tr>
+<tr>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Tab - Monitoring Storage Systems</td>
+</tr>
+
+<tr>
     <td><i>action-monitoring->queues-all_action</i></td>
     <td>visible</td>
     <td></td>
@@ -344,29 +355,57 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
     <td></td>
     <td>Action - Monitoring - External Retrieve Single Action</td>
 </tr>
+</table>
+
+In Pro Version:
+<table>
 <tr>
-    <td><i>action-devicelist-device_configuration</i></td>
+    <th>UI Action Value</th>
+    <th>Valid UI Action Parameter Value</th>
+    <th>Meaning</th>
+    <th>Current UI Permission Name</th>
+  </tr>
+<tr>
+    <td rowspan="2"><i>menu-lifecycle_management</i></td>
     <td>visible</td>
     <td></td>
-    <td>Action - Device Config Actions</td>
+    <td>Menu - Lifecycle Management</td>
 </tr>
 <tr>
-    <td><i>action-studies-count</i></td>
-    <td>visible</td>
+    <td><i>accessible</i></td>
     <td></td>
-    <td>Action - Studies - Count</td>
+    <td>Menu - Lifecycle Management</td>
+</tr>
+
+<tr>
+    <td rowspan="2"><i>menu-audit_record_repository</i></td>
+    <td>accessible</td>
+    <td></td>
+    <td>Menu - Audit Record Repository</td>
 </tr>
 <tr>
-    <td><i>action-studies-size</i></td>
+    <td><i>visible</i></td>
+    <td></td>
+    <td>Menu - Audit Record Repository</td>
+</tr>
+
+<tr>
+    <td><i>menu-correct_data</i></td>
     <td>visible</td>
     <td></td>
-    <td>Action - Studies - Size</td>
+    <td>Menu - Correct Data</td>
 </tr>
 <tr>
-    <td><i>menu-monitoring</i></td>
+    <td><i>menu-move_data</i></td>
     <td>visible</td>
     <td></td>
-    <td>Menu - Monitoring</td>
+    <td>Menu - Move Data</td>
+</tr>
+<tr>
+    <td><i>menu-statistics</i></td>
+    <td>visible</td>
+    <td></td>
+    <td>Menu - Statistics</td>
 </tr>
 <tr>
     <td rowspan="2"><i>menu-dashboard</i></td>
@@ -428,23 +467,5 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
     <td>accessible</td>
     <td></td>
     <td>Tab - Correct Data Diff</td>
-</tr>
-<tr>
-    <td><i>menu-correct_data</i></td>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Correct Data</td>
-</tr>
-<tr>
-    <td><i>menu-move_data</i></td>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Move Data</td>
-</tr>
-<tr>
-    <td><i>menu-statistics</i></td>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Statistics</td>
 </tr>
 </table>
