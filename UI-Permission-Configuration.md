@@ -181,108 +181,108 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td><i>menu-configuration</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Configuraiton</b></td>
     <td>Menu - Configuration</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-configuration->devices</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Devices</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Devices</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visible of the Tab <b>Devices</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Devices</td>
 </tr>
 
 <tr>
     <td><i>action-devicelist-device_configuration</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Permission to configure a device</td>
     <td>Action - Device Configuration</td>
 </tr>
 
 <tr>
     <td rowspan="2"><i>tab-configuration->ae_list</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessible of the Tab <b>Ae List</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Ae List</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Ae List</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Ae List</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-configuration->hl7_applications</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessible of the Tab <b>Hl7 Applications</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Hl7 Applications</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Hl7 Applications</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Hl7 Applications</td>
 </tr>
 <tr>
     <td><i>action-devicelist-device_configuration</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Buttons that has to do with editing devices in <b>Devicelist</b> page</td>
     <td>Action - Device Config Actions</td>
 </tr>
 
 <tr>
     <td><i>menu-monitoring</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Monitoring</b></td>
     <td>Menu - Monitoring</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-monitoring->associations</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Associations</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Associations</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Associations</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Associations</td>
 </tr>
 
 <tr>
     <td rowspan="2"><i>tab-monitoring->queues</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Queues</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Queues</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Queues</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Queues</td>
 </tr>
 
 <tr>
     <td rowspan="2"><i>tab-monitoring->control</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Control</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Control</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Control</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Control</td>
 </tr>
 
 <tr>
     <td rowspan="2"><i>tab-monitoring->export</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Export</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Export</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Export</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Export</td>
 </tr>
 <tr>
