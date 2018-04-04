@@ -30,133 +30,133 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td><i>action-studies-more_function</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>More Functions</i> drop-down in the <b>Studies</b> page</td>
     <td>Action - Studies - More Function</td>
 </tr>
 <tr>
     <td><i>action-studies-viewer</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Open Viewer</i> Icon/Button</td>
     <td>Action - Studies - Open Viewer</td>
 </tr>
 <tr>
     <td><i>action-studies-study</i></td>
     <td>edit</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Edit</i> Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Edit study</td>
 </tr>
 <tr>
     <td><i>action-studies-study</i></td>
     <td>upload</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Upload</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Upload File in study</td>
 </tr>
 <tr>
     <td><i>action-studies-verify_storage_commitment</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Verify Storage Commitment</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Verify Storage Commitment</td>
 </tr>
 <tr>
     <td><i>action-studies-download</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Download</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Delete study</td>
 </tr>
 <tr>
     <td><i>action-studies-restore_study</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Restore Studie</i>-Button in the <b>Studies</b> page</td>
     <td>Action - Studies - Restore Study</td>
 </tr>
 <tr>
     <td><i>action-studies-copy_merge_move</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of Copy-Merge-Move-Block of Buttons in the <b>Studies</b> page</td>
     <td>Action - Studies - Copy Merge Move</td>
 </tr>
 <tr>
     <td><i>action-studies-patient</i></td>
     <td>edit</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Edit</i>-Button for the Patients in the <b>Studies</b> page</td>
     <td>Action - Studies - Edit Patient</td>
 </tr>
 <tr>
     <td><i>action-studies-mwl</i></td>
     <td>create</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Create</i>-Button for the MWL in the <b>Studies</b> page</td>
     <td>Action - Studies - Create MWL</td>
 </tr>
 <tr>
     <td><i>action-studies-patient</i></td>
     <td>delete</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Delete</i>-Button for the Patient in the <b>Studies</b> page</td>
     <td>Action - Studies - Delete Patient</td>
 </tr>
 <tr>
     <td><i>action-studies-study</i></td>
     <td>export</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Export</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Export study</td>
 </tr>
 <tr>
     <td><i>action-studies-study</i></td>
     <td>reject</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Reject</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Reject study</td>
 </tr>
 <tr>
     <td><i>action-studies-study</i></td>
     <td>restore</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Restore</i>-Button for the Studies in the <b>Studies</b> page</td>
     <td>Action - Studies - Restore study</td>
 </tr>
 <tr>
     <td><i>action-studies-serie</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Show Series</i>-Button in the <b>Studies</b> page</td>
     <td>Action - Studies - Show Series</td>
 </tr>
 <tr>
     <td><i>action-studies-serie</i></td>
     <td>export</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Export</i>-Button for the Series in the <b>Studies</b> page</td>
     <td>Action - Studies - Export Series</td>
 </tr>
 <tr>
     <td><i>action-studies-serie</i></td>
     <td>reject</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Reject</i>-Button for the Series in the <b>Studies</b> page</td>
     <td>Action - Studies - Reject Series</td>
 </tr>
 <tr>
     <td><i>action-studies-serie</i></td>
     <td>restore</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Restore</i>-Button for the Series in the <b>Studies</b> page</td>
     <td>Action - Studies - Restore Series</td>
 </tr>
 <tr>
     <td><i>action-studies-instance</i></td>
     <td>export</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Export</i>-Button for the Instances in the <b>Studies</b> page</td>
     <td>Action - Studies - Export Instance</td>
 </tr>
 <tr>
     <td><i>action-studies-serie</i></td>
     <td>reject</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Reject</i>-Button for the Instances in the <b>Studies</b> page</td>
     <td>Action - Studies - Reject Instance</td>
 </tr>
 <tr>
     <td><i>action-studies-instance</i></td>
     <td>restore</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Restore</i>-Button for the Instances in the <b>Studies</b> page</td>
     <td>Action - Studies - Restore Instance</td>
 </tr>
 <tr>
     <td><i>action-studies-mwl</i></td>
     <td>upload</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Upload</i>-Button for the MWL in the <b>Studies</b> page</td>
     <td>Action - Studies - Edit MWL</td>
 </tr>
 <tr>
