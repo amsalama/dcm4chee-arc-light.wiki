@@ -25,416 +25,424 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
     <td>Controls the Accessibility  of the Menu Point <b>Studies</b></td>
 <td>Menu - Studies</td>
   </tr>
+
 <tr>
-    <td rowspan="2">menu-lifecycle_management</td>
+    <td rowspan="2"><i>menu-lifecycle_management</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Lifecycle Management</td>
 </tr>
 <tr>
-    <td>accessible</td>
+    <td><i>accessible</i></td>
     <td></td>
     <td>Menu - Lifecycle Management</td>
 </tr>
 <tr>
-    <td rowspan="2">menu-audit_record_repository</td>
+    <td rowspan="2"><i>menu-audit_record_repository</i></td>
     <td>accessible</td>
     <td></td>
     <td>Menu - Audit Record Repository</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Menu - Audit Record Repository</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->associations</td>
+    <td rowspan="2"><i>tab-monitoring->associations</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Associations</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Monitoring Associations</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->control</td>
+    <td rowspan="2"><i>tab-monitoring->control</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Control</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Monitoring Control</td>
 </tr>
 <tr>
-<td rowspan="2">tab-monitoring->export</td>
+    <td rowspan="2"><i>tab-monitoring->export</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Export</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Monitoring Export</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->external_retrieve</td>
+    <td rowspan="2"><i>tab-monitoring->external_retrieve</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring External Retrieve</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Monitoring External Retrieve</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->storage_commitments</td>
+    <td rowspan="2"><i>tab-monitoring->storage_commitments</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Storage Commitments</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Monitoring Storage Commitments</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->storage_systems</td>
+    <td rowspan="2"><i>tab-monitoring->storage_systems</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Storage Systems</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Monitoring Storage Systems</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-configuration->devices</td>
+    <td rowspan="2"><i>tab-configuration->devices</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Configuration Devices</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Configuration Devices</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-configuration->ae_list</td>
+    <td rowspan="2"><i>tab-configuration->ae_list</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Configuration Ae List</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Configuration Ae List</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-configuration->hl7_applications</td>
+    <td rowspan="2"><i>tab-configuration->hl7_applications</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Configuration Hl7 Applications</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Configuration Hl7 Applications</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-monitoring->queues</td>
+    <td rowspan="2"><i>tab-monitoring->queues</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Monitoring Queues</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Monitoring Queues</td>
 </tr>
 <tr>
-    <td>action-devicelist-device_configuration</td>
+    <td><i>action-devicelist-device_configuration</i></td>
     <td>accessible</td>
     <td></td>
     <td>Action - Device Configuration</td>
 </tr>
 <tr>
-    <td>menu-configuration</td>
+    <td><i>menu-configuration</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Configuration</td>
 </tr>
 <tr>
-    <td>action-studies-more_function</td>
+    <td><i>action-studies-more_function</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - More Function</td>
 </tr>
 <tr>
-    <td>action-studies-viewer</td>
+    <td><i>action-studies-viewer</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Open Viewer</td>
 </tr>
 <tr>
-    <td>action-studies-study</td>
+    <td><i>action-studies-study</i></td>
     <td>edit</td>
     <td></td>
     <td>Action - Studies - Edit study</td>
 </tr>
 <tr>
-    <td>action-studies-study</td>
+    <td><i>action-studies-study</i></td>
     <td>upload</td>
     <td></td>
     <td>Action - Studies - Upload File in study</td>
 </tr>
 <tr>
-    <td>action-studies-verify_storage_commitment</td>
+    <td><i>action-studies-verify_storage_commitment</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Verify Storage Commitment</td>
 </tr>
 <tr>
-    <td>action-studies-download</td>
+    <td><i>action-studies-download</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Delete study</td>
 </tr>
 <tr>
-    <td>action-studies-restore_study</td>
+    <td><i>action-studies-restore_study</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Restore Study</td>
 </tr>
 <tr>
-    <td>action-studies-copy_merge_move</td>
+    <td><i>action-studies-copy_merge_move</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Copy Merge Move</td>
 </tr>
 <tr>
-    <td>action-studies-patient</td>
+    <td><i>action-studies-patient</i></td>
     <td>edit</td>
     <td></td>
     <td>Action - Studies - Edit Patient</td>
 </tr>
 <tr>
-    <td>action-studies-mwl</td>
+    <td><i>action-studies-mwl</i></td>
     <td>create</td>
     <td></td>
     <td>Action - Studies - Create MWL</td>
 </tr>
 <tr>
-    <td>action-studies-patient</td>
+    <td><i>action-studies-patient</i></td>
     <td>delete</td>
     <td></td>
     <td>Action - Studies - Delete Patient</td>
 </tr>
 <tr>
-    <td>action-studies-study</td>
+    <td><i>action-studies-study</i></td>
     <td>export</td>
     <td></td>
     <td>Action - Studies - Export study</td>
 </tr>
 <tr>
-    <td>action-studies-study</td>
+    <td><i>action-studies-study</i></td>
     <td>reject</td>
     <td></td>
     <td>Action - Studies - Reject study</td>
 </tr>
 <tr>
-    <td>action-studies-study</td>
+    <td><i>action-studies-study</i></td>
     <td>restore</td>
     <td></td>
     <td>Action - Studies - Restore study</td>
 </tr>
 <tr>
-    <td>action-studies-serie</td>
+    <td><i>action-studies-serie</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Show Series</td>
 </tr>
 <tr>
-    <td>action-studies-serie</td>
+    <td><i>action-studies-serie</i></td>
     <td>export</td>
     <td></td>
     <td>Action - Studies - Export Series</td>
 </tr>
 <tr>
-    <td>action-studies-serie</td>
+    <td><i>action-studies-serie</i></td>
     <td>reject</td>
     <td></td>
     <td>Action - Studies - Reject Series</td>
 </tr>
 <tr>
-    <td>action-studies-serie</td>
+    <td><i>action-studies-serie</i></td>
     <td>restore</td>
     <td></td>
     <td>Action - Studies - Restore Series</td>
 </tr>
 <tr>
-    <td>action-studies-instance</td>
+    <td><i>action-studies-instance</i></td>
     <td>export</td>
     <td></td>
     <td>Action - Studies - Export Instance</td>
 </tr>
 <tr>
-    <td>action-studies-serie</td>
+    <td><i>action-studies-serie</i></td>
     <td>reject</td>
     <td></td>
     <td>Action - Studies - Reject Instance</td>
 </tr>
 <tr>
-<td>action-studies-instance</td>
+    <td><i>action-studies-instance</i></td>
     <td>restore</td>
     <td></td>
     <td>Action - Studies - Restore Instance</td>
 </tr>
 <tr>
-    <td>action-studies-mwl</td>
+    <td><i>action-studies-mwl</i></td>
     <td>upload</td>
     <td></td>
     <td>Action - Studies - Edit MWL</td>
 </tr>
 <tr>
-    <td>action-studies-mwl</td>
+    <td><i>action-studies-mwl</i></td>
     <td>delete</td>
     <td></td>
     <td>Action - Studies - Delete MWL</td>
 </tr>
 <tr>
-    <td>action-monitoring->queues-all_action</td>
+    <td><i>action-monitoring->queues-all_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring Queues All Actions</td>
 </tr>
 <tr>
-    <td>action-monitoring->queues-single_action</td>
+    <td><i>action-monitoring->queues-single_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring Queues Single Actions</td>
 </tr>
 <tr>
-    <td>action-monitoring->export-all_action</td>
+    <td><i>action-monitoring->export-all_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring Export All Actions</td>
 </tr>
 <tr>
-    <td>action-monitoring->export-single_action</td>
+    <td><i>action-monitoring->export-single_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring Export Single Action</td>
 </tr>
 <tr>
-    <td>action-monitoring->external_retrieve-all_action</td>
+    <td><i>action-monitoring->external_retrieve-all_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring - External Retrieve All Actions</td>
 </tr>
 <tr>
-    <td>action-monitoring->external_retrieve-single_action</td>
+    <td><i>action-monitoring->external_retrieve-single_action</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Monitoring - External Retrieve Single Action</td>
 </tr>
 <tr>
-    <td>action-devicelist-device_configuration</td>
+    <td><i>action-devicelist-device_configuration</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Device Config Actions</td>
 </tr>
 <tr>
-    <td>action-studies-count</td>
+    <td><i>action-studies-count</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Count</td>
 </tr>
 <tr>
-    <td>action-studies-size</td>
+    <td><i>action-studies-size</i></td>
     <td>visible</td>
     <td></td>
     <td>Action - Studies - Size</td>
 </tr>
 <tr>
-    <td>menu-monitoring</td>
+    <td><i>menu-monitoring</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Monitoring</td>
 </tr>
 <tr>
-<td rowspan="2">menu-dashboard</td>
+    <td rowspan="2"><i>menu-dashboard</i></td>
     <td>accessible</td>
     <td></td>
     <td>Menu - dashboard</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Menu - dashboard</td>
 </tr>
 <tr>
-<td rowspan="2">tab-move_data->retrieve</td>
+    <td rowspan="2"><i>tab-move_data->retrieve</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Move Data Retrieve</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Move Data Retrieve</td>
 </tr>
 <tr>
-<td rowspan="2">tab-move_data->export</td>
+    <td rowspan="2"><i>tab-move_data->export</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Move Data Export</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Move Data Export</td>
 </tr>
 <tr>
-<td rowspan="2">tab-statistics->statistics</td>
+    <td rowspan="2"><i>tab-statistics->statistics</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Statistics</td>
 </tr>
+<tr>
     <td>visible</td>
     <td></td>
     <td>Tab - Statistics</td>
 </tr>
 <tr>
-    <td rowspan="2">tab-statistics->studies-stored</td>
+    <td rowspan="2"><i>tab-statistics->studies-stored</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Statistics Studies Stored</td>
 </tr>
 <tr>
-    <td>visible</td>
+    <td><i>visible</i></td>
     <td></td>
     <td>Tab - Statistics Studies Stored</td>
 </tr>
 <tr>
-    <td>tab-correct_data->diff</td>
+    <td><i>tab-correct_data->diff</i></td>
     <td>accessible</td>
     <td></td>
     <td>Tab - Correct Data Diff</td>
 </tr>
 <tr>
-    <td>menu-correct_data</td>
+    <td><i>menu-correct_data</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Correct Data</td>
 </tr>
 <tr>
-    <td>menu-move_data</td>
+    <td><i>menu-move_data</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Move Data</td>
 </tr>
 <tr>
-    <td>menu-statistics</td>
+    <td><i>menu-statistics</i></td>
     <td>visible</td>
     <td></td>
     <td>Menu - Statistics</td>
