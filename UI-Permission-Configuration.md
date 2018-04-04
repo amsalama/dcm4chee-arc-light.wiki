@@ -162,19 +162,19 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td><i>action-studies-mwl</i></td>
     <td>delete</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Delete</i>-Button for the MWL in the <b>Studies</b> page</td>
     <td>Action - Studies - Delete MWL</td>
 </tr>
 <tr>
     <td><i>action-studies-count</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Count</i>-Button in the <b>Studies</b> page</td>
     <td>Action - Studies - Count</td>
 </tr>
 <tr>
     <td><i>action-studies-size</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of <i>Size</i>-Button in the <b>Studies</b> page</td>
     <td>Action - Studies - Size</td>
 </tr>
 
