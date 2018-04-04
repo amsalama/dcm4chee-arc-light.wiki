@@ -14,17 +14,17 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
     <th>Meaning</th>
     <th>Current UI Permission Name</th>
   </tr>
-<tr>
-    <td rowspan="2">menu-studies</td>
-    <td>accessible</td>
-    <td></td>
+  <tr>
+    <td rowspan="2"><i>menu-studies</i></td>
+    <td><i>visible</i></td>
+    <td>Controls the Visibility of the Menu Point <b>Studies</b></td>
     <td>Menu - Studies</td>
-</tr>
-<tr>
-    <td>visible</td>
-    <td></td>
-    <td>Menu - Studies</td>
-</tr>
+  </tr>
+  <tr>
+    <td><i>accessible</i></td>
+    <td>Controls the Accessibility  of the Menu Point <b>Studies</b></td>
+<td>Menu - Studies</td>
+  </tr>
 <tr>
     <td rowspan="2">menu-lifecycle_management</td>
     <td>visible</td>
