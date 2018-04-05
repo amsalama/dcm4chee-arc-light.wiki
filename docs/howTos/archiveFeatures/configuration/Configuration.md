@@ -13,7 +13,7 @@ Following can be configured on `Device` level only.
 Archive Device
 --------------
 
-`Archive Device` is an extension to `Device`. Following can be configured on `Archive Device` level only.
+`Archive Device` is an extension to `Device Extension`. Following can be configured on `Archive Device` level only.
 
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
@@ -23,5 +23,15 @@ Archive Device
 - [[Generic Storage]]
 - [[S3 Storage]]
 
+UI Configuration
+----------------
+`UI Configuration` is a child of the `Device Extension`.
+
+- [[UI Permission Configuration]]
+
+Keycloak Configuration
+----------------------
+
+- [[Keycloak Realm Management]]
 
 Note : Feature specific configurations have not been explained here. One may refer to [Archive Features](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Archive-Features)
