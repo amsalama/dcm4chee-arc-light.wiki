@@ -368,104 +368,105 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td rowspan="2"><i>menu-lifecycle_management</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Lifecycle Management</b></td>
     <td>Menu - Lifecycle Management</td>
 </tr>
 <tr>
     <td><i>accessible</i></td>
-    <td></td>
+    <td>Controls the Accessibility of the Menu Point <b>Lifecycle Management</b></td>
     <td>Menu - Lifecycle Management</td>
 </tr>
 
 <tr>
     <td rowspan="2"><i>menu-audit_record_repository</i></td>
-    <td>accessible</td>
-    <td></td>
+    <td><i>visible</i></td>
+    <td>Controls the Visibility of the Menu Point <b>Audit Record Repository</b></td>
     <td>Menu - Audit Record Repository</td>
 </tr>
 <tr>
-    <td><i>visible</i></td>
-    <td></td>
+    <td><i>accessible</i></td>
+    <td>Controls the Accessibility of the Menu Point <b>Audit Record Repository</b></td>
     <td>Menu - Audit Record Repository</td>
 </tr>
 
 <tr>
     <td><i>menu-correct_data</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Correct Data</b></td>
     <td>Menu - Correct Data</td>
 </tr>
 <tr>
     <td><i>menu-move_data</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Move Data</b></td>
     <td>Menu - Move Data</td>
+</tr>
+<tr>
+    <td rowspan="2"><i>tab-move_data->retrieve</i></td>
+    <td>accessible</td>
+    <td>Controls the Accessibility of the Tab <b>Retrieve</b> in <b>Move Data</b> page</td>
+    <td>Tab - Move Data Retrieve</td>
+</tr>
+<tr>
+    <td>visible</td>
+    <td>Controls the Visibility of the Tab <b>Retrieve</b> in <b>Move Data</b> page</td>
+    <td>Tab - Move Data Retrieve</td>
 </tr>
 <tr>
     <td><i>menu-statistics</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Statistics</b></td>
     <td>Menu - Statistics</td>
 </tr>
 <tr>
     <td rowspan="2"><i>menu-dashboard</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Menu Point <b>Dashboard</b></td>
     <td>Menu - dashboard</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Menu Point <b>Dashboard</b></td>
     <td>Menu - dashboard</td>
 </tr>
-<tr>
-    <td rowspan="2"><i>tab-move_data->retrieve</i></td>
-    <td>accessible</td>
-    <td></td>
-    <td>Tab - Move Data Retrieve</td>
-</tr>
-<tr>
-    <td>visible</td>
-    <td></td>
-    <td>Tab - Move Data Retrieve</td>
-</tr>
+
 <tr>
     <td rowspan="2"><i>tab-move_data->export</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Export</b> in <b>Move Data</b> page</td>
     <td>Tab - Move Data Export</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visible of the Tab <b>Export</b> in <b>Move Data</b> page</td>
     <td>Tab - Move Data Export</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-statistics->statistics</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Statistics</b> in <b>Statistics</b> page</td>
     <td>Tab - Statistics</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visible of the Tab <b>Statistics</b> in <b>Statistics</b> page</td>
     <td>Tab - Statistics</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-statistics->studies-stored</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Studies Stored</b> in <b>Statistics</b> page</td>
     <td>Tab - Statistics Studies Stored</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Studies Stored</b> in <b>Statistics</b> page</td>
     <td>Tab - Statistics Studies Stored</td>
 </tr>
 <tr>
     <td><i>tab-correct_data->diff</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Diff</b> in <b>Correct Data</b> page</td>
     <td>Tab - Correct Data Diff</td>
 </tr>
 </table>
