@@ -288,71 +288,71 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td rowspan="2"><i>tab-monitoring->external_retrieve</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>External Retrieve</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring External Retrieve</td>
 </tr>
 <tr>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>External Retrieve</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring External Retrieve</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-monitoring->storage_commitments</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Storage Commitments</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Storage Commitments</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Storage Commitments</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Storage Commitments</td>
 </tr>
 <tr>
     <td rowspan="2"><i>tab-monitoring->storage_systems</i></td>
     <td>accessible</td>
-    <td></td>
+    <td>Controls the Accessibility of the Tab <b>Storage Systems</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Storage Systems</td>
 </tr>
 <tr>
     <td><i>visible</i></td>
-    <td></td>
+    <td>Controls the Visibility of the Tab <b>Storage Systems</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Storage Systems</td>
 </tr>
 
 <tr>
     <td><i>action-monitoring->queues-all_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the <i>More Function</i>-Block in the Monitoring-><b>Queues</b> page</td>
     <td>Action - Monitoring Queues All Actions</td>
 </tr>
 <tr>
     <td><i>action-monitoring->queues-single_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Action-Buttons (e.g. Cancel,Reschedule,Delete) in the Monitoring-><b>Queues</b> page</td>
     <td>Action - Monitoring Queues Single Actions</td>
 </tr>
 <tr>
     <td><i>action-monitoring->export-all_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Action-Block (Download-CSV and All Actions) in the Monitoring-><b>Export</b> page</td>
     <td>Action - Monitoring Export All Actions</td>
 </tr>
 <tr>
     <td><i>action-monitoring->export-single_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Action-Buttons (e.g. Cancel,Reschedule,Delete) in the Monitoring-><b>Export</b> page</td>
     <td>Action - Monitoring Export Single Action</td>
 </tr>
 <tr>
     <td><i>action-monitoring->external_retrieve-all_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Action-Block (Download-CSV, Upload-CSV and All Actions) in the Monitoring-><b>External retrieve</b> page</td>
     <td>Action - Monitoring - External Retrieve All Actions</td>
 </tr>
 <tr>
     <td><i>action-monitoring->external_retrieve-single_action</i></td>
     <td>visible</td>
-    <td></td>
+    <td>Controls the Visibility of the Action-Buttons (e.g. Cancel,Reschedule,Delete) in the Monitoring-><b>External Retrieve</b> page</td>
     <td>Action - Monitoring - External Retrieve Single Action</td>
 </tr>
 </table>
