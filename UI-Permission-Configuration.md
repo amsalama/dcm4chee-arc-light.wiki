@@ -206,7 +206,7 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td rowspan="2"><i>tab-configuration->ae_list</i></td>
     <td>accessible</td>
-    <td>Controls the Accessible of the Tab <b>Ae List</b> in <b>Configuration</b> page</td>
+    <td>Controls the Accessibility of the Tab <b>Ae List</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Ae List</td>
 </tr>
 <tr>
@@ -217,7 +217,7 @@ The combination of `UI Action` and `UI Action Parameter` in the Permission Attri
 <tr>
     <td rowspan="2"><i>tab-configuration->hl7_applications</i></td>
     <td>accessible</td>
-    <td>Controls the Accessible of the Tab <b>Hl7 Applications</b> in <b>Configuration</b> page</td>
+    <td>Controls the Accessibility of the Tab <b>Hl7 Applications</b> in <b>Configuration</b> page</td>
     <td>Tab - Configuration Hl7 Applications</td>
 </tr>
 <tr>
