@@ -28,11 +28,11 @@ Requirements
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 9.4](http://www.postgresql.org/download)
-  - [MariaDB 10.0](https://downloads.mariadb.org>)
-  - [MySQL 5.7.9](http://dev.mysql.com/downloads/mysql>)
-  - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5>)
-  - [Oracle 11g](http://www.oracle.com/technetwork/products/express-edition/downloads>)
-  - [DB2 10.5](http://www-01.ibm.com/software/data/db2/express/download.html>)
+  - [MariaDB 10.0](https://downloads.mariadb.org)
+  - [MySQL 5.7.9](http://dev.mysql.com/downloads/mysql)
+  - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5)
+  - [Oracle 11g](http://www.oracle.com/technetwork/products/express-edition/downloads)
+  - [DB2 10.5](http://www-01.ibm.com/software/data/db2/express/download.html)
   - [MS SQL Server](http://www.microsoft.com/en-us/download/details.aspx?id=29062)
     (not yet tested!)
 - Supported LDAP Servers:
