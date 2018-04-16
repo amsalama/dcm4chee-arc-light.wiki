@@ -28,7 +28,7 @@ One may
 One should also rename the corresponding entry in the Unique AE Titles Registry (e.g.):
 
         dn: dicomAETitle=DCM4CHEE,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: moddn
+        changetype: modrdn
         newrdn: dicomAETitle=MY_AE
         deleteoldrdn: 1
         newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
