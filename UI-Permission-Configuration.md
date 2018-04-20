@@ -361,8 +361,7 @@ Here you can see a list of all combinations that are possible and can be used:
 </tr>
 </table>
 
-**In Pro Version:**
-<table>
+[**In Pro Version:**](http://web.j4care.com/dcm4chepro)<table>
 <tr>
     <th>UI Action Value</th>
     <th>Valid UI Action Parameter Value</th>
