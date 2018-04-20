@@ -1,5 +1,5 @@
 ## Control Who Sees What
-With version 5.13.0 of dcm4chee-arc-light (Secured Version) we have build the possibility to control the visibility of some parts of the UI. If you don't want or don't need permission configuration, you can define some [super-user-role](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role) and add that role to the user(s) in the Keycloak for the user that will use the UI.
+With version 5.13.0 of dcm4chee-arc-light (Secured Version), we have built the possibility to control the visibility of some parts of the UI. If you don't want or don't need permission configuration, you can define some [super-user-role](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role) and add that role to the user(s) in the Keycloak for the user that will use the UI.
 
 ## Permission Configuration
 ### Where to find the Permission Configuration in the UI
@@ -8,7 +8,7 @@ With version 5.13.0 of dcm4chee-arc-light (Secured Version) we have build the po
 ### Editing Permissions
 If you edit/add some permission in the UI Configurator, you will see  4 attributes, `UI Permission Name`, `UI Action`, `UI Action Parameter` and `Accepted User Role`.
 
-The combination of `UI Action` and `UI Action Parameter` in the Permission Attributes is defining the part (Element, Block, Menu etc) in the UI where the permission should apply, the `Accepted User Role` attribute is defining the user roles that the combination is active. `UI Permission Name` is only some name that you can change as you wish. Her you can see a list of all combinations that are defined and can be used:
+The combination of `UI Action` and `UI Action Parameter` in the Permission Attributes is defining the part (Element, Block, Menu etc) in the UI, where the permission should apply, the `Accepted User Role` attribute is defining the user roles that the combination is active. `UI Permission Name` is only some name that you can change as you wish. Here you can see a list of all combinations that are defined and can be used:
 
 **In Open Source Version:**
 <table>
