@@ -1,5 +1,5 @@
 ## Control Who Sees What
-With version 5.13.0 of dcm4chee-arc-light (Secured Version), we have built the possibility to control the visibility of some parts of the UI. If you don't want or don't need permission configuration, you can define some [super-user-role](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role) and add that role to the user(s) in the Keycloak for the user that will use the UI.
+With version 5.13.0 of dcm4chee-arc-light (Secured Version), we have built the possibility to control the visibility of some parts of the UI. If you don't want or don't need permission configuration, you can define some [super-user-role](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role) and add that role to the UI-user(s) in the Keycloak.
 
 ## Permission Configuration
 ### Where to find the Permission Configuration in the UI
