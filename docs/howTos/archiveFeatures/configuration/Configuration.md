@@ -22,6 +22,7 @@ Archive Device
 - [[Export Rule]]
 - [[Generic Storage]]
 - [[S3 Storage]]
+- [[XDS Exporter]]
 
 UI Configuration
 ----------------
