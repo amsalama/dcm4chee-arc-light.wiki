@@ -52,7 +52,7 @@ to understand the description of attributes.
 Note : Only for testing purpose explained below, one needs to modify the value of _**dcmURI**_ attribute as shown in above 
 ldif example.
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.
 
 ## Testing
 

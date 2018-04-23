@@ -31,7 +31,7 @@ One may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.
 
 ## Cache Retrieve
 
@@ -75,7 +75,7 @@ One may either
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand the description of attributes.
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.
 
 ## Verification
 

@@ -33,4 +33,4 @@ One should also rename the corresponding entry in the Unique AE Titles Registry 
         deleteoldrdn: 1
         newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.

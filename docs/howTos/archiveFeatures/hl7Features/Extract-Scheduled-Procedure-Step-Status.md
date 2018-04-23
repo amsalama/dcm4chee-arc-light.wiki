@@ -101,7 +101,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
 One may refer to [SPS Status for HL7 Order](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7OrderSPSStatus.html#id1) 
 to understand description of attributes.
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.
 
 ## Testing
 

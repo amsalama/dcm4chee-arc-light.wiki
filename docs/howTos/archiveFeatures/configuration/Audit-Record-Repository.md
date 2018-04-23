@@ -53,4 +53,4 @@ One may refer [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networkin
 Ensure that after creation of an Audit Record Repository as explained above, 
 [Audit logger](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logger) is configured as well.
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.

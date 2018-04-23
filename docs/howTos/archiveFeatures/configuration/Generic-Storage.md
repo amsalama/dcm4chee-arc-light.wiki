@@ -91,4 +91,4 @@ on Application Entity level (for Object Storage and/or Metadata Storage purpose)
 - or use the _Add Value_ function of [Apache Directory Studio](https://directory.apache.org/studio/).
 
 
-Go to the Control tab in archive UI and reload the configuration.
+Go to the Control tab on Monitoring page in archive UI and reload the configuration.
