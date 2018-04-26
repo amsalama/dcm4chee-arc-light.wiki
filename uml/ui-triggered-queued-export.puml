@@ -9,7 +9,7 @@ entity "Archive AE"
 end box
 entity "Destination AE"
 
-"Archive UI" -> "Archive RS": HTTP GET /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/{ExporterID}
+"Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/{ExporterID}
 "Archive RS" -> "Archive RS" : queryLDAP(ExporterID)
 "Archive RS" -> "Archive Queue" : put message in queue
 "Archive Queue" -> "Archive RS" : success

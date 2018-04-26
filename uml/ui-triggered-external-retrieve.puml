@@ -1,0 +1,43 @@
+@startuml
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+control "Archive Queue"
+control "Retrieve Manager"
+database DB
+entity "Archive AE"
+end box
+entity "Query AE"
+entity "External AE"
+entity "Destination AE"
+
+"Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/dimse/{ExternalAET}/studies/query:{QueryAET}\n/export/dicom:{DestinationAET}
+"Archive RS" -> "Archive AE" : Initiate C-Find
+"Archive AE" -> "Query AE": A-ASSOCIATE-RQ
+"Archive AE" <-- "Query AE": A-ASSOCIATE-RSP
+"Archive AE" -> "Query AE" : C-FIND RQ to get \nlist of matching studies
+"Archive AE" <-- "Query AE" : C-FIND RSP list \nof matching studies
+"Archive AE" -> "Query AE": A-RELEASE-RQ
+"Archive AE" <-- "Query AE": A-RELEASE-RSP
+"Archive RS" -> "Archive Queue" : For each match in C-Find response \nput message in queue
+"Archive Queue" -> "Archive RS" : success
+"Archive UI" <- "Archive RS": HTTP 202 (Accepted - \n"Command executed successfully")
+"Archive Queue" -> "Retrieve Manager" : external retrieve(study)
+"Retrieve Manager" -> "Archive AE": Initiate C-Move
+"Archive AE" -> "External AE": A-ASSOCIATE-RQ
+"Archive AE" <-- "External AE": A-ASSOCIATE-RSP
+"Archive AE" -> "External AE": C-MOVE-RQ
+"External AE" -> "Destination AE": A-ASSOCIATE-RQ
+"External AE" <-- "Destination AE": A-ASSOCIATE-RSP
+loop for each Object
+"External AE" -> "Destination AE": C-STORE-RQ(Object)
+"External AE" <-- "Destination AE": C-STORE-RSP(Status)
+end
+"External AE" -> "Destination AE": A-RELEASE-RQ
+"External AE" <-- "Destination AE": A-RELEASE-RSP
+"Archive AE" <-- "External AE": C-MOVE-RSP
+"Archive AE" -> "External AE": A-RELEASE-RQ
+"Archive AE" <-- "External AE": A-RELEASE-RSP
+"Retrieve Manager" <-- "Archive AE": completed: ##
+"Archive Queue" <-- "Retrieve Manager": COMPLETED, completed: ##
+@enduml
