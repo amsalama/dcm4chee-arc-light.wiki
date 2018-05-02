@@ -21,6 +21,7 @@ Archive Device
 - [[DICOM Exporter]]
 - [[Export Rule]]
 - [[Generic Storage]]
+- [[Nearline Storage]]
 - [[S3 Storage]]
 - [[XDS Exporter]]
 
