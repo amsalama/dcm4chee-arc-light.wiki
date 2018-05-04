@@ -1,3 +1,5 @@
+_**This is available only from archive version 5.13.1 onwards.**_
+
 Refer [Forwarding for unsecured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Unsecured-Archive-Non-TLS) 
 for doing the basic configuration.
 Ensure [Secured Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) configurations are done.
@@ -21,7 +23,7 @@ Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret`
               
 ### Wildfly Configuration
 
-- Install `keycloak-admin-client` library as JBoss modules:
+- Install `keycloak-admin-client` library as JBoss modules. _**Replace `5.x.x` with correct version number.**_
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip

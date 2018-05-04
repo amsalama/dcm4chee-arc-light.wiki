@@ -1,3 +1,5 @@
+_**This is available only from archive version 5.13.1 onwards.**_
+
 Refer [Forwarding for unsecured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Unsecured-Archive-Non-TLS) 
 for doing the basic configuration.
 Ensure [Secured Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) configurations are done.
