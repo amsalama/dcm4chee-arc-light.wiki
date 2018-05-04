@@ -1,10 +1,4 @@
-### Overview
-
-This feature provides the user to synchronize the archives. The local changes done on site archive by IOCM-RS services or 
-by MWL-RS services can be forwarded to central archive and vice-versa. By doing so both the archives will remain updated 
-with the changes done on either side.
-
-### Configuration
+## Configuration
 
 One may either
 - create a LDIF file (e.g.):
@@ -25,7 +19,6 @@ One may either
 
 Note : 
 - In the above example of LDAP configuration for this feature, only 3 of the RESTful services are included. One may add multiple services as per one's application needs. For the other options which can be added one may refer to the link given below.
-- In case one needs to synchronize the RESTful _**Move Instances**_ service, then one **should** also add the _**UpdateStudy**_ service in the rule, since it is needed in the application.
 
 One may refer to [RESTful Forward Rule](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/rsForwardRule.html#id1) 
 to understand the description of attributes and also has the complete list of supported RESTful operations supported by this feature in archive.
