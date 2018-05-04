@@ -10,27 +10,9 @@ Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret`
 
 ## Configuration
 
-### Keycloak Configuration
-
-- Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
-  
-
-              Client Id : test  (This will be required for dcmKeycloakClientID in LDAP Configuration)
-              Access Type : Confidential
-              Service Accounts Enabled : ON
-              Standard Flow Enabled : OFF
-              Direct Access Grants Enabled : OFF
-              Note down its Secret-Key under the Credentials tab (This will be required for dcmKeycloakClientSecret in LDAP Configuration)
-              
-### Wildfly Configuration
-
-- Install `keycloak-admin-client` library as JBoss modules:
-
-        > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
-        
-The `keycloak-admin-client` is part of the `dcm4che-jboss-modules-5.x.x.zip`. Ensure you have `keycloak-admin-client` folder 
-within `$DCM4CHEE_ARC/modules/org` location.
+- Ensure [Keycloak Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS#keycloak-configuration) 
+and [Wildfly Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS#wildfly-configuration) 
+are done.
 
 ### LDAP Configuration
 One may either
