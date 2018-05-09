@@ -19,6 +19,11 @@ required by one's application needs and `Save`.
 feature needs to be enable this feature. Enter value for field `Deleter Threshold`. One may add more than one 
 `Deleter Threshold` and `Save`.
 
+Note : From version 5.13.1 onwards, one has to set field `No Deletion Constraint` to `true`, if one wants unconstrained 
+deletion of studies from filesystem. This is because a feature is implemented to delete studies when threshold is reached 
+only if studies are available on [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Nearline-Storage) 
+specified by `Export Storage ID` or on External Retrieve Location specified by `External Retrieve AET`.
+
 ### Using LDAP
 
 One may either
@@ -36,6 +41,12 @@ One may either
 		add: dcmDeleterThreshold
 		dcmDeleterThreshold: 1[hour=10-11 dayOfWeek=*]100MB
 		-
+		
+		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmNoDeletionConstraint
+        dcmNoDeletionConstraint: true
+        -
 		
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
