@@ -64,4 +64,4 @@ Note that some of the attributes in the above example have been commented out; t
 One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) 
 to understand the description of attributes.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.

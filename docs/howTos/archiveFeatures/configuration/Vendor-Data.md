@@ -34,4 +34,4 @@ Use `Load Data` option to select the `vendor-data.zip` file and save it using  `
 One may refer to [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#id1) 
 to understand the description of the attribute.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.

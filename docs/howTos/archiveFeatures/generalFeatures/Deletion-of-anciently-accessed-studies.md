@@ -80,7 +80,7 @@ Above example shows that one may add one or more deleter thresholds depending on
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 Below is log snippet once this feature is activated (i.e. on auto deletion after the configured intervals)
 ````
@@ -118,7 +118,7 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 By setting this property system checks the difference between the current accessed time and this value (in above example set to 5 hours). If the difference is larger than the last study access time only then the access time in study table is updated. The benefit of setting this property is that, for eg. if a study has 10000 instances then the access time in study table is updated only once instead of 10000 times, which also saves the expensive db operations.
 The value of this property can be set as required by one's application.

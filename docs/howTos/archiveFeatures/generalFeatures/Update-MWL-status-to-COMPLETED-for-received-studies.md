@@ -42,7 +42,7 @@ Note : `dcmHideSPSWithStatusFromMWL:COMPLETED` in above LDAP configuration is de
 user can verify that the status is really changed to COMPLETED for the modality worklist entries. One may revert back this 
 LDAP change after the testing is done.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ### Testing
 One can test this feature using archive UI and dcm4che tools.

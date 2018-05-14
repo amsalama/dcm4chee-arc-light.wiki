@@ -50,7 +50,7 @@ One may
 One can refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) to understand 
 the description of attribute. 
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ## Testing
 

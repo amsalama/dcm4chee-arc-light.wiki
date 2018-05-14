@@ -76,7 +76,7 @@ it in the _hl7OrderScheduledStation_
 - For testing the above configuration, an order feed message containing _modality_ as _CR_ is sent to the archive. 
 Note that if priority is not set, then mwl item will also have the _scheduledstation device_ details set against it.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ## Testing
 

@@ -49,4 +49,4 @@ One may refer [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networkin
 [dcm4che Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkConnection.html#id1) and
 [HL7 Application](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/hl7Application.html#id1) to understand the description of attributes.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.

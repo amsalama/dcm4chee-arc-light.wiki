@@ -53,7 +53,7 @@ Create server side truststore (required in Wildfly configuration)
            userCertificate;binary: <add client certificate here>
 6. On dcm4chee-arc device level, add a new __*dicomAuthorizedNodeCertificateReference*__ and point its value to the device (newly added or updated as mentioned in point 5, which has the client certificate information)
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ### Wildfly Configuration
 

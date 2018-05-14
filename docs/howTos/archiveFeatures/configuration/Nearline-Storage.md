@@ -65,4 +65,4 @@ One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/l
 [Queue](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/queue.html#id1) 
 to understand the description of attributes.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.

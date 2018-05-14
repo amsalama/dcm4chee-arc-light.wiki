@@ -22,7 +22,7 @@ One may refer to [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/l
 Note : 
 - Ensure that devices are configured for these accepted move destinations.
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ### Testing
 One can test this feature using the dcm4che tools as shown below : 

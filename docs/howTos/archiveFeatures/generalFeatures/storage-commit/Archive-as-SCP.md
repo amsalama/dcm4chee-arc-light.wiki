@@ -9,7 +9,7 @@ Storage commitment can be triggered by the modality once it stores the objects t
 Configure a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
 for system acting as the modality storing objects to the archive. (In below tests, `STORESCU`)
 
-Go to the Control tab on Monitoring page in archive UI and reload the configuration.
+Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 ## Testing 
 
