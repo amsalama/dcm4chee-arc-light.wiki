@@ -1,6 +1,7 @@
 - [[Archive Features]]
 - [[Configuration]]
 - [[MESA Tests]]
+- [[Nearline Storage Testplan]]
 - [[Secured Archive]]
 - [[TLS Handshake Tests]]
 - [[Compare Studies in Archive with CSV Entries]]

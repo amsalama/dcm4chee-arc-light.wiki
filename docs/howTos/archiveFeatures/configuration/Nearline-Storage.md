@@ -10,9 +10,10 @@
 
 ### Using Archive UI
 
-- Go to `Devices` page and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, next `Edit extension` of 
-`Archive Device`. Create a new `Child Object` each for `Export Rule`, `Queue`, `Exporter Descriptor` and `Storage Descriptor` 
+- Go to `Configuration` page, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, next `Edit extension` of 
+`Archive Device`. Create a new `Child Object` each for `Queue`, `Exporter Descriptor` and `Storage Descriptor` 
 with values as shown below. 
+- If one wants rule triggered Export, then also configure `Export Rule` as shown below.
 
 ### Using LDAP
 

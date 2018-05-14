@@ -1,0 +1,5 @@
+This page gives an overview of tests that can be performed if the application has Nearline Storage requirement.
+
+Configure [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Nearline-Storage) before starting with the tests.
+
+- [[Copy-Objects-Nearline-Storage]]
