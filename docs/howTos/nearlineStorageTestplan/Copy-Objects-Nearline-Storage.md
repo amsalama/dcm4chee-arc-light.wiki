@@ -1,6 +1,6 @@
 ## Tests
 
-### Without Creation of Series Metadata
+### Before Creation of Series Metadata
 
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
@@ -12,10 +12,10 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
-- Verify `Storage IDs of Study` private attribute on Study/Series level and `Other Storage Sequence` private attribute on Object level;
-both shall have the `nearline` storage ID.
+- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+private attribute on Object level shall have the `nearline` storage ID.
 
-### With Creation of Series Metadata
+### After Creation of Series Metadata
 
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
@@ -28,11 +28,11 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
 - Verify the size, path and ID of series metadata storage in the private attributes `Series Metadata Storage ID`, 
-`Series Metadata Storage Path` and `Series Metadata Storage Object Size` on series level.  
-- Verify `Storage IDs of Study` private attribute on Study/Series level and `Other Storage Sequence` private attribute on Object level;
-both shall have the `nearline` storage ID.
+`Series Metadata Storage Path` and `Series Metadata Storage Object Size` on Series/Object level.  
+- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+private attribute on Object level shall have the `nearline` storage ID.
 
-### Without Purging of Instance Records from Database
+### Before Purging of Instance Records from Database
 
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
@@ -45,10 +45,10 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
 - Verify the value of private attribute `Instance Record Purge State of Series` is `NO` on Series and/or Object level.
-- Verify `Storage IDs of Study` private attribute on Study/Series level and `Other Storage Sequence` private attribute on Object level;
-both shall have the `nearline` storage ID.
+- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+private attribute on Object level shall have the `nearline` storage ID.
 
-### With Purging of Instance Records from Database
+### After Purging of Instance Records from Database
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
 - Ensure [Purge instance records from DB](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Purge-instance-records-from-DB) is configured.
@@ -58,5 +58,5 @@ Also verify the size, path and ID of series metadata storage in the private attr
 - Manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
-- Verify `Storage IDs of Study` private attribute on Study/Series level and `Other Storage Sequence` private attribute on Object level;
-both shall have the `nearline` storage ID.
+- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+private attribute on Object level shall have the `nearline` storage ID.
