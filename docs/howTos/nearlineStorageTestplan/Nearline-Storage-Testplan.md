@@ -4,4 +4,5 @@ Configure [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/
 
 - [[Copy Objects Nearline Storage]]
 - [[Auto Deletion of Objects Online Storage]]
+- [[Retrieve Objects Online Storage]]
 - [[No Deletion of Partially Available Study Nearline Storage]]
