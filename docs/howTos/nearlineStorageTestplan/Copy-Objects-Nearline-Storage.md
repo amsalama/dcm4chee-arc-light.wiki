@@ -12,7 +12,7 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
-- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+- Verify `Storage IDs of Study` private attribute on Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` 
 private attribute on Object level shall have the `nearline` storage ID.
 
 ### After Creation of Series Metadata
@@ -29,7 +29,7 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 can also verify the objects stored on nearline storage system.
 - Verify the size, path and ID of series metadata storage in the private attributes `Series Metadata Storage ID`, 
 `Series Metadata Storage Path` and `Series Metadata Storage Object Size` on Series/Object level.  
-- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+- Verify `Storage IDs of Study` private attribute on Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` 
 private attribute on Object level shall have the `nearline` storage ID.
 
 ### Before Purging of Instance Records from Database
@@ -45,7 +45,7 @@ or go back to `Studies` page and manually trigger an Export by selecting `Queued
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
 - Verify the value of private attribute `Instance Record Purge State of Series` is `NO` on Series and/or Object level.
-- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+- Verify `Storage IDs of Study` private attribute on Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` 
 private attribute on Object level shall have the `nearline` storage ID.
 
 ### After Purging of Instance Records from Database
@@ -58,5 +58,5 @@ Also verify the size, path and ID of series metadata storage in the private attr
 - Manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
-- Verify `Storage IDs of Study` private attribute on Study/Series level as `fs1,nearline` and `Other Storage Sequence` 
+- Verify `Storage IDs of Study` private attribute on Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` 
 private attribute on Object level shall have the `nearline` storage ID.
