@@ -178,7 +178,7 @@ dcmObjectStorageID: fs1
 If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
 or apply one's change afterwards again - either directly in LDAP or using the UI.
 
-If upgrading secured version of archive, then also refer [Upgrade Secured LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
+If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#ldap-configuration)
 
 Update WildFly Deployment
 -------------------------
@@ -259,4 +259,4 @@ Latest version of DCM4CHEE Archive available is 5.13.1
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-14. If upgrading secured version of archive, then also refer [Upgrade Secured](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
+14. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)

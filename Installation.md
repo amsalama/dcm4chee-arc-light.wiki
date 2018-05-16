@@ -395,7 +395,7 @@ Import default configuration into LDAP Server
 9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
     to which the Archive shall be able to connect.
 
-For secured version of archive, refer [Upgrade Secured](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
+For secured version of archive, refer [Secured Archive LDAP Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#ldap-configuration)
 
 Setup WildFly
 -------------
@@ -627,3 +627,5 @@ Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
+
+For secured version of archive, refer [Secured Archive Wildfly Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#wildfly-configuration)
