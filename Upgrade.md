@@ -23,7 +23,7 @@ SQL scripts for updating the database schema from previous versions can be found
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.12.0 to 5.13.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.10.5 to 5.10.6). For upgrading from an older version which second component of the version
+(e.g. from 5.13.0 to 5.13.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -139,47 +139,14 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.10.6.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.11.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.12.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.0.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.1.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
-```
-
-Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
-previous versions than v5.6.0 one may import default user/passwords `user/user` and `admin/admin` by
-
-```
-> $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/default-users.ldif
-Enter LDAP Password:
-adding new entry "ou=users,dc=dcm4che,dc=org"
-adding new entry "uid=admin,ou=users,dc=dcm4che,dc=org"
-adding new entry "uid=user,ou=users,dc=dcm4che,dc=org"
-adding new entry "cn=admin,ou=users,dc=dcm4che,dc=org"
-adding new entry "cn=user,ou=users,dc=dcm4che,dc=org"
-```
-
-Since v5.8.0, [realm management permissions are granted](https://github.com/dcm4che/dcm4chee-arc-light/issues/494)
-to the `admin` user. For upgrading from previous versions than v5.8.0 one may grant these permissions by
-
-```
-> $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/realm-management.ldif
-Enter LDAP Password:
-adding new entry "ou=realm-management,dc=dcm4che,dc=org"
-adding new entry "cn=create-client,ou=realm-management,dc=dcm4che,dc=org"
-adding new entry "cn=impersonation,ou=realm-management,dc=dcm4che,dc=org"
-adding new entry "cn=manage-authorization,ou=realm-management,dc=dcm4che,dc=org"
-:
-```
-
-Since v5.9.0, [role auditlog](https://github.com/dcm4che/dcm4chee-arc-light/issues/534) is assigned
-to the `admin` user. For upgrading from previous versions than v5.9.0 one may assign this role by
-
-```
-> $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/auditlog-group-ldif
-adding new entry "cn=auditlog,ou=users,dc=dcm4che,dc=org"
 ```
 
 Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
@@ -211,16 +178,11 @@ dcmObjectStorageID: fs1
 If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
 or apply one's change afterwards again - either directly in LDAP or using the UI.
 
-Since v5.13.0, [user permissions are configurable](https://github.com/dcm4che/dcm4chee-arc-light/issues/1206).
-For upgrading from previous versions than v5.13.0 one may initiate default permissions by
-```
-> $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/init-ui-config.ldif
-> $ ldapadd -xW -Dcn=admin,dc=dcm4che,dc=org -f $DCM4CHEE_ARC/ldap/default-ui-permissions.ldif
-```
+If upgrading secured version of archive, then also refer [Upgrade Secured LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.13.0
+Latest version of DCM4CHEE Archive available is 5.13.1
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -280,15 +242,21 @@ Latest version of DCM4CHEE Archive available is 5.13.0
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=DiffTasks --entries=java:/jms/queue/DiffTasks
 
-
-11. Undeploy old DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+11. If upgrading from version 5.13.0 or older, create JMS queue `Export4` and `Export5` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export4 --entries=java:/jms/queue/Export4
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export5 --entries=java:/jms/queue/Export5
 
-12. Deploy new DCM4CHEE Archive 5.x (replace 5.x by the version number you are deploying) using JBoss CLI, e.g.:
+12. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
+
+13. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-13. If upgrading secured version of archive, then also refer [Upgrade Secured](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
+14. If upgrading secured version of archive, then also refer [Upgrade Secured](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured)
