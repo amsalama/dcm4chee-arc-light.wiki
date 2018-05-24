@@ -31,6 +31,7 @@ can also verify the objects stored on nearline storage system.
 `Series Metadata Storage Path` and `Series Metadata Storage Object Size` on Series/Object level.  
 - Verify `Storage IDs of Study` private attribute on Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` 
 private attribute on Object level shall have the `nearline` storage ID.
+- Verify that `Storage ID (77771050)` in the object's json file in `series-metadata.zip` has value as `nearline`. 
 
 ### Before Purging of Instance Records from Database
 
