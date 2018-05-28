@@ -1,6 +1,6 @@
 ## Overview
 
-This page explains how one can add an Audit Record Repository. to make use of [Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) 
+This page explains how one can add an Audit Record Repository, to make use of [Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) 
 features.
 
 ## Configuration
