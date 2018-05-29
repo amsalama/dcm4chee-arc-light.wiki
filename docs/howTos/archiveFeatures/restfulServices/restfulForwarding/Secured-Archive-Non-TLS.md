@@ -20,6 +20,8 @@ Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret`
               Standard Flow Enabled : OFF
               Note down its Secret-Key under the Credentials tab (This will be required for dcmKeycloakClientSecret in LDAP Configuration)
               
+- Once the client is created, go to the `Service Account Roles` tab and assign the role `user`. 
+
 ### Wildfly Configuration
 
 - Install `keycloak-admin-client` library as JBoss modules. _**Replace `5.x.x` with correct version number.**_
