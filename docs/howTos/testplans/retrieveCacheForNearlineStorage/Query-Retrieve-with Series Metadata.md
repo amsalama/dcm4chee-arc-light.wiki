@@ -5,6 +5,12 @@ the series metadata is accumulated. This means that object(s) should be first co
 and then sent to destination. In addition to that, the json file(s) of the object(s) in the updated `series-metadata` zip 
 files should now also contain the reference to `retrieve-cache` storage.
 
+Note : It is assumed here, that purging of instance records is _**not**_ enabled. 
+- Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
+next `Edit extension` of `Archive Device` and then to `Attributes` section.
+- Ensure that one does _**NOT**_ have any values set for fields `Purge Instance Records Delay` and `Purge Instance Records Polling Interval` 
+and `Purge Instance Records` and `Save`.
+
 ## Configuration
 
 In addition to basic [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-cache-for-nearline-storage#configuration) 

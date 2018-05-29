@@ -55,5 +55,7 @@ an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service C
 the Query/Retrieve Service Class and an SCP for the Storage Service Class.
 
 ### Tests
+
 - [[Query Retrieve using C-MOVE and C-GET]]
 - [[Query Retrieve with Series Metadata]]
+- [[Query Retrieve after Instance Records Purged]]
