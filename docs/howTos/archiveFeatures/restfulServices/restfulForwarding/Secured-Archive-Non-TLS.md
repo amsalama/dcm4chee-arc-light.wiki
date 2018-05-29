@@ -11,7 +11,7 @@ Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret`
 
 ### Keycloak Configuration
 
-- Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
+- Create a new Client 'test' in 'dcm4che' realm. This configuration is used only for the sake of accessing the token.
   
 
               Client Id : test  (This will be required for dcmKeycloakClientID in LDAP Configuration)
