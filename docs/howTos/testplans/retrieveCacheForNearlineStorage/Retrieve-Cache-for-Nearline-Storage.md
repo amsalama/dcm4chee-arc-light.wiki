@@ -41,7 +41,7 @@ to understand the description of attributes.
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
-## Tests
+## Testing
 
 ### Required dcm4che Tools
 
@@ -54,5 +54,6 @@ an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service C
 - [getscu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-getscu/README.md) implements SCU for 
 the Query/Retrieve Service Class and an SCP for the Storage Service Class.
 
+### Tests
 - [[Query Retrieve using C-MOVE and C-GET]]
 - [[Query Retrieve with Series Metadata]]
