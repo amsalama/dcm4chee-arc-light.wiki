@@ -18,7 +18,6 @@ Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret`
               Access Type : Confidential
               Service Accounts Enabled : ON
               Standard Flow Enabled : OFF
-              Direct Access Grants Enabled : OFF
               Note down its Secret-Key under the Credentials tab (This will be required for dcmKeycloakClientSecret in LDAP Configuration)
               
 ### Wildfly Configuration
