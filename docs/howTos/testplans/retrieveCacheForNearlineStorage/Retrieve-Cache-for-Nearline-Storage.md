@@ -3,6 +3,9 @@ access of objects from storage systems which provides more bandwidth using multi
 
 ## Configuration 
 
+Below is the basic configuration of nearline and retrieve cache storage systems that need to be done for each of the 
+[tests](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-Cache-for-Nearline-Storage#tests).
+
 ### Using Archive UI
 
 - Go to `Configuration` page, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, next `Edit extension` of 
@@ -59,3 +62,6 @@ the Query/Retrieve Service Class and an SCP for the Storage Service Class.
 - [[Query Retrieve using C-MOVE and C-GET]]
 - [[Query Retrieve with Series Metadata]]
 - [[Query Retrieve after Instance Records Purged]]
+- [[Retrieve Cache for Export]]
+- [[Retrieve Cache for RAD-69]]
+- [[Retrieve Cache for WADO-RS]]

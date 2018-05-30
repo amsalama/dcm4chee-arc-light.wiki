@@ -1,7 +1,7 @@
 ## Description
 
 The test is to verify that Retrieve Cache is used when query/retrieve is being done from a Nearline storage. This means 
-that object(s) should be first copied to the retrieve cache from nearline and then sent to destination. 
+that object(s) are first copied to the retrieve cache from nearline and then sent to destination. 
 
 Note : It is assumed here, that series metadata accumulation is _**not**_ enabled. 
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 

@@ -1,7 +1,7 @@
 ## Description
 
 The test is to verify that Retrieve Cache is used when query/retrieve is being done from a Nearline storage even after 
-the series metadata is accumulated. This means that object(s) should be first copied to the retrieve cache from nearline 
+the series metadata is accumulated. This means that object(s) are first copied to the retrieve cache from nearline 
 and then sent to destination. In addition to that, the json file(s) of the object(s) in the updated `series-metadata` zip 
 files should now also contain the reference to `retrieve-cache` storage.
 
