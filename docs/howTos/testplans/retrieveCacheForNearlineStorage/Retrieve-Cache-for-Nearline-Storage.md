@@ -68,3 +68,4 @@ the Query/Retrieve Service Class and an SCP for the Storage Service Class.
 - [[Retrieve Cache for RAD-69]]
 - [[Retrieve Cache for WADO-RS]]
 - [[Deletion of least recently accessed study from Retrieve Cache]]
+- [[Deletion of least recently accessed study from Retrieve Cache after Instance Records Purged]]
