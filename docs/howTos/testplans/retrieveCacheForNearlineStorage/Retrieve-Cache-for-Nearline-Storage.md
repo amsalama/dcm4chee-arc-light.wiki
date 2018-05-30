@@ -46,6 +46,8 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Testing
 
+Enable the logging in Wildfly configuration to `DEBUG` mode before starting the tests.
+
 ### Required dcm4che Tools
 
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
