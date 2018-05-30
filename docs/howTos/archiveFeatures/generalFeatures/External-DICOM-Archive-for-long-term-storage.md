@@ -16,7 +16,7 @@ which are retrievable from external archive if usable space fell below configura
 
 ### For the first part of the feature
 
-- Configure auto-deletion of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-anciently-accessed-studies).
+- Configure auto-deletion of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-least-recently-accessed-studies).
 Just add an extra attribute/field-value on `Storage system` using archive UI (`External Retrieve AET`) or using LDAP (`dcmExternalRetrieveAET`)
 and its value should be the _**AE title of the system from where the objects can be retrieved**_.
 - Configure auto-forwarding of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances).

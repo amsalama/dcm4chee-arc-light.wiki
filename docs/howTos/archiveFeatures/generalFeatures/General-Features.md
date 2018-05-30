@@ -2,7 +2,7 @@
 - [[Authorize object storage by external service]]
 - [[Auto Deletion of Rejected Instances]]
 - [[Compression of received images]]
-- [[Deletion of anciently accessed studies]]
+- [[Deletion of least recently accessed studies]]
 - [[Export previous entity of replaced instances]]
 - [[External DICOM Archive for long term storage]]
 - [[Forwarding of MPPS N‒CREATE and N‒SET messages]]
