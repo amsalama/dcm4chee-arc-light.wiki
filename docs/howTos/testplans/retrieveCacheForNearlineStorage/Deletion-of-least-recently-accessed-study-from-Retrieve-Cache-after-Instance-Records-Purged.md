@@ -16,7 +16,8 @@ Note : Configure the `Purge Storage Polling Interval` significantly higher than 
 
 ## Steps
 
-- Perform [steps](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-after-Instance-Records-Purged#steps)
+- Perform test [steps](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-after-Instance-Records-Purged#steps) 
+as mentioned.
 
 - Once the verifications are done in the series-metadata zip files and private attributes having references to `retrieve-cache` 
 storage system and also the private attributes related to series metadata and purge state have been verified, wait for the 
@@ -59,8 +60,7 @@ it is seen in Wildfly server log
             Created/Updated Metadata for Series[pk=1019] on Storage[id=series-metadata, uri=file:/home//work/wildfly-11.0.0.Final/standalone/data/series-metadata/]
 
 
-- Note that the least recently accessed studies are deleted only if they are also available on `fs1` storage system. Hence 
-`dcmExportStorageID` need to be configured as shown above in [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-least-recently-accessed-study-from-Retrieve-Cache#configuration)
+- Note that the least recently accessed studies are deleted only if they are also available on `fs1` storage system. 
 
 - Repeat the test by ensuring that complete study is present on `fs1`, but only some of the object(s) of study are available on 
 `retrieve-cache`. Once polling interval is reached, object(s) of study get deleted from `retrieve-cache` as can be seen in below 
