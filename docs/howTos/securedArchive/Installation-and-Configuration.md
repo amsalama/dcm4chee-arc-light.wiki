@@ -238,7 +238,7 @@ required from version 5.13.1 onwards for [Keycloak token in the forwarded RESTfu
     For version 5.10.5 or newer : _**dcm4che-audit**_  
 
 17. One may log out, stop the Wildfly and do rest of the Installation steps for Wildfly as given 
-[here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly) : Step nos. 4-14
+[here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly) : Step nos. 4-15
 
 18. Restart Wildfly and deploy secured version of DCM4CHEE archive
 

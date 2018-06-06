@@ -428,15 +428,15 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-5.  Install QueryDSL 4.1.4 libraries as JBoss module:
+5.  Install QueryDSL 4.2.1 libraries as JBoss module:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
 
-6.  Install jclouds 2.0.2 libraries as JBoss modules:
+6.  Install jclouds 2.1.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.0.2-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
 
 7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
@@ -483,7 +483,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
              </dependencies>
          </module>
 
-8.  Start WildFly in standalone mode with the correct configuration file:
+9.  Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
@@ -510,7 +510,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
-9.  Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
+10. Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
@@ -521,7 +521,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
 
-10. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
+11. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
 
         [standalone@localhost:9990 /] data-source add --name=PacsDS \
         >     --driver-name=<driver-name> \
@@ -546,7 +546,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-11. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
+12. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
     the H2 Console:
 
     1. Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
@@ -560,7 +560,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
             RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
 
 
-12. Create JMS Queues using JBoss CLI:
+13. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
@@ -581,7 +581,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-13. One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. 
+14. One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple association requests at the same time. 
 Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the managed-executor-services configuration using JBoss CLI as given below:
 
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
@@ -590,13 +590,13 @@ Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=max-threads,value=100)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=queue-length,value=0)
 
-14. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+15. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
     configuration in the LDAP Server. One may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 
-15. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+16. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
 

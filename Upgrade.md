@@ -23,7 +23,7 @@ SQL scripts for updating the database schema from previous versions can be found
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
 of the version number (e.g. from 5.12.0 to 5.13.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.13.0 to 5.13.1). For upgrading from an older version which second component of the version
+(e.g. from 5.13.1 to 5.13.2). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -140,10 +140,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.11.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.12.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.1.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.2.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -182,7 +183,7 @@ If upgrading secured version of archive, then also refer [Secured Archive LDAP U
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.13.1
+Latest version of DCM4CHEE Archive available is 5.13.2
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -196,67 +197,79 @@ Latest version of DCM4CHEE Archive available is 5.13.1
         > rm -r modules/com/querydsl
         > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.1.4-noguava.zip
 
-3. If upgrading from version 5.6.x or older, update jclouds ibraries to 1.9.2 as JBoss modules:
+3. If upgrading from version 5.6.x or older, update jclouds libraries to 1.9.2 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
+        
+4. If upgrading from version 5.13.2 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
 
-4. (Re-)Start WildFly in standalone mode with the correct configuration file:
+        > cd  $WILDFLY_HOME
+        > rm -r modules/com/apache/jclouds
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
+
+5. If upgrading from version 5.13.2 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
+
+        > cd  $WILDFLY_HOME
+        > rm -r modules/com/apache/jclouds
+        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
+
+6. (Re-)Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
 
-5. If upgrading from version 5.5.x or older, create JMS Queue `HL7Send` using JBoss CLI:
+7. If upgrading from version 5.5.x or older, create JMS Queue `HL7Send` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
 
-6. If upgrading from version 5.6.x or older, create JMS Queue `StgCmtSCU` using JBoss CLI:
+8. If upgrading from version 5.6.x or older, create JMS Queue `StgCmtSCU` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
 
-7.  If upgrading from version 5.7.0 or older, install ecs-object-client 3.0.0 libraries as JBoss modules:
+9.  If upgrading from version 5.7.0 or older, install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-8. If upgrading from version 5.7.2 or older, create JMS Queue `RSClient` using JBoss CLI:
+10. If upgrading from version 5.7.2 or older, create JMS Queue `RSClient` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient--entries=java:/jms/queue/RSClient
 
-9. If upgrading from version 5.10.4 or older, create JMS queue `CMoveSCU` using JBoss CLI:
+11. If upgrading from version 5.10.4 or older, create JMS queue `CMoveSCU` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=CMoveSCU --entries=java:/jms/queue/CMoveSCU
 
-10. If upgrading from version 5.12.0 or older, create JMS queue `DiffTasks` using JBoss CLI:
+12. If upgrading from version 5.12.0 or older, create JMS queue `DiffTasks` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=DiffTasks --entries=java:/jms/queue/DiffTasks
 
-11. If upgrading from version 5.13.0 or older, create JMS queue `Export4` and `Export5` using JBoss CLI:
+13. If upgrading from version 5.13.0 or older, create JMS queue `Export4` and `Export5` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export4 --entries=java:/jms/queue/Export4
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export5 --entries=java:/jms/queue/Export5
 
-12. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+14. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
 
-13. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
+15. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-14. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
+16. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
