@@ -203,13 +203,13 @@ Latest version of DCM4CHEE Archive available is 5.13.2
         > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-1.9.2-noguava.zip
         
-4. If upgrading from version 5.13.2 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
+4. If upgrading to version 5.13.2 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
 
-5. If upgrading from version 5.13.2 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
+5. If upgrading to version 5.13.2 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
