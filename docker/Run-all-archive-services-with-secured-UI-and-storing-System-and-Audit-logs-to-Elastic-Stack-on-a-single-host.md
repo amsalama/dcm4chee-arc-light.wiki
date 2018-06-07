@@ -127,7 +127,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-13.1
+               -d dcm4che/slapd-dcm4chee:2.4.44-13.2
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -275,7 +275,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.13.1-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.13.2-logstash-secure-ui
     ```
     which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
     by
@@ -287,7 +287,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
-    - `-d dcm4che/dcm4chee-arc-psql:5.13.1-logstash-secure-ui` - to select the Docker image for the Archive with
+    - `-d dcm4che/dcm4chee-arc-psql:5.13.2-logstash-secure-ui` - to select the Docker image for the Archive with
       secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
       to Logstash.
 
@@ -387,7 +387,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-13.1
+        image: dcm4che/slapd-dcm4chee:2.4.44-13.2
         logging:
           driver: gelf
           options:
@@ -463,7 +463,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.13.1-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.13.2-logstash-secure-ui
         logging:
           driver: gelf
           options:
