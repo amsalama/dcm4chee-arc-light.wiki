@@ -35,7 +35,7 @@ $ echo $RESULT | python -m json.tool
 ```
 
 ### Use the token in HTTP requests to the secured Web Application 
-```
+```bash
 $ TOKEN=`echo $RESULT | sed 's/.*access_token":"\([^"]*\).*/\1/'`
 $ curl -H "Authorization: Bearer $TOKEN" http://test-ng:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies?StudyInstanceUID=1.3.6.1.4.1.5962.99.1.939772310.1977867020.1426868947350.4.0
 :
