@@ -2,4 +2,4 @@
 - [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Upgrade Secured]]
 - [[Forward Authorization Requests]]
-- [[Getting Access Token using curl]]
+- [[Getting OIDC Access Token using curl]]
