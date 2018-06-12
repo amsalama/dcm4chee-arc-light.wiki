@@ -41,7 +41,7 @@ $ curl -H "Authorization: Bearer $TOKEN" http://test-ng:8080/dcm4chee-arc/aets/D
 :
 ```
 
-### Evaluate the included [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
+### Inspect the included [JSON Web Token (JWT)](https://tools.ietf.org/html/rfc7519)
 ```bash
 $ JWT=`echo $RESULT | sed 's/[^.]*.\([^.]*\).*/\1/'`
 $ echo $JWT | base64 -d | python -m json.tool
