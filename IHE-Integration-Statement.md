@@ -20,6 +20,64 @@
 <th colspan="2">Options Implemented</th>
 </tr>
 <tr>
+<td colspan="4"><em>Cardiology</em></td>
+</tr>
+<tr>
+<td rowspan="5">Cardiac Catheterization Workflow</td>
+<td rowspan="4">Image Manager/Image Archive</td>
+<td colspan="2">Cardiac Cath</td>
+</tr>
+<tr><td colspan="2">Intermittently Connected Modality</td></tr>
+<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
+<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<tr>
+<td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td rowspan="5">Echocardiography Workflow</td>
+<td rowspan="4">Image Manager/Image Archive</td>
+<td colspan="2">Echocardiography</td>
+</tr>
+<tr><td colspan="2">Intermittently Connected Modality</td></tr>
+<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
+<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<tr>
+<td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Evidence Documents</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td rowspan="3">Resting Electrocardiography Workflow</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2">Intermittently Connected Modality</td>
+</tr>
+<tr>
+<td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td>Report Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
+<td rowspan="6">Stress Testing Workflow</td>
+<td rowspan="5">Image Manager/Image Archive</td>
+<td colspan="2">Intermittently Connected Modality</td>
+</tr>
+<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
+<tr><td colspan="2">HL7 v2.5.1</td></tr>
+<tr><td colspan="2">Echocardiography</td></tr>
+<tr><td colspan="2">Stress ECG</td></tr>
+<tr>
+<td>Performed Procedure Step Manager</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
 <td colspan="4"><em>Eyecare</em></td>
 </tr>
 <tr>
@@ -208,63 +266,5 @@
 <td>Web-based Image Capture</td>
 <td>Image Manager/Image Archive</td>
 <td colspan="2"></td>
-</tr>
-<tr>
-<td colspan="4"><em>Cardiology</em></td>
-</tr>
-<tr>
-<td rowspan="5">Cardiac Catheterization Workflow</td>
-<td rowspan="4">Image Manager/Image Archive</td>
-<td colspan="2">Cardiac Cath</td>
-</tr>
-<tr><td colspan="2">Intermittently Connected Modality</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<tr>
-<td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td rowspan="5">Echocardiography Workflow</td>
-<td rowspan="4">Image Manager/Image Archive</td>
-<td colspan="2">Echocardiography</td>
-</tr>
-<tr><td colspan="2">Intermittently Connected Modality</td></tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<tr>
-<td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td>Evidence Documents</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td rowspan="3">Resting Electrocardiography Workflow</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2">Intermittently Connected Modality</td>
-</tr>
-<tr>
-<td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td>Report Manager</td>
-<td colspan="2"><em>No options defined</em></td>
-</tr>
-<tr>
-<td rowspan="6">Stress Testing Workflow</td>
-<td rowspan="5">Image Manager/Image Archive</td>
-<td colspan="2">Intermittently Connected Modality</td>
-</tr>
-<tr><td colspan="2">Availability of PPS-Referenced Instances</td></tr>
-<tr><td colspan="2">HL7 v2.5.1</td></tr>
-<tr><td colspan="2">Echocardiography</td></tr>
-<tr><td colspan="2">Stress ECG</td></tr>
-<tr>
-<td>Performed Procedure Step Manager</td>
-<td colspan="2"><em>No options defined</em></td>
 </tr>
 </table>
