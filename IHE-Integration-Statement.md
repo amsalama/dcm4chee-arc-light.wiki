@@ -11,13 +11,27 @@
 <tr>
 <td>dcm4che.org</td>
 <td>dcm4chee-arc-light</td>
-<td>V5.11.0</td>
-<td>November 2017</td>
+<td>V5.13.2</td>
+<td>June 2018</td>
 </tr>
 <tr>
 <th>Integration Profiles Implemented</th>
 <th>Actors Implemented</th>
 <th colspan="2">Options Implemented</th>
+</tr>
+<tr>
+<td colspan="4"><em>Eyecare</em></td>
+</tr>
+<tr>
+<td rowspan="3">Unified Eye Care Workflow</td>
+<td rowspan="3">Image Manager/Image Archive</td>
+<td colspan="2">Patient Record Merging Option</td>
+</tr>
+<tr>
+<td colspan="2">Eye Care Image Option</td>
+</tr>
+<tr>
+<td colspan="2">Encapsulated PDF Option for Evidence Documents</td>
 </tr>
 <tr>
 <td colspan="4"><em>IT Infrastructure</em></td>
