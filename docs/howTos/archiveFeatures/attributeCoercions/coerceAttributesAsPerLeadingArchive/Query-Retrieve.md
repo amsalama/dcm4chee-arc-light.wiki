@@ -4,8 +4,8 @@
 
 This feature can be enabled for the case wherein DCM4CHEE archive acts as a long term archive and there also 
 exists a 'Leading' archive which receives the regular DICOM/HL7 updates but doesn't forward the same to the long term archive.
-By enabling this feature, when the workstation/viewers query DCM4CHEE long term archive they will receive updated attributes of patient/study objects.
-
+By enabling this feature, when the workstation/viewers do a query/retrieve to DCM4CHEE long term archive they will 
+receive updated attributes of patient/study objects.
 
 ### Configuration
 
@@ -57,7 +57,17 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
-### Testing using dcmTools
+### Testing
+
+#### Required dcm4che Tools
+
+- [dcmqrscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmqrscp/README.md) implements a simple image archive
+- [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
+  simulating the external object destination (e.g. workstation) STORESCP, to which received objects are forwarded
+- [movescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-movescu/README.md) implements both 
+  an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class
+
+### Steps
 
 1. Start dcmqrscp tool to act as leading archive and feed the tool with a study using movescu
 
