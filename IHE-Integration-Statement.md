@@ -81,7 +81,12 @@
 <td colspan="4"><em>Eyecare</em></td>
 </tr>
 <tr>
-<td rowspan="11">Unified Eye Care Workflow</td>
+<td>Eye Care Evidence Documents (ECED)</td>
+<td>Image Manager/Image Archive</td>
+<td colspan="2">No options defined</td>
+</tr>
+<tr>
+<td rowspan="11">Unified Eye Care Workflow (U-EYECARE)</td>
 <td rowspan="11">Image Manager/Image Archive</td>
 <td colspan="2">Patient Record Merging Option</td>
 </tr>
