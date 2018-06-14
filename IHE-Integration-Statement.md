@@ -81,8 +81,8 @@
 <td colspan="4"><em>Eyecare</em></td>
 </tr>
 <tr>
-<td rowspan="3">Unified Eye Care Workflow</td>
-<td rowspan="3">Image Manager/Image Archive</td>
+<td rowspan="11">Unified Eye Care Workflow</td>
+<td rowspan="11">Image Manager/Image Archive</td>
 <td colspan="2">Patient Record Merging Option</td>
 </tr>
 <tr>
@@ -90,6 +90,30 @@
 </tr>
 <tr>
 <td colspan="2">Encapsulated PDF Option for Evidence Documents</td>
+</tr>
+<tr>
+<td colspan="2">Eye Care Measurements Option</td>
+</tr>
+<tr>
+<td colspan="2">Imaging Procedure Status Update (DICOM) option</td>
+</tr>
+<tr>
+<td colspan="2">Imaging Procedure Status Update (HL7) option</td>
+</tr>
+<tr>
+<td colspan="2">Storage Commitment Option</td>
+</tr>
+<tr>
+<td colspan="2">Procedure Status Tracking (DICOM MPPS) Option</td>
+</tr>
+<tr>
+<td colspan="2">PACS Key Images Sent Option</td>
+</tr>
+<tr>
+<td colspan="2">Stereo Relationship Option</td>
+</tr>
+<tr>
+<td colspan="2">Imaging Procedure Instructions Option</td>
 </tr>
 <tr>
 <td colspan="4"><em>IT Infrastructure</em></td>
