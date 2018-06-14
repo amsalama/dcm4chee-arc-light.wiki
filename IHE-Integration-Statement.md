@@ -211,6 +211,11 @@
 <td colspan="2"></td>
 </tr>
 <tr>
+<td>Invoke Image Display (IID)</td>
+<td>Image Display Invoker</td>
+<td colspan="2"><em>No options defined</em></td>
+</tr>
+<tr>
 <td>Key Image Note</td>
 <td>Image Manager/Image Archive</td>
 <td colspan="2"><em>No options defined</em></td>
@@ -291,9 +296,14 @@
 <td>Image Manager/Image Archive</td>
 <td colspan="2"><em>No options defined</em></td>
 </tr>
+<td rowspan="3">Web-based Image Capture (WIC)</td>
+<td rowspan="3">Image Manager</td>
+<td colspan="2">PNG Storage Option</td>
+</tr>
 <tr>
-<td>Web-based Image Capture</td>
-<td>Image Manager/Image Archive</td>
-<td colspan="2"></td>
+<td colspan="2">QuickTime Storage Option</td>
+</tr>
+<tr>
+<td colspan="2">3GPP Storage Option</td>
 </tr>
 </table>
