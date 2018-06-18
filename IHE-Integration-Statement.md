@@ -23,8 +23,8 @@
         <td colspan="4"><em>Cardiology</em></td>
     </tr>
     <tr>
-        <td rowspan="7">Cardiac Catheterization Workflow</td>
-        <td rowspan="6">Image Manager/Image Archive</td>
+        <td rowspan="6">Cardiac Catheterization Workflow</td>
+        <td rowspan="5">Image Manager/Image Archive</td>
         <td colspan="2">Cardiac Cath</td>
     </tr>
     <tr>
@@ -40,9 +40,6 @@
         <td colspan="2">Intravascular Imaging</td>
     </tr>
     <tr>
-        <td colspan="2">No options defined</td>
-    </tr>
-    <tr>
         <td>Performed Procedure Step Manager</td>
         <td colspan="2">No options defined</td>
     </tr>
@@ -52,8 +49,8 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="7">Echocardiography Workflow</td>
-        <td rowspan="6">Image Manager/Image Archive</td>
+        <td rowspan="6">Echocardiography Workflow</td>
+        <td rowspan="5">Image Manager/Image Archive</td>
         <td colspan="2">Echocardiography</td>
     </tr>
     <tr>
@@ -63,9 +60,6 @@
     </tr>
     <tr>
         <td colspan="2">HL7 v2.5.1</td>
-    </tr>
-    <tr>
-        <td colspan="2">No options defined</td>
     </tr>
     <tr>
         <td colspan="2">PPS Exception Management</td>
@@ -80,12 +74,9 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="4">Resting Electrocardiography Workflow</td>
-        <td rowspan="2">Image Manager/Image Archive</td>
+        <td rowspan="3">Resting Electrocardiography Workflow</td>
+        <td>Image Manager/Image Archive</td>
         <td colspan="2">Intermittently Connected Modality</td>
-    </tr>
-    <tr>
-        <td colspan="2">No Options defined</td>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
@@ -96,8 +87,8 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="7">Stress Testing Workflow</td>
-        <td rowspan="6">Image Manager/Image Archive</td>
+        <td rowspan="6">Stress Testing Workflow</td>
+        <td rowspan="5">Image Manager/Image Archive</td>
         <td colspan="2">Intermittently Connected Modality</td>
     </tr>
     <tr>
@@ -113,9 +104,6 @@
         <td colspan="2">Stress ECG</td>
     </tr>
     <tr>
-        <td colspan="2">No Options defined</td>
-    </tr>
-    <tr>
         <td>Performed Procedure Step Manager</td>
         <td colspan="2">No options defined</td>
     </tr>
@@ -128,8 +116,8 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="23">Unified Eye Care Workflow (U-EYECARE)</td>
-        <td rowspan="11">Image Manager/Image Archive U-EYECARE - Model I</td>
+        <td rowspan="21">Unified Eye Care Workflow (U-EYECARE)</td>
+        <td rowspan="10">Image Manager/Image Archive U-EYECARE - Model I</td>
         <td colspan="2">Patient Record Merging Option</td>
     </tr>
     <tr>
@@ -160,10 +148,7 @@
         <td colspan="2">Stereo Relationship Option</td>
     </tr>
     <tr>
-        <td colspan="2">No Options defined</td>
-    </tr>
-    <tr>
-        <td rowspan="12">Image Manager/Image Archive U-EYECARE - Model III</td>
+        <td rowspan="11">Image Manager/Image Archive U-EYECARE - Model III</td>
         <td colspan="2">Patient Record Merging Option</td>
     </tr>
     <tr>
@@ -197,22 +182,16 @@
         <td colspan="2">Imaging Procedure Instructions Option</td>
     </tr>
     <tr>
-        <td colspan="2">No Options defined</td>
-    </tr>
-    <tr>
         <td colspan="4"><em>IT Infrastructure</em></td>
     </tr>
     <tr>
-        <td rowspan="3">Audit Trail and Node Authentication</td>
+        <td rowspan="2">Audit Trail and Node Authentication</td>
         <td>Audit Record Repository</td>
         <td colspan="2">No Options defined</td>
     </tr>
     <tr>
-        <td rowspan="2">Secure Application</td>
+        <td>Secure Application</td>
         <td colspan="2">Radiology Audit Trail</td>       
-    </tr>
-    <tr>
-        <td colspan="2">No Options defined</td>
     </tr>
     <tr>
         <td>Consistent Time</td>
@@ -233,18 +212,15 @@
         <td colspan="2">No Options defined</td>
     </tr>
     <tr>
-        <td rowspan="2">Patient Administration Management</td>
-        <td rowspan="2">Patient Demographics Consumer</td>
+        <td>Patient Administration Management</td>
+        <td>Patient Demographics Consumer</td>
         <td colspan="2">Merge</td>
-    </tr>
-    <tr>
-        <td colspan="2">No Options defined</td>
     </tr>
     <tr>
         <td colspan="4"><em>Pathology</em></td>
     </tr>
     <tr>
-        <td rowspan="2">Pathology Workflow</td>
+        <td>Pathology Workflow</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2">No options defined</td>
     </tr>
@@ -286,8 +262,8 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="5">Digital Breast Tomosynthesis</td>
-        <td rowspan="5">Image Manager/Image Archive</td>
+        <td rowspan="4">Digital Breast Tomosynthesis</td>
+        <td rowspan="4">Image Manager/Image Archive</td>
         <td colspan="2">Key Images</td>
     </tr>
     <tr>
@@ -295,9 +271,6 @@
     </tr>
     <tr>
         <td colspan="2">For Processing Breast Projection XRay Images</td>
-    </tr>
-    <tr>
-        <td colspan="2">No options defined</td>
     </tr>
     <tr>
         <td colspan="2">User Annotation</td>
@@ -409,15 +382,12 @@
         <td colspan="2">No options defined</td>
     </tr>
     <tr>
-        <td rowspan="4">Scheduled Workflow.b</td>
-        <td rowspan="3">Image Manager/Image Archive</td>
+        <td rowspan="3">Scheduled Workflow.b</td>
+        <td rowspan="2">Image Manager/Image Archive</td>
         <td colspan="2">Availability of PPS-Referenced Instances</td>
     </tr>
     <tr>
         <td colspan="2">Enterprise Identity Option</td>
-    </tr>
-    <tr>
-        <td colspan="2">No options defined</td>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
@@ -442,8 +412,8 @@
         <td>Image Manager/Image Archive</td>
         <td colspan="2">No options defined</td>
     </tr>
-        <td rowspan="6">Web-based Image Capture (WIC)</td>
-        <td rowspan="5">Image Capturer</td>
+        <td rowspan="5">Web-based Image Capture (WIC)</td>
+        <td rowspan="4">Image Capturer</td>
         <td colspan="2">DICOM Instance Storage</td>
     </tr>
     <tr>
@@ -454,9 +424,6 @@
     </tr>
     <tr>
         <td colspan="2">Evidence Document Storage</td>
-    </tr>
-    <tr>
-        <td colspan="2">No options defined</td>
     </tr>
     <tr>
         <td>Image Manager</td>
