@@ -41,7 +41,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Cardiology Evidence Documents</td>
@@ -66,12 +66,12 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Evidence Documents</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Resting Electrocardiography Workflow</td>
@@ -80,11 +80,11 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Report Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="6">Stress Testing Workflow</td>
@@ -105,7 +105,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <th colspan="4">Eyecare</th>
@@ -113,7 +113,7 @@
     <tr>
         <td>Eye Care Evidence Documents (ECED)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="21">Unified Eye Care Workflow (U-EYECARE)</td>
@@ -187,7 +187,7 @@
     <tr>
         <td rowspan="2">Audit Trail and Node Authentication</td>
         <td>Audit Record Repository</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Secure Application</td>
@@ -196,20 +196,20 @@
     <tr>
         <td>Consistent Time</td>
         <td>Time Client</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Internet User Authorization (IUA)</td>
         <td>Auth Client</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Auth Server</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Resource Server</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Patient Administration Management</td>
@@ -222,7 +222,7 @@
     <tr>
         <td>Pathology Workflow</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <th colspan="4">Radiology</th>
@@ -230,36 +230,36 @@
     <tr>
         <td rowspan="2">Access to Radiology Information</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Report Repository</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Basic Image Review</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Cross-Enterprise Document Sharing for Imaging (XDS-I.b)</td>
         <td>Imaging Document Source</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Chest X-Ray CAD Display</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Consistent Presentation of Images</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>CT/MR Perfusion Imaging with Contrast</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="4">Digital Breast Tomosynthesis</td>
@@ -278,58 +278,58 @@
     <tr>
         <td>Evidence Documents</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Image Fusion</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Imaging Object Change Management</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Change Requester</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Imaging Document Source</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>    
     <tr>
         <td rowspan="2">Import Reconciliation Workflow</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Invoke Image Display (IID)</td>
         <td>Image Display Invoker</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Key Image Note</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="2">Mammography Acquisition Workflow</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Mammography Image</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Mobile access to Health Documents for Imaging</td>
@@ -339,12 +339,12 @@
     <tr>
         <td>MR Diffusion Imaging</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>NM Image</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Patient Information Reconciliation</td>
@@ -353,7 +353,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Report Manager</td>
@@ -362,12 +362,12 @@
     <tr>
         <td>Radiation Exposure Monitoring</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Radiation Exposure Monitoring for Nuclear Medicine</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Scheduled Workflow</td>
@@ -379,7 +379,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="3">Scheduled Workflow.b</td>
@@ -391,26 +391,26 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="2">Simple Image and Numeric Report</td>
         <td>Report Repository</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Report Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Standardized Operational Log of Events (SOLE)</td>
         <td>Event Reporter</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Stereotactic Mammography Image</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
         <td rowspan="5">Web-based Image Capture (WIC)</td>
         <td rowspan="4">Image Capturer</td>
@@ -427,6 +427,6 @@
     </tr>
     <tr>
         <td>Image Manager</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
 </table>
