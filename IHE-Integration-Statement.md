@@ -1,74 +1,465 @@
-<h2>IHE Integration Statement</h2>
-
-Vendor      | Product Name       | Version | Date
-:---------- | :----------------- | :------ | :---
-dcm4che.org | dcm4chee-arc-light | V5.13.2 | June 2018
-
-Integration Profiles | Actors | Options
-:------------------- | :----- | :------
-<em>Cardiology</em>  
-Cardiac Catheterization Workflow | Image Manager/Archive | Cardiac Cath<br>Intermittently Connected Modality<br>HL7 v2.5.1<br>Availability of PPS-Referenced Instances<br>Intravascular Imaging<br>No options defined 
-<br> | Performed Procedure Step Manager | No options defined
-Cardiology Evidence Documents | Image Manager/Archive | No options defined
-Echocardiography Workflow | Image Manager/Archive | Echocardiography<br>Intermittently Connected Modality<br>HL7 v2.5.1<br>Availability of PPS-Referenced Instances<br>No options defined<br>PPS Exception Management
-<br> | Performed Procedure Step Manager | No options defined
-Evidence Documents | Image Manager/Archive | No options defined
-Resting Electrocardiography Workflow | Image Manager/Archive | Intermittently Connected Modality<br>No options defined
-<br> | Performed Procedure Step Manager | No options defined
-<br> | Report Manager | No options defined
-Stress Testing Workflow | Image Manager/Archive | Intermittently Connected Modality<br>Availability of PPS-Referenced Instances<br>HL7 v2.5.1<br>No options defined<br>Echocardiography<br>Stress ECG
-<br> | Performed Procedure Step Manager | No options defined
-<em>Eyecare</em> 
-Eye Care Evidence Documents (ECED) | Image Manager/Archive | No options defined
-Unified Eye Care Workflow (U-EYECARE) | Image Manager/Archive U-EYECARE - Model I | Patient Record Merging Option<br>Eye Care Image Option<br>Encapsulated PDF Option for Evidence Documents<br>Eye Care Measurements Option<br>Imaging Procedure Status Update (DICOM) option<br>Imaging Procedure Status Update (HL7) option<br>Storage Commitment Option<br>Procedure Status Tracking (DICOM MPPS) Option<br>PACS Key Images Sent Option<br>Stereo Relationship Option<br>No options defined
-<br> | Image Manager/Archive U-EYECARE - Model III | Patient Record Merging Option<br>Eye Care Image Option<br>Encapsulated PDF Option for Evidence Documents<br>Eye Care Measurements Option<br>Imaging Procedure Status Update (DICOM) option<br>Imaging Procedure Status Update (HL7) option<br>Storage Commitment Option<br>Procedure Status Tracking (DICOM MPPS) Option<br>PACS Key Images Sent Option<br>Stereo Relationship Option<br>Imaging Procedure Instructions Option<br>No options defined
-<br> | Performed Procedure Step Manager | No options defined
-<em>IT Infrastructure</em> 
-Audit Trail and Node Authentication | Audit Record Repository | No options defined
-<br> | Secure Application | Radiology Audit Trail<br>No options defined
-Consistent Time | Time Client | No options defined
-Internet User Authorization | Auth Client | No options defined
-<br> | Auth Server | No options defined
-<br> | Resource Server | No options defined
-Patient Administration Management | Patient Demographics Consumer | Merge<br>No options defined
-<em>Pathology</em> 
-Pathology Workflow | Image Manager/Archive | No options defined
-<em>Radiology</em> 
-Access to Radiology Information | Image Manager/Archive | No options defined
-<br> | Report Repository | No options defined
-Basic Image Review | Image Manager/Archive | No options defined
-Chest X-Ray CAD Display | Image Manager/Archive | No options defined
-Consistent Presentation of Images | Image Manager/Archive | No options defined
-Cross-Enterprise Document Sharing for Imaging (XDS-I.b) | Imaging Document Source | No options defined<br>Set of DICOM Instances
-CT/MR Perfusion Imaging with Contrast | Image Manager/Archive | No options defined
-Digital Breast Tomosynthesis | Image Manager/Archive | Key Images<br>No options defined<br>For Presentation Breast Projection XRay Images<br>For Processing Breast Projection XRay Images<br>User Annotation
-Evidence Documents | Image Manager/Archive | No options defined
-Image Fusion | Image Manager/Archive | No options defined
-Imaging Object Change Management | Image Manager/Archive | No options defined
-<br> | Change Requester | No options defined
-<br> | Imaging Document Source | No options defined
-Import Reconciliation Workflow | Image Manager/Archive | No options defined
-<br> | Performed Procedure Step Manager | No options defined
-Invoke Image Display (IID) | Image Display Invoker | No options defined
-Key Image Note | Image Manager/Archive | No options defined
-Mammography Acquisition Workflow | Image Manager/Archive | No options defined
-<br> | Performed Procedure Step Manager | No options defined
-Mammography Image | Image Manager/Archive | No options defined
-Mobile access to Health Documents for Imaging | Imaging Document Source | WADO-RS Option
-MR Diffusion Imaging | Image Manager/Archive | No options defined
-NM Image | Image Manager/Archive | No options defined
-Patient Information Reconciliation | Image Manager/Archive | HL7 v2.5.1
-<br> | Performed Procedure Step Manager | No options defined
-<br> | Report Manager | HL7 v2.5.1
-Radiation Exposure Monitoring | Image Manager/Archive | No options defined
-Radiation Exposure Monitoring for Nuclear Medicine | Image Manager/Archive | No options defined
-Scheduled Workflow | Image Manager/Archive | HL7 v2.5.1<br>Availability of PPS-Referenced Instances
-<br> | Performed Procedure Step Manager | No options defined
-Scheduled Workflow.b | Image Manager/Archive | Enterprise Identity Option<br>Availability of PPS-Referenced Instances<br>No options defined
-<br> | Performed Procedure Step Manager | No options defined
-Simple Image and Numeric Report | Report Repository | No options defined
-<br> | Report Manager | No options defined
-Standardized Operational Log of Events | Event Reporter | No options defined
-Stereotactic Mammography Image | Image Manager/Archive | No options defined
-Web-based Image Capture (WIC) | Image Capturer | DICOM Instance Storage<br>No options defined<br>JPEG Storage<br>MPEG2 Storage<br>Evidence Document Storage
-<br> | Image Manager | No options defined
+<table>
+    <tr>
+        <th colspan="4">IHE Integration Statement</th>
+    </tr>
+    <tr>
+        <th>Vendor</th>
+        <th>Product Name</th>
+        <th>Version</th>
+        <th>Date</th>
+    </tr>
+    <tr>
+        <td>dcm4che.org</td>
+        <td>dcm4chee-arc-light</td>
+        <td>V5.13.2</td>
+        <td>June 2018</td>
+    </tr>
+    <tr>
+        <th>Integration Profiles Implemented</th>
+        <th>Actors Implemented</th>
+        <th colspan="2">Options Implemented</th>
+    </tr>
+    <tr>
+        <td colspan="4"><em>Cardiology</em></td>
+    </tr>
+    <tr>
+        <td rowspan="7">Cardiac Catheterization Workflow</td>
+        <td rowspan="6">Image Manager/Image Archive</td>
+        <td colspan="2">Cardiac Cath</td>
+    </tr>
+    <tr>
+        <td colspan="2">Intermittently Connected Modality</td>
+    </tr>
+    <tr>
+        <td colspan="2">Availability of PPS-Referenced Instances</td>
+    </tr>
+    <tr>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td colspan="2">Intravascular Imaging</td>
+    </tr>
+    <tr>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Cardiology Evidence Documents</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="7">Echocardiography Workflow</td>
+        <td rowspan="6">Image Manager/Image Archive</td>
+        <td colspan="2">Echocardiography</td>
+    </tr>
+    <tr>
+        <td colspan="2">Intermittently Connected Modality</td></tr>
+    <tr>
+        <td colspan="2">Availability of PPS-Referenced Instances</td>
+    </tr>
+    <tr>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td colspan="2">PPS Exception Management</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Evidence Documents</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="4">Resting Electrocardiography Workflow</td>
+        <td rowspan="2">Image Manager/Image Archive</td>
+        <td colspan="2">Intermittently Connected Modality</td>
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Report Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="7">Stress Testing Workflow</td>
+        <td rowspan="6">Image Manager/Image Archive</td>
+        <td colspan="2">Intermittently Connected Modality</td>
+    </tr>
+    <tr>
+        <td colspan="2">Availability of PPS-Referenced Instances</td>
+    </tr>
+    <tr>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td colspan="2">Echocardiography</td>
+    </tr>
+    <tr>
+        <td colspan="2">Stress ECG</td>
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td colspan="4"><em>Eyecare</em></td>
+    </tr>
+    <tr>
+        <td>Eye Care Evidence Documents (ECED)</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="23">Unified Eye Care Workflow (U-EYECARE)</td>
+        <td rowspan="11">Image Manager/Image Archive U-EYECARE - Model I</td>
+        <td colspan="2">Patient Record Merging Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Eye Care Image Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Encapsulated PDF Option for Evidence Documents</td>
+    </tr>
+    <tr>
+        <td colspan="2">Eye Care Measurements Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Imaging Procedure Status Update (DICOM) option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Imaging Procedure Status Update (HL7) option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Storage Commitment Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Procedure Status Tracking (DICOM MPPS) Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">PACS Key Images Sent Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Stereo Relationship Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="12">Image Manager/Image Archive U-EYECARE - Model III</td>
+        <td colspan="2">Patient Record Merging Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Eye Care Image Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Encapsulated PDF Option for Evidence Documents</td>
+    </tr>
+    <tr>
+        <td colspan="2">Eye Care Measurements Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Imaging Procedure Status Update (DICOM) option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Imaging Procedure Status Update (HL7) option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Storage Commitment Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Procedure Status Tracking (DICOM MPPS) Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">PACS Key Images Sent Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Stereo Relationship Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">Imaging Procedure Instructions Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td colspan="4"><em>IT Infrastructure</em></td>
+    </tr>
+    <tr>
+        <td rowspan="3">Audit Trail and Node Authentication</td>
+        <td>Audit Record Repository</td>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Secure Application</td>
+        <td colspan="2">Radiology Audit Trail</td>       
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td>Consistent Time</td>
+        <td>Time Client</td>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Internet User Authorization (IUA)</td>
+        <td>Auth Client</td>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td>Auth Server</td>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td>Resource Server</td>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Patient Administration Management</td>
+        <td rowspan="2">Patient Demographics Consumer</td>
+        <td colspan="2">Merge</td>
+    </tr>
+    <tr>
+        <td colspan="2">No Options defined</td>
+    </tr>
+    <tr>
+        <td colspan="4"><em>Pathology</em></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Pathology Workflow</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td colspan="4"><em>Radiology</em></td>
+    </tr>
+    <tr>
+        <td rowspan="2">Access to Radiology Information</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Report Repository</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Basic Image Review</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Cross-Enterprise Document Sharing for Imaging (XDS-I.b)</td>
+        <td>Imaging Document Source</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Chest X-Ray CAD Display</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Consistent Presentation of Images</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>CT/MR Perfusion Imaging with Contrast</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="5">Digital Breast Tomosynthesis</td>
+        <td rowspan="5">Image Manager/Image Archive</td>
+        <td colspan="2">Key Images</td>
+    </tr>
+    <tr>
+        <td colspan="2">For Presentation Breast Projection XRay Images</td>
+    </tr>
+    <tr>
+        <td colspan="2">For Processing Breast Projection XRay Images</td>
+    </tr>
+    <tr>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td colspan="2">User Annotation</td>
+    </tr>
+    <tr>
+        <td>Evidence Documents</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Image Fusion</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Imaging Object Change Management</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Change Requester</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Imaging Document Source</td>
+        <td colspan="2">No options defined</td>
+    </tr>    
+    <tr>
+        <td rowspan="2">Import Reconciliation Workflow</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Invoke Image Display (IID)</td>
+        <td>Image Display Invoker</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Key Image Note</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Mammography Acquisition Workflow</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Mammography Image</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Mobile access to Health Documents for Imaging</td>
+        <td>Imaging Document Source</td>
+        <td colspan="2">WADO-RS Option</td>
+    </tr>
+    <tr>
+        <td>MR Diffusion Imaging</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>NM Image</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Patient Information Reconciliation</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Report Manager</td>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td>Radiation Exposure Monitoring</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Radiation Exposure Monitoring for Nuclear Medicine</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="3">Scheduled Workflow</td>
+        <td rowspan="2">Image Manager/Image Archive</td>
+        <td colspan="2">HL7 v2.5.1</td>
+    </tr>
+    <tr>
+        <td colspan="2">Availability of PPS-Referenced Instances</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="4">Scheduled Workflow.b</td>
+        <td rowspan="3">Image Manager/Image Archive</td>
+        <td colspan="2">Availability of PPS-Referenced Instances</td>
+    </tr>
+    <tr>
+        <td colspan="2">Enterprise Identity Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Performed Procedure Step Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td rowspan="2">Simple Image and Numeric Report</td>
+        <td>Report Repository</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Report Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Standardized Operational Log of Events (SOLE)</td>
+        <td>Event Reporter</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Stereotactic Mammography Image</td>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+        <td rowspan="6">Web-based Image Capture (WIC)</td>
+        <td rowspan="5">Image Capturer</td>
+        <td colspan="2">DICOM Instance Storage</td>
+    </tr>
+    <tr>
+        <td colspan="2">JPEG Storage</td>
+    </tr>
+    <tr>
+        <td colspan="2">MPEG2 Storage</td>
+    </tr>
+    <tr>
+        <td colspan="2">Evidence Document Storage</td>
+    </tr>
+    <tr>
+        <td colspan="2">No options defined</td>
+    </tr>
+    <tr>
+        <td>Image Manager</td>
+        <td colspan="2">No options defined</td>
+    </tr>
+</table>
