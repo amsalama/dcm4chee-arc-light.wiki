@@ -46,7 +46,7 @@
     <tr>
         <td>Cardiology Evidence Documents</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2">None</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td rowspan="6">Echocardiography Workflow</td>
