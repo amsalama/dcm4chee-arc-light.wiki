@@ -4,7 +4,7 @@ of least recently accessed studies needs to be triggered for these filesystems.
 - For each of the 3 cases discussed below, it is presumed that objects of study are stored on several filesystems.
 and deleter threshold has been set only for one of the filesystems. 
 - Objects (of least recently accessed studies) present on different filesystems shall be deleted even when deleter 
-threshold is not present on all filesystems but only one filesystem. 
+threshold is not present on all filesystems but only on one filesystem. 
 
 ## Basic Configuration
 
