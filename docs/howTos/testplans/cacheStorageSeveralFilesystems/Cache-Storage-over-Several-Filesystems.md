@@ -14,7 +14,7 @@ threshold is not present on all filesystems but only on one filesystem.
 level `(dcm4chee-arc device -> Child Objects -> DCM4CHEE -> Network AE Extension -> Archive Network AE Extension)` against 
 the field `Object Storage ID`.
 - Set the `Object Storage Count` to the total number of object storages that one configured above.
-- On archive device level (dcm4chee-arc device -> Device Extension -> Archive Device Extension), set the `Purge Storage Polling Interval`.
+- On archive device level `(dcm4chee-arc device -> Device Extension -> Archive Device Extension)`, set the `Purge Storage Polling Interval`.
 
 ## Test Cases
 
