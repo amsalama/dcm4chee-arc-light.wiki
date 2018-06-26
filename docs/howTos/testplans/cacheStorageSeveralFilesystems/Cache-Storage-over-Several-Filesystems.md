@@ -16,6 +16,8 @@ the field `Object Storage ID`.
 - Set the `Object Storage Count` to the total number of object storages that one configured above.
 - On archive device level (dcm4chee-arc device -> Device Extension -> Archive Device Extension), set the `Purge Storage Polling Interval`.
 
+## Test Cases
+
 - [[Unconstrained Deletion]]
 - [[Study available on Nearline Storage]]
 - [[Study available on External Long Term Archive]]
