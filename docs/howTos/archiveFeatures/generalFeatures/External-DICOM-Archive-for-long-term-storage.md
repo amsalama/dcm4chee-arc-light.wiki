@@ -2,19 +2,24 @@
 
 This feature enables configuration of an external DICOM archive for long term storage of studies. The feature can be divided in two parts :  
 
-1. Forward the studies to external archive, do Storage Commit and constrain the delete objects of studies on original archive 
-which are retrievable from external archive if usable space fell below configurable threshold. 
+### Forward to Long Term Archive & Delete from Current Archive
+
+Forward the studies to external archive, do Storage Commit, and only delete objects of studies on original archive 
+which are retrievable from external archive, if usable space fell below configurable threshold. 
 
   ![forward-stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-stgcmt.puml)
 
-2. Forward the C-MOVE requests to external archive (for no Study found with Study Instance UID on DCM4CHEE)
+
+### Retrieve from Long Term Archive
+
+Forward the C-MOVE requests to external archive (for no Study found with Study Instance UID on DCM4CHEE)
 
   ![retrieve-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.puml)
 
 
 ## Configuration
 
-### For the first part of the feature
+### Forward to Long Term Archive & Delete from Current Archive
 
 - Configure auto-deletion of objects as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-least-recently-accessed-studies).
 Just add an extra attribute/field-value on `Storage system` using archive UI (`External Retrieve AET`) or using LDAP (`dcmExternalRetrieveAET`)
@@ -24,7 +29,7 @@ Just add an extra attribute/field-value on `Export Rule` using archive UI (`Prop
 `SendingApplicationEntityTitle!=<AE title>`. The `<AE title>` is the value as explained in the point above. 
 
 
-### For the second part of the feature
+### Retrieve from Long Term Archive
 
 #### Using Archive UI
 
@@ -54,7 +59,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Testing
 
-### For the first part of the feature : 
+### Forward to Long Term Archive & Delete from Current Archive : 
 
 1. Export the studies and do storage commit. For testing purpose the dcmqrscp tool is used which supports the storage commitment.
 
@@ -100,7 +105,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
         14:05:26,136 INFO  [org.dcm4chee.arc.delete.impl.PurgeStorageScheduler] (EE-ManagedScheduledExecutorService-default-Thread-3) Successfully delete objects of Study[pk=1918, uid=1.2.4.0.13.1.432252867.1552647.1, id=1552647.1] on file:///Z:/
         ....
 
-### For the second part of the feature : 
+### Retrieve from Long Term Archive : 
 
 1. Trigger C-Move request to store the studies (whose objects have been deleted on DCM4CHEE archive) to destination.
 
