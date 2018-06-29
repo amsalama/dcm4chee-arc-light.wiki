@@ -77,6 +77,12 @@ One may either
         add: dcmProperty
         dcmProperty: SliceThickness=0.75
 		-
+
+		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmStartRetentionPeriodOnStudyDate
+        dcmStartRetentionPeriodOnStudyDate: true
+		-
 		
 		dn: cn=THIN_SLICE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
