@@ -1,6 +1,11 @@
 ## Overview
-One can enable this feature if logging of the HL7 messages is required by the application. Enabling this feature will log the unparsed HL7 messages to a location configured by user. 
+One can enable this feature if logging of the HL7 messages is required by the application. Enabling this feature will 
+log the unparsed HL7 messages to a location configured by user. 
 It also provides the user to log the unparsed HL7 messages which were not successfully accepted by the archive.
+
+Note : If messages do not contain date in field 6 of MSH segment or if any other exception is encountered while parsing 
+the date, then system current date is selected for logging successful or erroneous messages. The location will be the 
+same as configured by user.
 
 ## Configuration
 

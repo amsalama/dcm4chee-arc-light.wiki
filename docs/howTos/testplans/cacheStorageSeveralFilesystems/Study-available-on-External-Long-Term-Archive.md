@@ -1,12 +1,12 @@
 ## Brief Description
 
 It is presumed that study is also available on long term archive. Refer 
-[Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/External-DICOM-Archive-for-long-term-storage#forward-to-long-term-archive--delete-from-current-archive) 
+[Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-to-Long-Term-Archive) 
 for understanding.
 
 ## Configuration
 
-- Refer [Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/External-DICOM-Archive-for-long-term-storage#forward-to-long-term-archive--delete-from-current-archive-1) 
+- Refer [Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-to-Long-Term-Archive#configuration) 
 configuration.
 
 ## Test
