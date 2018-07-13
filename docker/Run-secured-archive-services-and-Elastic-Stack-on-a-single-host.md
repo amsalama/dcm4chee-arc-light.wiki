@@ -277,7 +277,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
                -d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure
     ```
-    which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
+    which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
     ```
     --log-driver gelf \
@@ -289,7 +289,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
       PostgreSQL **and Logstash** are listening on the specified ports.
     - `-d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure` - to select the Docker image for the Archive with
       secured UI and secured RESTful services and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
-      to emit System logs to Logstash.
+      to emit System logs to Logstash.  If you want to secure the Archive UI without securing the RESTful services use
+      `-d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui` instead.
 
 10. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
