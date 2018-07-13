@@ -140,7 +140,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    [Create an OIDC client](https://www.keycloak.org/docs/3.4/server_admin/index.html#oidc-clients) with 
+    [Create an OIDC client](https://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
     `dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
     and `https://<docker-host>:8443/dcm4chee-arc/ui2` as `Root URL`.
 

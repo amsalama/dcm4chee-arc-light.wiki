@@ -196,7 +196,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    [Create an OIDC client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) with 
+    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
     `dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
     and `https://<arc-node>:8443/dcm4chee-arc/ui2` as `Root URL`.
 
@@ -214,7 +214,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    [Create an OIDC client](http://www.keycloak.org/docs/3.2/server_admin/topics/clients/client-oidc.html) with 
+    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
     `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
     and `https://<elk-node>:8643` as `Root URL` - you have to replace _\<elk-node>_ by the hostname of
     the Elastic Stack Node.
