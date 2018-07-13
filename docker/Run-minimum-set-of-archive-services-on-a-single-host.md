@@ -223,7 +223,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.10.5 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.13.3 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.04s (=2ms/file)
