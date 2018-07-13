@@ -29,7 +29,7 @@ you have to install Docker on each of the hosts.
 
 ## [[Run minimum set of archive services on a single host]]
 ## [[Run secured archive services on a single host]]
-## [[Run secured archive services and storing System and Audit logs to Elastic Stack on a single host]]
+## [[Run secured archive services and Elastic Stack on a single host]]
 ## [[Distribute secured archive services and Elastic Stack over several hosts without Docker Swarm]]
 ## [[Distribute secured archive services and Elastic Stack over several hosts using Docker Swarm]]
 ## Web Service URLs
