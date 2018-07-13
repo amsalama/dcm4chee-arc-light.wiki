@@ -1,4 +1,4 @@
-###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes
+###### Secured archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes
 
 [[/images/distribute-archive-services.png]]
 
@@ -49,11 +49,11 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     $ docker network create dcm4chee_default
     ```
 
-2. ##### Start Elasticsearch as described in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-elasticsearch)
+2. ##### Start Elasticsearch as described in [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-elasticsearch)
 
-3. ##### Start Kibana as described in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-kibana)
+3. ##### Start Kibana as described in [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-kibana)
 
-4. ##### Start Logstash as described in [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-logstash)
+4. ##### Start Logstash as described in [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-logstash)
 
 5. ##### Start Keycloak Proxy Server securing Kibana
 
@@ -72,7 +72,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -d dcm4che/keycloak-proxy:4.0.0-1
     ```
-    which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-start-keycloak-proxy-server-securing-kibana)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-proxy-server-securing-kibana)
     by 
     - `--log-opt gelf-address=udp://<elk-node>:12201` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
     - `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _\<arc-node>_ by the hostname of the Archive Node.
@@ -103,7 +103,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.44-13.3
     ```
-    which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-openldap-server)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
 
 3. ##### Start PostgreSQL Server
@@ -124,7 +124,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -d dcm4che/postgres-dcm4chee:10.0-13
     ```
 
-    which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-postgresql-server)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
 
 #### On the Archive Node
@@ -155,7 +155,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:4.0.0-13.3-logstash
     ```
-    which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'` -
     you have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack Node.
 
@@ -180,9 +180,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure
     ```
-    which differs from [Run all archive services with secured UI and storing System and Audit logs to Elastic Stack on a single host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
     - `--log-opt gelf-address=udp://<elk-node>:12201`
     - `-e WILDFLY_WAIT_FOR='<db-node>:389 <db-node>:5432 <elk-node>:8514'`
@@ -406,7 +406,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure
         logging:
           driver: gelf
           options:

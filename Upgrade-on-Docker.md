@@ -247,12 +247,12 @@ ALTER TABLE
 
 From v5.10.5 onwards, Keycloak is removed from the Archive Docker Images, but is now provided by a separate Docker image
 [#916](https://github.com/dcm4che/dcm4chee-arc-light/issues/916). So you have now start it separate from the
-Archive as described in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server).
+Archive as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server).
 
 From v5.10.5 onwards, the Audit Record Repository Proxy is removed from the Archive Docker Image, and the Keycloak Proxy is
 provided as replacement by a separate Docker image [#917](https://github.com/dcm4che/dcm4chee-arc-light/issues/917).
 So you have now start it separate from the Archive as described in
-[Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host](Run-all-archive-services-with-secured-UI-and-storing-System-and-Audit-logs-to-Elastic-Stack-on-a-single-host#start-keycloak-proxy-server-securing-kibana).
+[Run-secured-archive-services-and-Elastic-Stack-on-a-single-host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-proxy-server-securing-kibana).
 
 Run new version of DCM4CHEE Archive 5, mounting the same host directories as used with the previous version, e.g.:
 ```

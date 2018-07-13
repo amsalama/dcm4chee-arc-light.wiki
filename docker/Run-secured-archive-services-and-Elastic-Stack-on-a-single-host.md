@@ -1,10 +1,10 @@
-###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
+###### Secured archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
 
 [[/images/secured-archive-with-elk-services.png]]
 
 ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 ##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html)
 
@@ -165,7 +165,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
                -d dcm4che/keycloak:4.0.0-13.3-logstash
     ```
-    which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-keycloak-authentication-server)
+    which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
     ```
     --log-driver gelf \
@@ -245,7 +245,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -d dcm4che/postgres-dcm4chee:10.0-13
     ```
 
-    which differs from [Run all archive services with secured UI on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
+    which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
     by
     ```
     --log-driver gelf \
@@ -275,9 +275,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure
     ```
-    which differs from [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
+    which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application-with-secured-ui)
     by
     ```
     --log-driver gelf \
@@ -287,11 +287,11 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
-    - `-d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui` - to select the Docker image for the Archive with
-      secured UI and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs
-      to Logstash.
+    - `-d dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure` - to select the Docker image for the Archive with
+      secured UI and secured RESTful services and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
+      to emit System logs to Logstash.
 
-10. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+10. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
 11. ##### Register the Keyclock Proxy as OIDC client in Keycloak
 
@@ -463,7 +463,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.13.3-logstash-secure
         logging:
           driver: gelf
           options:
@@ -528,7 +528,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run all archive services with secured UI on a single host](Run-all-archive-services-with-secured-UI-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
 5. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
 

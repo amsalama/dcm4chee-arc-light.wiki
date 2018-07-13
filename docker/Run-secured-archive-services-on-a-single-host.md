@@ -1,4 +1,4 @@
-###### Archive services for secured UI using [Keycloak](http://www.keycloak.org/) as Authentication Server
+###### Secured archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server
 
 [[/images/secured-archive-services.png]]
 
@@ -98,7 +98,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 4. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
-5. ##### Start Wildfly with deployed dcm4che Archive 5 application with secured UI
+5. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -116,13 +116,14 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.13.3-secure-ui
+               -d dcm4che/dcm4chee-arc-psql:5.13.3-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.13.3-secure-ui` - to select the Docker image for the Archive with secured UI.
+    - `-d dcm4che/dcm4chee-arc-psql:5.13.3-secure` - to select the Docker image for the Archive with secured UI and
+      secured RESTful services.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -237,7 +238,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.13.3-secure-ui
+        image: dcm4che/dcm4chee-arc-psql:5.13.3-secure
         ports:
           - "8080:8080"
           - "8443:8443"
