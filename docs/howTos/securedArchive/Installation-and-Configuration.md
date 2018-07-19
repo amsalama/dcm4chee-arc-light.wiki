@@ -52,7 +52,7 @@ For upgrading from previous versions than v5.13.0 one may initiate default permi
 
 ## Wildfly Configuration 
 
-1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-3.4.3.Final and Keycloak-wildfly-adapter-dist-3.4.3.Final](http://www.keycloak.org/archive/downloads-3.4.3.html)
+1. Get the latest Java 8, [Wildfly-11.0.0.Final](http://wildfly.org/downloads), [Keycloak-overlay-4.1.0.Final and Keycloak-wildfly-adapter-dist-4.1.0.Final](http://www.keycloak.org/archive/downloads-4.1.0.html)
 
 2. Unzip the keycloak overlay and wildfly adapter zip files into Wildfly directory.
 
@@ -130,107 +130,110 @@ For upgrading from previous versions than v5.13.0 one may initiate default permi
 
 7. If installing version 5.10.5 or newer, then in the Wildfly configuration file, add following system properties just below the list of extensions
   
-  
-          <system-properties>
-              <property name="auth-server-url" value="/auth"/>
-              <property name="realm-name" value="dcm4che"/>
-          </system-properties>
+    ````  
+      <system-properties>
+          <property name="auth-server-url" value="/auth"/>
+          <property name="realm-name" value="dcm4che"/>
+          <property name="super-user-role" value="admin"/>
+      </system-properties>
+    ````
    
    Also, one needs to change the value of `spec-descriptor-property-replacement` 
    
    change
-   
-          <subsystem xmlns="urn:jboss:domain:ee:4.0">
-                      <spec-descriptor-property-replacement>false</spec-descriptor-property-replacement>
-                      ........
-          </subsystem> 
-
+   ````
+      <subsystem xmlns="urn:jboss:domain:ee:4.0">
+                  <spec-descriptor-property-replacement>false</spec-descriptor-property-replacement>
+                  ........
+      </subsystem> 
+    ````
    to 
-   
-          <subsystem xmlns="urn:jboss:domain:ee:4.0">
-                      <spec-descriptor-property-replacement>true</spec-descriptor-property-replacement>
-                      ........
-          </subsystem>
-
+   ````
+      <subsystem xmlns="urn:jboss:domain:ee:4.0">
+                  <spec-descriptor-property-replacement>true</spec-descriptor-property-replacement>
+                  ........
+      </subsystem>
+    ````
 
 8. Build the dcm4chee-arc-light project using `-Dsecure=ui` as below (Note : Use `-Dsecure=all` to build secure version of RESTful services as well.)
 
-
-            mvn clean
-            mvn install -Dsecure=ui
+    ````
+    mvn clean
+    mvn install -Dsecure=ui
+    ````
 
 9. Update the DCM4CHE dcm4chee-arc-light libraries as JBoss modules (which also contains `keycloak-admin-client` library 
 required from version 5.13.1 onwards for [Keycloak token in the forwarded RESTful requests](https://github.com/dcm4che/dcm4chee-arc-light/issues/1364)):
 
-
-            > cd  $WILDFLY_HOME
-            > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
+    ````
+    > cd  $WILDFLY_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
+    ````
 
 10. Start Wildfly and run the below command to install Keycloak adapter
-
-
-            > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-elytron-install.cli [UNIX]
-            > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-elytron-install.cli [Windows]
-
+    
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-elytron-install.cli [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-elytron-install.cli [Windows]
+    ````
+    
 11. Login to the keycloak admin at http://localhost:8080/auth and create new Keycloak admin user
 
+    ````
+    http://localhost:8080/auth
+    User/Password :  admin/admin
+    ````
 
-            http://localhost:8080/auth
-            User/Password :  admin/admin
-
-12. Add a new Realm and note down its `Public key` from the `Keys` tab (This will be required in Steps 19 & 20/21)
+12. Add a new Realm and note down its `Public key` from the `Keys` tab (This will be required in Steps 19 & 20)
 
             Name : dcm4che
             
 13. Create a new Client 'dcm4chee-arc-ui' in 'dcm4che' realm. This configuration will only secure the archive UI.
 
-   - For versions 5.10.1 or older
+       - Valid Redirect URI : `/dcm4chee-arc/ui/*`  (For versions 5.10.1 or older)
+       - Valid Redirect URI : `/dcm4chee-arc/ui2/*` (For versions 5.10.2 or newer)
+       - Admin URL : `/dcm4chee-arc/ui`  (For versions 5.10.1 or older)
+       - Admin URL : `/dcm4chee-arc/ui2` (For versions 5.10.2 or newer)
+       - Access Type : `Confidential` (For versions 5.10.6 or older. Note down its Secret-Key under the Credentials tab, which will be required in Step 19)
+       - Access Type : `Public` (For versions 5.11.0 or newer)
   
- 
-            Client Id : dcm4chee-arc-ui
-            Valid Redirect UIs : /dcm4chee-arc/ui/*
-            Admin URL : /dcm4chee-arc/ui/
-            Access Type : Confidential
-            Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
+           ````
+                Client Id : dcm4chee-arc-ui
+                Valid Redirect UIs : <Valid Redirect URI>
+                Admin URL : <Admin URL>
+                Access Type : <Access Type>
+           ````
 
-    
-   - For versions 5.10.2 or newer
-   
- 
-            Client Id : dcm4chee-arc-ui
-            Valid Redirect UIs : /dcm4chee-arc/ui2/*
-            Admin URL : http://localhost:8080/dcm4chee-arc/ui2
-            Access Type : Confidential
-            Note down its Secret-Key under the Credentials tab (This will be required in Step 19)
+14. For versions 5.10.6 or older, one may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm. (Do this step only if 
+one needs secured version of RESTful services as well).
 
-14. For versions 5.10.6 or older, one may create a new Client 'dcm4chee-arc-rs' in 'dcm4che' realm 
-(Do this step only if one needs secured version of RESTful services as well).
-
-
-            Client Id : dcm4chee-arc-rs
-            Valid Redirect UIs : /dcm4chee-arc/*
-            Access Type : Confidential
-            Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
+    ````
+        Client Id : dcm4chee-arc-rs
+        Valid Redirect UIs : /dcm4chee-arc/*
+        Access Type : Confidential
+        Note down its Secret-Key under the Credentials tab (This will be required in Step 20)
+    ````
 
 15. Note that this point is an alternative to point 1 in [LDAP Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#ldap-configuration).                                                      
 
-   - Add a 3 new Roles
-
- 
-            Role name : admin
-            Role name : auditlog
-            Role name : user
-
-   - Add a 2 new Users
-
-
-            Username : user
-            Under the Role Mappings tab, map the 'user' role to this newly created user. 
-            Under the Credentials tab, set the Password for this user.
-
-            Username : admin
-            Under the Role Mappings tab, map the 'user', 'auditlog' and 'admin' roles to this newly created user. 
-            Under the Credentials tab, set the Password for this user.
+       - Add a 3 new Roles
+    
+            ````
+                Role name : admin
+                Role name : auditlog
+                Role name : user
+            ````
+       - Add a 2 new Users
+    
+            ````
+                Username : user
+                Under the Role Mappings tab, map the 'user' role to this newly created user. 
+                Under the Credentials tab, set the Password for this user.
+            
+                Username : admin
+                Under the Role Mappings tab, map the 'user', 'auditlog' and 'admin' roles to this newly created user. 
+                Under the Credentials tab, set the Password for this user.
+            ````
 
 16. In the Events section, under the Config tab in Events Config, add an Event Listener and save it.
     
@@ -245,31 +248,38 @@ required from version 5.13.1 onwards for [Keycloak token in the forwarded RESTfu
             [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql-secure-ui.ear
 
 19. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure UI, replace below the `5.x` with 
-the version number that one has built. Replace also `Public-Key` and `Secret-Key` with values from steps 12 and 13 respectively.
-
+the version number that one has built. 
+    
+    a. Replace also `Public-Key` and `Secret-Key` with values from steps 12 and 13 respectively.
+    
     - For versions 5.10.1 or older
- 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
-
+    ````
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui-5.x-secure.war/credential=secret:add(value=Secret-Key)
+    ````
     - For versions 5.10.2 or newer
- 
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
-            /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=Secret-Key)
+    ```` 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,realm-public-key=Public-Key,auth-server-url=/auth)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/credential=secret:add(value=Secret-Key)
+    ````
+    b. For versions 5.11.0 or newer 
+    ````
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=/auth,ssl-required=external,public-client=true)
+    ````    
+     
+20. To configure Keycloak settings (done in steps above) in Wildfly configuration for secure 
+RESTful services, replace below the `5.x` with the version number that one has built. 
 
-20. For version 5.10.6 or older, to configure Keycloak settings (done in steps above) in Wildfly configuration for secure 
-RESTful services, replace below the `5.x` with the version number that one has built. Replace also `<Public-Key>` and 
-`<Secret-Key>` with values from steps 12 and 14 respectively.
-
+    a. For version 5.10.6 or older, replace also `<Public-Key>` and `<Secret-Key>` with values from steps 12 and 14 respectively.
+    
         /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth)
         /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/credential=secret:add(value=<Secret-Key>)
 
-21. For version 5.11.0 or newer, if the RESTful services are also secured, replace below the `5.x` with the version number that 
-one has built and replace also `<Public-Key>` with value from steps 12.
-
-        /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,realm-public-key=<Public-Key>,auth-server-url=/auth,bearer-only=true)
-
-22. Access Keycloak user login page to start using secured archive.
+    b. For versions 5.11.0 or newer
+    
+        /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=/auth,ssl-required=external,bearer-only=true)
+        
+21. Access Keycloak user login page to start using secured archive.
 
     - For versions 5.10.1 or older
  
