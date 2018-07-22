@@ -1,94 +1,108 @@
-- Archive Features
-  - Audit Logging
-    - [[Authentication and logging HTTP proxy to Kibana]]
-    - [[Emission of Audit Messages]]
-    - [[Handle Unknown UIDs in audit logs]]
-    - [[Send Audit messages to Multiple Audit Loggers]]
-    - [[Supported Audit Messages and Events]]
-  - Attribute Coercions
-    - [[Coerce attributes as per Leading Archive]]
-    - [[Ensure DICOM VR compliance of attribute values]]
-    - [[Supplement received MPPS and DICOM Objects with Attributes]]
-  - General Features
-    - [[Access control based on Archive AEs]]
-    - [[Authorize object storage by external service]]
-    - [[Auto Deletion of Rejected Instances]]
-    - [[Compression of received images]]
-    - [[Deletion of least recently accessed studies]]
-    - [[Export previous entity of replaced instances]]
-    - [[External DICOM Archive for long term storage]]
-    - [[Forwarding of MPPS N‒CREATE and N‒SET messages]]
-    - [[Forwarding of received instances]]
-    - [[Instance Availability Notification]]
-    - [[Invoke Image Display]]
-    - [[Multiple Archives with Direct Attached Storage sharing one DB]]
-    - [[Patient Information in System and Audit log]]
-    - [[Proxy retrieve requests to another Archive]] 
-    - [[Purging of Completed Queue Messages]]
-    - [[Purge instance records from DB]]
-    - [[Restrict C-MOVE destinations]]
-    - [[Restrict AE Titles opening associations with Archive]]
-    - [[Storage Commitment]]
-    - [[Study Retention Policy]]
-    - [[Update MWL status to COMPLETED for received studies]]
-    - [[Validate hostname or IP address of association requester]]
-  - HL7 Related Features
-    - [[Conditional extraction of Scheduled Protocol Code]]
-    - [[Extract Scheduled Procedure Step Status]]
-    - [[Extract Scheduled station details]]
-    - [[External Archive HL7 Services]]
-    - [[Forward received HL7 messages]]
-    - [[Import Text Report as DICOM SR]]
-    - [[Log received HL7 messages]]
-    - [[Suppress Patient Creation by HL7 Messages]]
-    - [[Synchronize external HL7 receivers]]
-  - RESTful Services
-    - [[External Archive DICOM Services]]
-    - [[External Archive HL7 Services]]
-    - [[Forward RESTful services to other archive]]
-    - [[Imaging Object Change Management]]
-    - [[Pre fetch of WADO objects]]
-    - [[Store objects by STOW-RS]]
-    - [[UI Triggered DICOM Export]]
+## Archive Features
+### Audit Logging
+- [[Authentication and logging HTTP proxy to Kibana]]
+- [[Emission of Audit Messages]]
+- [[Handle Unknown UIDs in audit logs]]
+- [[Send Audit messages to Multiple Audit Loggers]]
+- [[Supported Audit Messages and Events]]
 
-    One can refer to the complete list of RESTful services supported by the archive as mentioned in 
-    - [RESTful Services defined by DICOM](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger-dicom.json)
-    - [RESTful Services proprietary to dcm4chee-arc-5.x](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json)
-- Configuration
-  - Device
-    - [[Remote Application Entities]]
-    - [[Vendor Data]]
-  - Device Extension
-    - [[Audit Record Repository]]
-    - [[Default Scheduled Station for HL7 Order Messages]]
-    - [[HL7 Receiver]]
-  - Archive Device (extension to `Device Extension`)
-    - [[AE Title(s) of the Archive]]
-    - [[Attribute Coercion]]
-    - [[Audit Logger]]
-    - [[DICOM Exporter]]
-    - [[Export Rule]]
-    - [[Generic Storage]]
-    - [[Nearline Storage]]
-    - [[S3 Storage]]
-    - [[XDS Exporter]]
-  - UI Configuration (child of `Device Extension`)
-    - [[UI Permission Configuration]]
-  - Keycloak Configuration (child of `Archive Device`)
-    - [[Keycloak Realm Management]]
-- Secured Archive
-  - [[Installation and Configuration]]
-  - [[Enabling SSL HTTPS for the Keycloak Server]]
-  - [[Upgrade Secured]]
-  - [[Forward Authorization Requests]]
-  - [[Getting OIDC Access Token using curl]]
+### Attribute Coercions
+- [[Coerce attributes as per Leading Archive]]
+- [[Ensure DICOM VR compliance of attribute values]]
+- [[Supplement received MPPS and DICOM Objects with Attributes]]
+
+### General Features
+- [[Access control based on Archive AEs]]
+- [[Authorize object storage by external service]]
+- [[Auto Deletion of Rejected Instances]]
+- [[Compression of received images]]
+- [[Deletion of least recently accessed studies]]
+- [[Export previous entity of replaced instances]]
+- [[External DICOM Archive for long term storage]]
+- [[Forwarding of MPPS N‒CREATE and N‒SET messages]]
+- [[Forwarding of received instances]]
+- [[Instance Availability Notification]]
+- [[Invoke Image Display]]
+- [[Multiple Archives with Direct Attached Storage sharing one DB]]
+- [[Patient Information in System and Audit log]]
+- [[Proxy retrieve requests to another Archive]] 
+- [[Purging of Completed Queue Messages]]
+- [[Purge instance records from DB]]
+- [[Restrict C-MOVE destinations]]
+- [[Restrict AE Titles opening associations with Archive]]
+- [[Storage Commitment]]
+- [[Study Retention Policy]]
+- [[Update MWL status to COMPLETED for received studies]]
+- [[Validate hostname or IP address of association requester]]
+
+### HL7 Related Features
+- [[Conditional extraction of Scheduled Protocol Code]]
+- [[Extract Scheduled Procedure Step Status]]
+- [[Extract Scheduled station details]]
+- [[External Archive HL7 Services]]
+- [[Forward received HL7 messages]]
+- [[Import Text Report as DICOM SR]]
+- [[Log received HL7 messages]]
+- [[Suppress Patient Creation by HL7 Messages]]
+- [[Synchronize external HL7 receivers]]
+
+### RESTful Services
+- [[External Archive DICOM Services]]
+- [[External Archive HL7 Services]]
+- [[Forward RESTful services to other archive]]
+- [[Imaging Object Change Management]]
+- [[Pre fetch of WADO objects]]
+- [[Store objects by STOW-RS]]
+- [[UI Triggered DICOM Export]]
+
+One can refer to the complete list of RESTful services supported by the archive as mentioned in 
+- [RESTful Services defined by DICOM](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger-dicom.json)
+- [RESTful Services proprietary to dcm4chee-arc-5.x](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json)
+
+## Configuration
+### Device
+- [[Remote Application Entities]]
+- [[Vendor Data]]
+
+### Device Extension
+- [[Audit Record Repository]]
+- [[Default Scheduled Station for HL7 Order Messages]]
+- [[HL7 Receiver]]
+
+### Archive Device (extension to `Device Extension`)
+- [[AE Title(s) of the Archive]]
+- [[Attribute Coercion]]
+- [[Audit Logger]]
+- [[DICOM Exporter]]
+- [[Export Rule]]
+- [[Generic Storage]]
+- [[Nearline Storage]]
+- [[S3 Storage]]
+- [[XDS Exporter]]
+
+### UI Configuration (child of `Device Extension`)
+- [[UI Permission Configuration]]
+
+### Keycloak Configuration (child of `Archive Device`)
+- [[Keycloak Realm Management]]
+
+## Secured Archive
+- [[Installation and Configuration]]
+- [[Enabling SSL HTTPS for the Keycloak Server]]
+- [[Upgrade Secured]]
+- [[Forward Authorization Requests]]
+- [[Getting OIDC Access Token using curl]]
+
+## Tests
+- [[TLS Handshake Tests]]
+- [[Run MESA Image Manager Tests]]
+- [[Run MESA Report Repository Tests]]
+- [[Test IHE SWF using dcm4che-tools]]
+- [[Nearline Storage Testplan]]
+- [[Retrieve Cache for Nearline Storage]]
+- [[Cache Storage over Several Filesystems]]
+- [[Predict the size of database growth]]
+
+## Misc
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Weasis Viewer Integration]]
-- Tests
-  - [[TLS Handshake Tests]]
-  - [[Run MESA Image Manager Tests]]
-  - [[Run MESA Report Repository Tests]]
-  - [[Test IHE SWF using dcm4che-tools]]
-  - [[Nearline Storage Testplan]]
-  - [[Retrieve Cache for Nearline Storage]]
-  - [[Cache Storage over Several Filesystems]]
