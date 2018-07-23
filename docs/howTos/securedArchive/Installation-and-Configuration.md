@@ -155,11 +155,14 @@ For upgrading from previous versions than v5.13.0 one may initiate default permi
       </subsystem>
     ````
 
-8. Build the dcm4chee-arc-light project using `-Dsecure=ui` as below (Note : Use `-Dsecure=all` to build secure version of RESTful services as well.)
+8. Either directly use the required binary distribution package or build the dcm4chee-arc-light project (if one has 
+cloned the source code) using `-Dsecure=ui` as below (Note : Use `-Dsecure=all` to build secure version of RESTful services as well.)
+Optionally one may use `-Ddb=<db>` replacing `<db>` with required database name (eg. oracle, mysql etc). By default postgresql 
+version is built. 
 
     ````
     mvn clean
-    mvn install -Dsecure=ui
+    mvn install -Dsecure=ui -Ddb=<db>
     ````
 
 9. Update the DCM4CHE dcm4chee-arc-light libraries as JBoss modules (which also contains `keycloak-admin-client` library 
@@ -170,7 +173,14 @@ required from version 5.13.1 onwards for [Keycloak token in the forwarded RESTfu
     > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x-dcm4chee-arc-light.zip
     ````
 
-10. Start Wildfly and run the below command to install Keycloak adapter
+10. Start Wildfly 
+
+    ````
+    > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
+    > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
+    ````
+
+    and then run the below command to install Keycloak adapter
     
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-elytron-install.cli [UNIX]
