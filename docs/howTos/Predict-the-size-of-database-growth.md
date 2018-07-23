@@ -87,7 +87,7 @@ after purging of database records for individual DICOM objects.
     (1 row)
     ```
 
-    The difference to the initialize data base size is the actual size of the database growth by the stored studies.
+    The difference to the initial data base size is the actual size of the database growth by the stored studies.
     E.g.: `13 MB - 10 MB = 3 MB`.
 
 5. Create metadata objects for individual series
