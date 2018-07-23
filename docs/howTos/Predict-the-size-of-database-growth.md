@@ -1,7 +1,7 @@
 ## Problem
 
 The size of database growth depends on the structure of receiving studies. Studies containing many DICOM objects
-(e.g. CT/MR studies stored in legacy single-frame CT/MR Images) correlate with more database records and
+(e.g. CT/MR studies with legacy single-frame CT/MR Images) correlate with more database records and
 therefore a large database growth per study - but a lesser database growth per archived DICOM object - compared with
 studies with few DICOM objects (e.g. DX studies). The reduction of the size of database by purging database records
 for individual DICOM objects, relying on metadata objects for individual series stored database externally on the
