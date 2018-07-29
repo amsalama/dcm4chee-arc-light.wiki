@@ -3,7 +3,7 @@ Repository | Tag(s) | Description
 --- | --- | ---
 [dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.44-13.3` | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
 [dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4-13`, `9.6-13`, `10.0-13` | PostgreSQL 9.4/9.6/10.0 for dcm4che Archive 5
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.13.3`, `5.13.3-secure`, `5.13.3-secure-ui`, `5.13.3-logstash`, `5.13.3-logstash-secure`, `5.13.3-logstash-secure-ui` | Wildfly 11 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.13.3`, `5.13.3-secure`, `5.13.3-secure-ui`, `5.13.3-logstash`, `5.13.3-logstash-secure`, `5.13.3-logstash-secure-ui` | Wildfly 12 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
 [dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `4.0.0-13.3`, `4.0.0-13.3-logstash` | Keycloak 4.0.0
 [dcm4che/keycloak-proxy](https://hub.docker.com/r/dcm4che/keycloak-proxy) | `4.0.0-1` | Keycloak Proxy 4.0.0 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
 [dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `6.2.3-5` | Logstash 6.0.0 for dcm4che Archive 5.x
