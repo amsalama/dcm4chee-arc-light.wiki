@@ -189,7 +189,7 @@ below the list of extensions
         ...........
 
 3. If upgrading to version 5.13.0 or newer, then in the Wildfly configuration file, add following system property just 
-below the list of extensions. (Note that you have `admin` role configured in Keycloak as per point 15/16 in [Installation and Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration))
+below the list of extensions. (Note that you have `admin` role configured in Keycloak as per point 15 in [Installation and Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration))
 
 
         <system-properties>
