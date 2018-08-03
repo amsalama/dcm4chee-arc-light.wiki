@@ -1,5 +1,5 @@
 This page explains how one can add an Audit logger to archive device. An Audit logger is required if one wants to make use of 
-[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logging) features.
+[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HowTos#audit-logging) features.
 
 ## Configuration
 
