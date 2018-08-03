@@ -293,18 +293,18 @@ RESTful services, replace below the `5.x` with the version number that one has b
 
     - For versions 5.10.1 or older
  
-        http://localhost:8080/dcm4chee-arc/ui
+        http://<host>:<port>/dcm4chee-arc/ui
 
     - For versions 5.10.2 or newer
 
-        http://localhost:8080/dcm4chee-arc/ui2
+        http://<host>:<port>/dcm4chee-arc/ui2
 
 
 Keycloak User Storage Federation
 --------------------------------
 This should be followed only if point 1 was followed in the [LDAP Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#ldap-configuration) section.
 
-1. Login to Keycloak admin console - http://localhost:8080/auth/. 
+1. Login to Keycloak admin console - http://<host>:<port>/auth/. 
 In the _**Dcm4che**_ realm go to _**User Federation**_, then go to _**Add Provider**_ and select _**ldap**_
 
 2. On the following screen that comes up, in the _**Edit Mode**_ dropdown select _**WRITABLE**_
