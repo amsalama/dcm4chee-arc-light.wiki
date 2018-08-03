@@ -7,7 +7,7 @@ objects to the destination and then send out IAN notification.
 
 ![ian-export-rule-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-rule-triggered.puml)
 
-- [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-Export) : Without export of objects 
+- [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) : Without export of objects 
 to the destination, send out IAN notification.
 
 ![ian-export-ui-triggered.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-ui-triggered.puml)
