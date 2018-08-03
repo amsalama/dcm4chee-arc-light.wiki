@@ -22,7 +22,7 @@ using the `Add` button (Choose Upload a new deployment or select `Replace` when 
 and to be able to use it with DCM4CHEE archive 5.x versions, [download](https://github.com/nroduit/weasis-pacs-connector/tree/master/src/main/resources) 
 the current `weasis-connector-default.properties` and rename it to `weasis-pacs-connector.properties`. Also download 
 `dicom-dcm4chee.properties` (configuration of the dcm4chee archive)
-6. Copy the files into `wildfly/standalone/configuration`.
+6. Copy the files into `$Wildfly/configuration`.
 7. In the `dicom-dcm4chee.properties`, comment out `arc.wado.url=${server.base.url}/wado` and add 
 `arc.wado.url=${server.base.url}/dcm4chee-arc/aets/DCM4CHEE/wado`. Also to accept all the syntaxes 
 (otherwise arc-light will uncompress all the images) add `wado.addparams=&transferSyntax=*`
