@@ -5,7 +5,7 @@ when one wants to back up the studies on central archive for long term purposes.
 
 ![forward-series.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-series.puml)
 
-Alternatively, [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-Export) 
+Alternatively, [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) 
 is explained as well, if one chooses to export objects using Archive UI instead of based on rules .
 
 ## Configuration
