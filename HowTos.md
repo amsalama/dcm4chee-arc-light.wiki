@@ -26,7 +26,7 @@
 - [[Multiple Archives with Direct Attached Storage sharing one DB]]
 - [[Patient Information in System and Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
-- [[Purging of Completed Queue Messages]]
+- [[Purging of COMPLETED Queue Messages]]
 - [[Purge instance records from DB]]
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
