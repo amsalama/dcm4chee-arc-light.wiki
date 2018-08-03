@@ -293,18 +293,18 @@ RESTful services, replace below the `5.x` with the version number that one has b
 
     - For versions 5.10.1 or older
  
-        http://<host>:<port>/dcm4chee-arc/ui
+           http://<host>:<port>/dcm4chee-arc/ui
 
     - For versions 5.10.2 or newer
 
-        http://<host>:<port>/dcm4chee-arc/ui2
+           http://<host>:<port>/dcm4chee-arc/ui2
 
 
 Keycloak User Storage Federation
 --------------------------------
 This should be followed only if point 1 was followed in the [LDAP Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#ldap-configuration) section.
 
-1. Login to Keycloak admin console - http://<host>:<port>/auth/. 
+1. Login to Keycloak admin console - `http://<host>:<port>/auth/`
 In the _**Dcm4che**_ realm go to _**User Federation**_, then go to _**Add Provider**_ and select _**ldap**_
 
 2. On the following screen that comes up, in the _**Edit Mode**_ dropdown select _**WRITABLE**_
@@ -313,7 +313,7 @@ In the _**Dcm4che**_ realm go to _**User Federation**_, then go to _**Add Provid
 
 4. In the _**Vendor dropdown**_ select _**Other**_. Once this is done, most of the mandatory fields are pre-populated, which need to be kept as it is.
 
-5. In the _**Connection URL**_ field, enter _**ldap://localhost:389**_
+5. In the _**Connection URL**_ field, enter `ldap://<host>:389`
 
 6. In the _**Users DN**_ field, enter _**ou=users,dc=dcm4che,dc=org**_. One may now go to _**Test connection**_ and see that it is successful or not.
 
