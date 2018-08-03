@@ -187,10 +187,10 @@ required from version 5.13.1 onwards for [Keycloak token in the forwarded RESTfu
     > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-elytron-install.cli [Windows]
     ````
     
-11. Login to the keycloak admin at http://localhost:8080/auth and create new Keycloak admin user
+11. Login to the keycloak admin and create new Keycloak admin user
 
     ````
-    http://localhost:8080/auth
+    http://<host>:<port>/auth
     User/Password :  admin/admin
     ````
 
