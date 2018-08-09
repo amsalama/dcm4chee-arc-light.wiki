@@ -13,8 +13,8 @@ currently accessible only by DICOM query. Standalone devices which contain just 
 ## Configuration
 
 Add a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) and
-an external [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
-Ensure that the Remote Application Entity and HL7 Receiver are added as part of the same device. 
+an external [HL7 Application](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already. When HL7 Application is added, ensure that the above 4 message types are also added as part of `Accepted Message Type` field and `Save`.
+Ensure that the Remote Application Entity and HL7 Application are added as part of the same device. 
 
 ### Using Archive UI
 
