@@ -40,7 +40,7 @@ between 11pm and midnight)
 
 ### Additional Optional Configurations
 
-Below attributes can be changed/added based on one's requirements. Below values show default values.
+Below attributes can be changed/added based on one's requirements. Below values show defaults.
 - `Storage Verification Fetch Size` is set to 100. 
 - `Storage Verification Batch ID` by default has no value, but one may add a value if one wants to associate the storage 
 verification tasks with a batch.
