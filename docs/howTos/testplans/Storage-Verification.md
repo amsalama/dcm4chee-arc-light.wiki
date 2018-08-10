@@ -20,14 +20,14 @@ Doing so, will trigger storage verification for new incoming studies _**only onc
 1. Storage Verification in Regular Intervals.
 - Add `Storage Verification Period` and `Save`. 
 
-This ensures that new tasks will get created in the database based on the period that is set. For eg. if you set period 
+  This ensures that new tasks will get created in the database based on the period that is set. For eg. if you set period 
 to `1 day (P1D)`, storage verification will take place every day for the studies you send today after doing the basic 
 configuration explained above.
 
 2. Storage Verification at Predefined Schedule(s)
 - Add one or more `Storage Verification Schedule` and `Save`. 
 
-This is useful when one wants to postpone the scheduler triggered storage verification to off busy hours. 
+  This is useful when one wants to postpone the scheduler triggered storage verification to off busy hours. 
 For eg. `hour=23-24` (Everyday between 11pm and midnight) or `hour=23-24 dayOfWeek=6-0` (Only on Saturday and Sunday 
 between 11pm and midnight)
 
