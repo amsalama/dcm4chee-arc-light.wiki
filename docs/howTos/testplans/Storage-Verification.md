@@ -15,10 +15,6 @@ next `Edit extension` of `Archive Device` and then to `Attributes` section.
 
 Doing so, will trigger storage verification for new incoming studies _**only once**_.
 
-The Storage Verification Tasks will be available, in near future, in the Monitoring page of Archive UI. Currently, one can 
-access these tasks only with RESTful services. Hence for list, count, cancel, reschedule and delete services, one has to currently 
-use only RESTful services.
-
 ### Use Cases
 
 1. Storage Verification in Regular Intervals.
@@ -45,3 +41,10 @@ Below attributes can be changed/added based on one's requirements. Below values 
 - `Storage Verification Batch ID` by default has no value, but one may add a value if one wants to associate the storage 
 verification tasks with a batch.
 - `Storage Verification AE Title` is set to DCM4CHEE. 
+
+## Tests
+
+Currently the Storage Verification Tasks can be accessed only with RESTful services, as it is not yet available in 
+archive UI. After doing the above configuration, one may directly check in the database (`stgver_task` and `series` tables) 
+or use [RESTful services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/STGVER-RS) 
+to view the tasks. 
