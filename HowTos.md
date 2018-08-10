@@ -103,6 +103,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Retrieve Cache for Nearline Storage]]
 - [[Cache Storage over Several Filesystems]]
 - [[Predict the size of database growth]]
+- [[Storage Verification]]
 
 ## Misc
 - [[Compare Studies in Archive with CSV Entries]]
