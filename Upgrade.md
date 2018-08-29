@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.12.0 to 5.13.0). So one does not need to update the database schema
+of the version number (e.g. from 5.13.0 to 5.14.0). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.13.2 to 5.13.3). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
@@ -132,7 +132,7 @@ If one made structural changes - e.g. by adding/removing Network Application Ent
 Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.11.0 to 5.13.3, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.11.0 to 5.14.0, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
@@ -140,10 +140,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.2.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.3.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.3.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.14.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -182,7 +183,7 @@ If upgrading secured version of archive, then also refer [Secured Archive LDAP U
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.13.3
+Latest version of DCM4CHEE Archive available is 5.14.0
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -190,13 +191,13 @@ Latest version of DCM4CHEE Archive available is 5.13.3
         > rm -r modules/org/dcm4che
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
         
-2. If upgrading to version 5.13.3 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
+2. If upgrading to version 5.13.2 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
 
-3. If upgrading to version 5.13.3 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
+3. If upgrading to version 5.13.2 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
@@ -249,14 +250,20 @@ Latest version of DCM4CHEE Archive available is 5.13.3
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export4 --entries=java:/jms/queue/Export4
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export5 --entries=java:/jms/queue/Export5
 
-12. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+12. If upgrading to version 5.14.0 or newer, create JMS Queue `StgVerTasks` using JBoss CLI:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] jms-queue add --queue-address=StgVerTasks --entries=java:/jms/queue/StgVerTasks
+
+13. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
 
-13. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
+14. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-14. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
+15. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
