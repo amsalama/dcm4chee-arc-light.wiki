@@ -70,7 +70,7 @@ One may either
  
 
 Note : Above configuration only deletes the records from database. To actually delete the object(s) located on filesystem, 
-`Purge Storage Polling Interval` (or `dcmPurgeStoragePollingInterval`, if using LDAP) should be configured on archive device level.  
+`Purge Storage Polling Interval` (or `dcmPurgeStorageval`, if using LDAP) should be configured on archive device level.  
 
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
