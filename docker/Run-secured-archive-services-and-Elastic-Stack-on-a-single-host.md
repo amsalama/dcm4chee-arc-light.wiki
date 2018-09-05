@@ -193,7 +193,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:4.3.0-1
+               -d dcm4che/keycloak-proxy:4.3.0-2
     ```
 
     ```
@@ -427,7 +427,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       keycloak-proxy:
-        image: dcm4che/keycloak-proxy:4.3.0-1
+        image: dcm4che/keycloak-proxy:4.3.0-2
         logging:
           driver: gelf
           options:

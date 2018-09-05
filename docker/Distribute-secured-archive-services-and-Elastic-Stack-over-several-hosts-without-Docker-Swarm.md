@@ -70,7 +70,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:4.3.0-1
+               -d dcm4che/keycloak-proxy:4.3.0-2
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-proxy-server-securing-kibana)
     by 
@@ -279,7 +279,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       keycloak-proxy:
-        image: dcm4che/keycloak-proxy:4.3.0-1
+        image: dcm4che/keycloak-proxy:4.3.0-2
         logging:
           driver: gelf
           options:

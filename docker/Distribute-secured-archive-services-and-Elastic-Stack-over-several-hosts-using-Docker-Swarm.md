@@ -346,7 +346,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               -d dcm4che/keycloak-proxy:4.3.0-1
+               -d dcm4che/keycloak-proxy:4.3.0-2
     ```
 
     You have to replace _\<arc-node>_ and _\<elk-node>_  by the hostnames of the Archive and the Elastic Stack node.
@@ -542,7 +542,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     26xg4sn0vb0q        arc                 replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.14.0-logstash-secure      *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
     dtksw5sv18xt        keycloak            replicated          1/1                 dcm4che/keycloak:4.3.0-14.0-logstash                     *:8880->8880/tcp,*:8843->8843/tcp,*:8990->8990/tcp
     jt50ort8c7qw        ldap                replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-14.0                       *:389->389/tcp
-    ku6wx87ap9y9        keycloak-proxy      replicated          1/1                 dcm4che/keycloak-proxy:4.3.0-1                           *:8601->8601/tcp,*:8643->8643/tcp
+    ku6wx87ap9y9        keycloak-proxy      replicated          1/1                 dcm4che/keycloak-proxy:4.3.0-2                           *:8601->8601/tcp,*:8643->8643/tcp
     pkkqh4zvvop0        logstash            replicated          1/1                 dcm4che/logstash-dcm4chee:6.0.0-4                        *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
     rn7n79g36u30        db                  replicated          1/1                 dcm4che/postgres-dcm4chee:10.4-14                        *:5432->5432/tcp
     v991z4viy2cn        elasticsearch       replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:6.0.0  *:9200->9200/tcp,*:9300->9300/tcp
@@ -555,7 +555,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     76janjrnoca8        elasticsearch.1       docker.elastic.co/elasticsearch/elasticsearch-oss:6.0.0  elk-node            Running             Running 4 minutes ago                                
     nqfj2jw1zosw        arc.1                 dcm4che/dcm4chee-arc-psql:5.14.0-logstash-secure         arc-node            Running             Running 4 minutes ago                                       
     9w2osm5k7dqy        db.1                  dcm4che/postgres-dcm4chee:10.4-14                        db-node             Running             Running about a minute ago                                  
-    829g3b2jtm5m        keycloak-proxy.1      dcm4che/keycloak-proxy:4.3.0-1                           elk-node            Running             Running about a minute ago                                  
+    829g3b2jtm5m        keycloak-proxy.1      dcm4che/keycloak-proxy:4.3.0-2                           elk-node            Running             Running about a minute ago                                  
     117jw1w92pjr        keycloak.1            dcm4che/keycloak:4.3.0-14.0-logstash                     arc-node            Running             Running 4 minutes ago                                       
     x0f08a5i4x4q        ldap.1                dcm4che/slapd-dcm4chee:2.4.44-14.0                       db-node             Running             Running about a minute ago                                  
     mxbin0wv2h7s        logstash.1            dcm4che/logstash-dcm4chee:6.0.0-4                        elk-node            Running             Running about a minute ago                                  
@@ -740,7 +740,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
         networks:
           - default
       keycloak-proxy:
-        image: dcm4che/keycloak-proxy:4.3.0-1
+        image: dcm4che/keycloak-proxy:4.3.0-2
         logging:
           driver: gelf
           options:
@@ -853,7 +853,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ```console
     $ docker stack services dcm4chee
     ID                  NAME                      MODE                REPLICAS            IMAGE                                                    PORTS
-    0nlodmc3exg4        dcm4chee_keycloak-proxy   replicated          1/1                 dcm4che/keycloak-proxy:4.3.0-1                           *:8601->8601/tcp,*:8643->8643/tcp
+    0nlodmc3exg4        dcm4chee_keycloak-proxy   replicated          1/1                 dcm4che/keycloak-proxy:4.3.0-2                           *:8601->8601/tcp,*:8643->8643/tcp
     7jr7svjz7vur        dcm4chee_elasticsearch    replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:6.3.2  *:9200->9200/tcp,*:9300->9300/tcp
     7xqwpuddf36m        dcm4chee_keycloak         replicated          1/1                 dcm4che/keycloak:4.3.0-14.0-logstash                     *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp
     a308pzkzyeut        dcm4chee_arc              replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.14.0-logstash-secure      *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp
@@ -866,7 +866,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ```console
     $ docker stack ps dcm4chee
     ID                  NAME                        IMAGE                                                    NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
-    lq3sahd5akg0        dcm4chee_keycloak-proxy.1   dcm4che/keycloak-proxy:4.3.0-1                           elk-node            Running             Running 6 minutes ago                       
+    lq3sahd5akg0        dcm4chee_keycloak-proxy.1   dcm4che/keycloak-proxy:4.3.0-2                           elk-node            Running             Running 6 minutes ago                       
     6w9sacdo2ik7        dcm4chee_keycloak.1         dcm4che/keycloak:4.3.0-14.0-logstash                     arc-node            Running             Running 3 minutes ago                       
     wzuwieytbjjt        dcm4chee_ldap.1             dcm4che/slapd-dcm4chee:2.4.44-14.0                       db-node             Running             Running 3 minutes ago                       
     odxv7xanq173        dcm4chee_logstash.1         dcm4che/logstash-dcm4chee:6.3.2-6                        elk-node            Running             Running 6 minutes ago                       
