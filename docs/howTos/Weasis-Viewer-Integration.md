@@ -31,3 +31,24 @@ AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee.properti
 9. To activate Weasis in dcm4chee-arc-light user interface (required DCM4CHEE archive version 5.10.2 or higher), you need 
 to configure [Invoke Image Display](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Invoke-Image-Display) in archive.
 10. Once the archive configuration is reloaded, you can view the patient/study in Viewer.
+
+## Allow the 'user' Role to the access the Weasis web viewer
+
+Note that by default, only the `admin` role can use the Weasis web viewer. Users with the `user` role cannot see the eye icon.
+
+To allow the `user` Role to access it:
+
+1. Log into DCM4CHEE as the admin user
+2. Go to:
+   1. `Configuration`
+   2. `dcm4chee-arc`
+   3. `Device-Extension`
+   4. `Edit extension`
+   5. Expand the `Child Object`
+   6. Click`UI Configuration`
+   7. Select `default`
+   8. Click into the `Permission` box.
+   9. Select the `Action - Studies - Open Viewer` permission and add role `user` in the `Accepted User Role` field.
+4. Click `Save`
+
+Full details on permissions are found here: [[UI Permission Configuration|UI-Permission-Configuration]]
