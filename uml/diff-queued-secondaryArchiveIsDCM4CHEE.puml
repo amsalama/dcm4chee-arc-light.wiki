@@ -1,0 +1,48 @@
+@startuml
+actor USER
+box "CALLING_ARCHIVE"
+boundary "ARCHIVE UI"
+control "ARCHIVE RS"
+control "ARCHIVE QUEUE"
+control "ARCHIVE"
+control "ARCHIVE_AE"
+end box
+"USER" -> "ARCHIVE UI": Select filter(s) \nand Trigger Diff Service
+"ARCHIVE UI" -> "ARCHIVE UI": Set Accept Header \nas application/json
+"ARCHIVE UI" -> "ARCHIVE UI": Append filters as query parameters \nto Diff Service URL
+"ARCHIVE UI" -> "ARCHIVE RS": HTTP GET /dcm4chee-arc/aets\n/{AETitle}/dimse/{ExternalAET}\n/diff/{OriginalAET}
+"ARCHIVE RS" -> "ARCHIVE QUEUE" : put message in queue
+"ARCHIVE QUEUE" -> "ARCHIVE RS" : success
+"ARCHIVE UI" <- "ARCHIVE RS": HTTP 202 (Accepted - \n"Command executed successfully")
+"USER" <- "ARCHIVE UI": Display message to user
+"ARCHIVE QUEUE" -> ARCHIVE: Execute Diff Task
+"ARCHIVE" -> ARCHIVE_AE: Initiate C-FINDs
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: A-ASSOCIATE-RQ\n(ARCHIVE_AE,PRIMARY_ARCHIVE_AE)
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: A-ASSOCIATE-AC
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: C-FIND-RQ
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: C-FIND-RSP
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: A-RELEASE-RQ
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: A-RELEASE-RP
+...
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: A-ASSOCIATE-RQ\n(ARCHIVE_AE,SECONDARY_ARCHIVE_AE)
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: A-ASSOCIATE-AC
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: C-FIND-RQ
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: C-FIND-RSP
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: A-RELEASE-RQ
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: A-RELEASE-RP
+......
+loop for each response in dataset from primary
+ARCHIVE -> ARCHIVE: response with StudyInstanceUID \navailable in dataset from \nsecondary?
+opt if not available, trigger individual C-FIND with StudyInstanceUID
+"ARCHIVE" -> ARCHIVE_AE: Initiate C-FIND
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: A-ASSOCIATE-RQ(PRIMARY_ARCHIVE_AE,SECONDARY_ARCHIVE_AE)
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: A-ASSOCIATE-AC
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: C-FIND-RQ
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: C-FIND-RSP
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: A-RELEASE-RQ
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: A-RELEASE-RSP
+end
+ARCHIVE -> ARCHIVE: compare attributes of \nsecondary and primary \nresponses and write \ncomparison result to \ntask in database
+end
+"ARCHIVE" -> "ARCHIVE QUEUE": Update Diff Task status \nand updated time
+@enduml

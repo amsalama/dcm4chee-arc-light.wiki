@@ -1,0 +1,42 @@
+@startuml
+actor USER
+box "CALLING_ARCHIVE"
+boundary "ARCHIVE UI"
+control "ARCHIVE"
+control "ARCHIVE_AE"
+end box
+"USER" -> "ARCHIVE UI": Select filter(s) \nand Trigger Diff Service
+"ARCHIVE UI" -> "ARCHIVE UI": Set Accept Header \nas application/json
+"ARCHIVE UI" -> "ARCHIVE UI": Append filters as query parameters \nto Diff Service URL
+"ARCHIVE UI" -> "ARCHIVE": HTTP GET /dcm4chee-arc/aets\n/{AETitle}/dimse/{ExternalAET}\n/diff/{OriginalAET}
+"ARCHIVE" -> ARCHIVE_AE: Initiate C-FINDs
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: A-ASSOCIATE-RQ\n(ARCHIVE_AE,PRIMARY_ARCHIVE_AE)
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: A-ASSOCIATE-AC
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: C-FIND-RQ
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: C-FIND-RSP
+ARCHIVE_AE -> PRIMARY_ARCHIVE_AE: A-RELEASE-RQ
+ARCHIVE_AE <-- PRIMARY_ARCHIVE_AE: A-RELEASE-RP
+...
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: A-ASSOCIATE-RQ\n(ARCHIVE_AE,SECONDARY_ARCHIVE_AE)
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: A-ASSOCIATE-AC
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: C-FIND-RQ
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: C-FIND-RSP
+ARCHIVE_AE -> SECONDARY_ARCHIVE_AE: A-RELEASE-RQ
+ARCHIVE_AE <-- SECONDARY_ARCHIVE_AE: A-RELEASE-RP
+......
+loop for each response in dataset from primary
+ARCHIVE -> ARCHIVE: response with StudyInstanceUID \navailable in dataset from \nsecondary?
+opt if not available, trigger individual C-FIND with StudyInstanceUID
+"ARCHIVE" -> ARCHIVE_AE: Initiate C-FIND
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: A-ASSOCIATE-RQ(PRIMARY_ARCHIVE_AE,SECONDARY_ARCHIVE_AE)
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: A-ASSOCIATE-AC
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: C-FIND-RQ
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: C-FIND-RSP
+SECONDARY_ARCHIVE_AE <- ARCHIVE_AE: A-RELEASE-RQ
+SECONDARY_ARCHIVE_AE --> ARCHIVE_AE: A-RELEASE-RSP
+end
+ARCHIVE -> ARCHIVE: compare attributes of \nsecondary and primary \nresponses and write \ncomparison result to \nresponse
+end
+"ARCHIVE" -> "ARCHIVE UI": Return JSON response \ncontaining diff results
+"ARCHIVE UI" -> "USER": Show Diff Result
+@enduml
