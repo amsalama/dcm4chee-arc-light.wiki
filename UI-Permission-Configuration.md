@@ -277,10 +277,22 @@ Here you can see a list of all combinations that are possible and can be used:
     <td>Controls the Visibility of the Tab <b>Control</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Control</td>
 </tr>
+<tr>		
+    <td rowspan="2"><i>tab-monitoring->export</i></td>		
+    <td><i>accessible</i></td>		
+    <td>Controls the Accessibility of the Tab <b>Export</b> in <b>Monitoring</b> page</td>		
+    <td>Tab - Monitoring Export</td>		
+</tr>
 <tr>
     <td><i>visible</i></td>
     <td>Controls the Accessibility of the Tab <b>Export</b> in <b>Monitoring</b> page</td>
     <td>Tab - Monitoring Export</td>
+</tr>
+<tr>		
+    <td rowspan="2"><i>tab-monitoring->external_retrieve</i></td>		
+    <td><i>accessible</i></td>		
+    <td>Controls the Accessibility of the Tab <b>External Retrieve</b> in <b>Monitoring</b> page</td>		
+    <td>Tab - Monitoring External Retrieve</td>		
 </tr>
 <tr>
     <td><i>visible</i></td>
