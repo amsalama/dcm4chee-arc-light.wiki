@@ -8,6 +8,7 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | [External HL7 Services](https://github.com/dcm4che/dcm4chee-arc-light/wiki/External-HL7-Services) | [Patient Record for Source](http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2a.pdf#page=47) (pages 47 and 50) |
 | [Forwarded HL7 Messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-received-HL7-messages) | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14), [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | [Forward Authorization Requests](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-Authorization-Requests) | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
+| HL7 Triggered Update Study/Series Expiration Date | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | [Import Text Report (HL7 ORU^R01)](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=286) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7), [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
 | Instances Stored | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | IOCM triggered HL7 messages | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
@@ -24,15 +25,23 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | Reject Study from External Archive | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
 | Reject Series, Instance from External Archive | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
 | Retrieve Instances | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
+| RESTful Triggered Update Study/Series Expiration Date | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | [Storage Commitment](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | [STOW-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Study Deleted (by scheduler or UI) | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8) |
 | Study Service (Update Study attributes) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | TLS Node-Authentication failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | UI triggered Reschedule/Cancel/Delete of Queue(s)/Export Task(s)/Retrieve Task(s) | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
-| Update Study/Series Expiration Dates | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
-| User authentication by Keycloak | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
 | [WADO-URI](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.2) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | [WADO-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.5) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | [XDSI Provide & Register (RAD-68)](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=163) | [Export](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.4) | 
 | [XDSI Retrieve Imaging Document Set (RAD-69)](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=183) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) | 
+
+
+Below is the list of trigger events and emitted audit messages specifically for secured archive.
+
+| Event | Audit Message |
+| --- | --- |
+| Super User authentication by Keycloak | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| User authentication by Keycloak | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
+| User password update | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
