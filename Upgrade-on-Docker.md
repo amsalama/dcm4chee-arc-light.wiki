@@ -39,7 +39,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-14.0
+           -d dcm4che/slapd-dcm4chee:2.4.44-14.1
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -49,7 +49,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:10.0-24
+           -d dcm4che/postgres-dcm4chee:10.4-14
 ```
 If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -85,17 +85,18 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.12.0 to 5.14.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.12.0 to 5.14.1,
 apply the update scripts for the previous versions, e.g.:
 ```
 $ docker exec slapd-container-name update-data 5.13.0
 $ docker exec slapd-container-name update-data 5.13.1
 $ docker exec slapd-container-name update-data 5.13.2
 $ docker exec slapd-container-name update-data 5.13.3
+$ docker exec slapd-container-name update-data 5.14.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.14.0
+$ docker exec slapd-container-name update-data 5.14.1
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -136,10 +137,11 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.13.2.ldif
 /tmp/data/update-config-5.13.3.ldif
 /tmp/data/update-config-5.14.0.ldif
+/tmp/data/update-config-5.14.1.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.14.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.14.1.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -223,9 +225,19 @@ $ docker exec slapd-container-name init-ui-config
 $ docker exec slapd-container-name init-ui-permissions
 ```
 
+Since v5.14.1, TLS can be enabled by including `ldaps://` in Docker Environment Variable [LDAP_URLS](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#ldap_urls).
+For upgrading from previous versions than v5.14.1 you have to initialize the TLS configuration by
+
+```console
+$ docker exec slapd-container-name update-tls
+modifying entry "cn=config"
+```
+
+**before** you can enable TLS by ENV `LDAP_URLS`.
+
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.13.2 to 5.13.3).
+(e.g. from 5.14.0 to 5.14.1).
 
 Optionally backup database into a text file, by
 ```
@@ -270,7 +282,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.14.0
+           -d dcm4che/dcm4chee-arc-psql:5.14.1
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -282,18 +294,13 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-13.3 dcm4che/postgres-dcm4chee:10.0-13 dcm4che/dcm4chee-arc-psql:5.13.3
-Untagged: dcm4che/slapd-dcm4chee:2.4.44-13.3
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-14.0 dcm4che/dcm4chee-arc-psql:5.14.0
+Untagged: dcm4che/slapd-dcm4chee:2.4.44-14.0
 Untagged: dcm4che/slapd-dcm4chee@sha256:d72db14f17754d6ac16e69ef61a7a2d60034a039d690d4cf22e8f7945849649a
 Deleted: sha256:71b4e5aa44a86e8d6dc64530819aab0e5e750e8ebd880fe834fdbf58101d8485
 Deleted: sha256:ddebb02ffd5cff4a0bc0dbe8c71fc98feb28d946e73b3d551b45b480bc92149e
 Deleted: sha256:74a952b6935184ca655ccdd04a077802211eec9b31bbcf976c7e63827c93975d
-Untagged: dcm4che/postgres-dcm4chee:10.0-13
-Untagged: dcm4che/postgres-dcm4chee@sha256:7e04705ff9ed9ab181ef57e6bd0c6c285bde80b4519126e3835b8c3771915465
-Deleted: sha256:0d8bad536a3f0bc5713c0504e84c296e7e2d658e9aa9eb2bdb8d75928989bab3
-Deleted: sha256:94b6a97193c4e17157da693fc548a3c6861cee7de0da824a182cbbba068a5edd
-Deleted: sha256:ee0670e6afdce8db6348aeb55ecd742137573ec029863c831b73b7fbe0a2f0a5
-Untagged: dcm4che/dcm4chee-arc-psql:5.13.3
+Untagged: dcm4che/dcm4chee-arc-psql:5.14.0
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:621778c755d0a6d476066f3f5a98dc0334b056ab9209c3b24ce43004be1fa4a6
 Deleted: sha256:110d493701088b0814f93dcfa607775b190f36ad5f91554b67b8e76c07fbcf06
 Deleted: sha256:9b3aa6ae55f4ce2113ca63dcf579d3f07744ecbb83a1ca98c00e31ad72d211a0

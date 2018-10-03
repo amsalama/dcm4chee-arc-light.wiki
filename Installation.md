@@ -24,10 +24,10 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 11.0.0](http://wildfly.org/downloads)
+- [Wildfly 12.0.0](http://wildfly.org/downloads) - current archive version does not run on Wildfly 14.0.1!
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
-  - [PostgreSQL 9.4](http://www.postgresql.org/download)
+  - [PostgreSQL 10.4](http://www.postgresql.org/download)
   - [MariaDB 10.0](https://downloads.mariadb.org)
   - [MySQL 5.7.9](http://dev.mysql.com/downloads/mysql)
   - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5)
@@ -36,7 +36,7 @@ Requirements
   - [MS SQL Server](http://www.microsoft.com/en-us/download/details.aspx?id=29062)
     (not yet tested!)
 - Supported LDAP Servers:
-  - [OpenLDAP 2.4.42](http://www.openldap.org/software/download)
+  - [OpenLDAP 2.4.45](http://www.openldap.org/software/download)
   - [OpenDJ 2.6.0](https://backstage.forgerock.com/#/downloads/enterprise/OpenDJ)
   - [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
 - LDAP Browser: [Apache Directory Studio 2.0.0-M9](https://directory.apache.org/studio/downloads.html)
@@ -49,7 +49,7 @@ Extract (unzip) one's chosen download to the directory of one's choice.
 
 Initialize Database
 -------------------
-*Note*: DCM4CHEE Archive 5.x does not (yet) provide SQL scripts and utilities to
+*Note*: DCM4CHEE Archive 5.x does not provide SQL scripts and utilities to
 migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
 
 ### H2

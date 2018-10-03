@@ -46,7 +46,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-14.0
+               -d dcm4che/slapd-dcm4chee:2.4.44-14.1
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
@@ -141,7 +141,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.14.0
+               -d dcm4che/dcm4chee-arc-psql:5.14.1
     ```
 
     ```
@@ -214,7 +214,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 81) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
-    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.14.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.14.0-psql.ear")
+    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.14.1-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.14.1-psql.ear")
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:9990/management
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:9990
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
@@ -223,7 +223,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.14.0 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.14.1 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.04s (=2ms/file)
@@ -277,7 +277,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-14.0
+        image: dcm4che/slapd-dcm4chee:2.4.44-14.1
         logging:
           driver: json-file
           options:
@@ -304,7 +304,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.14.0
+        image: dcm4che/dcm4chee-arc-psql:5.14.1
         logging:
           driver: json-file
           options:
