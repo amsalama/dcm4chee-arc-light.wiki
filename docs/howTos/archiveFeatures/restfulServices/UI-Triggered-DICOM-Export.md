@@ -17,7 +17,7 @@ needs to be configured as a Remote AE.
 Once the object(s) are stored to the destination, the exporter which was created at runtime is deleted. Subsequently, 
 number of objects that were successfully exported to the destination is sent back to the UI in the response.
 
-![ui-triggered-synchronised-export.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-synchronised-export.puml)
+[[/uml/ui-triggered-synchronised-export.puml]]
 
 ### Queued Export : 
 - In this type of export one needs more LDAP configuration, but it enables user to Monitor the export from `Monitoring` 
@@ -29,7 +29,7 @@ without having the need to actually export the objects.
 - The archive queries the LDAP for respective `Exporter` based on the `Exporter ID` passed in the URL, in order to be able 
 to send C-STORE requests to the `Remote AE` configured in the `URI` field or `dcmURI` attribute of the configured Exporter
 
-![ui-triggered-queued-export.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-queued-export.puml)
+[[/uml/ui-triggered-queued-export.puml]]
 
 
 ## Configuration    

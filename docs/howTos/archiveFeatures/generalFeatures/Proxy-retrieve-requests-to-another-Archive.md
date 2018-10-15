@@ -1,6 +1,6 @@
 ## Proxy Retrieve
 
-![retrieve-proxy.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-proxy.puml)
+[[/uml/retrieve-proxy.puml]]
 
 ### Configuration
 
@@ -35,7 +35,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Cache Retrieve
 
-![retrieve-cache.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.puml)
+[[/uml/retrieve-cache.puml]]
 
 ### Configuration
 

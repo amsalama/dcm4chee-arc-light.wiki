@@ -1,7 +1,7 @@
 Forward the studies to external archive, do Storage Commit, and only delete objects of studies on original archive 
 which are retrievable from external archive, if usable space fell below configurable threshold. 
 
-  ![forward-stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/forward-stgcmt.puml)
+[[/uml/forward-stgcmt.puml]]
 
 ## Configuration
 

@@ -3,11 +3,11 @@
 Storage commitment can be triggered by archive in following two cases : 
 - Rule based Export : Export objects to the destination and send Storage Commitment request.
 
-![rule-based-export-triggered-stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/rule-based-export-triggered-stgcmt.puml)
+[[/uml/rule-based-export-triggered-stgcmt.puml]]
 
 - UI Triggered Export : Without export of objects to the destination, send Storage Commitment request.
 
-![ui-export-triggered-stgcmt.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/ui-export-triggered-stgcmt.puml)
+[[/uml/ui-export-triggered-stgcmt.puml]]
 
 ## Configuration
 

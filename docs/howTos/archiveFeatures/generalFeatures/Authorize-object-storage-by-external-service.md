@@ -2,7 +2,7 @@
 
 This feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
 
-![authorize-storage.puml](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/authorize-storage.puml)
+[[/uml/authorize-storage.puml]]
 
 ### Configuration
 

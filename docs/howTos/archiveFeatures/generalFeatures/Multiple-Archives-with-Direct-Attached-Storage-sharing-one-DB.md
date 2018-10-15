@@ -1,4 +1,4 @@
-![shared-db-direct-attached-storage](http://uml.mvnsearch.org/github/wiki/dcm4che/dcm4chee-arc-light/uml/shared-db-direct-attached-storage.puml)
+[[/uml/shared-db-direct-attached-storage.puml]]
 
 ## Configuration
 
