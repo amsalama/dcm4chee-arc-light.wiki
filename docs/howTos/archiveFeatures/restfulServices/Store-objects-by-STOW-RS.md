@@ -4,7 +4,7 @@ One may use the RESTful service supported by the archive to store objects over t
 Using Archive UI
 ----------------
 
-[[/uml/stowrs.puml]]
+[[/uml/stowrs.svg]]
 
 1. To upload bulkdata (pdf, image or video), this can be done on study level or on MWL level. One can find this option when clicked against 
 the study/MWL on the 3 vertical dots. An upward arrow indicating `Upload file` lets one upload bulkdata to this study or MWl.

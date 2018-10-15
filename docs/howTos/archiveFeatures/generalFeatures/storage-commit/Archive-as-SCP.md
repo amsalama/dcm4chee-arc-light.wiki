@@ -2,7 +2,7 @@
 
 Storage commitment can be triggered by the modality once it stores the objects to the archive as shown below :
 
-[[/uml/stgcmt.puml]]
+[[/uml/stgcmt.svg]]
 
 ## Configuration
 

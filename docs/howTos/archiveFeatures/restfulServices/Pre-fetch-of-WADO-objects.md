@@ -1,7 +1,7 @@
 ## Overview
 By enabling this feature, user can configure the pre fetch of WADO objects by a proxy server. Proxy server caches the WADO responses and makes these objects available as and when required by the Viewer. 
 
-[[/uml/wado-cache.puml]]
+[[/uml/wado-cache.svg]]
 
 ## Use Cases with Configuration
 - [Simple Use Case](#simple-use-case)

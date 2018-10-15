@@ -3,7 +3,7 @@
 This feature can be enabled to auto forward the DICOM objects as they are received in the DCM4CHEE archive. It is useful 
 when one wants to back up the studies on central archive for long term purposes.
 
-[[/uml/forward-series.puml]]
+[[/uml/forward-series.svg]]
 
 Alternatively, [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) 
 is explained as well, if one chooses to export objects using Archive UI instead of based on rules .

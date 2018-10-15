@@ -3,7 +3,7 @@
 One can retain studies/series for specified periods of time and [reject the expired studies/series automatically once 
 the retention period is over](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Rejection-of-Expired-Studies).
 
-[[/uml/study-retention-policy.puml]]
+[[/uml/study-retention-policy.svg]]
 
 ## Configuration
 

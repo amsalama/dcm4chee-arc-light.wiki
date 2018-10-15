@@ -2,7 +2,7 @@
 
 This feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
 
-[[/uml/authorize-storage.puml]]
+[[/uml/authorize-storage.svg]]
 
 ### Configuration
 

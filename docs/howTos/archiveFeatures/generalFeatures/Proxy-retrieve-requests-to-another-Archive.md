@@ -1,6 +1,6 @@
 ## Proxy Retrieve
 
-[[/uml/retrieve-proxy.puml]]
+[[/uml/retrieve-proxy.svg]]
 
 ### Configuration
 
@@ -35,7 +35,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Cache Retrieve
 
-[[/uml/retrieve-cache.puml]]
+[[/uml/retrieve-cache.svg]]
 
 ### Configuration
 

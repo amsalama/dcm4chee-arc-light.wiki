@@ -1,4 +1,4 @@
-[[/uml/shared-db-direct-attached-storage.puml]]
+[[/uml/shared-db-direct-attached-storage.svg]]
 
 ## Configuration
 

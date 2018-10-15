@@ -5,12 +5,12 @@ Instance Availability Notification can be sent when export is triggered, explain
 - [Rule based export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) : Export 
 objects to the destination and then send out IAN notification.
 
-[[/uml/ian-export-rule-triggered.puml]]
+[[/uml/ian-export-rule-triggered.svg]]
 
 - [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) : Without export of objects 
 to the destination, send out IAN notification.
 
-[[/uml/ian-export-ui-triggered.puml]]
+[[/uml/ian-export-ui-triggered.svg]]
 
 
 ## Configuration

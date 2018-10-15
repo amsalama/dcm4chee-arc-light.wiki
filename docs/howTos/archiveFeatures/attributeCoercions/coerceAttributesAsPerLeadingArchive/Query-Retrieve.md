@@ -1,4 +1,4 @@
-[[/uml/leading-archive.puml]]
+[[/uml/leading-archive.svg]]
 
 ### Brief Description
 

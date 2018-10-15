@@ -3,11 +3,11 @@
 Storage commitment can be triggered by archive in following two cases : 
 - Rule based Export : Export objects to the destination and send Storage Commitment request.
 
-[[/uml/rule-based-export-triggered-stgcmt.puml]]
+[[/uml/rule-based-export-triggered-stgcmt.svg]]
 
 - UI Triggered Export : Without export of objects to the destination, send Storage Commitment request.
 
-[[/uml/ui-export-triggered-stgcmt.puml]]
+[[/uml/ui-export-triggered-stgcmt.svg]]
 
 ## Configuration
 

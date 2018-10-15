@@ -2,7 +2,7 @@
 
 Instance Availability Notification can be sent when Modality Performed Procedure Step is triggered by a modality.
 
-[[/uml/ian-mpps-supported.puml]]
+[[/uml/ian-mpps-supported.svg]]
 
 This use case is applicable for the below two scenarios : 
 - All Instances of a study referenced in MPPS, are not yet received by the archive.

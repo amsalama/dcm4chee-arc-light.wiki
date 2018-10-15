@@ -3,7 +3,7 @@
 Instance Availability Notification can be sent when Modality Performed Procedure Step is `NOT` supported by a modality. 
 In this case, when the study is completely received and if below configurations are in place, an IAN notification will be sent out.
 
-[[/uml/ian-mpps-notSupported.puml]]
+[[/uml/ian-mpps-notSupported.svg]]
 
 
 ## Configuration
