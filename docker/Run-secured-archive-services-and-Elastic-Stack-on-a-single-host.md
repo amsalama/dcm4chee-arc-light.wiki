@@ -58,7 +58,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Logstash and the Kibana container connects to Elasticsearch over the created bridge network.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
     
     Bind mount `-v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data` takes care to store the data
     in the specified host directory. It is initialized on first container start-up if it is not already
@@ -82,7 +84,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Keycloak and which forwards HTTP requests from authorized users to Kibana over the created bridge network.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
 
 4. ##### Start Logstash
 
@@ -109,7 +113,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     so they do not rely on that the ports are published to the docker host.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
 
 5. ##### Start OpenLDAP Server
 
@@ -225,7 +231,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
 
 8. ##### Start PostgreSQL Server
 

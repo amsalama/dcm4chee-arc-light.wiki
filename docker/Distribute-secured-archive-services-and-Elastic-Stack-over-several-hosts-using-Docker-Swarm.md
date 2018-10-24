@@ -141,7 +141,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Elastic Stack node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before launching the container, otherwise
+    the container will not start.
     
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,/usr/share/elasticsearch/data` takes care
     to store the data in the specified host directory. It is initialized on first container start-up if it is not already
@@ -171,7 +173,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Elastic Stack node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before launching the container, otherwise
+    the container will not start.
 
 4. ##### Deploy Logstash to the swarm
 
@@ -203,7 +207,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Elastic Stack node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
 
 5. ##### Deploy OpenLDAP Server to the swarm
 
@@ -252,7 +258,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Database node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap` and
     `--mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d` takes care to store the LDAP database
@@ -318,7 +326,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Archive node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone` takes care to
     store the Keycloak server configuration in the specified host directory. It is initialized on first container
@@ -380,7 +390,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Elastic Stack node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
 
 8. ##### Deploy PostgreSQL Server to the swarm
 
@@ -428,8 +440,10 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
-    
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Database node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
+
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/db,dst=/var/lib/postgresql/data` takes care to store the
     database in the specified host directory. It is initialized on first container start-up if it is not already
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
@@ -522,7 +536,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
     `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC.
+    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Archive node,
+    you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
+    container will not start.
 
     Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone` takes care to store
     the Wildfly server configuration in the specified host directory. It is initialized on first container start-up if

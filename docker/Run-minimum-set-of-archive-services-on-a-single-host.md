@@ -55,7 +55,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     created bridge network.
     
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
     
     Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/ldap` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d`
     takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
@@ -117,7 +119,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     https://github.com/dcm4che-dockerfiles/postgres-dcm4chee#environment-variables.
     
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
     
     Bind mount `-v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data` takes care to store the database in the
     specified host directory. It is initialized on first container start-up if it is not already present in the
@@ -177,7 +181,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     accept connections.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC.
+    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
+    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    launching the container, otherwise the container will not start.
     
     Bind mount `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone` takes care to store the Wildfly server
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
