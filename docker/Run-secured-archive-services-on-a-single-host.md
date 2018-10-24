@@ -75,7 +75,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
     host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
-    `/etc/timezone` on your host, you have to create one (e.g.: `$echo "Europe/Vienna" > /etc/timezone`) before
+    `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
     
     Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone` takes care to store the Keycloak server
