@@ -3,6 +3,8 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | Event | Audit Message |
 | --- | --- |
 | Archive Start/Stop | [Application Activity](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.1) |
+| Association Rejected by Archive | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| Association Initiation to Remote AE Failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | Export Instances | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Export Study, Series, Instance from External Archive | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
 | [External HL7 Services](https://github.com/dcm4che/dcm4chee-arc-light/wiki/External-HL7-Services) | [Patient Record for Source](http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2a.pdf#page=47) (pages 47 and 50) |
@@ -30,7 +32,8 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | [STOW-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Study Deleted (by scheduler or UI) | [DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8) |
 | Study Service (Update Study attributes) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
-| TLS Node-Authentication failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| TCP Connection failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| TLS Node Authentication failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | UI triggered Reschedule/Cancel/Delete of Queue(s)/Export Task(s)/Retrieve Task(s) | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | [WADO-URI](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.2) | [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | [WADO-RS](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.5) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
@@ -38,7 +41,8 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | [XDSI Retrieve Imaging Document Set (RAD-69)](http://www.ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol3.pdf#page=183) | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) | 
 
 
-Below is the list of trigger events and emitted audit messages specifically for secured archive.
+Below is the list of trigger events and emitted audit messages only for secured archive. Below list is in addition to above 
+trigger events and audit messages.
 
 | Event | Audit Message |
 | --- | --- |
