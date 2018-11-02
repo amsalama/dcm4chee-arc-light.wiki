@@ -61,6 +61,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Deletion of least recently accessed studies]]
 - [[Deletion of Rejected Instances]]
 - [[Forwarding of received instances]]
+- [[Patient Verification against external Patient Demographics Provider]]
 - [[Purge instance records from DB]]
 - [[Rejection of Expired Studies]]
 - [[Storage Verification]]
@@ -83,6 +84,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Export Rule]]
 - [[Generic Storage]]
 - [[Nearline Storage]]
+- [[PDQ Service]]
 - [[S3 Storage]]
 - [[XDS Exporter]]
 
