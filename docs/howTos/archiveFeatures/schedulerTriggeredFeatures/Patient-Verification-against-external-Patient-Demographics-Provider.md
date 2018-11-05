@@ -45,6 +45,12 @@ Max Retries is reached.
   This indicates to renew the verification of Patient Demographics on receive of objects for a patient, if previous 
 verification is longer ago as the specified Interval.
 
+5. Adjust Issuer of Patient ID
+- Set `Patient Verification Adjust Issuer of Patient ID` to true and `Save`.
+- Add `00100021` (Issuer of Patient ID) as one of the `Patient Attributes` in [PDQ Service](https://github.com/dcm4che/dcm4chee-arc-light/wiki/PDQ-Service)
+
+This indicates if the Issuer Of Patient ID shall be adjusted to the value returned by the PDQ Service. 
+
 ### Additional Optional Configurations
 
 `Patient Verification Fetch Size` by default is set to `100`, it can be changed/added based on one's requirements.
@@ -102,6 +108,12 @@ One may either
         add: dcmPatientVerificationMaxStaleness
         dcmPatientVerificationMaxStaleness: PT2H
         -
+        
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmPatientVerificationAdjustIssuerOfPatientID
+        dcmPatientVerificationAdjustIssuerOfPatientID: TRUE
+        -
 		
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
@@ -130,4 +142,3 @@ If the patient in your archive was not found at the external archive, then no ve
 (EE-ManagedScheduledExecutorService-default-Thread-13) Patient[pk=1902, id=MEE4-54798^^^MEE4&1.3.6.1.4.1.12559.11.1.4.1.2&ISO] 
 not found at PDQService{id=testPDQ, uri=pdq-dicom:TEST} - no verification
 ````
-
