@@ -39,6 +39,7 @@
 - [[Forward received HL7 messages]]
 - [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
+- [[Prefetch Studies on receive of HL7 messages]]
 - [[Suppress Patient Creation by HL7 Messages]]
 - [[Synchronize external HL7 receivers]]
 
@@ -64,6 +65,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Export Studies on receive of HL7 messages]]
 - [[Forwarding of received instances]]
 - [[Patient Verification against external Patient Demographics Provider]]
+- [[Prefetch Studies on receive of HL7 messages]]
 - [[Purge instance records from DB]]
 - [[Purging Queue Messages]]
 - [[Rejection of Expired Studies]]
