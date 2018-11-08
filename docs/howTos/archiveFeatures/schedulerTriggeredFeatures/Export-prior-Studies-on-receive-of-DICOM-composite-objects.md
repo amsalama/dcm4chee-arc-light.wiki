@@ -9,27 +9,47 @@ destination.
 
 ### Using Archive UI
 
-- Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and 
-`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive device`.
-- In `Child Objects` of archive device add `Export Priors Rule`. Specify `Name`, `Exporter ID`, 
-`Suppress Duplicate Export Interval` and one or more optional fields `Attribute Conditions`, `Time Conditions` and 
-`Entity Selector` and `Save`.
+- Select the level on which the feature needs to be configured : 
+    - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
+    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
+    and `Edit extension` of `Archive device`. 
+    - To configure on Archive Application Entity level, go to `Menu->Configuration`, then on `Devices` page and  
+    `Edit` the `dcm4chee-arc` device. Go to `Child Objects` and select the `Application Entity` for which this feature 
+    needs to be configured. Go to `Extensions` and `Edit extension` of `Network AE extension`. Again go to its `Extensions` 
+    and click on `Edit extension` of `Archive Network AE`.
+- In its `Child Objects` add `Export Priors Rule`. Specify `Name`, `Exporter ID`, `Suppress Duplicate Export Interval` 
+and one or more optional fields `Attribute Conditions`, `Time Conditions` and `Entity Selector` and `Save`.
 
 ### Using LDAP 
 
-One may either
-- create a LDIF file (e.g.):
+One may either create a LDIF file (e.g.):
 
-       
+- To configure on Archive device level,
+
+
         version: 1
-        dn: cn=Default Export Prior,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: cn=Default Export Prior Rule,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmExportPriorsRule
-        cn: Default Export Prior
+        cn: Default Export Prior Rule
         dcmDuration: PT1H
         dcmExporterID: STORESCP
         dcmSchedule: hour=22-23 dayOfWeek=0
         dcmProperty: SendingApplicationEntityTitle=FORWARD
         dcmEntitySelector: priors=2&StudyAge=-5Y&ModalitiesInStudy=CT
+		
+- To configure on Archive Application Entity level,
+
+
+        version: 1
+        dn: cn=Default Export Prior Rule,dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmExportPriorsRule
+        cn: Default Export Prior Rule
+        dcmDuration: PT1H
+        dcmExporterID: STORESCP
+        dcmSchedule: hour=22-23 dayOfWeek=0
+        dcmProperty: SendingApplicationEntityTitle=FORWARD
+        dcmEntitySelector: priors=2&StudyAge=-5Y&ModalitiesInStudy=CT
+
         
 
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
@@ -58,11 +78,11 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 1. Start STORESCP tool. 
           
-          storescp -b STORESCP:11115
+          storescp -b <AET>:<port>
 
 2. Send study to archive
 
-          storescu -c DCM4CHEE@hostname:port /pathToStudy                            
+          storescu -c <AET>@<hostname>:<port> /pathToStudy                            
 
 3. The patient to which above study belongs, if is already present in the archive and has studies, then you will see in 
 the storescp tool window that the prior studies of this patient have been exported to the STORESCP destination.
