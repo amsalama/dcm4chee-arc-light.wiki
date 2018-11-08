@@ -62,7 +62,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Forwarding of received instances]]
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Purge instance records from DB]]
-- [[Purging of Queue Messages]]
+- [[Purging Queue Messages]]
 - [[Rejection of Expired Studies]]
 - [[Storage Verification]]
 
