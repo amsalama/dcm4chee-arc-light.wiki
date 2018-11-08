@@ -32,6 +32,7 @@
 
 ### HL7 Related Features
 - [[Conditional extraction of Scheduled Protocol Code]]
+- [[Export Studies on receive of HL7 messages]]
 - [[Extract Scheduled Procedure Step Status]]
 - [[Extract Scheduled station details]]
 - [[External Archive HL7 Services]]
@@ -60,6 +61,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Deletion of least recently accessed studies]]
 - [[Deletion of Rejected Instances]]
 - [[Export prior Studies on receive of DICOM composite objects]]
+- [[Export Studies on receive of HL7 messages]]
 - [[Forwarding of received instances]]
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Purge instance records from DB]]
