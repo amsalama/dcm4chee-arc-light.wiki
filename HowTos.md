@@ -59,6 +59,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Compression of images]]
 - [[Deletion of least recently accessed studies]]
 - [[Deletion of Rejected Instances]]
+- [[Export prior Studies on receive of DICOM composite objects]]
 - [[Forwarding of received instances]]
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Purge instance records from DB]]
