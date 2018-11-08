@@ -23,7 +23,6 @@
 - [[Multiple Archives with Direct Attached Storage sharing one DB]]
 - [[Patient Information in System and Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
-- [[Purging of COMPLETED Queue Messages]]
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
 - [[Storage Commitment]]
@@ -63,6 +62,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Forwarding of received instances]]
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Purge instance records from DB]]
+- [[Purging of Queue Messages]]
 - [[Rejection of Expired Studies]]
 - [[Storage Verification]]
 
