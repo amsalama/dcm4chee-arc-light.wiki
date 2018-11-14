@@ -8,13 +8,13 @@ Wildfly/Keycloak and additional configuration needed for LDAP.
 - Get the latest Java 8, [Wildfly-12.0.0.Final](http://wildfly.org/downloads) and version 4.5.0.Final of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.5.0.html)
 - Note the following have been used in the below Configuration steps : 
-  - $KEYCLOAK_HOME            : replace by your unzipped Keycloak Standalone Server location
-  - $KEYCLOAK_WILDFLY_ADAPTER : replace by your unzipped Keycloak Client Adapter for Wildfly location 
-  - $DCM4CHEE_ARC             : replace by your unzipped DCM4CHEE Archive release location. You may choose to download 
-                                dcm4chee-arc-5.x.x-psql-secure-ui.zip or dcm4chee-arc-5.x.x-psql-secure.zip. The only 
-                                difference is that in the former only UI is secured whereas in the latter even the 
-                                RESTful services are secured.
-  - $WILDFLY_HOME             : replace by your unzipped Wildfly 12.0.0.Final location  
+  - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
+  - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
+  - `$DCM4CHEE_ARC`             : replace by your unzipped DCM4CHEE Archive release location. You may choose to download 
+                                  `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
+                                  difference is that in the former only UI is secured whereas in the latter both UI and the 
+                                  RESTful services are secured.
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 12.0.0.Final location  
 
 ### Keycloak Standalone Server Configuration 
 
@@ -26,7 +26,7 @@ Unzip also the DCM4CHE libraries as JBoss modules in `$KEYCLOAK_HOME/modules` lo
     > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
     > cp -R $KEYCLOAK_WILDFLY_ADAPTER/modules/system/add-ons $KEYCLOAK_HOME/modules/system
     ````
-Ensure to replace the 5.x.x with the archive release version you downloaded.
+  Ensure to replace the 5.x.x with the archive release version you downloaded.
 - Assuming that the Secured Archive and Keycloak Standalone Server will be running on the same host, change the values 
 of standard Wildfly ports (`8080, 8443, 9990, 9993`) to different values (eg. `8880, 8843, 9980, 9983`) in 
 `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` of your Keycloak Standalone Server. Also change the value of 
@@ -68,7 +68,7 @@ in Keycloak admin console.
     ````
     http://<host>:8880/auth/
     ````
-Ensure to replace `<host>` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
+  Ensure to replace `<host>` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
 the port, if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` 
 file as explained in one of the points above.
 - Go to the `Administration console` and login with the user you created above. 
@@ -82,7 +82,7 @@ unchanged. `Valid Redirect URI` shall have 2 values which can be added using the
     Valid Redirect URI  : http://localhost:8080/dcm4chee-arc/ui2/*
                           https://localhost:8443/dcm4chee-arc/ui2/*
     ````
-Note here that `<host>` shall be replaced with the hostname where your Secured Archive will be running. 
+  Note here that `<host>` shall be replaced with the hostname where your Secured Archive will be running. 
 - Next you may choose to manually add roles and users and the map the roles to the users as explained in the following 
 points or use [LDAP Configuration add Keycloak User Federation](#LDAP-Configuration-and-Keycloak-User-Federation) 
 to maintain your users/roles etc and sync the LDAP user changes to Keycloak. The advantage of the latter is that you have 
@@ -103,7 +103,7 @@ and `Add Selected`.
 ### LDAP Configuration and Keycloak User Federation
 
 - Stop your Keycloak Standalone Server.
-- Import _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_, _**users names**_ and 
+- Import `$DCM4CHEE_ARC/ldap/default-users.ldif` file into LDAP. This file consists of default _**roles**_, _**users names**_ and 
 _**passwords**_. It also consists of various _**realm-management**_ roles assigned to one of the default users _**admin**_.
 - Start your Keycloak Standalone Server.
 - Login to Keycloak Administration Console and `Add Provider` as `ldap` in `User Federation`. Following fields shall 
@@ -119,7 +119,7 @@ which can be changed if required.
     Bind Credential          : <rootpw>
     Validate Password Policy : ON 
     ````
-Note here that `<host>`, `<port>` and `<rootpw>` shall be replaced with the values you used while configuring 
+  Note here that `<host>`, `<port>` and `<rootpw>` shall be replaced with the values you used while configuring 
 [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server). Also note that if you 
 configured a different `Bind DN` or `Users DN`, then you need to replace those values above as well. Also while filling 
 out the above fields you see 2 buttons namely `Test Connection` and `Test Authentication`. Use these to check if your 
@@ -133,7 +133,7 @@ from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an ap
     ````
     LDAP Roles DN : ou=users,dc=dcm4che,dc=org
     ````
-and `Save`. Next `Sync LDAP Roles to Keycloak`.
+  and `Save`. Next `Sync LDAP Roles to Keycloak`.
 - You may go to `Roles` from the left hand menu and verify that 3 new roles `admin`, `auditlog` and `user` have been 
 imported. You may also go to `Users` from the left hand menu and verify in the `Role Mappings` tab that the `Assigned 
 Roles` have been assigned to the users. In this case for eg. `admin` user has all 3 roles mapped to it, whereas `user` 
@@ -147,7 +147,7 @@ actions in the Keycloak Admin console, then select the `ldap` provider you creat
     Use Realm Roles Mapping : OFF
     Client ID               : realm-management
     ````
-and `Save`. You may go to `Users` from the left hand menu and select `admin` user. In its `Role Mappings` tab, select 
+  and `Save`. You may go to `Users` from the left hand menu and select `admin` user. In its `Role Mappings` tab, select 
 `realm-management` in `Client Roles` dropdown, you will see that all the 19 realm-management roles have been assigned to 
 this user.
 
