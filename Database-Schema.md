@@ -17,9 +17,9 @@
 - [Version 5.5.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.5/index.html)
 
 ## SQL Scripts for PostgreSQL
-- [create-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/create-psql.sql)
-- [create-fk-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/create-fk-index.sql)
-- [create-case-insensitive-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/create-case-insensitive-index.sql)
+- [create-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/docker-entrypoint-initdb.d/10_create-psql.sql)
+- [create-fk-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/docker-entrypoint-initdb.d/20_create-fk-index.sql)
+- [create-case-insensitive-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/docker-entrypoint-initdb.d/30_create-case-insensitive-index.sql)
 - [drop-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/drop-psql.sql)
 - [update-5.15-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.15-psql.sql)
 - [update-5.14-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.14-psql.sql)
