@@ -1,4 +1,4 @@
-- Once archive is secured with Keycloak as [explained](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
+- Once archive is secured with Keycloak as [explained](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 create Standalone Keycloak as Identity Provider in `dcm4che` realm. 
 
 ## Standalone Keycloak Installation and Configuration

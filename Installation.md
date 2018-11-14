@@ -395,11 +395,9 @@ Import default configuration into LDAP Server
 9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
     to which the Archive shall be able to connect.
 
-For secured version of archive, refer [Secured Archive LDAP Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#ldap-configuration)
-
 Setup WildFly
 -------------
-For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration)
+For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 
 1.  Copy configuration files into the WildFly installation:
 
@@ -637,4 +635,3 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
 
-For secured version of archive, refer [Secured Archive Wildfly Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration#wildfly-configuration)

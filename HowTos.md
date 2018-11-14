@@ -101,8 +101,8 @@ One can refer to the complete list of RESTful services supported by the archive 
 
 ## Secured Archive
 - [[Secure Archive UI and RESTful Services using Keycloak]]
-- [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Upgrade Secured]]
+- [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Forward Authorization Requests]]
 - [[Getting OIDC Access Token using curl]]
 

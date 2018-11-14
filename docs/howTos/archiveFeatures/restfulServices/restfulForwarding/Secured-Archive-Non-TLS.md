@@ -2,7 +2,8 @@ _**This is available only from archive version 5.13.1 onwards.**_
 
 Refer [Forwarding for unsecured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Unsecured-Archive-Non-TLS) 
 for doing the basic configuration.
-Ensure [Secured Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) configurations are done.
+Ensure [Secured Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
+configurations are done.
 
 Note : One would need to create a new `Child Object` on `Archive Device level` and reference it on `RS Forward Rule` as shown below. 
 Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret` should match with the values of the client one creates in the `dcm4che` realm.

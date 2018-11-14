@@ -1,7 +1,7 @@
 ## Overview
 
-[Archive secured with Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) can be
-used to forward the authorization requests to other identity providers for authorizing user requests. 
+[Archive secured with Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
+can be used to forward the authorization requests to other identity providers for authorizing user requests. 
 [Keycloak as an Identity Broker](http://www.keycloak.org/docs/3.1/server_admin/topics/identity-broker.html) 
 supports various Social Login sites as Identity Providers and also supports Identity Provider following protocols SAML v2.0, 
 OpenID Connect v1.0 or OAuth v2.0. 

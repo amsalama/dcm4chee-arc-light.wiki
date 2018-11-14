@@ -1,4 +1,5 @@
-Follow [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation-and-Configuration) first.
+Follow [Secured Archive Installation](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
+first.
 
 ### Allow validation for any host name
 
