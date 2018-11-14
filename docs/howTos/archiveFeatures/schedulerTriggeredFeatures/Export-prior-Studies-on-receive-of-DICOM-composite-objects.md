@@ -20,6 +20,29 @@ destination.
 - In its `Child Objects` add `Export Priors Rule`. Specify `Name`, `Exporter ID`, `Suppress Duplicate Export Interval` 
 and one or more optional fields `Attribute Conditions`, `Time Conditions` and `Entity Selector` and `Save`.
 
+Doing so will trigger export of studies for patients whenever _**any processed**_ HL7 Message referencing this patient 
+is received by archive.  
+
+#### Use Cases
+
+1. Trigger export of studies only on specific condition(s).
+- Add one or more `Attribute Conditions` and `Save`.
+ 
+  This ensures that some or all relevant prior studies of a patient shall be exported only if attribute(s) present in 
+the incoming object(s) of the studies of this patient matched the attribute condition(s) specified in this rule.
+
+2. Trigger export only for some studies based on certain conditions pertaining to the study/patient
+- Add one or more `Entity Selector` and `Save`.
+  
+  For eg. if you set value as `priors=2&StudyAge=-5Y&ModalitiesInStudy=CT`, it means `select at most 2 prior Studies not 
+older than 5 years containing at least one CT Series`.
+
+3. Export Prior Studies only if rule is triggered in certain time schedules.
+- Add one or more `Time Conditions` and `Save`.
+
+  This ensures that if new studies of a patient was received in the specified time schedule(s) and the Export Priors Rule 
+matched any remaining condition(s), if specified, then some or all relevant prior studies of this patient shall be exported.
+
 ### Using LDAP 
 
 One may either create a LDIF file (e.g.):
