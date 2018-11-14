@@ -100,7 +100,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Keycloak Realm Management]]
 
 ## Secured Archive
-- [[Installation and Configuration]]
+- [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Upgrade Secured]]
 - [[Forward Authorization Requests]]

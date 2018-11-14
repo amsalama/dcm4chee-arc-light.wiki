@@ -1,0 +1,420 @@
+Follow [Database](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#initialize-database) configuration.
+Configure basic [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) needed for 
+archive. This page guides with new installation of secured version of archive which explains configuration related to 
+Wildfly/Keycloak and additional configuration needed for LDAP.
+
+## Configurations
+
+- Get the latest Java 8, [Wildfly-12.0.0.Final](http://wildfly.org/downloads) and version 4.5.0.Final of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.5.0.html)
+- Note the following have been used in the below Configuration steps : 
+  - $KEYCLOAK_HOME            : replace by your unzipped Keycloak Standalone Server location
+  - $KEYCLOAK_WILDFLY_ADAPTER : replace by your unzipped Keycloak Client Adapter for Wildfly location 
+  - $DCM4CHEE_ARC             : replace by your unzipped DCM4CHEE Archive release location. You may choose to download 
+                                dcm4chee-arc-5.x.x-psql-secure-ui.zip or dcm4chee-arc-5.x.x-psql-secure.zip. The only 
+                                difference is that in the former only UI is secured whereas in the latter even the 
+                                RESTful services are secured.
+  - $WILDFLY_HOME             : replace by your unzipped Wildfly 12.0.0.Final location  
+
+### Keycloak Standalone Server Configuration 
+
+- Unzip the Keycloak Standalone Server.
+- Unzip the `modules/system/add-ons` from Keycloak Client Adapter for Wildfly zip into `$KEYCLOAK_HOME/modules/system`. 
+Unzip also the DCM4CHE libraries as JBoss modules in `$KEYCLOAK_HOME/modules` location:
+    ````
+    > cd $KEYCLOAK_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
+    > cp -R $KEYCLOAK_WILDFLY_ADAPTER/modules/system/add-ons $KEYCLOAK_HOME/modules/system
+    ````
+Ensure to replace the 5.x.x with the archive release version you downloaded.
+- Assuming that the Secured Archive and Keycloak Standalone Server will be running on the same host, change the values 
+of standard Wildfly ports (`8080, 8443, 9990, 9993`) to different values (eg. `8880, 8843, 9980, 9983`) in 
+`$KEYCLOAK_HOME/standalone/configuration/standalone.xml` of your Keycloak Standalone Server. Also change the value of 
+standard Wildfly port from `9990` to eg. `9980` in `$KEYCLOAK_HOME/bin/jboss-cli.xml`. If you intend to use Secured 
+Archive and Keycloak Standalone Server on different hosts, then this step can be skipped.
+- Copy the [keycloak folder](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration) in 
+`$KEYCLOAK_HOME/standalone/configuration` location. Ensure that the `ldap.properties` file inside this 
+`$KEYCLOAK_HOME/standalone/configuration/keycloak` folder has values corresponding to the values you used while 
+configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server)
+- Start your Keycloak Standalone Server. 
+
+    ````
+    > $KEYCLOAK_HOME/bin/standalone.sh [UNIX]
+    > %KEYCLOAK_HOME%\bin\standalone.bat [Windows]
+    ````
+- Start JBoss CLI.
+
+    ````
+    > $KEYCLOAK_HOME/bin/jboss.sh -c [UNIX]
+    > %KEYCLOAK_HOME%\bin\jboss.bat -c [Windows]
+    ````
+- Add following system properties.
+    ````
+    /system-property=super-user-role:add(value=admin)
+    /system-property=org.dcm4che.audit-keycloak.AppName:add(value=keycloak)
+    ````
+- Add Events Listener and corresponding events. This is needed since the user's login/logout events are audited as per 
+[User Authentication Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) whereas 
+[Security Alert Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) is sent out if 
+user updates his/her password or super user logs in or logs out or any action which a Keycloak admin user might perform 
+in Keycloak admin console.
+    ````
+    /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
+    /subsystem=keycloak-server/spi=eventsListener:add()
+    /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
+    /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
+    ````
+- Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
+    ````
+    http://<host>:8880/auth/
+    ````
+Ensure to replace `<host>` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
+the port, if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` 
+file as explained in one of the points above.
+- Go to the `Administration console` and login with the user you created above. 
+- Add a new realm and name it as `dcm4che`.
+- Next create a client as `dcm4chee-arc-ui`. Enter values for following fields as shown below, rest shall be kept 
+unchanged. `Valid Redirect URI` shall have 2 values which can be added using the `+ (Add)` option.
+    ````
+    Root URL            : https://<host>:8443/dcm4chee-arc/ui2
+    Admin URL           : https://<host>:8443/dcm4chee-arc/ui2
+    Web Origins         : https://<host>:8443
+    Valid Redirect URI  : http://localhost:8080/dcm4chee-arc/ui2/*
+                          https://localhost:8443/dcm4chee-arc/ui2/*
+    ````
+Note here that `<host>` shall be replaced with the hostname where your Secured Archive will be running. 
+- Next you may choose to manually add roles and users and the map the roles to the users as explained in the following 
+points or use [LDAP Configuration add Keycloak User Federation](#LDAP-Configuration-and-Keycloak-User-Federation) 
+to maintain your users/roles etc and sync the LDAP user changes to Keycloak. The advantage of the latter is that you have 
+the freedom with respect to your users, their passwords and role mappings independent of Keycloak upgrade changes. 
+Below points shall be followed _**only**_ if you want to manually add roles, users and their respective role mappings.
+- Go to `Roles` from the left hand menu and add 3 new roles as `admin`, `auditlog` and `user`.
+- Next go to `Users` from the left hand menu and create 2 new users as `admin` and `user`. You may choose to set 
+Password for these new users by going to `Credentials` tab. You also have an option to keep this as temporary password 
+or not by selecting the required setting for the field `Temporary`.
+- Next to assign roles to the users, their `Role Mappings` tab. By default `offline_access` and `uma_authorization` are 
+shown as `Assigned Roles`. Select both and `Remove Selected`. This should be done for both users `admin` and `user`.
+- For the `admin` user, select `admin`, `auditlog` and `user` in `Available Roles` and `Add Selected`. If you want that 
+this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the Keycloak 
+Admin console, then select `realm-management` in `Client Roles` dropdown. Select all roles mentioned in `Available Roles` 
+and `Add Selected`.
+- For the `user` user, select `user` in `Available Roles` and `Add Selected`.
+
+### LDAP Configuration and Keycloak User Federation
+
+- Stop your Keycloak Standalone Server.
+- Import _**default-users.ldif**_ file into LDAP. This file consists of default _**roles**_, _**users names**_ and 
+_**passwords**_. It also consists of various _**realm-management**_ roles assigned to one of the default users _**admin**_.
+- Start your Keycloak Standalone Server.
+- Login to Keycloak Administration Console and `Add Provider` as `ldap` in `User Federation`. Following fields shall 
+have values as shown below, rest shall be kept unchanged. By default the `Console Display Name` is shown as `ldap`, 
+which can be changed if required.
+    ````
+    Edit Mode                : WRITABLE
+    Sync Registrations       : ON
+    Vendor                   : Other
+    Connection URL           : ldap://<host>:<port>
+    Users DN                 : ou=users,dc=dcm4che,dc=org
+    Bind DN                  : cn=admin,dc=dcm4che,dc=org
+    Bind Credential          : <rootpw>
+    Validate Password Policy : ON 
+    ````
+Note here that `<host>`, `<port>` and `<rootpw>` shall be replaced with the values you used while configuring 
+[LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server). Also note that if you 
+configured a different `Bind DN` or `Users DN`, then you need to replace those values above as well. Also while filling 
+out the above fields you see 2 buttons namely `Test Connection` and `Test Authentication`. Use these to check if your 
+connections to LDAP and its authentication are working correctly. 
+- `Save` this user federation settings and then `Synchronize all users`.
+- Now if you go to `Users` from the left hand menu and verify, you see that 2 users `admin` and `user` which are present 
+in your LDAP have been imported to Keycloak.
+- Next to also see the `Roles` and the `Role Mappings` of the respective users, select the `ldap` provider you created 
+from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `role`. Select 
+`Mapper Type` as `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
+    ````
+    LDAP Roles DN : ou=users,dc=dcm4che,dc=org
+    ````
+and `Save`. Next `Sync LDAP Roles to Keycloak`.
+- You may go to `Roles` from the left hand menu and verify that 3 new roles `admin`, `auditlog` and `user` have been 
+imported. You may also go to `Users` from the left hand menu and verify in the `Role Mappings` tab that the `Assigned 
+Roles` have been assigned to the users. In this case for eg. `admin` user has all 3 roles mapped to it, whereas `user` 
+user has only one role mapped to it i.e `user`.
+- Next if you want that this `admin` user shall also be considered as a Keycloak Admin User which can perform various 
+actions in the Keycloak Admin console, then select the `ldap` provider you created from the `User Federation`. Go to 
+`Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as 
+`role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
+    ````
+    LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
+    Use Realm Roles Mapping : OFF
+    Client ID               : realm-management
+    ````
+and `Save`. You may go to `Users` from the left hand menu and select `admin` user. In its `Role Mappings` tab, select 
+`realm-management` in `Client Roles` dropdown, you will see that all the 19 realm-management roles have been assigned to 
+this user.
+
+### Wildfly Configuration 
+
+- Unzip the Wildfly and then inside of your wildfly location unzip the Keycloak Client Adapter for Wildfly.
+- Copy configuration files into the WildFly installation:
+    ````
+    > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [Unix]
+    > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
+      (Select D = directory)
+    ````
+    Note: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `dcm4chee-arc/key.jks` used 
+in TLS connections are not stored in LDAP. Ensure that the `ldap.properties` file inside this 
+`$KEYCLOAK_HOME/standalone/configuration/keycloak` folder has values corresponding to the values you used while 
+configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server)
+- The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly 
+configuration one may copy the original configuration file for JavaEE 8 Full Profile:
+    ````
+    > cd $WILDFLY_HOME/standalone/configuration/
+    > cp standalone-full.xml dcm4chee-arc.xml
+    ````
+- Install DCM4CHE libraries as JBoss modules. This also contains the Keycloak Admin Client
+    ````
+    > cd  $WILDFLY_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
+    ````
+  Replace `5.x.x` with the version of archive that you have.
+- Install JAI Image IO 1.2 libraries as JBoss module (needed for compression/decompression, does not work on Windows 64 
+bit and Mac OS X caused by missing native components for these platforms):
+    ````
+    > cd  $WILDFLY_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
+    ````
+- Install QueryDSL 4.2.1 libraries as JBoss module:
+    ````
+    > cd  $WILDFLY_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
+    ````
+- Install jclouds 2.1.0 libraries as JBoss modules:
+    ````
+    > cd  $WILDFLY_HOME
+    > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
+    ````
+- Install ecs-object-client 3.0.0 libraries as JBoss modules:
+
+        > cd  $WILDFLY_HOME
+        > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
+- Except for H2, one has to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
+    distributions do not include a JDBC driver for the database for license issues. One may download it from:
+    -   [MySQL](http://www.mysql.com/products/connector/)
+    -   [PostgreSQL](http://jdbc.postgresql.org/)
+    -   [Firebird](http://www.firebirdsql.org/en/jdbc-driver/)
+    -   [DB2](http://www-306.ibm.com/software/data/db2/java/), also included in DB2 Express-C
+    -   [Oracle](http://www.oracle.com/technetwork/apps-tech/jdbc-112010-090769.html),
+        also included in Oracle 11g XE)
+    -   [Microsoft SQL Server](http://msdn.microsoft.com/data/jdbc/)
+
+    The JDBC driver can be installed either as a deployment or as a core module.
+    [See](https://docs.jboss.org/author/display/WFLY8/Developer+Guide#DeveloperGuide-InstalltheJDBCdriver)
+    
+    Installation as deployment is limited to JDBC 4-compliant driver consisting of **one** JAR.
+
+    For installation as a core module, `$DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-<database>.zip`
+    already provides a module definition file `module.xml`. Just extract the ZIP file into
+    $WILDFLY_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
+
+        > cd $WILDFLY_HOME
+        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-db2.zip
+        > cd $DB2_HOME/java
+        > cp db2jcc4.jar db2jcc_license_cu.jar $WILDFLY_HOME/modules/com/ibm/db2/main/
+
+    Verify, that the actual JDBC Driver file(s) name matches the path(s) in the provided
+    `module.xml`, e.g.:
+
+         <?xml version="1.0" encoding="UTF-8"?>
+         <module xmlns="urn:jboss:module:1.1" name="com.ibm.db2">
+             <resources>
+                 <resource-root path="db2jcc4.jar"/>
+                 <resource-root path="db2jcc_license_cu.jar"/>
+             </resources>
+         
+             <dependencies>
+                 <module name="javax.api"/>
+                 <module name="javax.transaction.api"/>
+             </dependencies>
+         </module>
+         
+- Start WildFly in standalone mode with the correct configuration file:
+    ````
+    > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
+    > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
+    ````
+    Verify, that JBoss started successfully, e.g.:
+
+        =========================================================================
+        
+          JBoss Bootstrap Environment
+        
+          JBOSS_HOME: /home/gunter/wildfly-12.0.0.Final
+        
+          JAVA: java
+        
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n
+        
+        =========================================================================
+        
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.7.0.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.3.2.Final
+        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.1.Final
+        :
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 12.0.0.Final (WildFly Core 4.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+                
+    Running JBoss in domain mode should work, but was not yet tested.
+- Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+    [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=<driver-name>:add(driver-name=<driver-name>,driver-module-name=<module-name>)
+    ````
+    One may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
+    defined in the module definition file `module.xml` of the JDBC driver, e.g.:
+    ````
+    [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
+    ````
+- Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
+    ````
+    [standalone@localhost:9990 /] data-source add --name=PacsDS \
+    >     --driver-name=<driver-name> \
+    >     --connection-url=<jdbc-url> \
+    >     --jndi-name=java:/PacsDS \
+    >     --user-name=<user-name> \
+    >     --password=<user-password>
+    [standalone@localhost:9990 /] data-source enable --name=PacsDS
+    ````
+    The format of `<jdbc-url>` is JDBC Driver specific, e.g.:
+    -  H2: `jdbc:h2:<directory-path>/<database-name>`
+    -  MySQL: `jdbc:mysql://<host>:3306/<database-name>`
+    -  PostgreSQL: `jdbc:postgresql://<host>:5432/<database-name>`
+    -  Firebird: `jdbc:firebirdsql:<host>/3050:<database-name>`
+    -  DB2: `jdbc:db2://<host>:50000/<database-name>`
+    -  Oracle: `jdbc:oracle:thin:@<host>:1521:<database-name>`
+    -  Microsoft SQL Server: `jdbc:sqlserver://<host>:1433;databaseName=<database-name>`
+
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the two
+    commands to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`,
+    `<user-name>` and `<user-password>` by their actual values before executing it:
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
+    ````
+- If one is using H2 as database, create tables and indexes using
+    the H2 Console:
+    - Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
+    - Deploy it using JBoss CLI, e.g.:
+        ````
+        [standalone@localhost:9990 /] deploy ~/Downloads/h2-console.war
+        ````
+    - Access the console at [http://localhost:8080/h2console](http://localhost:8080/h2console) and login with
+       `JDBC URL`, `User name` und `Password` matching the values passed to above `data-source add --name=PacsDS`.
+    - Create tables and indexes:
+        ````
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
+        ````
+- Create JMS Queues using JBoss CLI:
+    ````
+    [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
+    [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
+    [standalone@localhost:9990 /] jms-queue add --queue-address=MPPSSCU --entries=java:/jms/queue/MPPSSCU
+    [standalone@localhost:9990 /] jms-queue add --queue-address=IANSCU --entries=java:/jms/queue/IANSCU
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export1 --entries=java:/jms/queue/Export1
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export2 --entries=java:/jms/queue/Export2
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export3 --entries=java:/jms/queue/Export3
+    [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
+    [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient --entries=java:/jms/queue/RSClient
+    [standalone@localhost:9990 /] jms-queue add --queue-address=CMoveSCU --entries=java:/jms/queue/CMoveSCU
+    [standalone@localhost:9990 /] jms-queue add --queue-address=DiffTasks --entries=java:/jms/queue/DiffTasks
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export4 --entries=java:/jms/queue/Export4
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export5 --entries=java:/jms/queue/Export5
+    [standalone@localhost:9990 /] jms-queue add --queue-address=StgVerTasks --entries=java:/jms/queue/StgVerTasks
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export6 --entries=java:/jms/queue/Export6
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export7 --entries=java:/jms/queue/Export7
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export8 --entries=java:/jms/queue/Export8
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export9 --entries=java:/jms/queue/Export9
+    [standalone@localhost:9990 /] jms-queue add --queue-address=Export10 --entries=java:/jms/queue/Export10
+    ````
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing these commands, which one
+    may just execute:
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
+    ````
+- One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the
+    managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes
+    thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple
+    association requests at the same time. 
+    Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the managed-executor-services and
+    managed-scheduled-executor-service configuration using JBoss CLI as given below:    
+    ````
+    [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=core-threads,value=2)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=max-threads,value=100)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=queue-length,value=0)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:undefine-attribute(name=hung-task-threshold)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:write-attribute(name=long-running-tasks,value=true)
+    [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:write-attribute(name=core-threads,value=2)
+    ````
+- At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+    configuration in the LDAP Server. One may specify a different Device Name by system property
+    `dcm4chee-arc.DeviceName` using JBoss CLI:
+
+        [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
+- Add following system properties
+    ````
+    /system-property=super-user-role:add(value=admin)
+    /system-property=realm-name:add(value=dcm4che)
+    /system-property=auth-server-url:add(value=http://<host>:8880/auth)
+    ````
+  Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
+  as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
+  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak 
+  Standalone Server is running.
+- You may now choose to either use [Secured UI and Unsecured RESTful services](#Secured-UI-and-Unsecured-RESTful-services) 
+or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-services)
+- Login to DCM4CHEE Archive UI at 
+    ````
+    http://<host>:8080/dcm4chee-arc/ui2
+    ````
+  Replace the `<host>` with hostname where your archive is running.
+
+#### Secured UI and Unsecured RESTful services
+
+- Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
+    ````
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://<host>:8880/auth,ssl-required=external,public-client=true)
+    ````
+  Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
+  as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
+  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak.
+  You also need to replace `5.x.x` with the version of archive that you have.
+- Restart your archive and deploy the secure-ui ear using JBoss CLI
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql-secure-ui.ear
+    ````
+  Replace `5.x.x` with the version of archive that you have.
+
+#### Secured UI and Secured RESTful services
+
+- Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
+    ````
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://<host>:8880/auth,ssl-required=external,public-client=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=http://<host>:8880/auth,ssl-required=external,bearer-only=true) 
+    ````
+  Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
+  as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
+  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak.
+  You also need to replace `5.x.x` with the version of archive that you have.
+- Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that any application, 
+other than the DCM4CHEE Archive UI (for eg. Viewers), if are using the secured RESTful services then these applications 
+will have to send `Authorization` Request Header with the `Bearer <token>`. Refer [Getting OIDC Access Token using 
+curl](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Getting-OIDC-Access-Token-using-curl). The Archive UI (as a 
+Client) handles this case already.
+- Restart your archive and deploy the secure ear using JBoss CLI
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql-secure.ear
+    ````
+  Replace `5.x.x` with the version of archive that you have.
