@@ -1,7 +1,7 @@
 Follow [Database](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#initialize-database) configuration.
 Configure basic [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) needed for 
 archive. This page guides with new installation of secured version of archive which explains configuration related to 
-Wildfly/Keycloak and additional configuration needed for LDAP.
+Wildfly/Keycloak and additional configuration needed for LDAP. Keycloak as authentication server is installed in Standalone Server mode.
 
 ## Configurations
 
