@@ -239,7 +239,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
       elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.1
         environment:
-          ES_JAVA_OPTS: -Xms512m -Xmx512m
+          ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
         logging:
           driver: json-file

@@ -37,7 +37,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Launch a container providing Elasticsearch into the created network, e.g:
     ```
     $ docker run --network=dcm4chee_default --name elasticsearch \
-               -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
+               -e ES_JAVA_OPTS="-Xms1024m -Xmx1024m" \
                -e TAKE_FILE_OWNERSHIP=1 \
                -p 9200:9200 \
                -p 9300:9300 \
@@ -47,7 +47,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -d docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.1
     ```
 
-    `-e ES_JAVA_OPTS="-Xms512m -Xmx512m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
+    `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
 
     ```
     -p 9200:9200 \
@@ -356,7 +356,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
       elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.1
         environment:
-          ES_JAVA_OPTS: -Xms512m -Xmx512m
+          ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
         logging:
           driver: json-file

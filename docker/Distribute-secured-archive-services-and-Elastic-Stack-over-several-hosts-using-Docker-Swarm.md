@@ -117,7 +117,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --network dcm4chee_default \
                --name elasticsearch \
                --constraint 'node.hostname == <elk-node>' \
-               -e ES_JAVA_OPTS="-Xms512m -Xmx512m" \
+               -e ES_JAVA_OPTS="-Xms1024m -Xmx1024m" \
                -e TAKE_FILE_OWNERSHIP=1 \
                -p 9200:9200 \
                -p 9300:9300 \
@@ -129,7 +129,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
 
-    `-e ES_JAVA_OPTS="-Xms512m -Xmx512m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
+    `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
 
     ```
     -p 9200:9200 \
@@ -665,7 +665,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
         environment:
-          ES_JAVA_OPTS: -Xms512m -Xmx512m
+          ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
         logging:
           driver: json-file
