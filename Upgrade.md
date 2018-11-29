@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.13.x to 5.14.y). So one does not need to update the database schema
+of the version number (e.g. from 5.14.x to 5.15.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.14.0 to 5.14.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
@@ -33,15 +33,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.13-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.15-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.13-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.15-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.13-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.15-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.13-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.15-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.13-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.15-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.13-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.15-oracle.sql
 
 ### MS SQL Server
 
@@ -132,7 +132,7 @@ If one made structural changes - e.g. by adding/removing Network Application Ent
 Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.12.0 to 5.14.1, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.12.0 to 5.15.0, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
@@ -141,10 +141,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.2.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.13.3.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.14.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.14.1.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.14.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.15.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -183,7 +184,7 @@ If upgrading secured version of archive, then also refer [Secured Archive LDAP U
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.14.1
+Latest version of DCM4CHEE Archive available is 5.15.0
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -256,14 +257,25 @@ Latest version of DCM4CHEE Archive available is 5.14.1
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgVerTasks --entries=java:/jms/queue/StgVerTasks
 
-13. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+13. If upgrading from version 5.14.1 or older, create additional JMS queues `Export6`, `Export7`, `Export8`, `Export9` 
+and `Export10`by default to enable greater configurability for processing tasks from various exporters using JBoss CLI:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export6 --entries=java:/jms/queue/Export6
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export7 --entries=java:/jms/queue/Export7
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export8 --entries=java:/jms/queue/Export8
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export9 --entries=java:/jms/queue/Export9
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Export10 --entries=java:/jms/queue/Export10
+
+14. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
 
-14. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
+15. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-15. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
+16. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
