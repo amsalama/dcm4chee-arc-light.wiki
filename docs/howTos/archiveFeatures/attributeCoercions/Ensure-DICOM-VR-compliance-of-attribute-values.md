@@ -1,10 +1,3 @@
-//TODO
-//generalize by mentioning more imp is to understand ldap configuration to do coercion
-//stylesheet can be user specific, correct-vr to be just an example as it is exotic
-//uri attribute value looks like below only if part of vendor data, practically can be anywhere on file system or http server
-//refer to dicom standard part 19/20 where it says xsl output will overwrite your attr also present in store service code (debug)
-
-
 ## Overview
 
 This feature can be enabled to correct the attribute values in incoming DICOM objects so that the attribute values comply
