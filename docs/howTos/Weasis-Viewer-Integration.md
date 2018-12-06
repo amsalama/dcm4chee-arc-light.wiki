@@ -9,7 +9,7 @@ sends a token to UI client, and this token is then sent by UI to server whenever
 services over UI. W.r.t Weasis application integrated with dcm4chee-archive, if user uses Weasis to view objects (which 
 in turn calls WADO RESTful services of archive), currently there is no mechanism as to how Weasis shall send this token 
 to access archive's WADO RESTful services.
-- For weasis.war version 2.6.0 or lower, one may use this feature with unsecured version of archive.
+- For weasis.war version 2.6.0 or lower, one may use this feature only with unsecured version of archive.
 
 Note : Below configuration and integration has been tested with DCM4CHEE Archive version 5.15.1 (both unsecure and 
 secure UI only modes) and weasis.war version 3.0.3 and weasis-pacs-connector.war version 7.0.0 
