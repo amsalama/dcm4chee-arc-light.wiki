@@ -28,7 +28,7 @@ using the `Add` button (Choose Upload a new deployment or select `Replace` when 
     ````
   Note that `$WEASIS` shall be replaced with the path where the `.war` files were downloaded. 
 - Download [weasis-pacs-connector.properties](https://raw.githubusercontent.com/nroduit/weasis-pacs-connector/master/etc/dcm4chee-arc/weasis-pacs-connector.properties)
-and [dicom-dcm4chee.properties](https://raw.githubusercontent.com/nroduit/weasis-pacs-connector/master/etc/dcm4chee-arc/dicom-dcm4chee-arc.properties) 
+and [dicom-dcm4chee-arc.properties](https://raw.githubusercontent.com/nroduit/weasis-pacs-connector/master/etc/dcm4chee-arc/dicom-dcm4chee-arc.properties) 
 and copy them files into `$Wildfly/standalone/configuration`.
 - Edit the configuration as needed. For example, dcm4chee may be running on a different computer than Weasis, or the 
 AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee.properties` (Change `arc.host`, `arc.port`, and `arc.aet`).
