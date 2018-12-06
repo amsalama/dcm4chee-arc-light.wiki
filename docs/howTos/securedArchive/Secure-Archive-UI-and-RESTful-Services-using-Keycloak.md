@@ -79,8 +79,8 @@ unchanged. `Valid Redirect URI` shall have 2 values which can be added using the
     Root URL            : https://<host>:8443/dcm4chee-arc/ui2
     Admin URL           : https://<host>:8443/dcm4chee-arc/ui2
     Web Origins         : https://<host>:8443
-    Valid Redirect URI  : http://localhost:8080/dcm4chee-arc/ui2/*
-                          https://localhost:8443/dcm4chee-arc/ui2/*
+    Valid Redirect URI  : http://<host>:8080/dcm4chee-arc/ui2/*
+                          https://<host>:8443/dcm4chee-arc/ui2/*
     ````
   Note here that `<host>` shall be replaced with the hostname where your Secured Archive will be running. 
 - Next you may choose to manually add roles and users and the map the roles to the users as explained in the following 
@@ -262,6 +262,13 @@ bit and Mac OS X caused by missing native components for these platforms):
         08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 12.0.0.Final (WildFly Core 4.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
+
+- Install the Keycloak Wildfly Adapter
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-install.cli [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-install.cli [Windows]
+    ````
+
 - Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
