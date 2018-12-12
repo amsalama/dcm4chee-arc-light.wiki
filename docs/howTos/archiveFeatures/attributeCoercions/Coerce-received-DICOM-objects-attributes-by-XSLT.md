@@ -2,7 +2,8 @@
 
 Attributes of received DICOM object can be overwritten using XSLT stylesheets before they are stored to the archive. One 
 may configure one or more XSL stylesheets depending on the requirements. To do this, one needs to create Attribute Coercions. 
-These may be configured either on archive device level or on Archive AE extension level.
+These may be configured either on archive device level or on Archive AE extension level. One must note that the 
+stylesheets shall always conform to [Native DICOM Model](http://dicom.nema.org/medical/dicom/current/output/html/part19.html#sect_A.1) 
 
 ## Configuration
 
