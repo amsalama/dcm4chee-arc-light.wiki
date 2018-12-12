@@ -8,7 +8,7 @@
 
 ### Attribute Coercions
 - [[Coerce attributes as per Leading Archive]]
-- [[Ensure DICOM VR compliance of attribute values]]
+- [[Coerce received DICOM objects attributes by XSLT]]
 - [[Supplement received MPPS and DICOM Objects with Attributes]]
 
 ### General Features
