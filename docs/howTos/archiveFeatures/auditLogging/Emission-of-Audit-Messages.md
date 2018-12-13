@@ -36,7 +36,6 @@ One may either
         dcmAuditRecordRepositoryDeviceReference: dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmAuditLogger
         dicomNetworkConnectionReference: cn=syslog,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        dcmAuditMessageSchemaURI: http://www.dcm4che.org/DICOM/audit-message.rnc
         cn: Audit Logger
         -
 
