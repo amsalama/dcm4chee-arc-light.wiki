@@ -1,18 +1,13 @@
 For all information regarding the Weasis Medical Viewer refer [here](https://nroduit.github.io/en/).
 
-Integration of Weasis viewer with DCM4CHEE archive 5.x.x can be done in unsecured or secure UI only modes.
+Weasis can be integrated with DCM4CHEE Archive in one of the following modes : 
 
-- To use this feature with secured version of archive (only UI secured), ensure that weasis.war version is 2.6.1 or higher. 
-- This feature can not be used with secured version of archive (UI and RESTful both secured); since RESTful services need 
-token sent by Keycloak to validate the requests. Briefly this means, when user authenticates oneself using UI, Keycloak 
-sends a token to UI client, and this token is then sent by UI to server whenever user accesses the secured RESTful 
-services over UI. W.r.t Weasis application integrated with dcm4chee-archive, if user uses Weasis to view objects (which 
-in turn calls WADO RESTful services of archive), currently there is no mechanism as to how Weasis shall send this token 
-to access archive's WADO RESTful services.
-- For weasis.war version 2.6.0 or lower, one may use this feature only with unsecured version of archive.
-
-Note : Below configuration and integration has been tested with DCM4CHEE Archive version 5.15.1 (both unsecure and 
-secure UI only modes) and weasis.war version 3.0.3 and weasis-pacs-connector.war version 7.0.0 
+  | Archive Mode          | Archive version | Weasis version | Weasis Pacs Connector version |
+  | --------------------- |---------------- | -------------- | ----------------------------- |
+  | Unsecured             | 5.10.2 onwards  | Latest         | Latest                        |
+  | Secure (UI only)      | 5.10.2 onwards  | Latest         | Latest                        |
+  | Secure (UI & RESTful) | 5.15.1 onwards  | Latest         | 7.0.1 onwards                 |
+  
 
 ## Configuration
 
@@ -35,24 +30,5 @@ AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee.properti
 - To activate Weasis in dcm4chee-arc-light user interface (required DCM4CHEE archive version 5.10.2 or higher), you need 
 to configure [Invoke Image Display](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Invoke-Image-Display) in archive.
 - Once the archive configuration is reloaded, you can view the patient/study in Viewer.
-
-## Allow the 'user' Role to the access the Weasis web viewer
-
-Note that by default, only the `admin` role can use the Weasis web viewer. Users with the `user` role cannot see the eye icon.
-
-To allow the `user` Role to access it:
-
-1. Log into DCM4CHEE as the admin user
-2. Go to:
-   1. `Configuration`
-   2. `dcm4chee-arc`
-   3. `Device-Extension`
-   4. `Edit extension`
-   5. Expand the `Child Object`
-   6. Click`UI Configuration`
-   7. Select `default`
-   8. Click into the `Permission` box.
-   9. Select the `Action - Studies - Open Viewer` permission and add role `user` in the `Accepted User Role` field.
-4. Click `Save`
-
-Full details on permissions are found here: [[UI Permission Configuration|UI-Permission-Configuration]]
+- For Secure Archive (both UI and RESTful secured), if you want users with `user` role to see the images as well, then 
+configure also [User Role Access to Viewer](https://github.com/dcm4che/dcm4chee-arc-light/wiki/User-Role-Access-to-Viewer)

@@ -95,6 +95,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 
 ### UI Configuration (child of `Device Extension`)
 - [[UI Permission Configuration]]
+- [[User Role Access to Viewer]]
 
 ### Keycloak Configuration (child of `Archive Device`)
 - [[Keycloak Realm Management]]
