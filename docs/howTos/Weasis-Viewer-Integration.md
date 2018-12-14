@@ -27,7 +27,8 @@ using the `Add` button (Choose Upload a new deployment or select `Replace` when 
 and [dicom-dcm4chee-arc.properties](https://raw.githubusercontent.com/nroduit/weasis-pacs-connector/master/etc/dcm4chee-arc/dicom-dcm4chee-arc.properties) 
 and copy them files into `$Wildfly/standalone/configuration`.
 - Edit the configuration as needed. For example, dcm4chee may be running on a different computer than Weasis, or the 
-AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee.properties` (Change `arc.host`, `arc.port`, and `arc.aet`).
+AE Title of dcm4chee may have been changed. If so, edit `dicom-dcm4chee-arc.properties` (Change `arc.host`, `arc.port`, 
+and `arc.aet`).
 - To activate Weasis in dcm4chee-arc-light user interface (required DCM4CHEE archive version 5.10.2 or higher), you need 
 to configure [Invoke Image Display](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Invoke-Image-Display) in archive.
 - Once the archive configuration is reloaded, you can view the patient/study in Viewer.
