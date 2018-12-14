@@ -224,7 +224,6 @@ Since v5.13.0, [user permissions are configurable](https://github.com/dcm4che/dc
 For upgrading from previous versions than v5.13.0 one may initiate default permissions by
 ```
 $ docker exec slapd-container-name init-ui-config
-$ docker exec slapd-container-name init-ui-permissions
 ```
 
 Since v5.15.0, TLS can be enabled by including `ldaps://` in Docker Environment Variable [LDAP_URLS](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#ldap_urls).
