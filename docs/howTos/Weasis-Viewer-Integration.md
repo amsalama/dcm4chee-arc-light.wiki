@@ -12,8 +12,9 @@ Weasis can be integrated with DCM4CHEE Archive in one of the following modes :
 ## Configuration
 
 - Install Java Webstart, if one doesn't have it already in one's system by `sudo apt-get install icedtea-netx` for [UNIX]
-- Download the latest versions of the [weasis.war](https://sourceforge.net/projects/dcm4che/files/Weasis/) and 
-[weasis-pacs-connector.war](https://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/)
+- Download the versions of the [weasis.war](https://sourceforge.net/projects/dcm4che/files/Weasis/) and 
+[weasis-pacs-connector.war](https://sourceforge.net/projects/dcm4che/files/Weasis/weasis-pacs-connector/) as required 
+(see table above)
 - Open the Wildfly management console in `http://<host>:9990/`. Select the `Deployments` tab. Add the Weasis war files 
 using the `Add` button (Choose Upload a new deployment or select `Replace` when the file already exists).
 - Alternatively one may deploy Weasis war files using JBoss CLI, e.g.:
