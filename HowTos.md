@@ -67,7 +67,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Prefetch Studies on receive of HL7 messages]]
 - [[Purge instance records from DB]]
-- [[Purging Queue Messages]]
+- [[Purge Queue Messages]]
 - [[Rejection of Expired Studies]]
 - [[Storage Verification]]
 
