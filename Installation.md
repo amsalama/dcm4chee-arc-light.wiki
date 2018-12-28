@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 12.0.0](http://wildfly.org/downloads) - current archive version does not run on Wildfly 14+!
+- [Wildfly 12.0.0](http://wildfly.org/downloads) - current archive version **does not run on Wildfly 14+!**
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 10.4](http://www.postgresql.org/download)
