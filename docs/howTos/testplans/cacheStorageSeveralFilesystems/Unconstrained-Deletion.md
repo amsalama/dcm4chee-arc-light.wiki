@@ -1,6 +1,12 @@
+## Overview
+
+Unconstrained deletion is applicable when each of the storages acts as independent temporary storage systems. 
+
 ## Configuration
 
-- The object storage for which `Deleter Threshold` has been configured, set `No Deletion Constraint` to `true`.
+The object storage for which `Deleter Threshold` has been configured, set 
+- `No Deletion Constraint` to `true`. (For versions 5.13.1 to 5.15.0)
+- `Storage Duration` to `TEMPORARY`. (For versions 5.15.1 onwards)
 
 ## Test
 

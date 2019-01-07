@@ -19,54 +19,71 @@ required by one's application needs and `Save`.
 feature needs to be enable this feature. Enter value for field `Deleter Threshold`. One may add more than one 
 `Deleter Threshold` and `Save`.
 
-Note : From version 5.13.1 onwards, one has to set field `No Deletion Constraint` to `true`, if one wants unconstrained 
+Note : 
+- From version 5.13.1 onwards upto version 5.15.0, one has to set field `No Deletion Constraint` to `true`, if one wants unconstrained 
 deletion of studies from filesystem. This is because a feature is implemented to delete studies when threshold is reached 
 only if studies are available on [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Nearline-Storage) 
 specified by `Export Storage ID` or on External Retrieve Location specified by `External Retrieve AET`.
+- From version 5.15.1 onwards, `No Deletion Constraint` has been removed and enumeration for `Storage Duration` has been added 
+instead. The value may be set to `TEMPORARY`, if it is the only storage system. It can be set to `CACHE`, and it would 
+make sense to also have objects either on External Retrieve Location or Nearline Storage, so that the objects can be 
+retrieved later if required.
 
 ### Using LDAP
 
 One may either
 - create a LDIF file (e.g.):
 
-        version: 1
-		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmDeleterThreshold
-		dcmDeleterThreshold: 500MB
-		-
-		
-		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmDeleterThreshold
-		dcmDeleterThreshold: 1[hour=10-11 dayOfWeek=*]100MB
-		-
-		
-		dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmNoDeletionConstraint
-        dcmNoDeletionConstraint: true
-        -
-		
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPurgeStoragePollingInterval
-        dcmPurgeStoragePollingInterval: PT5M
-        -
+
+            version: 1
+            dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmDeleterThreshold
+            dcmDeleterThreshold: 500MB
+            -
+            
+            dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmDeleterThreshold
+            dcmDeleterThreshold: 1[hour=10-11 dayOfWeek=*]100MB
+            -
+            
+            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmPurgeStoragePollingInterval
+            dcmPurgeStoragePollingInterval: PT5M
+            -
+            
+            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmPurgeStorageFetchSize
+            dcmPurgeStorageFetchSize: 100
+            -
+            
+            dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmDeleteStudyBatchSize
+            dcmDeleteStudyBatchSize: 10
+            -
         
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPurgeStorageFetchSize
-        dcmPurgeStorageFetchSize: 100
-        -
+For versions 5.13.1 to 5.15.0
+       
+            dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmNoDeletionConstraint
+            dcmNoDeletionConstraint: true
+            -
+
+For versions 5.15.1 onwards
+       
+            dn: dcmStorageID=fs1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+            changetype: modify
+            add: dcmStorageDuration
+            dcmStorageDuration: TEMPORARY
+            -
         
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmDeleteStudyBatchSize
-        dcmDeleteStudyBatchSize: 10
-        -
 		
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+   and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Storage Level (e.g.: `dcmStorageID=dcm4chee_store`) in the Archive Configuration. 
 
@@ -104,13 +121,14 @@ Below is log snippet once this feature is activated (i.e. on auto deletion after
 One may either
 - create a LDIF file (e.g.):
 
+        
         version: 1
-		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmMaxAccessTimeStaleness
-		dcmMaxAccessTimeStaleness: PT5H
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmMaxAccessTimeStaleness
+        dcmMaxAccessTimeStaleness: PT5H
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+   and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) of the Archive Configuration. 
 
