@@ -3,7 +3,7 @@
 - Nearline storage is configured to have backup of objects on online cache storage system. The online cache storage system 
 has a deleter threshold configured to it, which means that when the space on online storage system crosses the threshold 
 value, then the oldest objects start getting deleted until there is enough space again on the online cache storage system.
-- Now let's assume that the nearline storage (from a different provider, eg. S3) system is also getting full day by day, 
+- Now assume that the nearline storage (from a different provider, eg. S3) system is also getting full day by day, 
 which calls for replacement of this nearline storage system with a new one, so that the online cache storage system can 
 continue to backup the objects without any disruptions.
 
