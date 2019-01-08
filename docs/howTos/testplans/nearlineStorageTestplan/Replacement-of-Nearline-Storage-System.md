@@ -7,8 +7,6 @@ value, then the oldest objects start getting deleted until there is enough space
 which calls for replacement of this nearline storage system with a new one, so that the online cache storage system can 
 continue to backup the objects without any disruptions.
 
-Below configurations explain this as a 2 step process
-
 ## Configuration
 
 - Assume you already have an online cache storage and nearline storage configuration as shown below. 
@@ -53,6 +51,7 @@ Below configurations explain this as a 2 step process
         dcmUpdateLocationStatusOnRetrieve: FALSE
         dicomDescription: Hide instances rejected for Quality Reasons
 
+Replacement of a nearline storage system is explained below as a 2 step process.
 
 ### Add a new nearline storage
 
