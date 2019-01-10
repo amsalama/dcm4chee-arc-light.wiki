@@ -5,8 +5,8 @@ Wildfly/Keycloak and additional configuration needed for LDAP. Keycloak as authe
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-12.0.0.Final](http://wildfly.org/downloads) and version 4.5.0.Final of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.5.0.html)
+- Get the latest Java 8, [Wildfly-12.0.0.Final](http://wildfly.org/downloads) and version 4.6.0.Final of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.6.0.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 

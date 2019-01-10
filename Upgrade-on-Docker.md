@@ -39,7 +39,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-15.0
+           -d dcm4che/slapd-dcm4chee:2.4.44-15.1
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -85,7 +85,7 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.12.0 to 5.15.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.13.0 to 5.15.1,
 apply the update scripts for the previous versions, e.g.:
 ```
 $ docker exec slapd-container-name update-data 5.13.0
@@ -94,10 +94,11 @@ $ docker exec slapd-container-name update-data 5.13.2
 $ docker exec slapd-container-name update-data 5.13.3
 $ docker exec slapd-container-name update-data 5.14.0
 $ docker exec slapd-container-name update-data 5.14.1
+$ docker exec slapd-container-name update-data 5.15.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.15.0
+$ docker exec slapd-container-name update-data 5.15.1
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -140,10 +141,11 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.14.0.ldif
 /tmp/data/update-config-5.14.1.ldif
 /tmp/data/update-config-5.15.0.ldif
+/tmp/data/update-config-5.15.1.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.15.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.15.1.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -238,7 +240,7 @@ modifying entry "cn=config"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.14.0 to 5.14.1).
+(e.g. from 5.15.0 to 5.15.1).
 
 Optionally backup database into a text file, by
 ```
@@ -303,7 +305,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.15.0
+           -d dcm4che/dcm4chee-arc-psql:5.15.1
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
