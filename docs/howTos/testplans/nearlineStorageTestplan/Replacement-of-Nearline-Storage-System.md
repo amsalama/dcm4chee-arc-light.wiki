@@ -1,8 +1,7 @@
 ## Overview
 
-- Nearline storage is configured to have backup of objects on online cache storage system. The online cache storage system 
-has a deleter threshold configured to it, which means that when the space on online storage system crosses the threshold 
-value, then the oldest objects start getting deleted until there is enough space again on the online cache storage system.
+- Nearline storage is configured to have backup of objects on online cache storage system. The objects shall get deleted 
+from the online cache storage system, once objects have been exported to nearline storage system.
 - Now assume that the nearline storage (from a different provider, eg. S3) system is also getting full day by day, 
 which calls for replacement of this nearline storage system with a new one, so that the online cache storage system can 
 continue to backup the objects without any disruptions.
@@ -22,6 +21,7 @@ continue to backup the objects without any disruptions.
         dcmProperty: checkMountFile=NO_MOUNT
         objectClass: dcmStorage
         dcmStorageID: cache1
+        dcmStorageDuration: CACHE
         dcmExportStorageID: nearline1
         dcmURI: ${jboss.server.data.url}/cache1/
         
@@ -31,6 +31,7 @@ continue to backup the objects without any disruptions.
         dcmProperty: checkMountFile=NO_MOUNT
         objectClass: dcmStorage
         dcmStorageID: nearline1
+        dcmStorageDuration: PERMANENT
         dcmRetrieveCacheStorageID: cache1
         dcmURI: ${jboss.server.data.url}/nearline1/
     
@@ -71,8 +72,18 @@ Refer to below configurations.
         dcmProperty: checkMountFile=NO_MOUNT
         objectClass: dcmStorage
         dcmStorageID: cache1b
+        dcmStorageDuration: CACHE
         dcmExportStorageID: nearline2
         dcmURI: ${jboss.server.data.url}/cache1b/
+        
+        dn: dcmStorageID=rc,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dcmInstanceAvailability: ONLINE
+        dcmProperty: pathFormat={now,date,yyyy/MM/dd}/{0020000D,hash}/{0020000E,hash}/{00080018,hash}
+        dcmProperty: checkMountFile=NO_MOUNT
+        objectClass: dcmStorage
+        dcmStorageID: cache1b
+        dcmStorageDuration: PERMANENT
+        dcmURI: ${jboss.server.data.url}/rc/        
         
         dn: dcmStorageID=nearline2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmInstanceAvailability: NEARLINE
@@ -80,6 +91,7 @@ Refer to below configurations.
         dcmProperty: checkMountFile=NO_MOUNT
         objectClass: dcmStorage
         dcmStorageID: nearline2
+        dcmStorageDuration: PERMANENT
         dcmRetrieveCacheStorageID: rc
         dcmURI: ${jboss.server.data.url}/nearline2/
     
