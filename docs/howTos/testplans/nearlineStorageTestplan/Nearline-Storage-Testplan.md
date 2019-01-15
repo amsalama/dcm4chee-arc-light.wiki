@@ -8,3 +8,4 @@ Configure [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/
 - [[IOCM Operations]]
 - [[No Deletion of Partially Available Study Nearline Storage]]
 - [[Replacement of Nearline Storage System]]
+- [[Backup of Nearline Storage System]]
