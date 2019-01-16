@@ -9,18 +9,23 @@ can also [delete automatically such rejected instances and rejection notes](http
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. `Edit Extension` of `Device Extension`,
-then `Edit Extension` of `Archive Device`.
-2. Configure values for mandatory fields `Reject Expired Studies Polling Interval`, `Reject Expired Studies Polling Start Time`, 
-`Reject Expired Studies AE Title` _**(ensure that you have an Application Entity with Archive AE Extension created with 
-this value, for  Rejection of expired study/Series to work)**_ and optional fields `Reject Expired Studies Fetch Size`, 
-`Reject Expired Series Fetch Size` and `Expire Series Individually`
-as needed. You may or may not change value of field `Allow Rejection For Data Retention Policy Expired` and `Save`. 
+- Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. `Edit Extension` of 
+`Device Extension`, then `Edit Extension` of `Archive Device`.
+- Configure values for mandatory fields `Reject Expired Studies Polling Interval`, `Reject Expired Studies AE Title` 
+_**(ensure that you have an Application Entity with Archive AE Extension created with this value, for Rejection of 
+expired study/Series to work)**_ and optional fields `Reject Expired Studies Fetch Size`, `Reject Expired Series Fetch Size` 
+and `Expire Series Individually` as needed. You may or may not change value of field `Allow Rejection For Data Retention Policy Expired` 
+and `Save`. 
 
+Note : 
+- Upto version 5.16.0 `Reject Expired Studies Polling Start Time` shall be configured.
+- Version 5.16.0 onwards the use of `Reject Expired Studies Polling Start Time` is discontinued and instead one or more 
+`Reject Expired Studies Schedule` shall be configured.
 
 ### Using LDAP
 One may either
 - create a LDIF file (e.g.):
+
 
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -28,17 +33,11 @@ One may either
         add: dcmRejectExpiredStudiesPollingInterval
         dcmRejectExpiredStudiesPollingInterval: P1D
         -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmRejectExpiredStudiesPollingStartTime
-        dcmRejectExpiredStudiesPollingStartTime: 00:00:00
-        -
 		
 		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmAllowRejectionForDataRetentionPolicyExpired
-        dcmAllowRejectionForDataRetentionPolicyExpired: NEVER
+        dcmAllowRejectionForDataRetentionPolicyExpired: EXPIRED_UNSET
         -
 		
 		dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -52,8 +51,23 @@ One may either
         add: dcmRejectExpiredSeriesFetchSize
         dcmRejectExpiredSeriesFetchSize: 10
         -
-				
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+
+Upto Version 5.16.0
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredStudiesPollingStartTime
+        dcmRejectExpiredStudiesPollingStartTime: 22:00:00
+        
+Version 5.16.0 onwards
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmRejectExpiredStudiesSchedule
+        dcmRejectExpiredStudiesSchedule: hour=[22-23] 				
+   
+   
+   and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
 to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
