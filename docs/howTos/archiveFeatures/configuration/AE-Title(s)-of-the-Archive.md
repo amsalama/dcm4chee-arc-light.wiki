@@ -1,4 +1,10 @@
-One may change the default AE Title(s) of the Archive: `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` by either:
+## Overview
+
+One may change the default AE Title(s) of the Archive 
+Version 5.13.3 onwards : `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` 
+Upto version 5.13.2 : `DCM4CHEE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` and `IOCM_WRONG_MWL`
+
+by either:
 
 Using Archive UI
 ----------------
