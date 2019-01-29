@@ -1,6 +1,8 @@
 ## Overview
 
-Instance Availability Notification can be sent when export is triggered, explained in following two ways :
+Export triggered IAN is only beneficial if the destination (to which objects are exported from the archive) is not able to send out IAN itself to other systems. So in a way archive steps in, to send out IAN after objects have been exported to the destination.
+
+This is explained in following two ways :
 
 - [Rule based export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) : Export 
 objects to the destination and then send out IAN notification.
