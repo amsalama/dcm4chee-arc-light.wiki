@@ -26,9 +26,19 @@
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
 - [[Storage Commitment]]
-- [[Study Retention Policy]]
 - [[Update MWL status to COMPLETED for received studies]]
 - [[Validate hostname or IP address of association requester]]
+
+### Lifecycle Management
+- [[HL7 Triggered Study Retention Policy]]
+- [[Move Expired Studies before Rejection]]
+- [[Reject Expired Studies]]
+- [[Study Retention Policy]]
+
+### Export Triggered Features
+- [[Export Triggered IAN]]
+- [[Export Triggered Deletion of Objects from Storage]]
+- [[Export Triggered Rejection of objects with Data Retention Expired]]
 
 ### HL7 Related Features
 - [[Conditional extraction of Scheduled Protocol Code]]
@@ -65,17 +75,16 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[Export prior Studies on receive of DICOM composite objects]]
 - [[Export Studies on receive of HL7 messages]]
 - [[Forwarding of received instances]]
-- [[HL7 Triggered Study Retention Policy]]
 - [[Patient Verification against external Patient Demographics Provider]]
 - [[Prefetch Studies on receive of HL7 messages]]
 - [[Purge instance records from DB]]
 - [[Purge Queue Messages]]
-- [[Rejection of Expired Studies]]
+- [[Reject Expired Studies]]
 - [[Storage Verification]]
 
 ## Configuration
 ### Device
-- [[Remote Application Entities]]
+- [[Remote Application Entity]]
 - [[Vendor Data]]
 
 ### Device Extension

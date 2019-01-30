@@ -1,0 +1,33 @@
+@startuml
+...
+opt reject expired \nstudies scheduler
+    DCM4CHEE -> DCM4CHEE: found expired studies \nto be rejected.
+end
+loop for each expired study
+DCM4CHEE -> DCM4CHEE: if study has Expiration Exporter ID
+BACKUP_ARCHIVE_AE <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,BACKUP_ARCHIVE_AE)
+BACKUP_ARCHIVE_AE --> DCM4CHEE: A-ASSOCIATE-AC
+    loop for each object of Study
+        BACKUP_ARCHIVE_AE <- DCM4CHEE: C-STORE-RQ(object)
+        BACKUP_ARCHIVE_AE --> DCM4CHEE: C-STORE-RSP
+    end
+BACKUP_ARCHIVE_AE <- DCM4CHEE: A-RELEASE-RQ
+BACKUP_ARCHIVE_AE --> DCM4CHEE: A-RELEASE-RSP
+
+end
+...
+opt reject expired \nstudies scheduler
+    DCM4CHEE -> DCM4CHEE: found expired series \nto be rejected.
+end
+loop for each expired series
+DCM4CHEE -> DCM4CHEE: if series has Expiration Exporter ID
+BACKUP_ARCHIVE_AE <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,BACKUP_ARCHIVE_AE)
+BACKUP_ARCHIVE_AE --> DCM4CHEE: A-ASSOCIATE-AC
+    loop for each object of Series
+        BACKUP_ARCHIVE_AE <- DCM4CHEE: C-STORE-RQ(object)
+        BACKUP_ARCHIVE_AE --> DCM4CHEE: C-STORE-RSP
+    end
+BACKUP_ARCHIVE_AE <- DCM4CHEE: A-RELEASE-RQ
+BACKUP_ARCHIVE_AE --> DCM4CHEE: A-RELEASE-RSP
+end
+@enduml
