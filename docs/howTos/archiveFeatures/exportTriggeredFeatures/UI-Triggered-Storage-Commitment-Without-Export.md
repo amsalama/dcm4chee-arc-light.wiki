@@ -4,6 +4,9 @@ Without export of objects to the destination, send Storage Commitment request us
 
 ### Verification Logs
 
+Go through the [Export triggered Storage Commitment Testing](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered-Storage-Commitment#testing) 
+section and then verify logs similar to those indicated below.
+
 - Export single study/series/object (select the `Queued Export` option) or export multiple studies using the archive UI. 
 Select the `Exporter` as `STORESCP` and also select the checkbox `Storage Commitment without export` and `Export`.
 - One can see in the dcmqrscp tool window that the storage commitment is successfully received. Below is a snippet of 

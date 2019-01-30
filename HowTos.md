@@ -37,6 +37,7 @@
 
 ### Export Triggered Features
 - [[Export Triggered IAN]]
+- [[Export Triggered Storage Commitment]]
 - [[Export Triggered Deletion of Objects from Storage]]
 - [[Export Triggered Rejection of objects with Data Retention Expired]]
 

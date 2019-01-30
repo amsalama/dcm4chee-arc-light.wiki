@@ -26,6 +26,9 @@ to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) 
 
 ### Verification Logs
 
+Go through the [Export triggered Storage Commitment Testing](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered-Storage-Commitment#testing) 
+section and then verify logs similar to those indicated below.
+
 - Store object(s) to the archive using `storescu` tool, and after the configured delay see in the `dcmqrscp` tool window.
 Below is a snippet of the request-response logs 
 
