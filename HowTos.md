@@ -84,7 +84,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 
 ## Configuration
 ### Device
-- [[Remote Application Entity]]
+- [[Remote Application Entities]]
 - [[Vendor Data]]
 
 ### Device Extension
