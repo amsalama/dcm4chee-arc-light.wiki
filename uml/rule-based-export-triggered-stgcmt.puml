@@ -1,7 +1,20 @@
 @startuml
+STORESCU -> DCM4CHEE: A-ASSOCIATE-RQ(STORESCU,DCM4CHEE)
+STORESCU <-- DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+    opt matching export rule
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Series\nafter configured delay
+    end
+    STORESCU <-- DCM4CHEE: C-STORE-RSP
+end
+STORESCU -> DCM4CHEE: A-RELEASE-RQ
+STORESCU <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for export tasks scheduled for now
 DCM4CHEE -> DCMQRSCP: A-ASSOCIATE-RQ(DCM4CHEE,DCMQRSCP)
 DCM4CHEE <-- DCMQRSCP: A-ASSOCIATE-AC
-loop
+loop for each object of Series
     DCM4CHEE -> DCMQRSCP: C-STORE-RQ(object)
     DCM4CHEE <-- DCMQRSCP: C-STORE-RSP
 end
