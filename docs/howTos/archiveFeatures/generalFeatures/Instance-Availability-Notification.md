@@ -10,4 +10,4 @@ Currently the archive supports sending of Instance Availability Notification for
 
 - [[MPPS Supported by Modality]]
 - [[MPPS Not Supported by Modality]]
-- [[Export Triggered]]
+- [[Export Triggered IAN]]
