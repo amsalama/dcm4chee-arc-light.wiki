@@ -1,0 +1,49 @@
+@startuml
+start
+:On receive of HL7 Message<
+if (HL7 Message = PROCESSED \n AND \nNo Exception on processing \n AND \nfind matching HL7StudyRetentionPolicy?) then (YES)
+    :Query matching Studies]
+    while (query has more matches)
+        if (HL7StudyRetentionPolicy.FreezeExpirationDate = True \n AND \n HL7StudyRetentionPolicy.RevokeExpirationDate = True) then (YES)
+            :LOG Protect Study and Series]
+            :study.expirationDate = null \nstudy.expirationState=FROZEN]
+            repeat :for each series of study
+                :Series.expirationDate = null \nSeries.expirationState = FROZEN]
+            repeat while (more series)
+        else (NO)
+            if (HL7StudyRetentionPolicy.MinimalStudyRetentionPeriod != null) then (YES)
+                :minExpirationDate = now +\nHL7StudyRetentionPolicy.minRetentionPeriod]
+                if (Study.ExpirationDate == null \n OR \nStudy.ExpirationDate < minExpirationDate)
+                    :expirationDate = minExpirationDate]
+                endif                
+            endif
+            if (HL7StudyRetentionPolicy.MaximalStudyRetentionPeriod != null) then (YES)
+                :maxExpirationDate = now +\nHL7StudyRetentionPolicy.maxRetentionPeriod]
+                if (Study.ExpirationDate == null \n OR \nStudy.ExpirationDate > maxExpirationDate)
+                    :expirationDate = maxExpirationDate]
+                endif                
+            endif
+            if (Study.ExpirationDate != expirationDate)
+                if (HL7StudyRetentionPolicy.FreezeExpirationDate = True \n AND \nStudy.ExpirationState = UPDATEABLE) then (YES)
+                    :LOG Freeze Study and Series]
+                    :study.expirationDate = expirationDate \nstudy.expirationState=FROZEN]
+                    repeat :for each series of study
+                        :Series.expirationDate = expirationDate \nSeries.expirationState = FROZEN]
+                    repeat while (more series)
+                else (NO)
+                    :Study.expirationDate = expirationDate]
+                    repeat :for each series of study
+                        if (Series.expirationDate != null \n AND \nSeries.expirationDate > expirationDate) then (YES)
+                            :Series.expirationDate = expirationDate]
+                        endif
+                    repeat while (more series)
+                    if (HL7StudyRetentionPolicy.expireSeriesIndividually? \n AND \nHL7StudyRetentionPolicy.FreezeExpirationDate=false) then (YES)
+                        :Series.expirationDate = expirationDate]
+                    endif
+                endif
+            endif
+        endif
+    endwhile
+endif
+stop
+@enduml

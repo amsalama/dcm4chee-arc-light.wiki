@@ -23,6 +23,10 @@ RESTful service. To do this go to `Menu->Configuration`, then on `Devices` page,
 Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of 
 `Archive device`. In its `Child Objects` add a new `Study Retention Policy`.
 - Select the Exporter ID of the DICOM Exporter that was created above against the field `Export expired Study` and `Save`.
+- One may also use HL7 trigger to apply expiration date to objects of study. See [[HL7 Triggered Study Retention Policy]].
+Here again, if one wants that on HL7 triggered application of retention policy shall ensure that objects of study are 
+first moved before rejected, then select the Exporter ID of the DICOM Exporter that was created above against the field 
+`Export expired Study` in the `HL7 Study Retention Policy` child object and `Save`.
 
 ### Using LDAP
 
@@ -44,6 +48,13 @@ One may either create a LDIF file (e.g.):
         dcmRetentionPeriod: P1Y
         dcmExporterID: MoveExpiredStudies
         cn: ExpireStudiesAndExportBeforeReject
+        
+        dn: cn=HL7TriggeredExpireStudiesAndExportBeforeReject,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: hl7StudyRetentionPolicy
+        cn: HL7TriggeredExpireStudiesAndExportBeforeReject
+        dicomAETitle: DCM4CHEE
+        dcmRetentionPeriod: P1Y
+        dcmExporterID: MoveExpiredStudies
         
         dn: dicomAETitle=BACKUP_ARCHIVE_AE,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dicomUniqueAETitle
@@ -79,6 +90,10 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 - As per the above configuration, the retention period has been set to `1 year`. For testing purpose, one may choose to 
 lower this period.
+- `Study Retention Policy` configured above can be applied to objects of the study either when they are stored to the 
+archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy)
+- Alternatively, using `HL7 Study Retention Policy`, one may send HL7 messages to the archive to trigger setting of 
+expiration date to the studies of the patient.  
 - Once the expiration date is reached, one may verify in the `Monitoring page -> Export tab`, if the export of expired 
 studies was successful or not.
 - If successful, come back to `Studies` page and verify with `Study Query`, the expired study is no longer available.   

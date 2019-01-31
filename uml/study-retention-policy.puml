@@ -1,13 +1,36 @@
 @startuml
 start
 :Receive first object of Series<
-if (find matching\nStudyRetentionPolicy?) then (yes)
-    :expirationDate = now +\nStudyRetentionPolicy.retentionPeriod]
-    if (Study.expirationDate not set or\nStudy.expirationDate < expirationDate?) then (yes)
-        :Study.expirationDate = expirationDate]
-    endif
-    if (StudyRetentionPolicy.expireSeriesIndividually?) then (yes)
-        :Series.expirationDate = expirationDate]
+if (find matching StudyRetentionPolicy? \n AND \nStudyRetentionPolicy.FreezeExpirationDate = True \n AND \n StudyRetentionPolicy.RevokeExpirationDate = True) then (YES)
+    :LOG Protect Study and Series]
+    :study.expirationDate = null \nstudy.expirationState=FROZEN]
+    :series.expirationDate = null \nseries.expirationState=FROZEN]
+    repeat :for each other series of study
+        :Series.expirationDate = null \nSeries.expirationState = FROZEN]
+    repeat while (more series)
+else (NO)
+    if (study is already FROZEN?) then (YES)
+        :LOG Freeze Series of frozen study]
+        :series.expirationDate = study.expirationDate]
+    else (NO)
+        if (find matching StudyRetentionPolicy?) then (YES)
+            :expirationDate = now +\nStudyRetentionPolicy.retentionPeriod]
+            if (StudyRetentionPolicy.FreezeExpirationDate = True) then (YES)
+                :LOG Freeze Study and Series]
+                :study.expirationDate = expirationDate \nstudy.expirationState=FROZEN]
+                :series.expirationDate = expirationDate \nseries.expirationState=FROZEN]
+                repeat :for each other series of study
+                    :Series.expirationDate = expirationDate \nSeries.expirationState = FROZEN]
+                repeat while (more series)
+            else (NO)
+                if (Study.expirationDate not set or\nStudy.expirationDate < expirationDate?) then (YES)
+                    :Study.expirationDate = expirationDate]
+                endif
+                if (StudyRetentionPolicy.expireSeriesIndividually?) then (YES)
+                    :Series.expirationDate = expirationDate]
+                endif
+            endif
+        endif
     endif
 endif
 stop

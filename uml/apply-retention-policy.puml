@@ -1,0 +1,36 @@
+@startuml
+start
+:Apply Retention Policy RESTful service invoked<
+:Query matching series]
+while (query has more matches)
+    if (find matching StudyRetentionPolicy?) then (YES)
+        if (StudyRetentionPolicy.FreezeExpirationDate = True \n AND \n StudyRetentionPolicy.RevokeExpirationDate = True \n AND \nStudy.ExpirationDate != null \n AND \n Study.ExpirationState = FROZEN) then (YES)
+            :LOG Protect Study and Series]
+            :study.expirationDate = null \nstudy.expirationState=FROZEN]
+            repeat :for each series of study
+                :Series.expirationDate = null \nSeries.expirationState = FROZEN]
+            repeat while (more series)
+        else (NO)
+            :expirationDate = now +\nStudyRetentionPolicy.retentionPeriod]
+            if (StudyRetentionPolicy.FreezeExpirationDate = True \n AND \nStudy.ExpirationState = UPDATEABLE) then (YES)
+                :LOG Freeze Study and Series]
+                :study.expirationDate = expirationDate \nstudy.expirationState=FROZEN]
+                repeat :for each series of study
+                    :Series.expirationDate = expirationDate \nSeries.expirationState = FROZEN]
+                repeat while (more series)
+            else (NO)
+                :Study.expirationDate = expirationDate]
+                repeat :for each series of study
+                    if (Series.expirationDate != null \n AND \nSeries.expirationDate > expirationDate) then (YES)
+                        :Series.expirationDate = expirationDate]
+                    endif
+                repeat while (more series)
+                if (StudyRetentionPolicy.expireSeriesIndividually? \n AND \nStudyRetentionPolicy.FreezeExpirationDate=false) then (YES)
+                    :Series.expirationDate = expirationDate]
+                endif
+            endif
+        endif
+    endif
+endwhile
+stop
+@enduml

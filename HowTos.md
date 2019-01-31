@@ -30,10 +30,12 @@
 - [[Validate hostname or IP address of association requester]]
 
 ### Lifecycle Management
-- [[HL7 Triggered Study Retention Policy]]
+- [[Expire Studies]]
+- [[Freeze Expiration Date Individual Studies]]
+- [[HL7 Triggered Expire Studies]]
 - [[Move Expired Studies before Rejection]]
+- [[Protect Individual Studies from getting Expired]]
 - [[Reject Expired Studies]]
-- [[Study Retention Policy]]
 
 ### Export Triggered Features
 - [[Export Triggered IAN]]
@@ -48,7 +50,7 @@
 - [[Extract Scheduled station details]]
 - [[External Archive HL7 Services]]
 - [[Forward received HL7 messages]]
-- [[HL7 Triggered Study Retention Policy]]
+- [[HL7 Triggered Expire Studies]]
 - [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
 - [[Prefetch Studies on receive of HL7 messages]]
@@ -100,9 +102,11 @@ One can refer to the complete list of RESTful services supported by the archive 
 - [[DICOM Exporter]]
 - [[Export Rule]]
 - [[Generic Storage]]
+- [[HL7 Study Retention Policy]]
 - [[Nearline Storage]]
 - [[PDQ Service]]
 - [[S3 Storage]]
+- [[Study Retention Policy]]
 - [[XDS Exporter]]
 
 ### UI Configuration (child of `Device Extension`)
