@@ -1,7 +1,8 @@
 ## Overview
 
-HL7 Study Retention Policies are needed when one wants to retain/freeze/protect certain studies in archive. These policies 
+HL7 Study Retention Policies are needed when one wants to expire/freeze/protect certain studies in archive. These policies 
 may get applied to the studies of the patients referenced in the HL7 messages that are sent to the archive.
+See [[HL7 Triggered Expire Studies]].
 
 ## Configuration
 

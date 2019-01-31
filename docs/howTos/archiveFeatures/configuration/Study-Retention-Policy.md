@@ -1,8 +1,8 @@
 ## Overview
 
-Study Retention Policies are needed when one wants to retain/freeze/protect certain studies in archive. These policies 
-may get applied either when studies are stored to the archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy) 
-RESTful service.
+Study Retention Policies are needed when one wants to expire/freeze/protect certain studies in archive. These policies 
+may get applied either when [studies are stored to the archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Study-Retention-Policy-triggered-on-C-Store) 
+or using the [[Apply Retention Policy]].
 
 ## Configuration
 
