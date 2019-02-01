@@ -32,7 +32,6 @@
 ### Lifecycle Management
 - [[Expire Studies]]
 - [[Freeze Expiration Date Individual Studies]]
-- [[HL7 Triggered Expire Studies]]
 - [[Move Expired Studies before Rejection]]
 - [[Protect Individual Studies from getting Expired]]
 - [[Reject Expired Studies]]
