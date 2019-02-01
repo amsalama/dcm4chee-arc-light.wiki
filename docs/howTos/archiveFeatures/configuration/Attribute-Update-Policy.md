@@ -4,11 +4,13 @@ further instance of the entity.
 
 Enumerated values : 
 
-- SUPPLEMENT : The attributes will be overwritten. _**Any extra not null attributes will be added**_.
+- SUPPLEMENT : The attributes will be overwritten. _**Any extra attributes with not null values will be added**_.
 
-- MERGE : The attributes will be overwritten. _**Any not nulls, shall not be overwritten by nulls**_.
+- MERGE : The attributes will be overwritten. _**Any attributes with not null values, shall not be overwritten by 
+attributes with null values**_.
 
-- OVERWRITE : The attributes will be overwritten. _**Any not nulls, shall be overwritten by nulls**_.
+- OVERWRITE : The attributes will be overwritten. _**Any attributes with not null values, shall be overwritten by 
+attributes with null values**_.
 
 - REPLACE : The attributes will be _**completely**_ overwritten.
 
