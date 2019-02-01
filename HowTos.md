@@ -97,6 +97,7 @@ One can refer to the complete list of RESTful services supported by the archive 
 ### Archive Device (extension to `Device Extension`)
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
+- [[Attribute Update Policy]]
 - [[Audit Logger]]
 - [[DICOM Exporter]]
 - [[Export Rule]]
