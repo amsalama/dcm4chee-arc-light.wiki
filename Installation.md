@@ -350,8 +350,7 @@ Import default configuration into LDAP Server
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
         $DCM4CHEE_ARC/ldap/default-config.ldif
-        $DCM4CHEE_ARC/ldap/init-ui-config.ldif
-        $DCM4CHEE_ARC/ldap/default-ui-permissions.ldif
+        $DCM4CHEE_ARC/ldap/default-ui-config.ldif
         $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
     by one's Directory Base DN, e.g.:
@@ -360,8 +359,7 @@ Import default configuration into LDAP Server
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-config.ldif
-        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-ui-config.ldif
-        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-ui-permissions.ldif
+        > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-ui-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
 3.  If there is not already a base entry in the directory data base, import
@@ -374,8 +372,7 @@ Import default configuration into LDAP Server
 
 5.  Import
     - `$DCM4CHEE_ARC/ldap/default-config.ldif`
-    - `$DCM4CHEE_ARC/ldap/init-ui-config.ldif`
-    - `$DCM4CHEE_ARC/ldap/default-ui-permissions.ldif`
+    - `$DCM4CHEE_ARC/ldap/default-ui-config.ldif`
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
