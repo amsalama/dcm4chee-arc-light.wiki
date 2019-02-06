@@ -23,7 +23,7 @@ RESTful service. To do this go to `Menu->Configuration`, then on `Devices` page,
 Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of 
 `Archive device`. In its `Child Objects` add a new `Study Retention Policy`.
 - Select the Exporter ID of the DICOM Exporter that was created above against the field `Export expired Study` and `Save`.
-- One may also use HL7 trigger to apply expiration date to objects of study. See [[HL7 Triggered Study Retention Policy]].
+- One may also use HL7 trigger to apply expiration date to objects of study. See [[HL7 Triggered Expire Studies]].
 Here again, if one wants that on HL7 triggered application of retention policy shall ensure that objects of study are 
 first moved before rejected, then select the Exporter ID of the DICOM Exporter that was created above against the field 
 `Export expired Study` in the `HL7 Study Retention Policy` child object and `Save`.
