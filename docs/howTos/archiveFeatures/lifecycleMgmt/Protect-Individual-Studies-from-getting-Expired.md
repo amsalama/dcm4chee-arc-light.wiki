@@ -1,6 +1,6 @@
 ## Overview
 
-- One may protect Study/Series from expiration date updates, by permanently setting them as `FROZEN` and `No Expiration 
+One may protect Study/Series from expiration date updates, by permanently setting them as `FROZEN` and `No Expiration 
 Date` in one of the following ways : 
 
 - [[Study Retention Policy triggered on C-Store]]
