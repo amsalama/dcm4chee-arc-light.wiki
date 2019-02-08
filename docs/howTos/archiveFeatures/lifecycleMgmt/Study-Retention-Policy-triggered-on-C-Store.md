@@ -1,3 +1,12 @@
+## Overview 
+
+On receive of first object of a Series, _**only**_ one of the following 4 code flows (see left to right) is executed :  
+
+- [[Protect Individual Studies from getting Expired]]
+- Freeze Series of an already FROZEN Study
+- [[Freeze Expiration Date Individual Studies]]
+- Expire Studies and/or Individual Series 
+
 [[/uml/study-retention-policy.svg]]
 
 ## Configuration

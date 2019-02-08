@@ -2,7 +2,10 @@
 
 HL7 Study Retention Policies are needed when one wants to expire/freeze/protect certain studies in archive. These policies 
 may get applied to the studies of the patients referenced in the HL7 messages that are sent to the archive.
-See [[HL7 Triggered Expire Studies]].
+
+Note : Unlike [[Apply Retention Policy]] or [[Study Retention Policy triggered on C-Store]] for which only _**one**_ retention 
+period is provided by the configured [[Study Retention Policy]], user is provided with options to set 
+_**minimum or maximum**_ retention periods on [[HL7 Study Retention Policy]] for [[HL7 Triggered Expire Studies]].
 
 ## Configuration
 
@@ -21,8 +24,8 @@ See [[HL7 Triggered Expire Studies]].
     `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
     and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
     of `Archive HL7 Application`. 
-- In its `Child Objects` add `HL7 Study Retention Policy`. Specify `Name`, `Application Entity (AE) title` and either 
-`Minimal Study Retention Period` **or** `Maximal Study Retention Period` and one or more optional fields `Rule Priority`, 
+- In its `Child Objects` add `HL7 Study Retention Policy`. Specify `Name`, `Application Entity (AE) title` and 
+_**either**_ `Minimal Study Retention Period` _**or**_ `Maximal Study Retention Period` and one or more optional fields `Rule Priority`, 
 `Conditions` and `Start Retention Period on Study Date` and `Save`.
 
 ### Using LDAP

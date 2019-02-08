@@ -1,5 +1,11 @@
-Use [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy) 
-RESTful service to expire studies/series.
+## Overview 
+
+On invoking [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy) 
+RESTful service to expire studies/series, _**only**_ one of the following 3 code flows (see left to right) is executed :  
+
+- [[Protect Individual Studies from getting Expired]]
+- [[Freeze Expiration Date Individual Studies]]
+- Expire Studies and/or Individual Series 
 
 [[/uml/apply-retention-policy.svg]]
 

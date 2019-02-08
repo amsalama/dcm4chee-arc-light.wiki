@@ -1,12 +1,19 @@
 ## Overview
 
-- By protecting studies/series one ensures that any further updates to expiration date of these studies/series, by any of 
-the triggers mentioned in [[Expire Studies]], will be not allowed. The studies/series are permanently `FROZEN`. 
-- Protecting studies/series which already have an expiration date set to them, ensures that these will not be picked by 
-[[Reject Expired Studies]].
+- One may protect Study/Series from expiration date updates, by permanently setting them as `FROZEN` and `No Expiration 
+Date` in one of the following ways : 
 
-Note : The only way to `Unfreeze` the studies/series is by using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
-and also setting the query parameter `FreezeExpirationDate=false`.
+- [[Study Retention Policy triggered on C-Store]]
+- [[Apply Retention Policy]]
+- [[HL7 Triggered Expire Studies]]
+- Using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
+with path parameter `expirationDate=never`.
+
+- Protecting studies/series also ensures that these will not be picked by [[Reject Expired Studies]].
+
+Note : 
+- Using [Update Series Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateSeriesExpirationDate) 
+with path parameter `expirationDate=never` to protect series is _**not**_ allowed. 
 
 ## Configuration
 

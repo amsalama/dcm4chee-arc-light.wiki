@@ -1,8 +1,18 @@
 ## Overview 
+  
+_**Only**_ one of the following 3 code flows (see left to right) is executed for Studies of a Patient 
+(which is referenced in incoming HL7 messages to archive)  
 
-Enable this feature to set expiration date to studies of a patient on receive of HL7 messages referencing the patient.
+- [[Protect Individual Studies from getting Expired]]
+- [[Freeze Expiration Date Individual Studies]]
+- Expire Studies and/or Individual Series 
 
 [[/uml/hl7-triggered-expire-studies.svg]]
+
+Unlike [[Apply Retention Policy]] or [[Study Retention Policy triggered on C-Store]] for which only _**one**_ retention 
+period is provided by the configured [[Study Retention Policy]], user is provided with options to set 
+_**minimum or maximum**_ retention periods on [[HL7 Study Retention Policy]] if studies/series are to be frozen/expired 
+triggered by incoming HL7 messages. 
 
 ## Configuration
 

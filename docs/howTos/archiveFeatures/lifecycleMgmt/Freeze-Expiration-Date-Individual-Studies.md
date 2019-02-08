@@ -1,10 +1,17 @@
 ## Overview
 
-One may choose to freeze study/series by which further updates to expiration date of these studies/series can be avoided 
-by any of the triggers mentioned in [[Expire Studies]].
+One may choose to freeze study/series by which further updates to expiration date of these studies/series can be avoided. 
 
-Note : The only way to `Unfreeze` the studies/series is by using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
+- [[Study Retention Policy triggered on C-Store]]
+- [[Apply Retention Policy]]
+- [[HL7 Triggered Expire Studies]]
+- Using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
+and also setting the query parameter `FreezeExpirationDate=true`.
+
+Note : 
+- The only way to `Unfreeze (=Update)` Expiration Date of Study/Series is by using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
 and also setting the query parameter `FreezeExpirationDate=false`.
+- `Unfreeze (=Update)` Expiration Date of Series of `FROZEN` Study is _**not**_ allowed using [Update Series Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateSeriesExpirationDate)
 
 ## Configuration
 
