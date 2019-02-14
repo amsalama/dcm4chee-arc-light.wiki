@@ -14,4 +14,7 @@ attributes with null values**_.
 
 - REPLACE : The attributes will be _**completely**_ overwritten.
 
+- PRESERVE : The attributes will be preserved. _**Any extra attributes will be nullified**_.
+
+
 If not configured, _**the attributes will not be updated**_.
