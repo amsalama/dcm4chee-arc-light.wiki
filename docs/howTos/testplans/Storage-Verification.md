@@ -133,7 +133,4 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Tests
 
-Currently the Storage Verification Tasks can be accessed only with RESTful services, as it is not yet available in 
-archive UI. After doing the above configuration, one may directly check in the database (`stgver_task` and `series` tables) 
-or use [RESTful services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/STGVER-RS) 
-to view the tasks. 
+Select Storage Verification from More Functions in the Archive UI Studies page to trigger Storage Verification of multiple studies. The storage verification tasks can also be monitored in the `Monitoring page -> Storage Verification` tab. 
