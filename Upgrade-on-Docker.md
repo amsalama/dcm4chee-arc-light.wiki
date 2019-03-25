@@ -51,7 +51,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
            -d dcm4che/postgres-dcm4chee:11.2-16
 ```
-If using [Docker Composite](https://docs.docker.com/compose/) adjust the version tags of the images
+If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
 ```console
 $ docker-compose -p dcm4chee-arc up -d ldap db
