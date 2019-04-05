@@ -24,7 +24,7 @@ Note :
 deletion of studies from filesystem. This is because a feature is implemented to delete studies when threshold is reached 
 only if studies are available on [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Nearline-Storage) 
 specified by `Export Storage ID` or on External Retrieve Location specified by `External Retrieve AET`.
-- From version 5.15.1 onwards, `No Deletion Constraint` has been removed and enumeration for `Storage Duration` has been added 
+- From version 5.16.0 onwards, `No Deletion Constraint` has been removed and enumeration for `Storage Duration` has been added 
 instead. The value may be set to `TEMPORARY`, if it is the only storage system. It can be set to `CACHE`, and it would 
 make sense to also have objects either on External Retrieve Location or Nearline Storage, so that the objects can be 
 retrieved later if required.

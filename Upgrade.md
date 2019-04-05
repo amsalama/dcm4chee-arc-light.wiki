@@ -132,7 +132,7 @@ If one made structural changes - e.g. by adding/removing Network Application Ent
 Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.14.1 to 5.16.0, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.14.0 to 5.16.1, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
