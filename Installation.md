@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 12.0.0](http://wildfly.org/downloads) - current archive version **does not run on Wildfly 14+!**
+- [Wildfly 16.0.0](http://wildfly.org/downloads) - current archive version **can be run with Wildfly version 14 onwards!**
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 10.4](http://www.postgresql.org/download)
@@ -423,22 +423,17 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-5.  Install QueryDSL 4.2.1 libraries as JBoss module:
-
-        > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
-
-6.  Install jclouds 2.1.0 libraries as JBoss modules:
+5.  Install jclouds 2.1.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
 
-7.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
+6.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-8.  Except for H2, one has to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
+7.  Except for H2, one has to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
     distributions do not include a JDBC driver for the database for license issues. One may download it from:
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL](http://jdbc.postgresql.org/)
@@ -478,7 +473,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
              </dependencies>
          </module>
 
-9.  Start WildFly in standalone mode with the correct configuration file:
+8.  Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
@@ -489,7 +484,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/gunter/wildfly-12.0.0.Final
+          JBOSS_HOME: /home/gunter/wildfly-16.0.0.Final
         
           JAVA: java
         
@@ -501,7 +496,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.3.2.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.1.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 12.0.0.Final (WildFly Core 4.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 16.0.0.Final (WildFly Core 8.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
