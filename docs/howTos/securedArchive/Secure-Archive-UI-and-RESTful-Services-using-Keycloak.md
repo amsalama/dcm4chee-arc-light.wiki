@@ -3,9 +3,12 @@ Configure basic [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instal
 archive. This page guides with new installation of secured version of archive which explains configuration related to 
 Wildfly/Keycloak and additional configuration needed for LDAP. Keycloak as authentication server is installed in Standalone Server mode.
 
+NOTE : _**Below configurations for Widlfy can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
+is no longer supported.**_
+
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-12.0.0.Final](http://wildfly.org/downloads) and version 4.6.0.Final of [Keycloak 
+- Get the latest Java 8, [Wildfly-16.0.0.Final](http://wildfly.org/downloads) and version 5.0.0.Final of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.6.0.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
@@ -14,7 +17,7 @@ Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archiv
                                   `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 12.0.0.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 16.0.0.Final location  
 
 ### Keycloak Standalone Server Configuration 
 
@@ -50,8 +53,8 @@ configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installati
     ````
 - Add following system properties.
     ````
-    /system-property=super-user-role:add(value=admin)
-    /system-property=org.dcm4che.audit-keycloak.AppName:add(value=keycloak)
+    [standalone@localhost:9980 /] /system-property=super-user-role:add(value=admin)
+    [standalone@localhost:9980 /] /system-property=org.dcm4che.audit-keycloak.AppName:add(value=keycloak)
     ````
 - Add Events Listener and corresponding events. This is needed since the user's login/logout events are audited as per 
 [User Authentication Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) whereas 
@@ -59,10 +62,10 @@ configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installati
 user updates his/her password or super user logs in or logs out or any action which a Keycloak admin user might perform 
 in Keycloak admin console.
     ````
-    /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
-    /subsystem=keycloak-server/spi=eventsListener:add()
-    /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
-    /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener:add()
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
     ````
 - Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
     ````
@@ -182,11 +185,6 @@ bit and Mac OS X caused by missing native components for these platforms):
     > cd  $WILDFLY_HOME
     > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
     ````
-- Install QueryDSL 4.2.1 libraries as JBoss module:
-    ````
-    > cd  $WILDFLY_HOME
-    > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
-    ````
 - Install jclouds 2.1.0 libraries as JBoss modules:
     ````
     > cd  $WILDFLY_HOME
@@ -247,19 +245,19 @@ bit and Mac OS X caused by missing native components for these platforms):
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/gunter/wildfly-12.0.0.Final
+          JBOSS_HOME: /home/work/wildfly-16.0.0.Final
         
-          JAVA: java
+          JAVA: /usr/lib/jvm/java-8-oracle/bin/java
         
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n 
         
         =========================================================================
         
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.7.0.Final
-        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.3.2.Final
-        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.1.Final
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.0.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.5.Final
+        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 12.0.0.Final (WildFly Core 4.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 16.0.0.Final (WildFly Core 8.0.0.Final) started in 4637ms - Started 396 of 623 services (381 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 

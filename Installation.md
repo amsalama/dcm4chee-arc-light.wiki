@@ -393,7 +393,11 @@ Import default configuration into LDAP Server
     to which the Archive shall be able to connect.
 
 Setup WildFly
--------------
+------------
+
+NOTE : _**Below configurations for Widlfy can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
+is no longer supported.**_
+
 For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 
 1.  Copy configuration files into the WildFly installation:
