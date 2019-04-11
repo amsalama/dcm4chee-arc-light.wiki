@@ -14,7 +14,7 @@ An `Attribute Coercion` may be created on :
     
     Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. Go to `Extensions` 
 and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`. Go to 
-its `Child objects` and select `+ Add a new Export Rule` against the field `Attribute Coercion`. Enter the values for `Name`, 
+its `Child objects` and select `+ Add a new Attribute Coercion` against the field `Attribute Coercion`. Enter the values for `Name`, 
 select value for `DIMSE` and `DICOM Transfer Role` and add one or more optional values and click `Save`.
 
 OR
