@@ -8,8 +8,8 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-16.0.0.Final](http://wildfly.org/downloads) and version 5.0.0.Final of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](http://www.keycloak.org/archive/downloads-4.6.0.html)
+- Get the latest Java 8, [Wildfly-16.0.0.Final](http://wildfly.org/downloads) and version 6.0.1.Final of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-6.0.1.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
@@ -378,9 +378,9 @@ bit and Mac OS X caused by missing native components for these platforms):
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 - Add following system properties
     ````
-    /system-property=super-user-role:add(value=admin)
-    /system-property=realm-name:add(value=dcm4che)
-    /system-property=auth-server-url:add(value=http://<host>:8880/auth)
+    [standalone@localhost:9990 /] /system-property=super-user-role:add(value=admin)
+    [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
+    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=http://<host>:8880/auth)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
