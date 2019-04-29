@@ -324,6 +324,8 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         + ads-directoryServiceId=default
           + ou=partitions
               ads-partitionId=example
+        
+        to ads-partitionId=dcm4che
     
     using Apache Directory Studio LDAP Browser.
 
