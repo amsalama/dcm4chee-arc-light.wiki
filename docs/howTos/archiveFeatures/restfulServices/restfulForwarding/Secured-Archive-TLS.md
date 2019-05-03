@@ -3,17 +3,9 @@ _**This is available only from archive version 5.13.1 onwards.**_
 Refer [Forwarding for secured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS) 
 for doing the basic configuration.
 
-
 To enable TLS with Secured Archive, one would need to add `dcmTLSAllowAnyHostname` attribute in the `RS Forward Rule`. 
 Also, `https` connection shall be configured on `Archive 2`, and the same shall be referenced in the `Web Application` 
 configured on `Archive 2`.  
-
-Note :
-- One would need to change the value of `dcmURI` and add `dcmTLSAllowAnyHostname` and `dcmKeycloakServerID` attributes 
-to the `RS Forward Rule` as shown below. 
-- One would need to create a new `Child Object` on `Archive Device level` and reference it on `RS Forward Rule` as shown below. 
-Also note that the values of `dcmKeycloakClientID` and `dcmKeycloakClientSecret` should match with the values of the 
-client one creates in the `dcm4che` realm.
 
 ## Configuration
 
