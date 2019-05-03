@@ -5,6 +5,8 @@ by MWL-RS services can be forwarded to second archive and vice-versa. By doing s
 with the changes done on either side. Refer [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
 to configure the second archive.
 
+RESTful services forwarding is supported for following :  
+
 - [[Unsecured Archive Non TLS]]
 - [[Unsecured Archive TLS]]
 - [[Secured Archive Non TLS]]

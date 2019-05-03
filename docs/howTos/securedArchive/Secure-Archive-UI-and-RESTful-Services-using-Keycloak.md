@@ -150,9 +150,9 @@ actions in the Keycloak Admin console, then select the `ldap` provider you creat
     Use Realm Roles Mapping : OFF
     Client ID               : realm-management
     ````
-  and `Save`. You may go to `Users` from the left hand menu and select `admin` user. In its `Role Mappings` tab, select 
-`realm-management` in `Client Roles` dropdown, you will see that all the 19 realm-management roles have been assigned to 
-this user.
+  and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
+In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 
+19 realm-management roles have been assigned to this user.
 
 ### Wildfly Configuration 
 
