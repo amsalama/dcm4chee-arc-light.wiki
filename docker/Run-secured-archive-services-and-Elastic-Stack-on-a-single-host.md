@@ -55,7 +55,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.3
+               -d docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
     ```
 
     `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
@@ -85,7 +85,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     $ docker run --network=dcm4chee_default --name kibana \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d docker.elastic.co/kibana/kibana-oss:6.4.3
+               -d docker.elastic.co/kibana/kibana-oss:6.7.1
     ```
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
@@ -110,7 +110,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/logstash:/usr/share/logstash/data \
-               -d dcm4che/logstash-dcm4chee:6.4.3-8
+               -d dcm4che/logstash-dcm4chee:6.7.1-8
     ```
 
     ```
@@ -151,7 +151,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-16.0
+               -d dcm4che/slapd-dcm4chee:2.4.44-16.2
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -180,14 +180,16 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
+               -p 8993:8993 \
                -e HTTP_PORT=8880 \
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
+               -e MANAGEMENT_HTTPS_PORT=8993 \
                -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:4.6.0-16.0-logstash
+               -d dcm4che/keycloak:6.0.0-16.2-logstash
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -199,61 +201,10 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
-    - `-d dcm4che/keycloak:4.6.0-16.0-logstash` - to select the Docker image for Keycloak with pre-configured
+    - `-d dcm4che/keycloak:6.0.0-16.2-logstash` - to select the Docker image for Keycloak with pre-configured
       [GELF Logger](http://logging.paluch.biz/examples/wildfly.html) to emit System logs to Logstash.
 
-7. ##### Start Keycloak Proxy Server securing Kibana
-
-    Launch a container providing Keycloak Proxy Server securing Kibana into the created network, e.g:
-    ```
-    $ docker run --network=dcm4chee_default --name keycloak-proxy \
-               --log-driver gelf \
-               --log-opt gelf-address=udp://<docker-host>:12201 \
-               --log-opt tag=keycloak-proxy \
-               -p 8601:8601 \
-               -p 8643:8643 \
-               -e HTTP_PORT=8601 \
-               -e HTTPS_PORT=8643 \
-               -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
-               -v /etc/localtime:/etc/localtime:ro \
-               -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:4.6.0-2
-    ```
-
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=keycloak-proxy \
-    ```
-    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
-
-    ```
-    -p 8601:8601 \
-    -p 8643:8643 \
-    ```
-    publishes the http (`8601`) and https (`8643`) port of the Keycloak Proxy from the container to the host to enable
-    connections from external http(s) clients to the Keycloak Proxy.
-
-    That port numbers are set by:
-    ```
-    -e HTTP_PORT=8601 \
-    -e HTTPS_PORT=8643 \
-     ```
-    to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
-
-    `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
-    the docker host, which must be resolvable by your DNS server - specifies Keycloak to redirect requests from not
-    logged in users to Keycloak's Login Page.
-
-    For further available environment variables of the Keycloak Proxy container see
-    https://github.com/dcm4che-dockerfiles/keycloak-proxy#environment-variables.
-
-    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
-    `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
-    launching the container, otherwise the container will not start.
-
-8. ##### Start PostgreSQL Server
+7. ##### Start PostgreSQL Server
 
     Launch a container providing the database server into the created network, e.g:
     ```
@@ -280,7 +231,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
-9. ##### Start Wildfly with deployed dcm4che Archive 5 application
+8. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
@@ -291,6 +242,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
+               -p 9993:9993 \
                -p 11112:11112 \
                -p 2575:2575 \
                -e POSTGRES_DB=pacsdb \
@@ -301,7 +253,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure
+               -d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -313,14 +265,16 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
-    - `-d dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure` - to select the Docker image for the Archive with
+    - `-d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure` - to select the Docker image for the Archive with
       secured UI and secured RESTful services and pre-configured [GELF Logger](http://logging.paluch.biz/examples/wildfly.html)
       to emit System logs to Logstash.  If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure-ui` instead.
 
-10. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+9. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
-11. ##### Register the Keyclock Proxy as OIDC client in Keycloak
+10. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak)
+
+11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -328,33 +282,104 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
-    `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
-    and `https://<docker-host>:8643` as `Root URL`.
+    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
+    `kibana` as `Client ID` and `https://<docker-host>:8643` as `Root URL` and change the `Access Type` to
+    `confidential` in the client `Settings` tab:
 
-    If you want to be able to access Kibana also at `http://<docker-host>:8601`, you have to add
-    `http://<docker-host>:8601/*` as `Valid Redirect URI` in the client `Settings` tab:
- 
-    [[/images/keycloak-client-kibana.png]]
+    [[/images/keycloak-client-kibana.png]].
 
-    Sign out, before verifying that accessing Kibana at `http://<docker-host>:8601` or `https://<docker-host>:8643`
-    will redirect you to the Log in page of Keycloak. You may sign in with User/Password `admin`/`admin`.
+    After saving by clicking the `Save` button, switch to the turning up `Credentials` tab and copy the `Secret` to
+    for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
+    
+    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
+    you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
+    and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
-12. ##### You may stop all 8 containers by:
+    [[/images/keycloak-client-kibana-mapper.png]].
+
+12. ##### Start Keycloak Gatekeeper securing Kibana
+
+    Launch a container providing Keycloak Gatekeeper securing Kibana into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_default --name keycloak-gatekeeper \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<docker-host>:12201 \
+               --log-opt tag=keycloak-gatekeaper \
+               -p 8643:8643 \
+               -e PROXY_LISTEN=:8643
+               -e PROXY_REDIRECTION_URL=https://<docker-host>:8643
+               -e PROXY_UPSTREAM_URL=http://kibana:5601
+               -e PROXY_DISCOVERY_URL=https://<docker-host>:8843/auth/realms/dcm4che
+               -e PROXY_CLIENT_ID=<client-id>
+               -e PROXY_CLIENT_SECRET=<client-secret>
+               -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+               -d dcm4che/keycloak-gatekeeper:6.0.1 \
+               --openid-provider-timeout=120s \
+               --tls-cert=/etc/certs/cert.pem \
+               --tls-private-key=/etc/certs/key.pem \
+               --skip-openid-provider-tls-verify=true \
+               --enable-refresh-tokens=true \
+               --resources=uri=/*|roles=auditlog
+    ```
 
     ```
-    $ docker stop elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
+    --log-driver gelf \
+    --log-opt gelf-address=udp://<docker-host>:12201 \
+    --log-opt tag=keycloak-gatekeeper \
+    ```
+    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
+
+    - `-p 8643:8643` - publishes the https (`8643`) port of the Keycloak Gatekeeper from the container to the host to
+      enable connections from external https clients to the Keycloak Gatekeeper, which have to match with
+    - `-e PROXY_LISTEN=:8643` - the port to be listening, and with the port of 
+    - `-e PROXY_REDIRECTION_URL=https://<docker-host>:8643` - the redirection URL for the Keycloak Authentication
+      Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
+      resolvable by your DNS server.
+    - `-e PROXY_UPSTREAM_URL=http://kibana:5601` - specifies Kibana https URL as upstream endpoint,
+    - `-e PROXY_DISCOVERY_URL=https://<docker-host>:8843/auth/realms/dcm4che` - specifies the discovery URL to
+      retrieve the OpenID configuration from the Keycloak Authentication Server,
+    - `-e PROXY_CLIENT_ID=<client-id>` - specifies the Client ID (e.g. `kibana`) used to authenticate to the Keycloak
+      Authentication Server,
+    - `-e PROXY_CLIENT_SECRET=<client-secret>` - specifies the Client Secret used to authenticate to the Keycloak
+      Authentication Server,
+    - `-e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j` - specifies an arbitrary encryption key used to
+      encrypt the session state,
+    - `--openid-provider-timeout=120s` - specifies timeout for retrieve of the OpenID configuration from Keycloak
+      Authentication Server (which may takes significantly longer to startup than the Keycloak Gatekeeper),
+    - `--tls-cert=/etc/certs/cert.pem`, `--tls-private-key=/etc/certs/key.pem` - specifies path to TLS certificate
+      and private key to use for TLS support - you may replace the included sample certificate/key:  
+      [[/images/cert.png]]
+      by a (mapped in) certificate/key which Common Name and/or Subject Alt Name matches the host name and which is
+      signed by a trusted issuer to avoid the security warning of Web Browsers connecting to Keycloak Gatekeeper.
+    - `--skip-openid-provider-tls-verify=true` - to skip the verification of the TLS communication with the Keycloak
+      Authentication Server - which is necessary, if the certificate used by the Keycloak Authentication Server (also)
+      does not match the host name or is not signed by a trusted issuer.
+    - `--enable-refresh-tokens=true` - to enable refresh tokens
+    - `--resources=uri=/*|roles=auditlog` - to require users must be authenticated and have the role `auditlog`
+      assigned for all http methods on any URL of Kibana.
+
+    ```
+    $ docker run --rm dcm4che/keycloak-gatekeeper:6.0.1 help
+    ```
+    will show all available environment variables and command options. See also [Keycloak Gatekeeper](https://www.keycloak.org/docs/latest/securing_apps/index.html#_keycloak_generic_adapter)
+    in the [Securing Applications and Services Guide](https://www.keycloak.org/docs/latest/securing_apps/index.html) of
+    [Keycloak](https://www.keycloak.org) for more information about configuration options of Keycloak Gatekeeper.
+
+13. ##### You may stop all 8 containers by:
+
+    ```
+    $ docker stop elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
     ```
 
     and start all 8 containers again by:
 
     ```
-    $ docker start elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
+    $ docker start elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
     ```
 
-13. ##### You may delete the stopped containers by
+14. ##### You may delete the stopped containers by
     ```
-    $ docker rm -v elasticsearch kibana logstash ldap keycloak keycloak-proxy db arc
+    $ docker rm -v elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
     ```
 
     You may delete the created bridge network by
@@ -372,7 +397,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.3
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
@@ -388,7 +413,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana-oss:6.4.3
+        image: docker.elastic.co/kibana/kibana-oss:6.7.1
         logging:
           driver: json-file
           options:
@@ -399,7 +424,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:6.4.3-8
+        image: dcm4che/logstash-dcm4chee:6.7.1-8
         logging:
           driver: json-file
           options:
@@ -415,7 +440,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash:/usr/share/logstash/data
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-16.0
+        image: dcm4che/slapd-dcm4chee:2.4.44-16.2
         logging:
           driver: gelf
           options:
@@ -430,7 +455,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:4.6.0-16.0-logstash
+        image: dcm4che/keycloak:6.0.0-16.2-logstash
         logging:
           driver: gelf
           options:
@@ -453,27 +478,33 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
-      keycloak-proxy:
-        image: dcm4che/keycloak-proxy:4.6.0-2
+      keycloak-gatekeeper:
+        image: dcm4che/keycloak-gatekeeper:6.0.1
         logging:
           driver: gelf
           options:
             gelf-address: "udp://<docker-host>:12201"
-            tag: keycloak-proxy
+            tag: keycloak-gatekeeper
         ports:
-          - "8601:8601"
           - "8643:8643"
-        env_file: docker-compose.env
         environment:
-          HTTP_PORT: 8601
-          HTTPS_PORT: 8643
+          PROXY_LISTEN: :8643
+          PROXY_REDIRECTION_URL: https://<docker-host>:8643
+          PROXY_UPSTREAM_URL: http://kibana:5601
+          PROXY_DISCOVERY_URL: https://<docker-host>:8843/auth/realms/dcm4che
+          PROXY_CLIENT_ID: <client-id>
+          PROXY_CLIENT_SECRET: <client-secret>
+          PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+        command:
+          - "--openid-provider-timeout=120s"
+          - "--tls-cert=/etc/certs/cert.pem"
+          - "--tls-private-key=/etc/certs/key.pem"
+          - "--skip-openid-provider-tls-verify=true"
+          - "--enable-refresh-tokens=true"
+          - "--resources=uri=/*|roles=auditlog"
         depends_on:
-          - logstash
           - kibana
           - keycloak
-        volumes:
-          - /etc/localtime:/etc/localtime:ro
-          - /etc/timezone:/etc/timezone:ro
       db:
         image: dcm4che/postgres-dcm4chee:11.2-16
         logging:
@@ -491,7 +522,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure
+        image: dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
         logging:
           driver: gelf
           options:
@@ -533,9 +564,9 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-3. ##### Create and start the 8 containers by invoking
+3. ##### Create and start all containers except Keycloak Gatekeeper by invoking
     ```console
-    $ docker-compose -p dcm4chee up -d
+    $ docker-compose -p dcm4chee up -d arc
     Creating network "dcm4chee_default" with the default driver
     Creating dcm4chee_db_1 ... 
     Creating dcm4chee_ldap_1 ... 
@@ -549,61 +580,78 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     Creating dcm4chee_logstash_1 ... done
     Creating dcm4chee_kibana_1 ... done
     Creating dcm4chee_keycloak_1 ... done
-    Creating dcm4chee_keycloak-proxy_1 ... 
     Creating dcm4chee_arc_1 ... 
-    Creating dcm4chee_keycloak-proxy_1
     Creating dcm4chee_arc_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
 4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-hostregister-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
 
-6. ##### You may stop all 8 containers by:
+6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+
+7. ##### Create and start remaining Keyclock Gatekeeper
+    After replacing _\<client-id>_ and _\<client-secret>_ in `docker-compose.yml` accordingly invoke
+
+    ```console
+    $ docker-compose -p dcm4chee up -d
+    dcm4chee_ldap_1 is up-to-date 
+    dcm4chee_elasticsearch_1 is up-to-date
+    dcm4chee_logstash_1 is up-to-date
+    dcm4chee_keycloak_1 is up-to-date
+    dcm4chee_db_1 is up-to-date
+    dcm4chee_kibana_1 is up-to-date
+    dcm4chee_arc_1 is up-to-date
+    Creating dcm4chee_keycloak-gatekeeper_1 ... 
+    Creating dcm4chee_keycloak-gatekeeper_1 ... done
+    ```
+    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+
+7. ##### You may stop all 8 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
-    Stopping dcm4chee_arc_1            ... done
-    Stopping dcm4chee_keycloak-proxy_1 ... done
-    Stopping dcm4chee_keycloak_1       ... done
-    Stopping dcm4chee_kibana_1         ... done
-    Stopping dcm4chee_logstash_1       ... done
-    Stopping dcm4chee_elasticsearch_1  ... done
-    Stopping dcm4chee_db_1             ... done
-    Stopping dcm4chee_ldap_1           ... done
+    Stopping dcm4chee_arc_1                 ... done
+    Stopping dcm4chee_keycloak-gatekeeper_1 ... done
+    Stopping dcm4chee_keycloak_1            ... done
+    Stopping dcm4chee_kibana_1              ... done
+    Stopping dcm4chee_logstash_1            ... done
+    Stopping dcm4chee_elasticsearch_1       ... done
+    Stopping dcm4chee_db_1                  ... done
+    Stopping dcm4chee_ldap_1                ... done
     ```
 
     and start all 8 containers again by:
     ```console
     $ docker-compose -p dcm4chee start
-    Starting db             ... done
-    Starting elasticsearch  ... done
-    Starting kibana         ... done
-    Starting ldap           ... done
-    Starting logstash       ... done
-    Starting keycloak       ... done
-    Starting keycloak-proxy ... done
-    Starting arc            ... done
+    Starting db                  ... done
+    Starting elasticsearch       ... done
+    Starting kibana              ... done
+    Starting ldap                ... done
+    Starting logstash            ... done
+    Starting keycloak            ... done
+    Starting keycloak-gatekeeper ... done
+    Starting arc                 ... done
     ```
 
-7. ##### You may stop and delete all 8 containers by
+8. ##### You may stop and delete all 8 containers by
     ```console
     $ docker-compose -p dcm4chee down
-    Stopping dcm4chee_arc_1            ... done
-    Stopping dcm4chee_keycloak-proxy_1 ... done
-    Stopping dcm4chee_keycloak_1       ... done
-    Stopping dcm4chee_kibana_1         ... done
-    Stopping dcm4chee_logstash_1       ... done
-    Stopping dcm4chee_elasticsearch_1  ... done
-    Stopping dcm4chee_db_1             ... done
-    Stopping dcm4chee_ldap_1           ... done
-    Removing dcm4chee_arc_1            ... done
-    Removing dcm4chee_keycloak-proxy_1 ... done
-    Removing dcm4chee_keycloak_1       ... done
-    Removing dcm4chee_kibana_1         ... done
-    Removing dcm4chee_logstash_1       ... done
-    Removing dcm4chee_elasticsearch_1  ... done
-    Removing dcm4chee_db_1             ... done
-    Removing dcm4chee_ldap_1           ... done
+    Stopping dcm4chee_arc_1                 ... done
+    Stopping dcm4chee_keycloak-gatekeeper_1 ... done
+    Stopping dcm4chee_keycloak_1            ... done
+    Stopping dcm4chee_kibana_1              ... done
+    Stopping dcm4chee_logstash_1            ... done
+    Stopping dcm4chee_elasticsearch_1       ... done
+    Stopping dcm4chee_db_1                  ... done
+    Stopping dcm4chee_ldap_1                ... done
+    Removing dcm4chee_arc_1                 ... done
+    Removing dcm4chee_keycloak-gatekeeper_1 ... done
+    Removing dcm4chee_keycloak_1            ... done
+    Removing dcm4chee_kibana_1              ... done
+    Removing dcm4chee_logstash_1            ... done
+    Removing dcm4chee_elasticsearch_1       ... done
+    Removing dcm4chee_db_1                  ... done
+    Removing dcm4chee_ldap_1                ... done
     Removing network dcm4chee_default
     ```

@@ -66,27 +66,39 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 4. ##### Start Logstash as described in [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-logstash)
 
-5. ##### Start Keycloak Proxy Server securing Kibana
+5. ##### Start Keycloak Gatekeeper securing Kibana
 
-    Launch a container providing Keycloak Proxy Server securing Kibana into the created network, e.g:
+    Defer this step after you have registered Keyclock Gatekeeper as OIDC client in Keycloak as descripted [below](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak),
+    which is needed to pass _\<client-secret>_ in envirionment variable `PROXY_CLIENT_SECRET`.
+ 
+    Launch a container providing Keycloak Gatekeeper securing Kibana into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name keycloak-proxy \
+    $ docker run --network=dcm4chee_default --name keycloak-gatekeeper \
                --log-driver gelf \
                --log-opt gelf-address=udp://<elk-node>:12201 \
-               --log-opt tag=keycloak-proxy
-               -p 8601:8601 \
+               --log-opt tag=keycloak-gatekeaper \
                -p 8643:8643 \
-               -e HTTP_PORT=8601 \
-               -e HTTPS_PORT=8643 \
-               -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
-               -v /etc/localtime:/etc/localtime:ro \
-               -v /etc/timezone:/etc/timezone:ro \
-               -d dcm4che/keycloak-proxy:4.6.0-2
+               -e PROXY_LISTEN=:8643
+               -e PROXY_REDIRECTION_URL=https://<elk-node>:8643
+               -e PROXY_UPSTREAM_URL=http://kibana:5601
+               -e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che
+               -e PROXY_CLIENT_ID=<client-id>
+               -e PROXY_CLIENT_SECRET=<client-secret>
+               -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+               -d dcm4che/keycloak-gatekeeper:6.0.1 \
+               --openid-provider-timeout=120s \
+               --tls-cert=/etc/certs/cert.pem \
+               --tls-private-key=/etc/certs/key.pem \
+               --skip-openid-provider-tls-verify=true \
+               --enable-refresh-tokens=true \
+               --resources=uri=/*|roles=auditlog
     ```
-    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-proxy-server-securing-kibana)
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-gatekeeper-securing-kibana)
     by 
-    - `--log-opt gelf-address=udp://<elk-node>:12201` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
-    - `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth` - you have to replace _\<arc-node>_ by the hostname of the Archive Node.
+    - `--log-opt gelf-address=udp://<elk-node>:12201`, `-e PROXY_REDIRECTION_URL=https://<elk-node>:8643` - you have to
+      replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
+    - `-e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che` - you have to replace _\<arc-node>_ by the
+      hostname of the Archive Node.
 
 #### On the Database Node
 
@@ -112,7 +124,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-16.0
+               -d dcm4che/slapd-dcm4chee:2.4.44-16.2
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
@@ -157,14 +169,16 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
+               -p 8993:8993 \
                -e HTTP_PORT=8880 \
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
+               -e MANAGEMENT_HTTPS_PORT=8993 \
                -e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514' \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:4.6.0-16.0-logstash
+               -d dcm4che/keycloak:6.0.0-16.2-logstash
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'` -
@@ -181,6 +195,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
+               -p 9993:9993 \
                -p 11112:11112 \
                -p 2575:2575 \
                -e POSTGRES_DB=pacsdb \
@@ -191,7 +206,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure
+               -d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -217,24 +232,46 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     [[/images/keycloak-client-dcm4chee-arc-ui.png]]
 
 
-5. #### Register the Keyclock Proxy as OIDC client in Keycloak
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak
+
+    Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak).
+
+    You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
+    the Archive container - as `Client ID` and `https://<arc-node>:9993/console` as `Root URL`.
+
+    Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
+    port, there is **no** need to add also `http://<arc-node>:9993/console` as `Valid Redirect URI` in the client
+    `Settings` tab.
+
+    Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
+
+    Sign out, before verifying that accessing the WildFly Administration Console at `http://<arc-node>:9990` or
+    `https://<arc-node>:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
+    `admin`/`admin`.
+
+6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
     Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
-    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
-    the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
+    `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
+    the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
     the URL.
 
-    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
-    `kibana` - or the value you specified as `CLIENT_ID` for the Keycloak Proxy container - as `Client ID`
-    and `https://<elk-node>:8643` as `Root URL` - you have to replace _\<elk-node>_ by the hostname of
-    the Elastic Stack Node.
+    [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
+    `kibana` as `Client ID` and `https://<elk-node>:8643` as `Root URL` and change the `Access Type` to
+    `confidential` in the client `Settings` tab:
 
-    If you want to be able to access Kibana also at `http://<elk-node>:8601`, you have to add
-    `http://<elk-node>:8601/*` as `Valid Redirect URI` in the client `Settings` tab:
- 
-    [[/images/keycloak-client-kibana.png]]
+    [[/images/keycloak-client-kibana.png]].
 
+    After saving by clicking the `Save` button, switch to the turning up `Credentials` tab and copy the `Secret` to
+    for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as descripted
+    [above](#start-keycloak-gatekeeper-securing-kibana).
+    
+    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
+    you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
+    and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
+
+    [[/images/keycloak-client-kibana-mapper.png]].
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
 
@@ -248,7 +285,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.4.3
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
@@ -264,7 +301,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana-oss:6.4.3
+        image: docker.elastic.co/kibana/kibana-oss:6.7.1
         logging:
           driver: json-file
           options:
@@ -275,7 +312,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:6.4.3-8
+        image: dcm4che/logstash-dcm4chee:6.7.1-8
         logging:
           driver: json-file
           options:
@@ -290,26 +327,33 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash:/usr/share/logstash/data
-      keycloak-proxy:
-        image: dcm4che/keycloak-proxy:4.6.0-2
+      keycloak-gatekeeper:
+        image: dcm4che/keycloak-gatekeeper:6.0.1
         logging:
           driver: gelf
           options:
             gelf-address: "udp://<elk-node>:12201"
-            tag: keycloak-proxy
+            tag: keycloak-gatekeeper
         ports:
-          - "8601:8601"
           - "8643:8643"
-        env_file: docker-compose.env
         environment:
-          HTTP_PORT: 8601
-          HTTPS_PORT: 8643
+          PROXY_LISTEN: :8643
+          PROXY_REDIRECTION_URL: https://<elk-node>:8643
+          PROXY_UPSTREAM_URL: http://kibana:5601
+          PROXY_DISCOVERY_URL: https://<arc-node>:8843/auth/realms/dcm4che
+          PROXY_CLIENT_ID: <client-id>
+          PROXY_CLIENT_SECRET: <client-secret>
+          PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+        command:
+          - "--openid-provider-timeout=120s"
+          - "--tls-cert=/etc/certs/cert.pem"
+          - "--tls-private-key=/etc/certs/key.pem"
+          - "--skip-openid-provider-tls-verify=true"
+          - "--enable-refresh-tokens=true"
+          - "--resources=uri=/*|roles=auditlog"
         depends_on:
           - kibana
-        volumes:
-          - /etc/localtime:/etc/localtime:ro
-          - /etc/timezone:/etc/timezone:ro
-    ```
+     ```
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
@@ -320,13 +364,12 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
-    AUTH_SERVER_URL=https://<arc-node>:8843/auth
     ```
     You have to replace _\<arc-node>_ and _\<elk-node>_  by the hostnames of the Archive and Elastic Stack node.
 
-3. ##### Create and start the 4 containers by invoking
+3. ##### Create and start the containers except Keycloak Gatekeeper by invoking
     ```console
-    $ docker-compose -p dcm4chee up -d
+    $ docker-compose -p dcm4chee up -d logstash kibana
     Creating network "dcm4chee_default" with the default driver
     Starting dcm4chee_elasticsearch_1 ... 
     Starting dcm4chee_elasticsearch_1 ... done
@@ -334,8 +377,6 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     Creating dcm4chee_kibana_1 ... 
     Creating dcm4chee_logstash_1
     Creating dcm4chee_kibana_1 ... done
-    Creating dcm4chee_keycloak-proxy_1 ... 
-    Creating dcm4chee_keycloak-proxy_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
@@ -346,7 +387,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-16.0
+        image: dcm4che/slapd-dcm4chee:2.4.44-16.2
         logging:
           driver: gelf
           options:
@@ -397,7 +438,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:4.6.0-16.0-logstash
+        image: dcm4che/keycloak:6.0.0-16.2-logstash
         logging:
           driver: gelf
           options:
@@ -418,7 +459,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.16.0-logstash-secure
+        image: dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
         logging:
           driver: gelf
           options:
@@ -460,4 +501,22 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 
 4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+
+6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+
+#### Switch back to Elastic Stack Node
+
+1. ##### Create and start remaining Keyclock Gatekeeper
+    After replacing _\<client-id>_ and _\<client-secret>_ in `docker-compose.yml` accordingly invoke
+
+    ```console
+    $ docker-compose -p dcm4chee up -d
+    dcm4chee_elasticsearch_1 is up-to-date
+    dcm4chee_logstash_1 is up-to-date
+    dcm4chee_kibana_1 is up-to-date
+    Creating dcm4chee_keycloak-gatekeeper_1 ... 
+    Creating dcm4chee_keycloak-gatekeeper_1 ... done
+    ```
+    in the directory containing `docker-compose.yml` and `docker-compose.env`.
+

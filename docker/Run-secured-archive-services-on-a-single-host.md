@@ -35,22 +35,25 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8880:8880 \
                -p 8843:8843 \
                -p 8990:8990 \
+               -p 8993:8993 \
                -e HTTP_PORT=8880 \
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
+               -e MANAGEMENT_HTTPS_PORT=8993 \
                -e KEYCLOAK_WAIT_FOR=ldap:389 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:4.6.0-16.0
+               -d dcm4che/keycloak:6.0.0-16.2
     ```
 
     ```
     -p 8880:8880 \
     -p 8843:8843 \
     -p 8990:8990 \
+    -p 8993:8993 \
     ```
-    publishes the http (`8880`) and https (`8843`) port of Keycloak and the http port (`8990`) of the
+    publishes the http (`8880`) and https (`8843`) port of Keycloak and the http (`8990`) and https (`8843`) port of the
     WildFly Administration Console from the container to the host to enable connections from external http(s) clients
     to WildFly.
 
@@ -59,8 +62,16 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     -e HTTP_PORT=8880 \
     -e HTTPS_PORT=8843 \
     -e MANAGEMENT_HTTP_PORT=8990 \
+    -e MANAGEMENT_HTTPS_PORT=8993 \
      ```
     to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
+
+    By default the https services will use the certificate
+    [[/images/cert.png]]
+    for handling TLS connections. You may map in your own certificate, which Common Name and/or Subject Alt Name matches
+    the host name and which is signed by a trusted issuer, and referring it by environment variable
+    [KEYSTORE](https://github.com/dcm4che-dockerfiles/keycloak#keystore), to avoid the security warning of
+    Web Browsers accessing the Keycloak UI or the WildFly Administration Console.
 
     If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for theLDAP server container, you have to set
     that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
@@ -108,6 +119,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
+               -p 9993:9993 \
                -p 11112:11112 \
                -p 2575:2575 \
                -e POSTGRES_DB=pacsdb \
@@ -118,15 +130,15 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.16.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.16.2-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.16.0-secure` - to select the Docker image for the Archive with secured UI and
+    - `-d dcm4che/dcm4chee-arc-psql:5.16.2-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.16.0-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.16.2-secure-ui` instead.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -143,25 +155,79 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
     [Create an OIDC client](https://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
-    `dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
-    and `https://<docker-host>:8443/dcm4chee-arc/ui2` as `Root URL`.
+    `dcm4chee-arc-ui` - or the value specified by environment variable `UI_CLIENT_ID` for the Archive container -
+    as `Client ID` and `https://<docker-host>:8443/dcm4chee-arc/ui2` as `Root URL`.
 
     If you want to be able to access the Archive UI also at `http://<docker-host>:8080/dcm4chee-arc/ui2`, you have to
     add `http://<docker-host>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` in the client `Settings` tab:
  
     [[/images/keycloak-client-dcm4chee-arc-ui.png]]
 
+    Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
+    [UI Permission Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
+    particular UI features are restricted to additional user roles. Users with role `admin` - or the value 
+    specified by environment variable `SUPER_USER_ROLE` for the Archive container - have access to all UI features,
+    independent of configured UI Permissions. 
+
     Sign out, before verifying that accessing the Archive UI at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
     `https://<docker-host>:8443/dcm4chee-arc/ui2` will redirect you to the Log in page of Keycloak. You may
     sign in with User/Password `admin`/`admin` or `user`/`user`.
 
     Every user can change her password and other account settings via `Edit Account` in the `Sign-in Tools` in the
-    upper right corner of the Archive UI. Users with `admin` role find there also a link `Admin Realm` to the
-    Realm Admin Console of Keycloak.
+    upper right corner of the Archive UI. Users with `admin` role - or the value specified by `SUPER_USER_ROLE`
+    for the Archive container - find there also a link `Admin Realm` to the Realm Admin Console of Keycloak.
 
-7. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+7. ##### Register the WildFly Administration Console as OIDC client in Keycloak
 
-8. ##### You may stop all 4 containers by:
+    Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak).
+
+    You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
+    the Archive container - as `Client ID` and `https://<docker-host>:9993/console` as `Root URL`.
+
+    Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
+    port, there is **no** need to add also `http://<docker-host>:9993/console` as `Valid Redirect URI` in the client
+    `Settings` tab.
+
+    Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
+
+    Sign out, before verifying that accessing the WildFly Administration Console at `http://<docker-host>:9990` or
+    `https://<docker-host>:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
+    `admin`/`admin`.
+
+8. ##### (Optional) Change preconfigured users and roles
+
+    There are two users configured by default:
+    
+    Name | Password | Roles
+    -- | --
+    `admin` | `admin` | user`, `admin`, `ADMINISTRATOR`
+    `user` | `user`| user` 
+
+    The user `admin` has additionally assigned all roles specified by client `realm-management`:
+    
+    [[/images/keycloak-realm-management-roles.png]]
+
+    to allow full access to the realm management.
+
+    You may [synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
+    by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
+
+    [[/images/keycloak-user-federation-ldap.png]]
+
+    and [edit, delete or add new users](https://www.keycloak.org/docs/latest/server_admin/index.html#user-management) by
+    navigating to `Users`:
+
+    [[/images/keycloak-users.png]]
+
+    You may add additional [Realm Roles](https://www.keycloak.org/docs/latest/server_admin/index.html#roles) associated
+    with particular [UI Permissions](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
+    and assign them to users to grant them the associated UI Permissions. (Users with role `admin` - or the value
+    specified by environment variable `SUPER_USER_ROLE` for the Archive container - have access to all UI features,
+    independent of their other roles and configured UI Permissions.)
+
+9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+
+10. ##### You may stop all 4 containers by:
     ```
     $ docker stop ldap keycloak db arc
     ```
@@ -172,7 +238,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     $ docker start ldap keycloak db arc
     ```
 
-9. ##### You may delete the stopped containers by
+11. ##### You may delete the stopped containers by
     ```
     $ docker rm -v ldap keycloak db arc
     ```
@@ -192,7 +258,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-16.0
+        image: dcm4che/slapd-dcm4chee:2.4.44-16.2
         logging:
           driver: json-file
           options:
@@ -207,7 +273,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:4.6.0-16.0
+        image: dcm4che/keycloak:6.0.0-16.2
         logging:
           driver: json-file
           options:
@@ -216,11 +282,13 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "8880:8880"
           - "8843:8843"
           - "8990:8990"
+          - "8993:8993"
         env_file: docker-compose.env
         environment:
           HTTP_PORT: 8880
           HTTPS_PORT: 8843
           MANAGEMENT_HTTP_PORT: 8990
+          MANAGEMENT_HTTPS_PORT: 8993
           KEYCLOAK_WAIT_FOR: ldap:389
         depends_on:
           - ldap
@@ -242,11 +310,12 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.16.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.16.2-secure
         ports:
           - "8080:8080"
           - "8443:8443"
           - "9990:9990"
+          - "9993:9993"
           - "11112:11112"
           - "2575:2575"
         env_file: docker-compose.env
@@ -289,9 +358,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted for [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as descripted [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### You may stop all 4 containers by:
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+
+6. ##### You may stop all 4 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1      ... done
