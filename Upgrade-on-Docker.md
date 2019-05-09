@@ -72,6 +72,7 @@ $ docker exec slapd-container-name update-schema
 modifying entry "cn={4}dicom,cn=schema,cn=config"
 modifying entry "cn={5}dcm4che,cn=schema,cn=config"
 modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
+modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 ```
 
 Since v5.12.0, there is an extra LDAP schema `dcm4chee-archive-ui` for storing Archive UI specific configuration.
@@ -85,16 +86,16 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.14.0 to 5.16.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.15.0 to 5.16.2,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.14.1
-$ docker exec slapd-container-name update-data 5.15.0
 $ docker exec slapd-container-name update-data 5.15.1
+$ docker exec slapd-container-name update-data 5.16.0
+$ docker exec slapd-container-name update-data 5.16.1
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.16.0
+$ docker exec slapd-container-name update-data 5.16.2
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -139,10 +140,12 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.15.0.ldif
 /tmp/data/update-config-5.15.1.ldif
 /tmp/data/update-config-5.16.0.ldif
+/tmp/data/update-config-5.16.1.ldif
+/tmp/data/update-config-5.16.2.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.16.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.16.2.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -237,7 +240,7 @@ modifying entry "cn=config"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.15.0 to 5.15.1).
+(e.g. from 5.16.0 to 5.16.2).
 
 Optionally backup database into a text file, by
 ```
@@ -283,10 +286,16 @@ From v5.10.5 onwards, Keycloak is removed from the Archive Docker Images, but is
 [#916](https://github.com/dcm4che/dcm4chee-arc-light/issues/916). So you have now start it separate from the
 Archive as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server).
 
-From v5.10.5 onwards, the Audit Record Repository Proxy is removed from the Archive Docker Image, and the Keycloak Proxy is
-provided as replacement by a separate Docker image [#917](https://github.com/dcm4che/dcm4chee-arc-light/issues/917).
-So you have now start it separate from the Archive as described in
+From v5.10.5 onwards, the Audit Record Repository Proxy is removed from the Archive Docker Image, and
+[Keycloak Gatekeeper](https://www.keycloak.org/docs/latest/securing_apps/index.html#_keycloak_generic_adapter) is
+provided as replacement by a separate Docker image. So you have now start it separate from the Archive as described in
 [Run-secured-archive-services-and-Elastic-Stack-on-a-single-host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-proxy-server-securing-kibana).
+
+From v5.16.1 onwards, the Wildfly Administration Console of the secured version of the Archive is also protected by
+Keycloak [#1890](https://github.com/dcm4che/dcm4chee-arc-light/issues/1890). So you have to register the WildFly
+Administration Console as OIDC client in Keycloak as described in
+[Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+and assign the role `ADMINSTRATOR` to users which shall be able to access the Wildfly Administration Console.
 
 Run new version of DCM4CHEE Archive 5, mounting the same host directories as used with the previous version, e.g.:
 ```
@@ -294,6 +303,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -p 8080:8080 \
            -p 8443:8443 \
            -p 9990:9990 \
+           -p 9993:9993 \
            -p 11112:11112 \
            -p 2575:2575 \
            -e POSTGRES_DB=pacsdb \
@@ -303,7 +313,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.16.0
+           -d dcm4che/dcm4chee-arc-psql:5.16.2
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -315,19 +325,16 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-14.1 dcm4che/dcm4chee-arc-psql:5.14.1  dcm4che/postgres-dcm4chee:10.4-14
-Untagged: dcm4che/slapd-dcm4chee:2.4.44-14.1
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-16.1 dcm4che/dcm4chee-arc-psql:5.16.1
+Untagged: dcm4che/slapd-dcm4chee:2.4.44-16.1
 Untagged: dcm4che/slapd-dcm4chee@sha256:c2cfaa639c9d1fbe24f3963c5269bc1f33f5c0b5215273d0c0ed10e4b5154d4e
 Deleted: sha256:20aa736185ee1c4ff751b73c9901eed6e34f62be4f2dcddac8e5302e48ea4ee2
 Deleted: sha256:e57763a40fffba0f79d436a171ec3020e9df6d4dd47670128769e6f2b8eaa9b8
 Deleted: sha256:c2513ce6144c644d2fc40edeb8430ed7728e448f4b66e6e2f22eff3bcf54d228
-Untagged: dcm4che/dcm4chee-arc-psql:5.14.1
+Untagged: dcm4che/dcm4chee-arc-psql:5.16.1
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:4c3d14e69037a907a0a0bd34ccac00a5033c298d423bde82e09ee754b10b8d9e
 Deleted: sha256:13630a88d64182c854094623ae211db30bac8c21f4c0bf7297323bddc8fa1abe
 Deleted: sha256:1a929a74005362c0607fbfbf6842b054b5795c50e5f5fd4e7869e2b309c8b0f4
 Deleted: sha256:1c1b7ab80ac2471ba0e6c5b3888065280239fd7613487b612a2e4bd1b9e71666
-Untagged: dcm4che/postgres-dcm4chee:10.4-14
-Untagged: dcm4che/postgres-dcm4chee@sha256:43830392ce08d10dddeafb2a98425c5a1a3f8d77471435cbfc3597fd1395f6ec
-Deleted: sha256:73a1b8bcfc8ddad158919c5418c805cc4e35dd5818e9fc9891208b8aeed3a0ff
 :
 ```
