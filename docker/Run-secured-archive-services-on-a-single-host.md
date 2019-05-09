@@ -66,13 +66,6 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
      ```
     to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
 
-    By default the https services will use the certificate
-    [[/images/cert.png]]
-    for handling TLS connections. You may map in your own certificate, which Common Name and/or Subject Alt Name matches
-    the host name and which is signed by a trusted issuer, and referring it by environment variable
-    [KEYSTORE](https://github.com/dcm4che-dockerfiles/keycloak#keystore), to avoid the security warning of
-    Web Browsers accessing the Keycloak UI or the WildFly Administration Console.
-
     If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for theLDAP server container, you have to set
     that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
     Server. 
@@ -93,6 +86,18 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Keycloak Server container.
+
+    By default the https service will use the certificate
+    [[/images/cert.png]]
+    for handling TLS connections. To avoid the security warning of Web Browsers accessing the Keycloak UI or the WildFly
+    Administration Console, you have to provide a certificate which _Common Name_ and/or _Subject Alt Name_ matches
+    the host name and which is signed by a trusted issuer in a keystore file in [PKCS #12](https://en.wikipedia.org/wiki/PKCS_12)
+    or [Java KeyStore (JKS)](https://www.pixelstech.net/article/1409966488-Different-types-of-keystore-in-Java----JKS)
+    format, bind mount the file or its containing directory into the container, and refer it by environment variable
+    [KEYSTORE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#keystore).
+
+    For further available environment variables of the Keycloak container see
+    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
 
     Check the Keycloak server log if Keycloak started successfully:
     ```console

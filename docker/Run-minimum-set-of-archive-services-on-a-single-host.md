@@ -162,13 +162,6 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     from the container to the host to enable external http(s) clients, DICOM applications and HL7 senders to connect to
     WildFly and the Archive application.
 
-    By default the https services will use the certificate
-    [[/images/cert.png]]
-    for handling TLS connections. You may map in your own certificate, which Common Name and/or Subject Alt Name matches
-    the host name and which is signed by a trusted issuer, and referring it by environment variable
-    [KEYSTORE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#keystore), to avoid the security warning of
-    Web Browsers accessing the Archive UI or the WildFly Administration Console.
-
     The environment variables:
     ```
     -e POSTGRES_DB=pacsdb \
@@ -217,6 +210,15 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     The default of `STORAGE_DIR=/opt/wildfly/standalone/data/fs1` of the LDAP container specifies a sub-directory of
     `/opt/wildfly/standalone` and is therefore already mapped out from the container to a host directory by
     `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone`.
+
+    By default the https services will use the certificate
+    [[/images/cert.png]]
+    for handling TLS connections. To avoid the security warning of Web Browsers accessing the Archive UI or the WildFly
+    Administration Console, you have to provide a certificate which _Common Name_ and/or _Subject Alt Name_ matches
+    the host name and which is signed by a trusted issuer in a keystore file in [PKCS #12](https://en.wikipedia.org/wiki/PKCS_12)
+    or [Java KeyStore (JKS)](https://www.pixelstech.net/article/1409966488-Different-types-of-keystore-in-Java----JKS)
+    format, bind mount the file or its containing directory into the container, and refer it by environment variable
+    [KEYSTORE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#keystore).
 
     For further available environment variables of the Archive container see
     https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables.
