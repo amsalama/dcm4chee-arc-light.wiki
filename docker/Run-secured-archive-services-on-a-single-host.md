@@ -198,10 +198,10 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
     There are two users configured by default:
     
-    Name | Password | Roles
-    -- | --
-    `admin` | `admin` | user`, `admin`, `ADMINISTRATOR`
-    `user` | `user`| user` 
+    Name | Password | Role(s)
+    -- | -- | --
+    `admin` | `admin` | `user`, `admin`, `ADMINISTRATOR`
+    `user` | `user`| `user` 
 
     The user `admin` has additionally assigned all roles specified by client `realm-management`:
     
