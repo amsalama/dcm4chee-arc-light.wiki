@@ -587,7 +587,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 
 4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
 
 6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak)
 
