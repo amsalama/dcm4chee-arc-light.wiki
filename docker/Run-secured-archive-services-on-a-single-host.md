@@ -171,15 +171,16 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
     [UI Permission Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
     particular UI features are restricted to additional user roles. Users with role `admin` - or the value 
-    specified by environment variable `SUPER_USER_ROLE` for the Archive container - have access to all UI features,
-    independent of configured UI Permissions. 
+    specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
+    for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.
 
     Sign out, before verifying that accessing the Archive UI at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
     `https://<docker-host>:8443/dcm4chee-arc/ui2` will redirect you to the Log in page of Keycloak. You may
     sign in with User/Password `admin`/`admin` or `user`/`user`.
 
     Every user can change her password and other account settings via `Edit Account` in the `Sign-in Tools` in the
-    upper right corner of the Archive UI. Users with `admin` role - or the value specified by `SUPER_USER_ROLE`
+    upper right corner of the Archive UI. Users with `admin` role - or the value specified by
+    [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - find there also a link `Admin Realm` to the Realm Admin Console of Keycloak.
 
 7. ##### Register the WildFly Administration Console as OIDC client in Keycloak
@@ -205,14 +206,14 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     
     Name | Password | Role(s)
     -- | -- | --
-    `admin` | `admin` | `user`, `admin`, `ADMINISTRATOR`
+    `admin` | `admin` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR`
     `user` | `user`| `user` 
 
     The user `admin` has additionally assigned all roles specified by client `realm-management`:
     
     [[/images/keycloak-realm-management-roles.png]]
 
-    to allow full access to the realm management.
+    to allow full access to the Realm Admin Console of Keycloak.
 
     You may [synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
     by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
@@ -227,8 +228,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     You may add additional [Realm Roles](https://www.keycloak.org/docs/latest/server_admin/index.html#roles) associated
     with particular [UI Permissions](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
     and assign them to users to grant them the associated UI Permissions. (Users with role `admin` - or the value
-    specified by environment variable `SUPER_USER_ROLE` for the Archive container - have access to all UI features,
-    independent of their other roles and configured UI Permissions.)
+    specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
+    for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.)
 
 9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
