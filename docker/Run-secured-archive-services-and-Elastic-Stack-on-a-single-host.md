@@ -155,19 +155,11 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=slapd \
-    ```
-    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
-    ```
-    -e SYSLOG_HOST=logstash \
-    -e SYSLOG_PORT=8514 \
-    -e SYSLOG_PROTOCOL=TLS \
-    ```
-    which specifies to emit logs from the LDAP server container and audit logs from the Keycloak and
-    Archive application to the Logstash container, using TLS (default: UDP).
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
+    - `-e SYSLOG_HOST=logstash`, `-e SYSLOG_PORT=8514`, `-e SYSLOG_PROTOCOL=TLS` - specifies to emit logs from the
+      LDAP server container and audit logs from the Keycloak and Archive application to the Logstash container,
+      using TLS (default: UDP).
 
 6. ##### Start Keycloak Authentication Server
 
@@ -193,12 +185,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=keycloak \
-    ```
-    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514"` - delays the start of Keycloak until OpenLDAP **and Logstash**
       are listening on the specified ports.
     - `-d dcm4che/keycloak:6.0.0-16.2-logstash` - to select the Docker image for Keycloak with pre-configured
@@ -224,12 +212,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
     which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
     by
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=postgres \
-    ```
-    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
 
 8. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
@@ -257,12 +241,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=dcm4chee-arc \
-    ```
-    to configure the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container, and by
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
     - `-d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure` - to select the Docker image for the Archive with
@@ -322,13 +302,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                --resources=uri=/*|roles=auditlog
     ```
 
-    ```
-    --log-driver gelf \
-    --log-opt gelf-address=udp://<docker-host>:12201 \
-    --log-opt tag=keycloak-gatekeeper \
-    ```
-    configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
-
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+      configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-p 8643:8643` - publishes the https (`8643`) port of the Keycloak Gatekeeper from the container to the host to
       enable connections from external https clients to the Keycloak Gatekeeper, which have to match with
     - `-e PROXY_LISTEN=:8643` - the port to be listening, and with the port of 
@@ -349,11 +324,11 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     - `--tls-cert=/etc/certs/cert.pem`, `--tls-private-key=/etc/certs/key.pem` - specifies path to TLS certificate
       and private key in [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to
       use for TLS support. To avoid the security warning of Web Browsers connecting to Kibana via Keycloak Gatekeeper,
-      you have to replace the certificate used by default:
+      you have to replace the certificate provided in `/etc/certs/cert.pem` of the docker image:
       [[/images/cert.png]]
       by a certificate which _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
-      trusted issuer: bind mount the PEM files with the certificate and private key and adjust `--tls-cert` and
-      `--tls-private-key` to refer their paths inside of the container.
+      trusted issuer: bind mount the PEM files with the certificate and corresponding private key and adjust
+      `--tls-cert` and `--tls-private-key` to refer their paths inside of the container.
     - `--skip-openid-provider-tls-verify=true` - to skip the verification of the TLS communication with the Keycloak
       Authentication Server - which is necessary, if the certificate used by the Keycloak Authentication Server (also)
       does not match the host name or is not signed by a trusted issuer.
