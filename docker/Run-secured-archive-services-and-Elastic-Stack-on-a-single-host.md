@@ -347,10 +347,13 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     - `--openid-provider-timeout=120s` - specifies timeout for retrieve of the OpenID configuration from Keycloak
       Authentication Server (which may takes significantly longer to startup than the Keycloak Gatekeeper),
     - `--tls-cert=/etc/certs/cert.pem`, `--tls-private-key=/etc/certs/key.pem` - specifies path to TLS certificate
-      and private key to use for TLS support - you may replace the included sample certificate/key:  
+      and private key in [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to
+      use for TLS support. To avoid the security warning of Web Browsers connecting to Kibana via Keycloak Gatekeeper,
+      you have to replace the certificate used by default:
       [[/images/cert.png]]
-      by a (mapped in) certificate/key which Common Name and/or Subject Alt Name matches the host name and which is
-      signed by a trusted issuer to avoid the security warning of Web Browsers connecting to Keycloak Gatekeeper.
+      by a certificate which _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
+      trusted issuer: bind mount the PEM files with the certificate and private key and adjust `--tls-cert` and
+      `--tls-private-key` to refer their paths inside of the container.
     - `--skip-openid-provider-tls-verify=true` - to skip the verification of the TLS communication with the Keycloak
       Authentication Server - which is necessary, if the certificate used by the Keycloak Authentication Server (also)
       does not match the host name or is not signed by a trusted issuer.
