@@ -263,12 +263,12 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     the URL.
 
     [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
-    `kibana` as `Client ID` and `https://<docker-host>:8643` as `Root URL` and change the `Access Type` to
+    `kibana` as `Client ID` and `https://<docker-host>:8643` as `Root URL`.  You may change the `Access Type` to
     `confidential` in the client `Settings` tab:
 
-    [[/images/keycloak-client-kibana.png]].
+    [[/images/keycloak-client-kibana.png]]
 
-    After saving by clicking the `Save` button, switch to the turning up `Credentials` tab and copy the `Secret` to
+    and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the `Secret` to
     for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
     
     As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
@@ -290,8 +290,8 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e PROXY_REDIRECTION_URL=https://<docker-host>:8643
                -e PROXY_UPSTREAM_URL=http://kibana:5601
                -e PROXY_DISCOVERY_URL=https://<docker-host>:8843/auth/realms/dcm4che
-               -e PROXY_CLIENT_ID=<client-id>
-               -e PROXY_CLIENT_SECRET=<client-secret>
+               -e PROXY_CLIENT_ID=kibana
+               -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
                -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
                -d dcm4che/keycloak-gatekeeper:6.0.1 \
                --openid-provider-timeout=120s \
@@ -313,10 +313,11 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     - `-e PROXY_UPSTREAM_URL=http://kibana:5601` - specifies Kibana https URL as upstream endpoint,
     - `-e PROXY_DISCOVERY_URL=https://<docker-host>:8843/auth/realms/dcm4che` - specifies the discovery URL to
       retrieve the OpenID configuration from the Keycloak Authentication Server,
-    - `-e PROXY_CLIENT_ID=<client-id>` - specifies the Client ID (e.g. `kibana`) used to authenticate to the Keycloak
-      Authentication Server,
-    - `-e PROXY_CLIENT_SECRET=<client-secret>` - specifies the Client Secret used to authenticate to the Keycloak
-      Authentication Server,
+    - `-e PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
+    - `-e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35` - specifies the Client Secret used to authenticate
+      to the Keycloak Authentication Server. If you configured the client with `Access Type: confidential`, the value
+      must match with the value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak.
+      If you configured the client with `Access Type: public`, you can (and have) to specify an arbitrary value.
     - `-e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j` - specifies an arbitrary encryption key used to
       encrypt the session state,
     - `--openid-provider-timeout=120s` - specifies timeout for retrieve of the OpenID configuration from Keycloak
@@ -470,8 +471,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           PROXY_REDIRECTION_URL: https://<docker-host>:8643
           PROXY_UPSTREAM_URL: http://kibana:5601
           PROXY_DISCOVERY_URL: https://<docker-host>:8843/auth/realms/dcm4che
-          PROXY_CLIENT_ID: <client-id>
-          PROXY_CLIENT_SECRET: <client-secret>
+          PROXY_CLIENT_ID: kibana
+          PROXY_CLIENT_SECRET: 968956a3-582b-4f8c-9d09-249fc9f74c35
           PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
         command:
           - "--openid-provider-timeout=120s"
@@ -542,24 +543,18 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
-3. ##### Create and start all containers except Keycloak Gatekeeper by invoking
+3. ##### Create and start all 8 containers
     ```console
-    $ docker-compose -p dcm4chee up -d arc
+    $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
-    Creating dcm4chee_db_1 ... 
-    Creating dcm4chee_ldap_1 ... 
-    Creating dcm4chee_elasticsearch_1 ... 
-    Creating dcm4chee_db_1
-    Creating dcm4chee_ldap_1
-    Creating dcm4chee_elasticsearch_1 ... done
-    Creating dcm4chee_kibana_1 ... 
-    Creating dcm4chee_ldap_1 ... done
-    Creating dcm4chee_logstash_1
-    Creating dcm4chee_logstash_1 ... done
-    Creating dcm4chee_kibana_1 ... done
-    Creating dcm4chee_keycloak_1 ... done
-    Creating dcm4chee_arc_1 ... 
-    Creating dcm4chee_arc_1 ... done
+    Creating dcm4chee_ldap_1                ... done
+    Creating dcm4chee_db_1                  ... done
+    Creating dcm4chee_kibana_1              ... 
+    Creating dcm4chee_keycloak_1            ... done
+    Creating dcm4chee_db_1                  ... 
+    Creating dcm4chee_keycloak_1            ... 
+    Creating dcm4chee_arc_1                 ... done
+    Creating dcm4chee_keycloak-gatekeeper_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
@@ -569,24 +564,25 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 
 6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak)
 
-7. ##### Create and start remaining Keyclock Gatekeeper
-    After replacing _\<client-id>_ and _\<client-secret>_ in `docker-compose.yml` accordingly invoke
-
+7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
+    If you configured the client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the value
+    for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in `docker-compose.yml` to
+    match with the value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak and
+    recreate and restart the Keyclock Gatekeeper container by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    dcm4chee_ldap_1 is up-to-date 
     dcm4chee_elasticsearch_1 is up-to-date
-    dcm4chee_logstash_1 is up-to-date
-    dcm4chee_keycloak_1 is up-to-date
-    dcm4chee_db_1 is up-to-date
     dcm4chee_kibana_1 is up-to-date
-    dcm4chee_arc_1 is up-to-date
-    Creating dcm4chee_keycloak-gatekeeper_1 ... 
-    Creating dcm4chee_keycloak-gatekeeper_1 ... done
+    dcm4chee_logstash_1 is up-to-date
+    dcm4chee_ldap_1 is up-to-date
+    dcm4chee_db_1 is up-to-date
+    dcm4chee_keycloak_1 is up-to-date
+    Recreating dcm4chee_keycloak-gatekeeper_1 ... 
+    Recreating dcm4chee_keycloak-gatekeeper_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-7. ##### You may stop all 8 containers by:
+8. ##### You may stop all 8 containers by:
     ```console
     $ docker-compose -p dcm4chee stop
     Stopping dcm4chee_arc_1                 ... done
@@ -612,7 +608,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     Starting arc                 ... done
     ```
 
-8. ##### You may stop and delete all 8 containers by
+9. ##### You may stop and delete all 8 containers by
     ```console
     $ docker-compose -p dcm4chee down
     Stopping dcm4chee_arc_1                 ... done
