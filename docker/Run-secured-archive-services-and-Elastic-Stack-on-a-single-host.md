@@ -547,12 +547,12 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```console
     $ docker-compose -p dcm4chee up -d
     Creating network "dcm4chee_default" with the default driver
+    Creating dcm4chee_elasticsearch_1       ... done
+    Creating dcm4chee_logstash_1            ... done
     Creating dcm4chee_ldap_1                ... done
     Creating dcm4chee_db_1                  ... done
-    Creating dcm4chee_kibana_1              ... 
+    Creating dcm4chee_kibana_1              ... done
     Creating dcm4chee_keycloak_1            ... done
-    Creating dcm4chee_db_1                  ... 
-    Creating dcm4chee_keycloak_1            ... 
     Creating dcm4chee_arc_1                 ... done
     Creating dcm4chee_keycloak-gatekeeper_1 ... done
     ```
