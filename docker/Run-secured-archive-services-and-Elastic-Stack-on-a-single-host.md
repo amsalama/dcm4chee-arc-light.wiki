@@ -317,7 +317,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     - `-e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35` - specifies the Client Secret used to authenticate
       to the Keycloak Authentication Server. If you configured the client with `Access Type: confidential`, the value
       must match with the value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak.
-      If you configured the client with `Access Type: public`, you can (and have) to specify an arbitrary value.
+      If you configured the client with `Access Type: public`, you can (and have to) specify an arbitrary value.
     - `-e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j` - specifies an arbitrary encryption key used to
       encrypt the session state,
     - `--openid-provider-timeout=120s` - specifies timeout for retrieve of the OpenID configuration from Keycloak
