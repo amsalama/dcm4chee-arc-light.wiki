@@ -14,7 +14,7 @@ node "Elastic Stack Node" {
 [Elasticsearch]
 [Logstash]
 [Kibana]
-[Keycloak Proxy]
+[Keycloak\nGatekeeper]
 }
 
 Archive --> PostgreSQL
@@ -23,8 +23,8 @@ Archive <-> Keycloak
 Archive --> Logstash
 Keycloak --> OpenLDAP
 Keycloak --> Logstash
-Keycloak <-> [Keycloak Proxy]
-[Keycloak Proxy] -> Kibana
+Keycloak <-> [Keycloak\nGatekeeper]
+[Keycloak\nGatekeeper] -> Kibana
 Logstash --> Elasticsearch
 Kibana --> Elasticsearch
 
@@ -35,5 +35,5 @@ HL7 -- Archive
 DICOM -- Archive
 HTTP1 -- Archive
 HTTP2 -- Keycloak
-HTTP3 - [Keycloak Proxy]
+HTTP3 - [Keycloak\nGatekeeper]
 @enduml
