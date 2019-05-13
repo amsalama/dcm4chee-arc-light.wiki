@@ -567,8 +567,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
     If you configured the client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the value
     for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in `docker-compose.yml` to
-    match with the value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak and
-    recreate and restart the Keyclock Gatekeeper container by invoking
+    match with the actual value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak
+    and recreate and restart the Keyclock Gatekeeper container by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     dcm4chee_elasticsearch_1 is up-to-date
