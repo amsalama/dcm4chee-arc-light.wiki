@@ -26,15 +26,19 @@ $ sudo -i
 - [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
 
 ``` 
-$ sudo sysctl -w vm.swappiness=1
-$ echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+$ sudo -i
+# sysctl -w vm.swappiness=1
+# echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+# exit
 ```
 
 - [Ensure sufficient virtual memory for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html)
 
 ``` 
-$ sudo sysctl -w vm.max_map_count=262144
-$ echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
+$ sudo -i
+# sysctl -w vm.max_map_count=262144
+# echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
+# exit
 ```
 
 ##### Ensure that Logstash has write access to the docker host directory used to persist the fingerprint of the last audit message
@@ -66,42 +70,6 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 4. ##### Start Logstash as described in [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-logstash)
 
-5. ##### Start Keycloak Gatekeeper securing Kibana
-
-    You have to defer this step after you have registered Keyclock Gatekeeper as OIDC client in Keycloak as described
-    [below](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak), if you want to configure its `Access Type`
-    as `confidential` - and not as `public` -, and adjust the value of environment variable `PROXY_CLIENT_SECRET` to
-    match the actual value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak.
- 
-    Launch a container providing Keycloak Gatekeeper securing Kibana into the created network, e.g:
-    ```
-    $ docker run --network=dcm4chee_default --name keycloak-gatekeeper \
-               --log-driver gelf \
-               --log-opt gelf-address=udp://<elk-node>:12201 \
-               --log-opt tag=keycloak-gatekeaper \
-               -p 8643:8643 \
-               -e PROXY_LISTEN=:8643
-               -e PROXY_REDIRECTION_URL=https://<elk-node>:8643
-               -e PROXY_UPSTREAM_URL=http://kibana:5601
-               -e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che
-               -e PROXY_CLIENT_ID=kibana
-               -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
-               -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-               -d dcm4che/keycloak-gatekeeper:6.0.1 \
-               --openid-provider-timeout=120s \
-               --tls-cert=/etc/certs/cert.pem \
-               --tls-private-key=/etc/certs/key.pem \
-               --skip-openid-provider-tls-verify=true \
-               --enable-refresh-tokens=true \
-               --resources=uri=/*|roles=auditlog
-    ```
-    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-gatekeeper-securing-kibana)
-    by 
-    - `--log-opt gelf-address=udp://<elk-node>:12201`, `-e PROXY_REDIRECTION_URL=https://<elk-node>:8643` - you have to
-      replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
-    - `-e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che` - you have to replace _\<arc-node>_ by the
-      hostname of the Archive Node.
-
 #### On the Database Node
 
 1. ##### Create an user-defined bridge network
@@ -116,7 +84,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                --log-driver gelf \
-               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt gelf-address=udp://<arc>:12201 \
                --log-opt tag=slapd
                -p 389:389 \
                -e SYSLOG_HOST=<elk-node> \
@@ -275,6 +243,42 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
     [[/images/keycloak-client-kibana-mapper.png]].
 
+7. ##### Start Keycloak Gatekeeper securing Kibana
+
+    If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
+    value of environment variable `PROXY_CLIENT_SECRET` to match the actual value from the `Credentials` tab for the
+    OIDC client in the Realm Admin Console of Keycloak.
+ 
+    Launch a container providing Keycloak Gatekeeper securing Kibana into the created network, e.g:
+    ```
+    $ docker run --network=dcm4chee_default --name keycloak-gatekeeper \
+               --log-driver gelf \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
+               --log-opt tag=keycloak-gatekeaper \
+               -p 8643:8643 \
+               -e PROXY_LISTEN=:8643
+               -e PROXY_REDIRECTION_URL=https://<arc-node>:8643
+               -e PROXY_UPSTREAM_URL=http://kibana:5601
+               -e PROXY_DISCOVERY_URL=https://keycloak:8843/auth/realms/dcm4che
+               -e PROXY_CLIENT_ID=kibana
+               -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
+               -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+               -d dcm4che/keycloak-gatekeeper:6.0.1 \
+               --openid-provider-timeout=120s \
+               --tls-cert=/etc/certs/cert.pem \
+               --tls-private-key=/etc/certs/key.pem \
+               --skip-openid-provider-tls-verify=true \
+               --enable-refresh-tokens=true \
+               --resources=uri=/*|roles=auditlog
+    ```
+    which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-gatekeeper-securing-kibana)
+    by 
+    - `--log-opt gelf-address=udp://<elk-node>:12201`, `-e PROXY_REDIRECTION_URL=https://<elk-node>:8643` - you have to
+      replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
+    - `-e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che` - you have to replace _\<arc-node>_ by the
+      hostname of the Archive Node.
+
+
 ## Use [Docker Compose](https://docs.docker.com/compose)
 
 Alternatively to [Docker Command Line](#use-docker-commandline) one may use
@@ -329,32 +333,6 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash:/usr/share/logstash/data
-      keycloak-gatekeeper:
-        image: dcm4che/keycloak-gatekeeper:6.0.1
-        logging:
-          driver: gelf
-          options:
-            gelf-address: "udp://<elk-node>:12201"
-            tag: keycloak-gatekeeper
-        ports:
-          - "8643:8643"
-        environment:
-          PROXY_LISTEN: :8643
-          PROXY_REDIRECTION_URL: https://<elk-node>:8643
-          PROXY_UPSTREAM_URL: http://kibana:5601
-          PROXY_DISCOVERY_URL: https://<arc-node>:8843/auth/realms/dcm4che
-          PROXY_CLIENT_ID: kibana
-          PROXY_CLIENT_SECRET: 968956a3-582b-4f8c-9d09-249fc9f74c35
-          PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-        command:
-          - "--openid-provider-timeout=120s"
-          - "--tls-cert=/etc/certs/cert.pem"
-          - "--tls-private-key=/etc/certs/key.pem"
-          - "--skip-openid-provider-tls-verify=true"
-          - "--enable-refresh-tokens=true"
-          - "--resources=uri=/*|roles=auditlog"
-        depends_on:
-          - kibana
      ```
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
@@ -376,7 +354,6 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     Creating dcm4chee_elasticsearch_1 ... done
     Creating dcm4chee_logstash_1 ... done
     Creating dcm4chee_kibana_1 ... done
-    Creating dcm4chee_keycloak-gatekeeper_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
@@ -446,11 +423,13 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "8880:8880"
           - "8843:8843"
           - "8990:8990"
+          - "8993:8993"
         env_file: docker-compose.env
         environment:
           HTTP_PORT: 8880
           HTTPS_PORT: 8843
           MANAGEMENT_HTTP_PORT: 8990
+          MANAGEMENT_HTTP_PORTS: 8993
           KEYCLOAK_WAIT_FOR: <db-node>:389 <elk-node>:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
@@ -467,6 +446,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "8080:8080"
           - "8443:8443"
           - "9990:9990"
+          - "9993:9993"
           - "11112:11112"
           - "2575:2575"
         env_file: docker-compose.env
@@ -480,6 +460,32 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
+      keycloak-gatekeeper:
+        image: dcm4che/keycloak-gatekeeper:6.0.1
+        logging:
+          driver: gelf
+          options:
+            gelf-address: "udp://<elk-node>:12201"
+            tag: keycloak-gatekeeper
+        ports:
+          - "8643:8643"
+        environment:
+          PROXY_LISTEN: :8643
+          PROXY_REDIRECTION_URL: https://<arc-node>:8643
+          PROXY_UPSTREAM_URL: http://kibana:5601
+          PROXY_DISCOVERY_URL: https://keycloak:8843/auth/realms/dcm4che
+          PROXY_CLIENT_ID: kibana
+          PROXY_CLIENT_SECRET: 968956a3-582b-4f8c-9d09-249fc9f74c35
+          PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
+        command:
+          - "--openid-provider-timeout=120s"
+          - "--tls-cert=/etc/certs/cert.pem"
+          - "--tls-private-key=/etc/certs/key.pem"
+          - "--skip-openid-provider-tls-verify=true"
+          - "--enable-refresh-tokens=true"
+          - "--resources=uri=/*|roles=auditlog"
+        depends_on:
+          - keycloak
     ```
     You have to replace _\<db-node>_ and _\<elk-node>_  by the hostnames of the Database and Elastic Stack node.
 
@@ -492,6 +498,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     Creating network "dcm4chee_default" with the default driver
     Creating dcm4chee_keycloak_1 ... done
     Creating dcm4chee_arc_1 ... done
+    Creating dcm4chee_keycloak-gatekeeper_1 ... done
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
@@ -502,16 +509,14 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
 
 7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
-    If you configured the client for Keyclock Gatekeeper with `Access Type: confidential`, you have to **switch back
-    to the Elastic Stack Node** to adjust the value for the environment variable `PROXY_CLIENT_SECRET` of the
-    `keycloak-gatekeeper` service in `docker-compose.yml` to match with the actual value from the `Credentials` tab for
-    the OIDC client in the Realm Admin Console of Keycloak and recreate and restart the Keyclock Gatekeeper container
-    by invoking
+    If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
+    value for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in
+    `docker-compose.yml` to match with the actual value from the `Credentials` tab for the OIDC client in the Realm
+    Admin Console of Keycloak and recreate and restart the Keyclock Gatekeeper container by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    dcm4chee_elasticsearch_1 is up-to-date
-    dcm4chee_kibana_1 is up-to-date
-    dcm4chee_logstash_1 is up-to-date
+    dcm4chee_keycloak_1 is up-to-date
+    dcm4chee_arc_1 is up-to-date
     Recreating dcm4chee_keycloak-gatekeeper_1 ... 
     Recreating dcm4chee_keycloak-gatekeeper_1 ... done
     ```

@@ -3,6 +3,7 @@
 node "Archive Node" {
 [Archive]
 [Keycloak]
+[Keycloak\nGatekeeper]
 }
 
 node "Database Node" {
@@ -14,7 +15,6 @@ node "Elastic Stack Node" {
 [Elasticsearch]
 [Logstash]
 [Kibana]
-[Keycloak\nGatekeeper]
 }
 
 Archive --> PostgreSQL
@@ -35,5 +35,5 @@ HL7 -- Archive
 DICOM -- Archive
 HTTP1 -- Archive
 HTTP2 -- Keycloak
-HTTP3 - [Keycloak\nGatekeeper]
+HTTP3 -- [Keycloak\nGatekeeper]
 @enduml

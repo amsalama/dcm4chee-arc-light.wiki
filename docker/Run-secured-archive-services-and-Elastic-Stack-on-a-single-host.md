@@ -11,15 +11,19 @@
 - [Disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
 
 ``` 
-$ sudo sysctl -w vm.swappiness=1
-$ echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+$ sudo -i
+# sysctl -w vm.swappiness=1
+# echo 'vm.swappiness=1' >> /etc/sysctl.conf (to persist reboots)
+# exit
 ```
 
 - [Ensure sufficient virtual memory for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/vm-max-map-count.html)
 
 ``` 
-$ sudo sysctl -w vm.max_map_count=262144
-$ echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
+$ sudo -i
+# sysctl -w vm.max_map_count=262144
+# echo 'vm.max_map_count=262144' >> /etc/sysctl.conf (to persist reboots)
+# exit
 ```
 
 ##### Ensure that Logstash has write access to the docker host directory used to persist the fingerprint of the last audit message
