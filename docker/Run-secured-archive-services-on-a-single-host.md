@@ -191,7 +191,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     the Archive container - as `Client ID` and `https://<docker-host>:9993/console` as `Root URL`.
 
     Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
-    port, there is **no** need to add also `http://<docker-host>:9993/console` as `Valid Redirect URI` in the client
+    port, there is **no** need to add also `http://<docker-host>:9990/console` as `Valid Redirect URI` in the client
     `Settings` tab.
 
     Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
