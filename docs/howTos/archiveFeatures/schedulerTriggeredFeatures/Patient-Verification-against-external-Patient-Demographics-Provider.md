@@ -3,7 +3,7 @@
 This feature allows scheduler triggered or user triggered patient(s) verification against external Patient Demographics 
 Provider(s). It also provides an option to verify the patient(s) once or keep verifying it periodically.
 
-The user triggered services can be 
+The [user triggered services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/PDQ-RS) may also be used to trigger patient verification.
 
 ## Configuration
 
