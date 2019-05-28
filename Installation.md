@@ -525,7 +525,6 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         >     --jndi-name=java:/PacsDS \
         >     --user-name=<user-name> \
         >     --password=<user-password>
-        [standalone@localhost:9990 /] data-source enable --name=PacsDS
 
     The format of `<jdbc-url>` is JDBC Driver specific, e.g.:
     -  H2: `jdbc:h2:<directory-path>/<database-name>`
@@ -536,8 +535,8 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     -  Oracle: `jdbc:oracle:thin:@<host>:1521:<database-name>`
     -  Microsoft SQL Server: `jdbc:sqlserver://<host>:1433;databaseName=<database-name>`
 
-    There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the two
-    commands to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`,
+    There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the
+    command to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`,
     `<user-name>` and `<user-password>` by their actual values before executing it:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
