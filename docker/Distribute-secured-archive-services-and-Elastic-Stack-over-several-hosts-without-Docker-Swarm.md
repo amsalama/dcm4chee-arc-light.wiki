@@ -94,7 +94,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-16.2
+               -d dcm4che/slapd-dcm4chee:2.4.44-17.0
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
@@ -114,7 +114,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:11.2-16
+               -d dcm4che/postgres-dcm4chee:11.2-17
     ```
 
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-postgresql-server)
@@ -144,15 +144,19 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
                -e MANAGEMENT_HTTPS_PORT=8993 \
+               -e LOGSTASH_HOST=<elk-node> \
                -e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514' \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:6.0.0-16.2-logstash
+               -d dcm4che/keycloak:6.0.1-17.0
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
-    by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'` -
-    you have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack Node.
+    by
+    - `--log-opt gelf-address=udp://<elk-node>:12201`
+    - `-e LOGSTASH_HOST=<elk-node>`
+    - `-e KEYCLOAK_WAIT_FOR='<db-node>:389 <elk-node>:8514'`
+    (you have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack Node.)
 
 3. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
@@ -171,16 +175,18 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
+               -e LOGSTASH_HOST=<elk-node> \
                -e WILDFLY_WAIT_FOR='<db-node>:389 <db-node>:5432 <elk-node>:8514' \
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
+               -d dcm4che/dcm4chee-arc-psql:5.17.0-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
     - `--log-opt gelf-address=udp://<elk-node>:12201`
+    - `-e LOGSTASH_HOST=<elk-node>`
     - `-e WILDFLY_WAIT_FOR='<db-node>:389 <db-node>:5432 <elk-node>:8514'`
     - `-e AUTH_SERVER_URL=https://<arc-node>:8843/auth`
     (you have to replace _\<arc-node>_, _\<db-node>_ and _\<elk-node>_  by the hostnames of the Archive, Database and Elastic Stack node).
@@ -291,10 +297,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
+          discovery.type: single-node
         logging:
           driver: json-file
           options:
@@ -307,7 +314,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana-oss:6.7.1
+        image: docker.elastic.co/kibana/kibana-oss:7.1.1
         logging:
           driver: json-file
           options:
@@ -318,7 +325,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:6.7.1-8
+        image: dcm4che/logstash-dcm4chee:7.1.1-9
         logging:
           driver: json-file
           options:
@@ -332,7 +339,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/logstash:/usr/share/logstash/data
+          - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
      ```
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
@@ -364,7 +371,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-16.2
+        image: dcm4che/slapd-dcm4chee:2.4.44-17.0
         logging:
           driver: gelf
           options:
@@ -379,7 +386,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
           - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:11.2-16
+        image: dcm4che/postgres-dcm4chee:11.2-17
         logging:
           driver: gelf
           options:
@@ -413,7 +420,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:6.0.0-16.2-logstash
+        image: dcm4che/keycloak:6.0.1-17.0
         logging:
           driver: gelf
           options:
@@ -436,7 +443,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
+        image: dcm4che/dcm4chee-arc-psql:5.17.0-secure
         logging:
           driver: gelf
           options:
@@ -490,7 +497,20 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     You have to replace _\<db-node>_ and _\<elk-node>_  by the hostnames of the Database and Elastic Stack node.
 
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` as [above](#specify-the-environment-variables-in-the-referenced-file-docker-composeenv-eg).
+2. ##### Specify the environment variables in the referenced file `docker-compose.env`, e.g:
+    ```INI
+    LOGSTASH_HOST=<elk-node>
+    SYSLOG_HOST=logstash
+    SYSLOG_PORT=8514
+    SYSLOG_PROTOCOL=TLS
+    STORAGE_DIR=/storage/fs1
+    POSTGRES_DB=pacsdb
+    POSTGRES_USER=pacs
+    POSTGRES_PASSWORD=pacs
+    AUTH_SERVER_URL=https://<arc-node>:8843/auth
+    ```
+    you have to replace _\<arc-node>_ and _\<elk-node>_ by the hostnames of the Archive and Elastic Stack node, which
+    must be resolvable by your DNS server.
 
 3. ##### Create and start the 2 containers by invoking
     ```console

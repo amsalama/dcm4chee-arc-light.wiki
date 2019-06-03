@@ -129,17 +129,25 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --constraint 'node.hostname == <elk-node>' \
                -e ES_JAVA_OPTS="-Xms1024m -Xmx1024m" \
                -e TAKE_FILE_OWNERSHIP=1 \
+               -e discovery.type=single-node \
                -p 9200:9200 \
                -p 9300:9300 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,dst=/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
+               -d docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1
     ```
 
     You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
 
-    `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
+    `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` - sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
+
+    `-e TAKE_FILE_OWNERSHIP=1` - forces the container to [mutate the ownership of bind-mounts](https://www.elastic.co/guide/en/elasticsearch/reference/master/docker.html#_notes_for_production_use_and_defaults)
+    used for the data and log dirs to uid:gid 1000:0, providing read/write access to the Elasticsearch process as required.
+
+    `-e discovery.type=single-node` - sets the discovery type to `single-node`; otherwise Elasticsearch will not start
+    caused by failed [Bootstrap Checks](https://www.elastic.co/guide/en/elasticsearch/reference/master/bootstrap-checks.html)
+    upon startup.
 
     ```
     -p 9200:9200 \
@@ -170,7 +178,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --constraint 'node.hostname == <elk-node>' \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               -d docker.elastic.co/kibana/kibana-oss:6.7.1
+               -d docker.elastic.co/kibana/kibana-oss:7.1.1
     ```
 
     You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
@@ -200,8 +208,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -p 8514:8514 \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               --mount type=bind,src=/var/local/dcm4chee-arc/logstash,dst=/usr/share/logstash/data \
-               -d dcm4che/logstash-dcm4chee:6.7.1-8
+               --mount type=bind,src=/var/local/dcm4chee-arc/logstash/filter-hashtree,dst=/usr/share/logstash/data/filter-hashtree \
+               -d dcm4che/logstash-dcm4chee:7.1.1-8
     ```
 
     You have to replace _\<elk-node>_  by the hostname of the Elastic Stack node.
@@ -221,6 +229,13 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Elastic Stack node,
     you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
     container will not start.
+
+    Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/logstash/filter-hashtree,dst=/usr/share/logstash/data/filter-hashtree`
+    takes care to store the file with the fingerprint of the last audit message - configurable by environment variable
+    [HASH_FILE](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#hashtree_file) with default
+    `/usr/share/logstash/data/filter-hashtree`- outside of the container to avoid to start a new hash tree on every
+    re-creation of the container. **Attention:**  The file must already exist and must be writable by the logstash user
+    of the container (uid=1000).
 
 5. ##### Deploy OpenLDAP Server to the swarm
 
@@ -242,7 +257,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap \
                --mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-16.2
+               -d dcm4che/slapd-dcm4chee:2.4.44-17.0
     ```
 
     You have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack node.
@@ -298,11 +313,12 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e HTTPS_PORT=8843 \
                -e MANAGEMENT_HTTP_PORT=8990 \
                -e MANAGEMENT_HTTPS_PORT=8993 \
+               -e LOGSTASH_HOST=logstash \
                -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone \
-               -d dcm4che/keycloak:6.0.0-16.2-logstash
+               -d dcm4che/keycloak:6.0.1-17.0
     ```
 
     You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
@@ -426,6 +442,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
+               -e LOGSTASH_HOST=logstash \
                -e WILDFLY_WAIT_FOR='ldap:389 db:5432 logstash:8514' \
                -e WILDFLY_CHOWN='/opt/wildfly/standalone /storage' \
                -e AUTH_SERVER_URL=https://<arc-node>:8843/auth \
@@ -433,7 +450,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
                --mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage \
-               -d dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
+               -d dcm4che/dcm4chee-arc-psql:5.17.0-secure
     ```
 
     You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
@@ -646,27 +663,27 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     ```console
     $ docker service ls
     ID                  NAME                     MODE                REPLICAS            IMAGE                                                    PORTS
-    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure         *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
-    dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:6.0.0-16.2-logstash                     *:8880->8880/tcp,*:8843->8843/tcp,*:8990->8990/tcp
-    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-16.2                       *:389->389/tcp
+    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.17.0-secure                  *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
+    dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:6.0.1-17.0                              *:8880->8880/tcp,*:8843->8843/tcp,*:8990->8990/tcp
+    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-17.0                       *:389->389/tcp
     ku6wx87ap9y9        keycloak-gatekeeper      replicated          1/1                 dcm4che/keycloak-gatekeeper:6.0.1                        *:8643->8643/tcp
-    pkkqh4zvvop0        logstash                 replicated          1/1                 dcm4che/logstash-dcm4chee:6.7.1-8                        *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
-    rn7n79g36u30        db                       replicated          1/1                 dcm4che/postgres-dcm4chee:11.2-16                        *:5432->5432/tcp
-    v991z4viy2cn        elasticsearch            replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1  *:9200->9200/tcp,*:9300->9300/tcp
-    xubeh4sbhm8n        kibana                   replicated          1/1                 docker.elastic.co/kibana/kibana-oss:6.7.1                *:5601->5601/tcp
+    pkkqh4zvvop0        logstash                 replicated          1/1                 dcm4che/logstash-dcm4chee:7.1.1-9                        *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
+    rn7n79g36u30        db                       replicated          1/1                 dcm4che/postgres-dcm4chee:11.2-17                        *:5432->5432/tcp
+    v991z4viy2cn        elasticsearch            replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1  *:9200->9200/tcp,*:9300->9300/tcp
+    xubeh4sbhm8n        kibana                   replicated          1/1                 docker.elastic.co/kibana/kibana-oss:7.1.1                *:5601->5601/tcp
     ```
 
     ```console
     $ docker service ps elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
     ID                  NAME                       IMAGE                                                    NODE                DESIRED STATE       CURRENT STATE                   ERROR                       PORTS
-    76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1  elk-node            Running             Running 4 minutes ago                                
-    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure         arc-node            Running             Running 4 minutes ago                                       
-    9w2osm5k7dqy        db.1                       dcm4che/postgres-dcm4chee:11.2-16                        db-node             Running             Running about a minute ago                                  
+    76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1  elk-node            Running             Running 4 minutes ago                                
+    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.17.0-secure                  arc-node            Running             Running 4 minutes ago                                       
+    9w2osm5k7dqy        db.1                       dcm4che/postgres-dcm4chee:11.2-17                        db-node             Running             Running about a minute ago                                  
     829g3b2jtm5m        keycloak-gatekeeper.1      dcm4che/keycloak-gatekeeper:6.0.1                        arc-node            Running             Running about a minute ago                                  
-    117jw1w92pjr        keycloak.1                 dcm4che/keycloak:6.0.0-16.2-logstash                     arc-node            Running             Running 4 minutes ago                                       
-    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.4.44-16.2                       db-node             Running             Running about a minute ago                                  
-    mxbin0wv2h7s        logstash.1                 dcm4che/logstash-dcm4chee:6.7.1-8                        elk-node            Running             Running about a minute ago                                  
-    qfj2x7ny6p0d        kibana.1                   docker.elastic.co/kibana/kibana-oss:6.7.1                elk-node            Running             Running about a minute ago                                  
+    117jw1w92pjr        keycloak.1                 dcm4che/keycloak:6.0.1-17.0                              arc-node            Running             Running 4 minutes ago                                       
+    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.4.44-17.0                       db-node             Running             Running about a minute ago                                  
+    mxbin0wv2h7s        logstash.1                 dcm4che/logstash-dcm4chee:7.1.1-9                        elk-node            Running             Running about a minute ago                                  
+    qfj2x7ny6p0d        kibana.1                   docker.elastic.co/kibana/kibana-oss:7.1.1                elk-node            Running             Running about a minute ago                                  
     ```
 
 14. ##### You may stop services by
@@ -712,10 +729,11 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
+          discovery.type: single-node
         logging:
           driver: json-file
           options:
@@ -731,7 +749,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
       kibana:
-        image: docker.elastic.co/kibana/kibana-oss:6.7.1
+        image: docker.elastic.co/kibana/kibana-oss:7.1.1
         logging:
           driver: json-file
           options:
@@ -745,7 +763,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
       logstash:
-        image: dcm4che/logstash-dcm4chee:6.7.1-8
+        image: dcm4che/logstash-dcm4chee:7.1.1-9
         ports:
           - "12201:12201/udp"
           - "8514:8514/udp"
@@ -753,11 +771,12 @@ Alternatively to [Docker Service](#use-docker-service) one may use
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
+          - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
         deploy:
           placement:
             constraints: [node.hostname == <elk-node>]
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-16.2
+        image: dcm4che/slapd-dcm4chee:2.4.44-17.0
         logging:
           driver: json-file
           options:
@@ -774,7 +793,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <db-node>]
       keycloak:
-        image: dcm4che/keycloak:6.0.0-16.2-logstash
+        image: dcm4che/keycloak:6.0.1-17.0
         logging:
           driver: gelf
           options:
@@ -791,6 +810,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           HTTPS_PORT: 8843
           MANAGEMENT_HTTP_PORT: 8990
           MANAGEMENT_HTTP_PORTS: 8993
+          LOGSTASH_HOST: logstash
           KEYCLOAK_WAIT_FOR: ldap:389 logstash:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
@@ -827,7 +847,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
       db:
-        image: dcm4che/postgres-dcm4chee:11.2-16
+        image: dcm4che/postgres-dcm4chee:11.2-17
         logging:
           driver: gelf
           options:
@@ -844,7 +864,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
            placement:
              constraints: [node.hostname == <db-node>]
      arc:
-        image: dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure
+        image: dcm4che/dcm4chee-arc-psql:5.17.0-secure
         logging:
           driver: gelf
           options:
@@ -858,6 +878,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "2575:2575"
         env_file: docker-compose.env
         environment:
+          LOGSTASH_HOST: logstash
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage
           WILDFLY_WAIT_FOR: ldap:389 db:5432 logstash:8514
         volumes:
@@ -876,6 +897,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
+    LOGSTASH_HOST=logstash
     SYSLOG_HOST=logstash
     SYSLOG_PORT=8514
     SYSLOG_PROTOCOL=TLS
@@ -908,26 +930,26 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     $ docker stack services dcm4chee
     ID                  NAME                           MODE                REPLICAS            IMAGE                                                    PORTS
     0nlodmc3exg4        dcm4chee_keycloak-gatekeeper   replicated          1/1                 dcm4che/keycloak-gatekeeper:6.0.1                        *:8643->8643/tcp
-    7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1  *:9200->9200/tcp,*:9300->9300/tcp
-    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:6.0.0-16.2-logstash                     *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp,*:8993->8993/tcp
-    a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure         *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
-    d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-16.2                       *:389->389/tcp
-    lxh9h2oaoe9a        dcm4chee_logstash              replicated          1/1                 dcm4che/logstash-dcm4chee:6.7.1-8                        *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
-    o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana-oss:6.7.1                *:5601->5601/tcp
-    vu5ufiv4cixx        dcm4chee_db                    replicated          1/1                 dcm4che/postgres-dcm4chee:11.2-16                        *:5432->5432/tcp
+    7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1  *:9200->9200/tcp,*:9300->9300/tcp
+    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:6.0.1-17.0                              *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp,*:8993->8993/tcp
+    a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.17.0-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
+    d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-17.0                       *:389->389/tcp
+    lxh9h2oaoe9a        dcm4chee_logstash              replicated          1/1                 dcm4che/logstash-dcm4chee:7.1.1-9                        *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
+    o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana-oss:7.1.1                *:5601->5601/tcp
+    vu5ufiv4cixx        dcm4chee_db                    replicated          1/1                 dcm4che/postgres-dcm4chee:11.2-17                        *:5432->5432/tcp
     ```
     
     ```console
     $ docker stack ps dcm4chee
     ID                  NAME                             IMAGE                                                    NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
     lq3sahd5akg0        dcm4chee_keycloak-gatekeeper.1   dcm4che/keycloak-gatekeeper:6.0.1                        arc-node            Running             Running 6 minutes ago                       
-    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:6.0.0-16.2-logstash                     arc-node            Running             Running 3 minutes ago                       
-    wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.4.44-16.2                       db-node             Running             Running 3 minutes ago                       
-    odxv7xanq173        dcm4chee_logstash.1              dcm4che/logstash-dcm4chee:6.7.1-8                        elk-node            Running             Running 6 minutes ago                       
-    x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana-oss:6.7.1                elk-node            Running             Running 6 minutes ago                       
-    bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch-oss:6.7.1  elk-node            Running             Running 6 minutes ago                       
-    589p3yv4vlus        dcm4chee_arc.1                   dcm4che/dcm4chee-arc-psql:5.16.2-logstash-secure         arc-node            Running             Running 4 minutes ago                       
-    xeh6u4zg205u        dcm4chee_db.1                    dcm4che/postgres-dcm4chee:11.2-16                        db-node             Running             Running 4 minutes ago                       
+    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:6.0.1-17.0                              arc-node            Running             Running 3 minutes ago                       
+    wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.4.44-17.0                       db-node             Running             Running 3 minutes ago                       
+    odxv7xanq173        dcm4chee_logstash.1              dcm4che/logstash-dcm4chee:7.1.1-9                        elk-node            Running             Running 6 minutes ago                       
+    x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana-oss:7.1.1                elk-node            Running             Running 6 minutes ago                       
+    bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1  elk-node            Running             Running 6 minutes ago                       
+    589p3yv4vlus        dcm4chee_arc.1                   dcm4che/dcm4chee-arc-psql:5.17.0-secure                  arc-node            Running             Running 4 minutes ago                       
+    xeh6u4zg205u        dcm4chee_db.1                    dcm4che/postgres-dcm4chee:11.2-17                        db-node             Running             Running 4 minutes ago                       
     ```
 
 5. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
