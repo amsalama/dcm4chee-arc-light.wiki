@@ -21,7 +21,7 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.15.x to 5.16.y). So one does not need to update the database schema
+of the version number (e.g. from 5.16.x to 5.17.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.16.0 to 5.16.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
@@ -33,15 +33,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.16-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.17-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.16-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.17-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.16-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.17-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.16-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.17-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.16-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.17-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.16-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.17-oracle.sql
 
 ### MS SQL Server
 
@@ -141,10 +141,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.15.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.2.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.2.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.17.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -183,13 +184,10 @@ If upgrading secured version of archive, then also refer [Secured Archive LDAP U
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.16.2 
+Latest version of DCM4CHEE Archive available is 5.17.0 
 
 If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
-
-
-Refer below points **only if upgrading archive upto versions 5.16.0**
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
 
@@ -203,7 +201,7 @@ Refer below points **only if upgrading archive upto versions 5.16.0**
         > rm -r modules/com/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
 
-3. If upgrading to version 5.13.2 or newer, update querydsl libraries to 4.2.1 as JBoss modules:
+3. **Only if upgrading archive upto versions 5.16.0** : Update querydsl libraries to 4.2.1 as JBoss modules (if upgrading to version 5.13.2 upto 5.16.0)
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
@@ -279,14 +277,33 @@ and `Export10`by default to enable greater configurability for processing tasks 
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=Rejection --entries=java:/jms/queue/Rejection
 
-15. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+15. If upgrading to 5.16.2 or newer, remove the `CMoveSCU` queue and create new JMS queues for `Retrieve` 
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] jms-queue remove --queue-address=CMoveSCU
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve1 --entries=java:/jms/queue/Retrieve1
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve2 --entries=java:/jms/queue/Retrieve2
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve3 --entries=java:/jms/queue/Retrieve3
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve4 --entries=java:/jms/queue/Retrieve4
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve5 --entries=java:/jms/queue/Retrieve5
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve6 --entries=java:/jms/queue/Retrieve6
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve7 --entries=java:/jms/queue/Retrieve7
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve8 --entries=java:/jms/queue/Retrieve8
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve9 --entries=java:/jms/queue/Retrieve9
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve10 --entries=java:/jms/queue/Retrieve10
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve11 --entries=java:/jms/queue/Retrieve11
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve12 --entries=java:/jms/queue/Retrieve12
+        [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve13 --entries=java:/jms/queue/Retrieve13
+
+16. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
 
-16. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
+17. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-17. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
+18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)

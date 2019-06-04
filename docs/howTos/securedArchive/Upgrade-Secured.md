@@ -3,11 +3,11 @@ and [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade#update-lda
 In addition to upgrading [Wildfly](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade#update-wildfly-deployment) 
 below upgrade also needs to be done for secured archive.
 
-NOTE : _**If upgrading from 5.16.0 (or lower) to 5.16.1 (or higher), complete [new setup](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
+NOTE : _**If upgrading from 5.16.0 (or older) to 5.16.1 (or newer), complete [new setup](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
 of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
 
 
-Refer below configuration **only if upgrading archive upto versions 5.16.0**
+Refer below configuration **Only if upgrading archive upto versions 5.16.0 or older OR if upgrading to 5.16.2 or newer**
 
 ## Wildfly Configuration
 
