@@ -5,8 +5,8 @@ patient demographics query provider.
  
 Patient Verification using PDQ service can be done as : 
 - [Scheduler triggered](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Patient-Verification-against-external-Patient-Demographics-Provider) 
-- [User triggered Query](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/PDQ-RS/queryPatientDemographics)
-- [User triggered Update](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/PDQ-RS/verifyPatientDemographics)
+- [User triggered Query](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/queryPatientDemographics)
+- [User triggered Update](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/updatePatientDemographics)
 
 ## Configuration
 

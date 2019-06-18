@@ -13,7 +13,7 @@ or using the [[Apply Retention Policy]].
 - Study Retention Policy can be configured on : 
     - Archive device level : Set expiration date to studies on 
         - receive of DICOM objects by **any** Application Entity of Archive.
-        - [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy)
+        - [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/applyRetentionPolicy)
           invoked using **any** AE.
      
       Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. Go to `Extensions` 
@@ -21,7 +21,7 @@ or using the [[Apply Retention Policy]].
     
     - Archive Application AE extension level : Set expiration date to studies on receive of HL7 messages by **this** 
         - receive of DICOM objects by **this** Application Entity of Archive.
-        - [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy)
+        - [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/applyRetentionPolicy)
           invoked using **this** AE.
       
       Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. Go to its `Child Objects` 

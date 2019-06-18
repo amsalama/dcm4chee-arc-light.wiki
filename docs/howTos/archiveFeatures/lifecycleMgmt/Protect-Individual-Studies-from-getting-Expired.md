@@ -6,13 +6,13 @@ Date` in one of the following ways :
 - [[Study Retention Policy triggered on C-Store]]
 - [[Apply Retention Policy]]
 - [[HL7 Triggered Expire Studies]]
-- Using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateStudyExpirationDate) 
+- Using [Update Study Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/UpdateStudyExpirationDate) 
 with path parameter `expirationDate=never`.
 
 - Protecting studies/series also ensures that these will not be picked by [[Reject Expired Studies]].
 
 Note : 
-- Using [Update Series Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/UpdateSeriesExpirationDate) 
+- Using [Update Series Expiration Date](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/UpdateSeriesExpirationDate) 
 with path parameter `expirationDate=never` to protect series is _**not**_ allowed. 
 
 ## Configuration

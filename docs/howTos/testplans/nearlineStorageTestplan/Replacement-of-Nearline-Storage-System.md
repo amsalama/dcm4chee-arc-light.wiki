@@ -146,5 +146,5 @@ export the objects from nearline1 to nearline2.
         dicomAETitle: DCM4CHEE
         dicomDescription: Copy to NEARLINE Storage2
     
-- Export the objects from nearline1 to nearline2 using RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/EXPORT-RS/exportMatchingStudies)
+- Export the objects from nearline1 to nearline2 using RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies)
 and passing the query parameter `storageID=nearline1` 

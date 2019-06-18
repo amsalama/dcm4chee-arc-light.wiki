@@ -18,7 +18,7 @@ for backup archive where objects of expired studies need to be moved/exported.
 expiration date has been reached. Set `Reject Entity for Data Retention Expiry` to `True`
 - On this exporter select `True` against the field `Reject Entity for Data Retention Expiry` and `Save`.
 - Create a `Study Retention Policy` which can be applied to objects of the study either when they are stored to the 
-archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy) 
+archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/applyRetentionPolicy) 
 RESTful service. To do this go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. 
 Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of 
 `Archive device`. In its `Child Objects` add a new `Study Retention Policy`.
@@ -91,7 +91,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 - As per the above configuration, the retention period has been set to `1 year`. For testing purpose, one may choose to 
 lower this period.
 - `Study Retention Policy` configured above can be applied to objects of the study either when they are stored to the 
-archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/IOCM-RS/applyRetentionPolicy)
+archive or using the [Apply Retention Policy](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IOCM-RS/applyRetentionPolicy)
 - Alternatively, using `HL7 Study Retention Policy`, one may send HL7 messages to the archive to trigger setting of 
 expiration date to the studies of the patient.  
 - Once the expiration date is reached, one may verify in the `Monitoring page -> Export tab`, if the export of expired 

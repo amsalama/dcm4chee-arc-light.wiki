@@ -38,7 +38,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Testing
 
-- Use RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/EXPORT-RS/exportMatchingStudies) 
+- Use RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies) 
 by setting the query parameter `storageID=oldStorageID`. The path parameter `{exporterID}` shall be the Exporter that 
 was created above.
 - Once the export of objects from old to new storage systems has been completed, you can see info in the server logs 

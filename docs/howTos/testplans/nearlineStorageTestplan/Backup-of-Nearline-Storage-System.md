@@ -128,7 +128,7 @@ External Archive Configuration :
         dicomAssociationInitiator: TRUE
         dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=test-ng,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 
-- Export the objects from nearline1 to external archive using RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger.json#/EXPORT-RS/exportMatchingStudies)
+- Export the objects from nearline1 to external archive using RESTful service [Export Matching Studies](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies)
 and passing the query parameter `storageID=nearline1` 
 
 - One may also do a C-Move from external archive to `rc` storage system to retrieve the objects when needed. To do this, 

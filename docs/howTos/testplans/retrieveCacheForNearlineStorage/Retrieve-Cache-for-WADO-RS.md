@@ -22,7 +22,7 @@ This means that object(s) are first copied to the retrieve cache from nearline s
          iuid=1.3.12.2.1107.5.8.1.12345678.199508041417040742898 - ?
          tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
-- Trigger [WADO-RS Retrieve Study request](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/swagger-dicom.json#/WADO-RS/RetrieveStudy)  
+- Trigger [WADO-RS Retrieve Study request](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/WADO-RS/RetrieveStudy)  
 
 - One would see in the Wildfly server [log](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/log-wadoRS.txt) 
 that when the WADO-RS Retrieve Study request is received by archive it first copies instance(s) from nearline storage to retrieve-cache 
