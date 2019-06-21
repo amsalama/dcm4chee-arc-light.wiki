@@ -537,7 +537,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     and `https://<arc-node>:8443/dcm4chee-arc/ui2` as `Root URL`.
 
     If you want to be able to access the Archive UI also at `http://<arc-node>:8080/dcm4chee-arc/ui2`, you have to
-    add `http://<arc-node>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` in the client `Settings` tab:
+    add `http://<arc-node>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://<arc-node>:8080` as
+    `Web Origin` in the client `Settings` tab:
 
     [[/images/keycloak-client-dcm4chee-arc-ui.png]]
 
