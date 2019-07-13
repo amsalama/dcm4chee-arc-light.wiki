@@ -16,12 +16,16 @@ integration with archive.
 2. Add values for the following two attributes :
  
  - Unsecured Archive or Secure Archive (only UI secured)
-    - Invoke Image Display Patient URL: `../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}`
-    - Invoke Image Display Study URL: `../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}`
+    - Invoke Image Display Patient URL:    
+`../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&target=_self`
+    - Invoke Image Display Study URL:    
+`../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&target=_self`
  
  - Secure Archive (both UI and RESTful secured)
-     - Invoke Image Display Patient URL: `../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_blank`
-     - Invoke Image Display Study URL: `../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&access_token={}&target=_self`
+     - Invoke Image Display Patient URL:    
+`../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_self`
+     - Invoke Image Display Study URL:    
+`../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&access_token={}&target=_self`
 
 and `Save` the configuration.
 
@@ -35,13 +39,13 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmInvokeImageDisplayPatientURL
-        dcmInvokeImageDisplayPatientURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
+        dcmInvokeImageDisplayPatientURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&target=_self
         -
         
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmInvokeImageDisplayStudyURL
-        dcmInvokeImageDisplayStudyURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
+        dcmInvokeImageDisplayStudyURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&target=_self
         
   - Secure Archive (both UI and RESTful secured)
   
@@ -50,7 +54,7 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmInvokeImageDisplayPatientURL
-        dcmInvokeImageDisplayPatientURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_blank
+        dcmInvokeImageDisplayPatientURL: ../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_self
         -
         
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
