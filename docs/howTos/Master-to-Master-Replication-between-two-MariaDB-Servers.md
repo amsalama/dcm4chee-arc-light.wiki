@@ -3,6 +3,7 @@
 s.o.:
 - [Official Image of MariaDB on Docker Hub](https://hub.docker.com/_/mariadb)
 - [Setting Up Replication in MariaDB Knowledge Base](https://mariadb.com/kb/en/library/setting-up-replication/)
+- [HA for MySQL and MariaDB - Comparing Master-Master Replication to Galera Cluster](https://severalnines.com/blog/ha-mysql-and-mariadb-comparing-master-master-replication-galera-cluster)
 
 1. #### Start first MariaDB instance
 
