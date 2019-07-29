@@ -109,10 +109,10 @@ s.o.:
 
 6. #### Connect second MariaDB instance as Slave to first MariaDB instance as Master:
 
-    Specify IP and Binary Log Co-ordinates of first MariaDB instance in command:
+    Specify Host/IP and Binary Log Co-ordinates of first MariaDB instance in command:
     ```console
     CHANGE MASTER TO
-      MASTER_HOST='192.168.99.103',
+      MASTER_HOST='<host/IP of node1>',
       MASTER_USER='replication_user',
       MASTER_PASSWORD='bigs3cret',
       MASTER_LOG_FILE='node1-bin.000003',
@@ -153,7 +153,7 @@ s.o.:
     specify IP and Binary Log Co-ordinates of the **second** MariaDB instance in command:
     ```console
     CHANGE MASTER TO
-      MASTER_HOST='192.168.99.104',
+      MASTER_HOST='<host/IP of node2>',
       MASTER_USER='replication_user',
       MASTER_PASSWORD='bigs3cret',
       MASTER_LOG_FILE='node2-bin.000004',
