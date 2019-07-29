@@ -10,13 +10,13 @@ s.o.:
     Start the first Maria DB server container on one node with activated binary log via [Docker Compose](https://docs.docker.com/compose)
     
     ```console
-    docker-compose -f mariadb1.yml up -d
+    docker-compose -f node1.yml up -d
     ```
-    with sample `mariadb1.yaml`:
+    with sample `node1.yaml`:
     ```yaml
     version: "3"
     services:
-      mariadb1:
+      mariadb:
         image: mariadb:10.4
         ports:
           - "3306:3306"
@@ -33,7 +33,9 @@ s.o.:
           - "--auto_increment_increment=2"
           - "--auto_increment_offset=1"
         volumes:
-          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
+          - dbdata:/var/lib/mysql
+    volumes:
+      dbdata:
     ```
 
 2. #### Create a Replication User
@@ -65,13 +67,13 @@ s.o.:
     Start the second Maria DB server container on the other node with activated binary log via [Docker Compose](https://docs.docker.com/compose)
     
     ```console
-    docker-compose -f mariadb2.yml up -d
+    docker-compose -f node2.yml up -d
     ```
-    with sample `mariadb2.yaml`:
+    with sample `node2.yaml`:
     ```yaml
     version: "3"
     services:
-      mariadb2:
+      mariadb:
         image: mariadb:10.4
         ports:
           - "3306:3306"
@@ -88,7 +90,9 @@ s.o.:
           - "--auto_increment_increment=2"
           - "--auto_increment_offset=2"
         volumes:
-          - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
+          - dbdata:/var/lib/mysql
+    volumes:
+      dbdata:
     ```
 
 5. #### Create a Replication User on second MariaDB instance
