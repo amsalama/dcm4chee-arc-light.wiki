@@ -21,6 +21,8 @@ To enable storing rejection note before objects to archive are stored, configure
 
 ## Tests
 
+The below mentioned tests may also be performed with [[Purge instance records from DB]] enabled.
+
 ### Instances Received Before Rejection Note
 
 #### Patient Safety
