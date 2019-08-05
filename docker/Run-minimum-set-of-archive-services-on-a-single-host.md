@@ -286,7 +286,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 Alternatively to [Docker Command Line](#use-docker-commandline) one may use
 [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
-1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as described [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 2. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
 

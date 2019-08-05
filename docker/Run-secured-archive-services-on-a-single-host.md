@@ -25,7 +25,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     $ docker network create dcm4chee_default
     ```
 
-2. ##### Start OpenLDAP Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
+2. ##### Start OpenLDAP Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
 
 3. ##### Start Keycloak Authentication Server
 
@@ -114,7 +114,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.4.0.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
     ```  
 
-4. ##### Start PostgreSQL Server as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
+4. ##### Start PostgreSQL Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
 
 5. ##### Start Wildfly with deployed dcm4che Archive 5 application
 
@@ -232,7 +232,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.)
 
-9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as descripted in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
+9. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#optional-send-ct-images-to-the-archive-using-dcm4chedcm4che-tools).
 
 10. ##### You may stop all 4 containers by:
     ```
@@ -365,9 +365,9 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as described [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
 
 6. ##### You may stop all 4 containers by:
     ```console

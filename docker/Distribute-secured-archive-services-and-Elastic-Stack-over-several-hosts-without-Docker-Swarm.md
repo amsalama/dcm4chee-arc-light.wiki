@@ -242,7 +242,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
     and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the
     `Secret` to for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as
-    descripted [above](#start-keycloak-gatekeeper-securing-kibana).
+    described [above](#start-keycloak-gatekeeper-securing-kibana).
     
     As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
@@ -523,11 +523,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as described in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
 
-6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as described [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
 
 7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
     If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the

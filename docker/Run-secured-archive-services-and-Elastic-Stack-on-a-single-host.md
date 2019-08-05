@@ -4,7 +4,7 @@
 
 ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
-##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
+##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).
 
 ##### [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html)
 
@@ -262,9 +262,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     - `-e WILDFLY_WAIT_FOR="ldap:389 db:5432 logstash:8514"` - delays the start of Wildfly until OpenLDAP slapd,
       PostgreSQL **and Logstash** are listening on the specified ports.
 
-9. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
+9. ##### Register the Archive UI as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak)
 
-10. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak)
+10. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak)
 
 11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
@@ -572,11 +572,11 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env`.
 
-4. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
+4. ##### Register the Archive UI as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as descripted in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
+5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
 
-6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as descripted [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as described [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak)
 
 7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
     If you configured the client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the value

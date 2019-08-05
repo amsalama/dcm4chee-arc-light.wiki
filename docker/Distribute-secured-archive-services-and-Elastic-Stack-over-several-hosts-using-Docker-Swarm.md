@@ -576,7 +576,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     [[/images/keycloak-client-kibana.png]].
 
     After saving by clicking the `Save` button, switch to the turning up `Credentials` tab and copy the `Secret` to
-    for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as descripted
+    for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as described
     [below](#deploy-keycloak-gatekeeper-securing-kibana-to-the-swarm).
     
     As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
@@ -953,9 +953,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     xeh6u4zg205u        dcm4chee_db.1                    dcm4che/postgres-dcm4chee:11.2-18                        db-node             Running             Running 4 minutes ago                       
     ```
 
-5. ##### Register the Archive UI as OIDC client in Keycloak as descripted in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
+5. ##### Register the Archive UI as OIDC client in Keycloak as described in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as descripted [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
+6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as described [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
 
 7. ##### (Conditional) Update Keyclock Gatekeeper service with adjusted Client Secret
     If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
