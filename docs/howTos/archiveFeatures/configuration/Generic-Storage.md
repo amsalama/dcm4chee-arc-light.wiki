@@ -4,7 +4,7 @@ User has the choice to configure one or more storages as per his application nee
 In cases where the disks may be full or where one wants to store parallely when there are multiple concurrent or sequential associations to the archive,
 then one may add more than one storage.  
 
-The storage can be referenced on : 
+The storage shall be referenced on : 
 
 - Archive device level for : Series Metadata Storage
 - Application Entity level for : Object Storage and/or Metadata Storage
