@@ -39,7 +39,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-17.1
+           -d dcm4che/slapd-dcm4chee:2.4.44-18.0
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -49,7 +49,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:11.2-17
+           -d dcm4che/postgres-dcm4chee:11.2-18
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -87,17 +87,17 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.16.0 to 5.17.1,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.16.1 to 5.18.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.16.1
 $ docker exec slapd-container-name update-data 5.16.2
 $ docker exec slapd-container-name update-data 5.17.0
+$ docker exec slapd-container-name update-data 5.17.1
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.17.1
-modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
+$ docker exec slapd-container-name update-data 5.18.0
+modifying entry "dcmWebAppName=DCM4CHEE,dicomDeviceName=test-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 If one made structural changes to the provided default configuration, then adjust the provided LDIF files -
@@ -107,48 +107,13 @@ $ docker cp slapd-container-name:/etc/ldap/data /tmp
 $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.2.0.ldif
 /tmp/data/update-config-5.2.1.ldif
-/tmp/data/update-config-5.3.0.ldif
-/tmp/data/update-config-5.3.1.ldif
-/tmp/data/update-config-5.4.0.ldif
-/tmp/data/update-config-5.4.1.ldif
-/tmp/data/update-config-5.5.0.ldif
-/tmp/data/update-config-5.5.1.ldif
-/tmp/data/update-config-5.5.2.ldif
-/tmp/data/update-config-5.6.0.ldif
-/tmp/data/update-config-5.7.0.ldif
-/tmp/data/update-config-5.7.1.ldif
-/tmp/data/update-config-5.7.2.ldif
-/tmp/data/update-config-5.8.0.ldif
-/tmp/data/update-config-5.8.1.ldif
-/tmp/data/update-config-5.9.0.ldif
-/tmp/data/update-config-5.9.2.ldif
-/tmp/data/update-config-5.9.3.ldif
-/tmp/data/update-config-5.10.0.ldif
-/tmp/data/update-config-5.10.1.ldif
-/tmp/data/update-config-5.10.2.ldif
-/tmp/data/update-config-5.10.3.ldif
-/tmp/data/update-config-5.10.4.ldif
-/tmp/data/update-config-5.10.5.ldif
-/tmp/data/update-config-5.10.6.ldif
-/tmp/data/update-config-5.11.0.ldif
-/tmp/data/update-config-5.12.0.ldif
-/tmp/data/update-config-5.13.0.ldif
-/tmp/data/update-config-5.13.1.ldif
-/tmp/data/update-config-5.13.2.ldif
-/tmp/data/update-config-5.13.3.ldif
-/tmp/data/update-config-5.14.0.ldif
-/tmp/data/update-config-5.14.1.ldif
-/tmp/data/update-config-5.15.0.ldif
-/tmp/data/update-config-5.15.1.ldif
-/tmp/data/update-config-5.16.0.ldif
-/tmp/data/update-config-5.16.1.ldif
-/tmp/data/update-config-5.16.2.ldif
-/tmp/data/update-config-5.17.0.ldif
+:
 /tmp/data/update-config-5.17.1.ldif
+/tmp/data/update-config-5.18.0.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.16.2.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.18.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -249,16 +214,16 @@ Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.13.x to 5.17.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.14.x to 5.18.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.14
 $ docker exec postgres-container-name update-schema 5.15
 $ docker exec postgres-container-name update-schema 5.16
+$ docker exec postgres-container-name update-schema 5.17
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.17
+$ docker exec postgres-container-name update-schema 5.18
 ALTER TABLE
 :
 ```
@@ -267,18 +232,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5.17-1
+$ docker exec postgres-container-name update-schema 5.18-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5.17-2
+$ docker exec postgres-container-name update-schema 5.18-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5.17-3
+$ docker exec postgres-container-name update-schema 5.18-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
@@ -319,7 +284,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.17.1
+           -d dcm4che/dcm4chee-arc-psql:5.18.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -331,22 +296,15 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-17.0 dcm4che/dcm4chee-arc-psql:5.17.0
-Untagged: dcm4che/slapd-dcm4chee:2.4.44-17.0
-Untagged: dcm4che/slapd-dcm4chee@sha256:6d5fa9c63537e46d6f469fcac84cc3936fc587b66850a9e9605c6bd106fcc56d
-Deleted: sha256:85f85d46c18c54af5f74b9c08137f80046ea767c9603ab4b024365dba31fdc88
-Deleted: sha256:024183f4e2fb9832877a7519c91be6f0a2826302f0230099c3e7ad18378a05f0
-Deleted: sha256:d76157902348548f94ce873f6352ea79283a6a6a31ac9e4b45c8fc4f0f07cd04
-Deleted: sha256:97a3675ced9eb12f9bf1bd6fc24639d8ff52e51fa39e836dedd9d7a1e9f558f5
-Deleted: sha256:194220bb0ab75a872c08801d6fd7cb01b3d600ffc381478704fde83400a2f2d3
-Deleted: sha256:b9d49373bc581afa75b4f1c64e3b30372569727c68d9658e46cb8a02c11c9bf8
-Deleted: sha256:ff8f5d95fd47b15ce7026f9bd3925f80a633736b16446dd4951132c55ccee2c0
-Deleted: sha256:42dec31db0cff8b952c20f17d4ed929843882f07483bee4ad17c6394179ed3fb
-Deleted: sha256:e8426cac8ceeb7913e48cb5d75b84a35edd5127cc14ae2ef488bbeaa8d19465e
-Deleted: sha256:2a136c63ded0764d54b97ba9bc7b7d5a1001b1250aafc50647a36d03e5f41814
-Untagged: dcm4che/dcm4chee-arc-psql:5.17.0
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:7c23bed738f2c2d242c0922471634b75b7e88cac3bc93ecf05fb2878e0560797
-Deleted: sha256:49ba06ecc7a10e10222c5436659df4360e0f09b04bb2fba393a13c2a7ff373f7
-Deleted: sha256:a5d64051bbe2e8959c9e19897cff23b9d5e25a0ca94ad8a2fa4e097f9d4abeab
-Deleted: sha256:d2db27f0595c1a85dd55634629e3c6a8644904071bc2ba21de686ed03e5d2761
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-17.1 dcm4che/dcm4chee-arc-psql:5.17.1 dcm4che/postgres-dcm4chee:11.2-17
+Untagged: dcm4che/slapd-dcm4chee:2.4.44-17.1
+Untagged: dcm4che/slapd-dcm4chee@sha256:c019fa35b8282d831314c44d8afa478d4838605176e7c2741eb8ca671717a920
+Untagged: dcm4che/dcm4chee-arc-psql:5.17.1
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:3c11ec00963b42bce49af7c007ac5863de956aa1d5cac1de5c8bc2af6e49c31e
+Deleted: sha256:33568b0f8e3560dbc0a9f7a6d4115af6471426c3d67bccee9f012bfdb401597e
+Deleted: sha256:43c21a11b49d593b86195e8f3b4be4050dadccc30d3733976262015a91cf84f3
+Deleted: sha256:3484c8270f7d8c3b7e987c115d5132fe6a7e24602b419a6ad29a1e22a34be834
+Deleted: sha256:199e2eb60565a94856cf1ff18488cb6456068496898f5735ce210a1eea40e3ae
+Untagged: dcm4che/postgres-dcm4chee:11.2-17
+Untagged: dcm4che/postgres-dcm4chee@sha256:39f6d4a0f826ccc1e3d188f5f70120014f6a93839ec6e8671495b2648aa87509
 ```
