@@ -298,7 +298,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch-oss:7.1.1
+        image: docker.elastic.co/elasticsearch/elasticsearch-oss:7.2.0
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
@@ -315,7 +315,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana-oss:7.1.1
+        image: docker.elastic.co/kibana/kibana-oss:7.2.0
         logging:
           driver: json-file
           options:
@@ -326,7 +326,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:7.1.1-9
+        image: dcm4che/logstash-dcm4chee:7.2.0-9
         logging:
           driver: json-file
           options:
