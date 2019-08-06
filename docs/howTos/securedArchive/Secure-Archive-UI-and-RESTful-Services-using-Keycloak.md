@@ -8,7 +8,7 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-16.0.0.Final](http://wildfly.org/downloads) and version 6.0.1 of [Keycloak 
+- Get the latest Java 8, [Wildfly-17.0.1.Final](http://wildfly.org/downloads) and version 6.0.1 of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-6.0.1.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
@@ -17,7 +17,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
                                   `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 16.0.0.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 17.0.1.Final location  
 
 ### Keycloak Standalone Server Configuration 
 
@@ -81,7 +81,8 @@ unchanged. `Valid Redirect URI` shall have 2 values which can be added using the
     ````
     Root URL            : https://<host>:8443/dcm4chee-arc/ui2
     Admin URL           : https://<host>:8443/dcm4chee-arc/ui2
-    Web Origins         : https://<host>:8443
+    Web Origins         : http://<host>:8080
+                        : https://<host>:8443
     Valid Redirect URI  : http://<host>:8080/dcm4chee-arc/ui2/*
                           https://<host>:8443/dcm4chee-arc/ui2/*
     ````
@@ -245,19 +246,19 @@ bit and Mac OS X caused by missing native components for these platforms):
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-16.0.0.Final
+          JBOSS_HOME: /home/work/wildfly-17.0.1.Final
         
           JAVA: /usr/lib/jvm/java-8-oracle/bin/java
         
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n 
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED 
         
         =========================================================================
         
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.0.Final
-        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.5.Final
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.1.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.8.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 16.0.0.Final (WildFly Core 8.0.0.Final) started in 4637ms - Started 396 of 623 services (381 services are lazy, passive or on-demand)
+        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 17.0.1.Final (WildFly Core 9.0.2.Final) started in 4637ms - Started 396 of 623 services (381 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 

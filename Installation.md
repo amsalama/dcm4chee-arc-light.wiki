@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 16.0.0](http://wildfly.org/downloads) - current archive version (5.17.0 or higher) **can be run with Wildfly version 14 onwards!**
+- [Wildfly 17.0.1](http://wildfly.org/downloads) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 10.4](http://www.postgresql.org/download)
@@ -386,7 +386,7 @@ Import default configuration into LDAP Server
     and mapping of HL7 fields in incoming HL7 messages. 
 
 7.  One may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
-    `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH`.
+    `AS_RECEIVED`, `DCM4CHEE`, `IOCM_REGULAR_USE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` and `IOCM_WRONG_MWL`.
   
 8.  One may [change the default Storage Directory](Generic-Storage):
     `/var/local/dcm4chee-arc/fs1`.
@@ -490,19 +490,19 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/gunter/wildfly-16.0.0.Final
+          JBOSS_HOME: /home/gunter/wildfly-17.0.1.Final
         
           JAVA: java
         
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED
         
         =========================================================================
         
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.7.0.Final
-        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.3.2.Final
-        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.1.Final
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.1.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.8.Final
+        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 16.0.0.Final (WildFly Core 8.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 17.0.1.Final (WildFly Core 9.0.2.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
