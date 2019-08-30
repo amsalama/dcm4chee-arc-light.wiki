@@ -1,6 +1,6 @@
 ###### Secured Archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server
 
-[[/images/secured-archive-services.png]]
+[[/uml/secured-archive-services.svg]]
 
 ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 

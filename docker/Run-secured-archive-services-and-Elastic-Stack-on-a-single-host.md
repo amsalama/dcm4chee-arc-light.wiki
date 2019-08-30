@@ -1,6 +1,6 @@
 ###### Secured archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products)
 
-[[/images/secured-archive-with-elk-services.png]]
+[[/uml/secured-archive-with-elk-services.svg]]
 
 ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 

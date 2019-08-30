@@ -1,6 +1,6 @@
 ###### Minimum Set of Archive services
 
-[[/images/min-archive-services.png]]
+[[/uml/min-archive-services.svg]]
 
 ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
