@@ -1,15 +1,19 @@
 @startuml
 
 node "Host A" {
+[OpenLDAP_A]
 [Keycloak_A]
 [MariaDB_A]
 }
 
 node "Host B" {
+[OpenLDAP_B]
 [Keycloak_B]
 [MariaDB_B]
 }
 
+component OpenLDAP as OpenLDAP_A
+component OpenLDAP as OpenLDAP_B
 component Keycloak as Keycloak_A
 component Keycloak as Keycloak_B
 component MariaDB as MariaDB_A
@@ -18,11 +22,15 @@ component MariaDB as MariaDB_B
 () "HTTP(s)" as HTTPA
 () "HTTP(s)" as HTTPB
 
-Keycloak_A --> MariaDB_A
-Keycloak_B --> MariaDB_B
-Keycloak_A <-> Keycloak_B : tcp:7600
-MariaDB_A <-> MariaDB_B : tcp:3306
-
 HTTPA -- Keycloak_A
-HTTPB -- Keycloak_B
+Keycloak_B -- HTTPB
+
+OpenLDAP_A <- Keycloak_A
+Keycloak_A -> MariaDB_A
+OpenLDAP_B <- Keycloak_B
+Keycloak_B -> MariaDB_B
+OpenLDAP_A <--> OpenLDAP_B : tcp:389
+Keycloak_A <--> Keycloak_B : tcp:7600
+MariaDB_A <--> MariaDB_B : tcp:3306
+
 @enduml
