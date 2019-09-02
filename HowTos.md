@@ -29,6 +29,7 @@
 - [[Storage Commitment]]
 - [[Update MWL status to COMPLETED for received studies]]
 - [[Validate hostname or IP address of association requester]]
+- [[Validate objects on storage]]
 
 ### Lifecycle Management
 - [[Expire Studies]]
