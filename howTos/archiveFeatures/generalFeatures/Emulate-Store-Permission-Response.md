@@ -36,13 +36,13 @@ One may either
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmStorePermissionServiceErrorCodePattern
-        dcmStorePermissionServiceErrorCodePattern: "errorcode"\s*:\s*"(\p{XDigit}{4})"
+        dcmStorePermissionServiceErrorCodePattern: errorCode\s*=\s*(\p{XDigit}{4})
         -
         
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmStorePermissionServiceErrorCommentPattern
-        dcmStorePermissionServiceErrorCommentPattern: "errorcomment"\s*:\s*"(.*)"
+        dcmStorePermissionServiceErrorCommentPattern: errorComment\s*=\s*(.*)
         -
         
         dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
