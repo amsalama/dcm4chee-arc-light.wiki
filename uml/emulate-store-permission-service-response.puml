@@ -1,0 +1,27 @@
+@startuml
+participant STORESCU
+participant DCM4CHEE
+STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+alt no such study in DB \nand no store permission service \nurl configured
+DCM4CHEE -> DCM4CHEE: compose response from object attributes
+note left
+    e.g.: PatientName=Name^Surname&
+      PatientID=P-123&
+      IssuerOfPatientID=HOSPITAL-XYZ
+end note
+
+DCM4CHEE -> DCM4CHEE: result = REGEXP(delegate, regex for permission)
+note left: e.g: (?<=patientName=)[^null].*?(?=,)
+
+alt result = false
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0124H)
+else result = true
+    DCM4CHEE -> DCM4CHEE: create study
+    DCM4CHEE -> DCM4CHEE: store object
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
+end
+else
+    DCM4CHEE -> DCM4CHEE: store object
+    STORESCU <-- DCM4CHEE: C-STORE-RSP (status: 0H)
+end
+@enduml

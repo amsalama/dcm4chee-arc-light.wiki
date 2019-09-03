@@ -13,7 +13,6 @@
 
 ### General Features
 - [[Access control based on Archive AEs]]
-- [[Authorize object storage by external service]]
 - [[Compression of received images]]
 - [[Export previous entity of replaced instances]]
 - [[External DICOM Archive for long term storage]]

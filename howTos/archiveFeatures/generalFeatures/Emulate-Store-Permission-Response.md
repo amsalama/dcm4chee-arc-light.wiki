@@ -1,17 +1,19 @@
 ### Overview
 
-This feature when configured would query an external RESTful service for storage permission before objects are stored on archive. Objects would be stored only if regular expression configured matches with the response received back from the Store Permission Provider.
+If no external service has been configured to authorize objects, archive checks if it has to emulate any store permission 
+service response. Objects are only stored if the configured store permission service response matches with regular expression 
+configured for store permission service response pattern.
 
-[[/uml/authorize-storage.svg]]
+[[/uml/emulate-store-permission-service-response.svg]]
 
 ### Configuration
 
 #### Using Archive UI
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and  
 `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`.
-2. Enter values in fields `Store Permission Service URL`, `Store Permission Service Response Pattern`, `Store Permission Cache Stale Timeout`,
-`Store Permission Cache Size`, `Store Permission Service Expiration Date Pattern`, `Store Permission Service Error Comment Pattern` and
-`Store Permission Service Error Code Pattern` as required by one's application needs and `Save`.
+2. Enter values in fields `Store Permission Service Response`, `Store Permission Service Response Pattern`, 
+`Store Permission Cache Stale Timeout`, `Store Permission Cache Size`, `Store Permission Service Error Comment Pattern` 
+and `Store Permission Service Error Code Pattern` as required by one's application needs and `Save`.
 
 #### Using LDAP
 
@@ -21,20 +23,14 @@ One may either
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
-        add: dcmStorePermissionServiceURL
-        dcmStorePermissionServiceURL: http://host.name/storage-permission/study/{0020000D}?patientId={00100020}&patientIdIssuer={00100021}&studyDescription={00081030}
+        add: dcmStorePermissionServiceResponse
+        dcmStorePermissionServiceResponse: patientID={00100020},patientName={00100010},errorCode=0110H,errorComment=errorMessage
         -
         
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmStorePermissionServiceResponsePattern
-        dcmStorePermissionServiceResponsePattern: "validation"\s*:\s*"true"
-        -
-        
-        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmStorePermissionServiceExpirationDatePattern
-        dcmStorePermissionServiceExpirationDatePattern: "expirationdate"\s*:\s*"([0-9]{8})"
+        dcmStorePermissionServiceResponsePattern: (?<=patientName=)[^null].*?(?=,)
         -
 		
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
