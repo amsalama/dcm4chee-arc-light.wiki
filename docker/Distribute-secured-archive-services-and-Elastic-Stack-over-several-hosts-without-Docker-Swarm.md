@@ -94,7 +94,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-18.0
+               -d dcm4che/slapd-dcm4chee:2.4.44-18.1
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
@@ -149,7 +149,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:6.0.1
+               -d dcm4che/keycloak:7.0.0
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -181,7 +181,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.18.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.18.1-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -270,7 +270,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e PROXY_CLIENT_ID=kibana
                -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
                -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-               -d dcm4che/keycloak-gatekeeper:6.0.1 \
+               -d dcm4che/keycloak-gatekeeper:7.0.0 \
                --openid-provider-timeout=120s \
                --tls-cert=/etc/certs/cert.pem \
                --tls-private-key=/etc/certs/key.pem \
@@ -372,7 +372,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-18.0
+        image: dcm4che/slapd-dcm4chee:2.4.44-18.1
         logging:
           driver: gelf
           options:
@@ -421,7 +421,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:6.0.1
+        image: dcm4che/keycloak:7.0.0
         logging:
           driver: gelf
           options:
@@ -444,7 +444,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.18.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.18.1-secure
         logging:
           driver: gelf
           options:
@@ -469,7 +469,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
       keycloak-gatekeeper:
-        image: dcm4che/keycloak-gatekeeper:6.0.1
+        image: dcm4che/keycloak-gatekeeper:7.0.0
         logging:
           driver: gelf
           options:

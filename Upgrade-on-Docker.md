@@ -39,7 +39,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-18.0
+           -d dcm4che/slapd-dcm4chee:2.4.44-18.1
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -87,16 +87,17 @@ adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.16.1 to 5.18.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.16.1 to 5.18.1,
 apply the update scripts for the previous versions, e.g.:
 ```
 $ docker exec slapd-container-name update-data 5.16.2
 $ docker exec slapd-container-name update-data 5.17.0
 $ docker exec slapd-container-name update-data 5.17.1
+$ docker exec slapd-container-name update-data 5.18.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.18.0
+$ docker exec slapd-container-name update-data 5.18.1
 modifying entry "dcmWebAppName=DCM4CHEE,dicomDeviceName=test-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -108,12 +109,12 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.2.0.ldif
 /tmp/data/update-config-5.2.1.ldif
 :
-/tmp/data/update-config-5.17.1.ldif
 /tmp/data/update-config-5.18.0.ldif
+/tmp/data/update-config-5.18.1.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.18.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.18.1.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -208,7 +209,7 @@ modifying entry "cn=config"
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number
-(e.g. from 5.17.0 to 5.17.1).
+(e.g. from 5.18.0 to 5.18.1).
 
 Optionally backup database into a text file, by
 ```
@@ -284,7 +285,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.18.0
+           -d dcm4che/dcm4chee-arc-psql:5.18.1
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -296,15 +297,13 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-17.1 dcm4che/dcm4chee-arc-psql:5.17.1 dcm4che/postgres-dcm4chee:11.2-17
-Untagged: dcm4che/slapd-dcm4chee:2.4.44-17.1
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-18.0 dcm4che/dcm4chee-arc-psql:5.18.0
+Untagged: dcm4che/slapd-dcm4chee:2.4.44-18.0
 Untagged: dcm4che/slapd-dcm4chee@sha256:c019fa35b8282d831314c44d8afa478d4838605176e7c2741eb8ca671717a920
-Untagged: dcm4che/dcm4chee-arc-psql:5.17.1
+Untagged: dcm4che/dcm4chee-arc-psql:5.18.0
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:3c11ec00963b42bce49af7c007ac5863de956aa1d5cac1de5c8bc2af6e49c31e
 Deleted: sha256:33568b0f8e3560dbc0a9f7a6d4115af6471426c3d67bccee9f012bfdb401597e
 Deleted: sha256:43c21a11b49d593b86195e8f3b4be4050dadccc30d3733976262015a91cf84f3
 Deleted: sha256:3484c8270f7d8c3b7e987c115d5132fe6a7e24602b419a6ad29a1e22a34be834
 Deleted: sha256:199e2eb60565a94856cf1ff18488cb6456068496898f5735ce210a1eea40e3ae
-Untagged: dcm4che/postgres-dcm4chee:11.2-17
-Untagged: dcm4che/postgres-dcm4chee@sha256:39f6d4a0f826ccc1e3d188f5f70120014f6a93839ec6e8671495b2648aa87509
 ```
