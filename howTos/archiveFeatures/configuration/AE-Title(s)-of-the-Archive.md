@@ -43,3 +43,4 @@ One should also rename the corresponding entry in the Unique AE Titles Registry 
         newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
+If you don't see the changed AE Title in other pages, try reloading the page (F5).
