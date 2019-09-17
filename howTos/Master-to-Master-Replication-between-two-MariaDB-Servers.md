@@ -12,7 +12,7 @@ s.o.:
     ```console
     docker-compose -f node1.yml up -d
     ```
-    with sample `node1.yaml`:
+    with sample `node1.yml`:
     ```yaml
     version: "3"
     services:
@@ -69,7 +69,7 @@ s.o.:
     ```console
     docker-compose -f node2.yml up -d
     ```
-    with sample `node2.yaml`:
+    with sample `node2.yml`:
     ```yaml
     version: "3"
     services:
