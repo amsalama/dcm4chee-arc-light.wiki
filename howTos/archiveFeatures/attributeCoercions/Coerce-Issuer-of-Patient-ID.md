@@ -34,6 +34,7 @@ One may either create a LDIF file to add attributes either on :
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCU
         dcmIssuerOfPatientIDFormat: {00100010,hash}-{00100030}
+        dcmNullifyIssuerOfPatientID: ALWAYS
         objectClass: dcmArchiveAttributeCoercion
         cn: EnsureUniqueIssuerOfPID
 
@@ -47,6 +48,7 @@ OR
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCU
         dcmIssuerOfPatientIDFormat: {00100010,hash}-{00100030}
+        dcmNullifyIssuerOfPatientID: ALWAYS
         objectClass: dcmArchiveAttributeCoercion
         cn: EnsureUniqueIssuerOfPID
         
