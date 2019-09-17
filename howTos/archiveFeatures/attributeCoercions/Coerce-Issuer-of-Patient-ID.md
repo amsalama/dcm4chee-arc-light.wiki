@@ -21,7 +21,7 @@ Archive : : (`Menu->Configuration` -> `Devices` -> `dcm4chee-arc` -> `Child obje
 -> `+ Add a new Attribute Coercion` against the field `Attribute Coercion`)
 
 Set `Name`, `DIMSE` as `C_STORE_RQ`, `DICOM Transfer Role` as `SCU`, `Issuer Of Patient ID Format` and/or 
-`Nullify Issuer of Patient ID (together with Issuer of Patient ID`) and (any other optional fields as required)`Save`.  
+`Nullify Issuer of Patient ID (together with Issuer of Patient ID`) and (any other optional fields as required) and `Save`.  
 
 ### Using LDAP  
 
