@@ -20,8 +20,8 @@ Archive : : (`Menu->Configuration` -> `Devices` -> `dcm4chee-arc` -> `Child obje
 -> `Extensions` -> `Network AE Extension` -> `Extensions` -> `Archvie Network AE` -> `Child objects` 
 -> `+ Add a new Attribute Coercion` against the field `Attribute Coercion`)
 
-Set `Name`, `DIMSE` as `C_STORE_RQ`, `DICOM Transfer Role` as `SCU`, `Issuer Of Patient ID Format` and/or 
-`Nullify Issuer of Patient ID` (together with `Issuer of Patient ID`; if `Nullify Issuer Of Patient ID` set to `MATCHING` or `NON_MATCHING`) and (any other optional fields as required) and `Save`.  
+Set `Name`, `DIMSE` as `C_STORE_RQ`, `DICOM Transfer Role` as `SCU`, `Issuer Of Patient ID Format` and (if needed)
+`Nullify Issuer of Patient ID` (together with `Issuer of Patient ID`; if `Nullify Issuer Of Patient ID` set to `MATCHING` or `NON_MATCHING`) and any other optional fields as required and `Save`.  
 
 ### Using LDAP  
 
