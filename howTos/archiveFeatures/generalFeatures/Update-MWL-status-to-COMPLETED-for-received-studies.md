@@ -56,7 +56,7 @@ sent to archive (as shown in point 2)
 
           storescu -c DCM4CHEE@localhost:11112  /path_to_study.dcm
 
-3. After waitng for the configured delay, verify the `Scheduled Procedure Step Status` of the modality worklist entries 
+3. After waiting for the configured delay, verify the `Scheduled Procedure Step Status` of the modality worklist entries 
 using the archive user interface as shown below :
 
 ![update-mwl-status.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/update-mwl-status.png)
