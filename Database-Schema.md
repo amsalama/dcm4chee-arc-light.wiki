@@ -5,6 +5,7 @@
 - [SQL Scripts for SQL Server](#sql-scripts-for-sql-server)
 
 ## Database Schema for PostgreSQL
+- [Version 5.19.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.19/index.html)
 - [Version 5.18.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.18/index.html)
 - [Version 5.17.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.17/index.html)
 - [Version 5.16.x](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.16/index.html)
@@ -25,6 +26,7 @@
 - [create-fk-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/docker-entrypoint-initdb.d/20_create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/docker-entrypoint-initdb.d/30_create-case-insensitive-index.sql)
 - [drop-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/drop-psql.sql)
+- [update-5.19-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.19-psql.sql)
 - [update-5.18-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.18-psql.sql)
 - [update-5.17-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.17-psql.sql)
 - [update-5.16-psql.sql](https://raw.githubusercontent.com/dcm4che-dockerfiles/postgres-dcm4chee/master/sql/update-5.16-psql.sql)
@@ -47,6 +49,7 @@
 ## SQL Scripts for MySQL
 - [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
 - [drop-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/drop-mysql.sql)
+- [update-5.19-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.19-mysql.sql)
 - [update-5.18-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.18-mysql.sql)
 - [update-5.17-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.17-mysql.sql)
 - [update-5.16-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/update-5.16-mysql.sql)
@@ -71,6 +74,7 @@
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-case-insensitive-index.sql)
 - [drop-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/drop-oracle.sql)
+- [update-5.19-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.19-oracle.sql)
 - [update-5.18-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.18-oracle.sql)
 - [update-5.17-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.17-oracle.sql)
 - [update-5.16-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/update-5.16-oracle.sql)
@@ -94,6 +98,7 @@
 - [create-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-sqlserver.sql)
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-fk-index.sql)
 - [drop-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/drop-sqlserver.sql)
+- [update-5.19-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.19-sqlserver.sql)
 - [update-5.18-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.18-sqlserver.sql)
 - [update-5.17-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.17-sqlserver.sql)
 - [update-5.16-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/update-5.16-sqlserver.sql)
