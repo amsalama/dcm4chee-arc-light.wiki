@@ -21,9 +21,9 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.17.x to 5.18.y). So one does not need to update the database schema
+of the version number (e.g. from 5.18.x to 5.19.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.18.0 to 5.18.1). For upgrading from an older version which second component of the version
+(e.g. from 5.19.0 to 5.19.1). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the data base schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version.
@@ -33,15 +33,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.18-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.19-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.18-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.19-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.18-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.19-mysql.sql
 
 ### Firebird
 
@@ -49,7 +49,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.18-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.19-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +57,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.18-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.19-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.18-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.19-oracle.sql
 
 ### MS SQL Server
 
@@ -132,7 +132,7 @@ If one made structural changes - e.g. by adding/removing Network Application Ent
 Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.15.0 to 5.18.1, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.15.0 to 5.19.0, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
@@ -143,10 +143,11 @@ the previous versions, e.g.:
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.17.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.17.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.18.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.18.1.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.18.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.19.0.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
@@ -185,7 +186,7 @@ If upgrading secured version of archive, then also refer [Secured Archive LDAP U
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.18.1 
+Latest version of DCM4CHEE Archive available is 5.19.0 
 
 If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
