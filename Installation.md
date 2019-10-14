@@ -490,19 +490,19 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/gunter/wildfly-17.0.1.Final
+          JBOSS_HOME: /home/work/wildfly-18.0.0.Final
         
           JAVA: java
         
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED
         
         =========================================================================
         
         08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.1.Final
-        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.8.Final
+        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 17.0.1.Final (WildFly Core 9.0.2.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.0.Final (WildFly Core 10.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
