@@ -26,15 +26,20 @@ $ sudo -i
 # exit
 ```
 
-##### Ensure that Logstash has write access to the docker host directory used to persist the fingerprint of the last audit message
+##### Ensure that Logstash has write access to the file used to persist the fingerprint of the last audit message
 
 You have to mount the file or parent directory specified by environment variable [HASH_FILE](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#hashtree_file)
 to a volume or host directory to avoid to start a new hash tree on every re-creation of the container. The file
-(or parent directory) must be writable by the logstash user of the container (uid=1000). E.g.:
-
+(or parent directory) must be writable by the logstash user of the container (uid=1000). E.g., for mapping the file:
 ```
 $ sudo mkdir -p /var/local/dcm4chee-arc/logstash
-$ sudo chown 1000:1000 /var/local/dcm4chee-arc/logstash
+$ sudo touch /var/local/dcm4chee-arc/logstash/filter-hashtree
+$ sudo chown 1000:1000 /var/local/dcm4chee-arc/logstash/filter-hashtree
+```
+or for mapping the parent directory
+```
+$ sudo mkdir -p /var/local/dcm4chee-arc/logstash
+$ sudo chown 1000:1000 /var/local/dcm4chee-arc/logstash  
 ```
 
 Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
