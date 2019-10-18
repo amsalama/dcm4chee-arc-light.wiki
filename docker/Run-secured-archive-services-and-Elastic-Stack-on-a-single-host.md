@@ -529,6 +529,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "8080:8080"
           - "8443:8443"
           - "9990:9990"
+          - "9993:9993"
           - "11112:11112"
           - "2575:2575"
         env_file: docker-compose.env

@@ -466,12 +466,13 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     -p 8080:8080 \
     -p 8443:8443 \
     -p 9990:9990 \
+    -p 9993:9993 \
     -p 11112:11112 \
     -p 2575:2575 \
     ```
-    publishes the http (`8080`) and https (`8443`) port of the web server and the http port (`9990`) of the
-    WildFly Administration Console, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application to
-    http(s) clients, DICOM applications and HL7 senders outside the swarm..
+    publishes the http (`8080`) and https (`8443`) port of the web server and the http (`9990`) and the https (`9993`)
+    port of the WildFly Administration Console, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application
+    to http(s) clients, DICOM applications and HL7 senders outside the swarm..
 
     The environment variables:
     ```
@@ -875,6 +876,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "8080:8080"
           - "8443:8443"
           - "9990:9990"
+          - "9993:9993"
           - "11112:11112"
           - "2575:2575"
         env_file: docker-compose.env
