@@ -20,17 +20,26 @@ Using Archive UI
 `Archive Device`.
 3. Then next go to its `Child Objects` and `+ (Add)` a `Storage Descriptor`.
 4. Enter values in fields `Storage ID` and `Storage URI`. One may choose to add values in other fields as well as required and `Save`.
-5. Depending on one's application needs, one may choose to reference this storage on Archive device level for storing 
+
+Depending on one's application needs, one may choose to reference this storage on Archive device level for storing 
 series metadata. One may also reference this storage on Application Entity level for storing objects and/or its metadata.
-6. To reference the storage on Archive device level for `Series Metadata Storage` purpose, go back to the `Device` page
-and use `Edit Device` of `dcm4chee-arc` device. Go to `Extensions` and `Edit Extension` of `Device Extension`. Again go 
-to its `Extensions` and `Edit extension` of `Archive Device`. `+ (Add)` a `Series Metadata Storage ID`. Enter the value of 
+
+To reference the storage on Archive device level for `Series Metadata Storage` purpose:
+* Go back to the `Device` page
+* Use `Edit Device` of `dcm4chee-arc` device.
+* Go to `Extensions` and `Edit Extension` of `Device Extension`.
+* Again go to its `Extensions` and `Edit extension` of `Archive Device`.
+* Go to `Attributes`
+* Check on the `Series Metadata Storage ID` list the value(s) of 
 Storage ID that was used while creating the Storage Descriptor in Step 4.
-7. To reference the storage on Application Entity level for `Object Storage` and/or `Metadata Storage` purpose, go back to `dcm4chee-arc` device level 
-and go to `Child Objects`. Select an application entity from `Network AEs` which should reference this storage. Go to its 
-`Extensions` of `Network AE Extension`. Again go to its `Extensions` and `Edit Extension` of `Archive Network AE` field. 
-`+ (Add)` a `Object Storage ID` and/or `Metadata Storage ID` fields. Enter the value of Storage ID that was used while 
-creating the Storage Descriptor in Step 4.
+
+To reference the storage on Application Entity level for `Object Storage` and/or `Metadata Storage` purpose:
+* Go back to `dcm4chee-arc` device level 
+* Go to `Child Objects` and select an application entity from `Network AEs` which should reference this storage.
+* Go to its `Extensions` of `Network AE Extension`.
+* Again go to its `Extensions` and `Edit Extension` of `Archive Network AE` field.
+* Go to `Attributes`
+* Check on the `Object Storage ID` and/or `Metadata Storage ID` lists the value(s) of Storage ID that was used while creating the Storage Descriptor in Step 4.
 
 
 Using LDAP
