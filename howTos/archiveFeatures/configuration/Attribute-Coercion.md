@@ -23,7 +23,7 @@ is updated as well.
     needs to be configured. Go to `Extensions` and `Edit extension` of `Network AE Extension`. Again go to its `Extensions` 
     and `Edit extension` of `Archive Network AE`. Go to `Child Objects` and select `+` for adding `Attribute Coercion`.
 2. Add values in the fields `Name`, `DIMSE`, `DICOM Transfer Role` as per one's requirements. One may choose to add optional 
-fields like `AE Title`, `SOP Class` etc as well for the attribute coercion rule to be more specific. One may also use the 
+fields like `Conditions`, `SOP Class` etc as well for the attribute coercion rule to be more specific. One may also use the 
 `URI` field to point to the stylesheet which should be used for this attribute coercion rule and `Save`.
 
 ### Using LDAP
@@ -39,7 +39,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         cn: Ensure PID Issuer
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCU
-        dcmAETitle: TESTAET
+        dcmProperty: SendingApplicationEntityTitle=TESTAET
         dcmNoKeywords: TRUE
         dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
     
@@ -53,7 +53,7 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
         cn: Ensure PID Issuer
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCU
-        dcmAETitle: TESTAET
+        dcmProperty: SendingApplicationEntityTitle=TESTAET
         dcmNoKeywords: TRUE
         dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/ensure-pidIssuer.xsl
 

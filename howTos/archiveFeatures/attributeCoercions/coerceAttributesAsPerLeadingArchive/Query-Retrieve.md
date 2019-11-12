@@ -41,7 +41,7 @@ One may either
         cn: Leading DCMQRSCP
         dcmDIMSE: C_STORE_RQ
         dicomTransferRole: SCP
-        dcmAETitle: STORESCP
+        dcmProperty: ReceivingApplicationEntityTitle=STORESCP
         dcmLeadingCFindSCP: QRSCP
         -
 

@@ -86,7 +86,7 @@ these are packaged by default in the vendor data.
     
         dn: cn=Merge MWL,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmDIMSE: C_STORE_RQ
-        dcmAETitle: MERGE_MWL
+        dcmProperty: SendingApplicationEntityTitle=MERGE_MWL
         dicomTransferRole: SCU
         dcmMergeMWLMatchingKey: StudyInstanceUID
         dcmMergeMWLTemplateURI: ${jboss.server.temp.url}/dcm4chee-arc/mwl2series.xsl
@@ -126,7 +126,7 @@ these are packaged by default in the vendor data.
        cn: Correct VR
        dcmDIMSE: C_STORE_RQ
        dicomTransferRole: SCP
-       dcmAETitle: CORRECT_VR
+       dcmProperty: ReceivingApplicationEntityTitle=CORRECT_VR
        dcmNoKeywords: TRUE
        dcmURI: ${jboss.server.temp.url}/dcm4chee-arc/correct-vr.xsl
        
@@ -139,7 +139,7 @@ these are packaged by default in the vendor data.
    
        dn: cn=Ensure PID,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
        dcmDIMSE: C_STORE_RQ
-       dcmAETitle: ENSURE_PID
+       dcmProperty: SendingApplicationEntityTitle=ENSURE_PID
        dicomTransferRole: SCU
        objectClass: dcmArchiveAttributeCoercion
        dcmNoKeywords: TRUE
@@ -155,7 +155,7 @@ these are packaged by default in the vendor data.
    
        dn: cn=Nullify PN,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
        dcmDIMSE: C_STORE_RQ
-       dcmAETitle: NULLIFY_PN
+       dcmProperty: ReceivingApplicationEntityTitle=NULLIFY_PN
        dicomTransferRole: SCP
        objectClass: dcmArchiveAttributeCoercion
        dcmNoKeywords: TRUE
