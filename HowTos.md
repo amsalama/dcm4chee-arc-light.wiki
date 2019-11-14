@@ -7,6 +7,7 @@
 - [[Supported Audit Messages and Events]]
 
 ### Attribute Coercions
+- [[Anonymize objects on Retrieve]]
 - [[Coerce attributes as per Leading Archive]]
 - [[Coerce Issuer of Patient ID]]
 - [[Coerce received DICOM objects attributes by XSLT]]

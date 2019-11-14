@@ -60,9 +60,9 @@ OR
    and import it to the LDAP Server by using the _ldapadd_ command line utility or the _LDIF Import..._ function of
 [Apache Directory Studio](https://directory.apache.org/studio/) 
 
-- or directly use its _New Entry..._ function to create corresponding _Export Rule_ entries.
+- or directly use its _New Entry..._ function to create corresponding _Attribute Coercion_ entries.
    OR directly use the _New Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
-to create corresponding _Export Rule_ entries on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on 
+to create corresponding _Attribute Coercion_ entries on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on 
 Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration. 
 
 One may refer to [Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#id1) to 
