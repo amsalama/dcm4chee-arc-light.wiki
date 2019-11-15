@@ -1,7 +1,7 @@
 In order to enable the UI to dispatch queries to External AETs it is necessary that:
 
 1. A [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html) with HTTP/HTTPS [Protocol](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkConnection.html#dcmprotocol) is defined in the related device.
-2. A [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the QIDO-RS [ServiceClass](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined, referencing the external [AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dicomaetitle), the above [Connection](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dicomnetworkconnectionreference) and providing [Path](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebservicepath) to the QIDO service endpoint
+2. A [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the QIDO-RS [Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined, referencing the external [AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dicomaetitle), the above [Connection](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dicomnetworkconnectionreference) and providing [Path](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebservicepath) to the QIDO service endpoint
 
 Such a web application then can be selected and used for queries from the UI.
 
@@ -9,7 +9,7 @@ In case the target AET does not provide QIDO-RS, it is possible to mock up QIDO-
 
 We will present two examples the two above situations:
 
-1. The AET `EXT_AET` provides QIDO-RS on `http://ext.aet.host:80/QIDO_Path`
+1. The AET `EXT_AET` provides QIDO-RS on `http://ext.aet.host:80/qido/path`
 2. The AET `EXT_AET` does not provide QIDO-RS. In this case, we assume the dcm4chee archive RS services are accessible from the UI via `http://dcm4chee.arc.host:8080`. We further assume that a `DCM4CHEE` Archive AET is defined within the dcm4chee archive and shall be used as Calling AET in the resulting C-FIND requests to `EXT_AET`.
 
 In both cases, we assume `ext_aet` as device name for the External AET.
@@ -32,7 +32,7 @@ dn: dcmWebAppName=EXT_AET,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configurat
 objectClass: dcmWebApp
 dcmWebAppName: EXT_AET
 dcmWebServiceClass: QIDO_RS
-dcmWebServicePath: /QIDO_Path
+dcmWebServicePath: /qido/path
 dicomNetworkConnectionReference: cn=http,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 dicomDescription: QIDO-RS Web Application for EXT_AET
 dicomAETitle: EXT_AET
