@@ -204,7 +204,7 @@ using Property (`dcmProperty`) in the format `<name>=<value>`.
 
     By 
     
-    Name (LDAP Attribute) | Configured on Level | Value (example)
+    Name (LDAP Attribute) | Configure on Level | Value (example)
     --- | --- | ---
     Property (dcmProperty) | Web Application | IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
     Property (dcmProperty) | Web Application | IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
