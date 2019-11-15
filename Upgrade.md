@@ -182,21 +182,33 @@ Device level. The corresponding lines in `update-config-5.10.2.ldif` are
 or apply one's change afterwards again - either directly in LDAP or using the UI.
 
 - In v5.19.1, following configurations for the Invoke Image Display URLs have changed : 
+  - Attribute Coercions (used either on Archive Device or Archive Network AE level) : The LDAP attribute which 
+  referenced the _**AE Title**_ (`dcmAETitle`) and _**Hostname**_ (`dcmHostname`) have been now removed and no longer supported. These 
+  can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on their _**DICOM Transfer Role**_ (`dicomTransferRole`). 
   
+      Restriction | SCU | SCP
+      --- | --- | ---
+      AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
+      Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
   - Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
 _**Invoke Image Display Study URL**_ (`dcmInvokeImageDisplayStudyURL`) used either on Archive Device or Archive Network AE 
 level have been now removed and no longer supported. This has been now moved on Web Application level, where it can be set 
 using Property (`dcmProperty`) in the format `<name>=<value>`. 
-E.g.: `IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}` or 
-`IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}`
-  - Attribute Coercions (used either on Archive Device or Archive Network AE level) : The LDAP attribute which 
-referenced the _**AE Title**_ (`dcmAETitle`) and _**Hostname**_ (`dcmHostname`) have been now removed and no longer supported. These 
-can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on their _**DICOM Transfer Role**_ (`dicomTransferRole`). 
-
-    Restriction | SCU | SCP
+    
+    Replace any existing configuration 
+    
+    Name (LDAP Attribute) | Configured on Level | Value (example)
     --- | --- | ---
-    AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
-    Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
+    Invoke Image Display Patient URL (dcmInvokeImageDisplayPatientURL) | Archive Device or Archive Network AE | http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
+    Invoke Image Display Study URL (dcmInvokeImageDisplayStudyURL) | Archive Device or Archive Network AE | http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
+
+    By 
+    
+    Name (LDAP Attribute) | Configured on Level | Value (example)
+    --- | --- | ---
+    Property (dcmProperty) | Web Application | IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
+    Property (dcmProperty) | Web Application | IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
+
 
 If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#ldap-configuration)
 
