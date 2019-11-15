@@ -8,8 +8,8 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-18.0.0.Final](http://wildfly.org/downloads) and version 7.0.0 of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-7.0.0.html)
+- Get the latest Java 8, [Wildfly-18.0.0.Final](http://wildfly.org/downloads) and version 7.0.1 of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-7.0.1.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
@@ -17,7 +17,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
                                   `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 17.0.1.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 18.0.0.Final location  
 
 ### Keycloak Standalone Server Configuration 
 
@@ -186,10 +186,10 @@ bit and Mac OS X caused by missing native components for these platforms):
     > cd  $WILDFLY_HOME
     > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
     ````
-- Install jclouds 2.1.0 libraries as JBoss modules:
+- Install jclouds 2.2.0 libraries as JBoss modules:
     ````
     > cd  $WILDFLY_HOME
-    > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
+    > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.0-noguava.zip
     ````
 - Install ecs-object-client 3.0.0 libraries as JBoss modules:
 

@@ -11,8 +11,8 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.18.1</td>
-        <td>Sep 2019</td>
+        <td>V5.19.1</td>
+        <td>Nov 2019</td>
     </tr>
     <tr>
         <th>Integration Profiles Implemented</th>
@@ -427,6 +427,15 @@
     </tr>
     <tr>
         <td>Image Manager</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
+        <td rowspan="2">Post-Acquisition Workflow (PAWF)</td>
+        <td>Workitem Manager</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
+        <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
 </table>

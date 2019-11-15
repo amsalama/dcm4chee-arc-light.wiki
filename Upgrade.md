@@ -128,65 +128,81 @@ using OpenLDAP CL utility ldapmodify:
 Update LDAP Data
 ----------------
 
-If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
+- If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
 Archive devices - to the provided default configuration, one has to adjust the provided `update-data-VERSION.ldif` files
 in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
 Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.15.0 to 5.19.0, one has to apply the update scripts for
+version than the most-recent previous version, e.g. from 5.16.0 to 5.19.1, one has to apply the update scripts for
 the previous versions, e.g.:
 ```
 > $ cd $DCM4CHEE_ARC/ldap
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.15.1.ldif
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.16.2.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.17.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.17.1.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.18.0.ldif
 > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.18.1.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.19.0.ldif
 ```
 before one can update the LDAP configuration for the current version by:
 ```
-> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.19.0.ldif
+> $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.19.1.ldif
 Enter LDAP Password:
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 
-Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
+- Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
 caused by the insert of an universal Audit Suppress Criteria to existing Audit Loggers of the Archive Device.
 You may either remove that Audit Suppress Criteria from the Audit Logger(s)
-- using the UI in v5.10.4+, or
-- remove the Audit Logger child node directly in LDAP by applying
+  - using the UI in v5.10.4+, or
+  - remove the Audit Logger child node directly in LDAP by applying
     ````
     dn: cn=cn,cn=Audit Logger,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     changetype: delete
     ````
 
-In v5.10.2, the configuration which Storage System is used by a particular Archive AE changed:
+- In v5.10.2, the configuration which Storage System is used by a particular Archive AE changed:
 The LDAP attribute which reference the Storage ID for object storage used by the AE changed from `dcmStorageID` to
 `dcmObjectStorageID`, and it's no longer possible to configure a default Storage ID used for object storage on
 Device level. The corresponding lines in `update-config-5.10.2.ldif` are
-```
-dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-delete: dcmStorageID
--
-
-dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-changetype: modify
-add: dcmObjectStorageID
-dcmObjectStorageID: fs1
--
-```
-If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
+    ```
+    dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: modify
+    delete: dcmStorageID
+    -
+    
+    dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: modify
+    add: dcmObjectStorageID
+    dcmObjectStorageID: fs1
+    -
+    ```
+  If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
 or apply one's change afterwards again - either directly in LDAP or using the UI.
+
+- In v5.19.1, following configurations for the Invoke Image Display URLs have changed : 
+  
+  - Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
+_**Invoke Image Display Study URL**_ (`dcmInvokeImageDisplayStudyURL`) used either on Archive Device or Archive Network AE 
+level have been now removed and no longer supported. This has been now moved on Web Application level, where it can be set 
+using Property (`dcmProperty`) in the format `<name>=<value>`. 
+E.g.: `IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}` or 
+`IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}`
+  - Attribute Coercions (used either on Archive Device or Archive Network AE level) : The LDAP attribute which 
+referenced the _**AE Title**_ (`dcmAETitle`) and _**Hostname**_ (`dcmHostname`) have been now removed and no longer supported. These 
+can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on their _**DICOM Transfer Role**_ (`dicomTransferRole`). 
+
+    Restriction | SCU | SCP
+    --- | --- | ---
+    AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
+    Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
 
 If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#ldap-configuration)
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.19.0 
+Latest version of DCM4CHEE Archive available is 5.19.1 
 
 If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
@@ -197,16 +213,16 @@ If upgrading from a version older than 5.16.1, it requires [complete new setup o
         > rm -r modules/org/dcm4che
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
         
-2. If upgrading to version 5.13.2 or newer, update jclouds libraries to 2.1.0 as JBoss modules:
+2. If upgrading to version 5.19.1 or newer, update jclouds libraries to 2.2.0 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/com/apache/jclouds
-        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.1.0-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.0-noguava.zip
 
 3. **Only if upgrading archive upto versions 5.16.0** : Update querydsl libraries to 4.2.1 as JBoss modules (if upgrading to version 5.13.2 upto 5.16.0)
 
         > cd  $WILDFLY_HOME
-        > rm -r modules/com/apache/jclouds
+        > rm -r modules/com/apache/querydsl
         > unzip $DCM4CHEE_ARC/jboss-modules/querydsl-jboss-modules-4.2.1-noguava.zip
 
 4. (Re-)Start WildFly in standalone mode with the correct configuration file:
