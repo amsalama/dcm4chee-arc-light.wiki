@@ -79,7 +79,7 @@ adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
 
 Stop the container by `CTRL+C`.
 
-## Run new version of OpenLDAP Server
+### Run new version of OpenLDAP Server
 Run new version of OpenLDAP Server, mounting the same host directories as used with
 the previous version, e.g.:
 ```
@@ -110,7 +110,7 @@ Creating dcm4cheearc_db_1   ... done
 Creating dcm4cheearc_ldap_1 ... done
 ```
 
-### Update LDAP schema (not necessary, if the LDAP configuration data was restored from backup)
+### Update LDAP schema (not necessary, if the [LDAP configuration data was restored from backup](#restore-ldap-configuration-data-from-backup-required-for-upgrading-from-2444-yy-versions))
 ```console
 $ docker exec slapd-container-name update-schema
 modifying entry "cn={4}dicom,cn=schema,cn=config"
