@@ -336,7 +336,9 @@ $ docker run --network=dcm4chee_default --name arc \
            -p 9990:9990 \
            -p 9993:9993 \
            -p 11112:11112 \
+           -p 2762:2762 \
            -p 2575:2575 \
+           -p 12575:12575 \
            -e POSTGRES_DB=pacsdb \
            -e POSTGRES_USER=pacs \
            -e POSTGRES_PASSWORD=pacs \
@@ -344,7 +346,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.19.0
+           -d dcm4che/dcm4chee-arc-psql:5.19.1
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
