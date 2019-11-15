@@ -356,19 +356,17 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-18.1 dcm4che/dcm4chee-arc-psql:5.18.1 dcm4che/postgres-dcm4chee:11.2-18
-Untagged: dcm4che/slapd-dcm4chee:2.4.44-18.1
-Untagged: dcm4che/slapd-dcm4chee@sha256:c019fa35b8282d831314c44d8afa478d4838605176e7c2741eb8ca671717a920
-Untagged: dcm4che/dcm4chee-arc-psql:5.18.1
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:3c11ec00963b42bce49af7c007ac5863de956aa1d5cac1de5c8bc2af6e49c31e
-Untagged: dcm4che/postgres-dcm4chee:11.2-18
-Untagged: dcm4che/postgres-dcm4chee@sha256:ef8e688681baa724a9aa175af9574093efd2b65d9ee6462e9406bc34a78f839b
-Deleted: sha256:33568b0f8e3560dbc0a9f7a6d4115af6471426c3d67bccee9f012bfdb401597e
-Deleted: sha256:43c21a11b49d593b86195e8f3b4be4050dadccc30d3733976262015a91cf84f3
-Deleted: sha256:3484c8270f7d8c3b7e987c115d5132fe6a7e24602b419a6ad29a1e22a34be834
-Deleted: sha256:199e2eb60565a94856cf1ff18488cb6456068496898f5735ce210a1eea40e3ae
-Deleted: sha256:97ad76ac314a1e6fa096b8c7570e6bf1d95d01cbf37775dbcf6e0e8eaee3dd54
-Deleted: sha256:4d53cd9dedcf67b657819d750590cd55f3e25add0b912cdbfddc96e0742f4284
-Deleted: sha256:1c741e3883fa336eefe108491ba57609c690b8ee74511828e0ca3359ba985438
-Deleted: sha256:766f7d9a17251f2daf059650029fd500ae687e701245fba2717927ef667a7afb
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.44-19.0 dcm4che/dcm4chee-arc-psql:5.19.0
+Untagged: dcm4che/slapd-dcm4chee:2.4.44-19.0
+Untagged: dcm4che/slapd-dcm4chee@sha256:4ecfa4cb46c8b6e95180febed23699b33d1a405315e9358a53212c4ea0674b21
+Deleted: sha256:d38801a47dfc7b34b91bd76ac5a1f2fd6b85c971c8e2ec11e02e46a137c71962
+Deleted: sha256:ec7aab55921f482591016985fee8cceb993104af6dd1922e487694f516083d12
+Deleted: sha256:d67087137ffdd1d3647a696639d9786c0bf580d3528000b0b6852490000b9cb2
+Deleted: sha256:ed61e0214eabe479168143b4362109bc21691f02e02e4f3213075f5ab81c3c50
+Untagged: dcm4che/dcm4chee-arc-psql:5.19.0
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:fe4f7d19a41e0da2eaabcc76589e4a69f23426374153debf130ee8c7faf2bdef
+Deleted: sha256:7bc08697cb5e51569e194f08be408e50481c12e00de288672dbca6b8b1d2c875
+Deleted: sha256:089a738a9626985fc80d3b1f1899c2f03c47cc8a25f24b58a4cba693a3b63b67
+Deleted: sha256:b8e31366bd09fb3871819050c2bb7ddc526add9da33bd5c07683f8ba016736ea
+Deleted: sha256:5d4c842e3588bc317a16b80c2207f7ad9b462d98aa15531b9af4dab1930209a0
 ```
