@@ -29,17 +29,67 @@ Remove or rename the directory, which was mapped to `/opt/wildfly/standalone`, e
 $ sudo mv /var/local/dcm4chee-arc/wildfly /tmp
 ```
 
-## Run new version of OpenLDAP Server and PostgreSQL Server
-Run new version of OpenLDAP Server and PostgreSQL Server, mounting the same host directories as used with
+## Update LDAP schema and configuration data
+
+### Backup LDAP configuration data (required for upgrading from 2.4.44-Y.Y versions)
+Export the configuration running the previous version:
+```
+$ mkdir /tmp/backup
+$ docker run --name prev-ldap --rm -d \
+   -e LDAP_ROOTPASS=secret \
+   -e LDAP_CONFIGPASS=secret \
+   -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
+   -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
+   dcm4che/slapd-dcm4chee:2.4.44-19.0
+$ docker exec prev-ldap export-data > /tmp/backup/data.ldif
+$ docker exec prev-ldap export-users > /tmp/backup/users.ldif
+$ docker exec prev-ldap export-realm-managment > /tmp/backup/realm-managment.ldif
+$ docker stop prev-ldap
+```
+
+### Restore LDAP configuration data from backup (required for upgrading from 2.4.44-Y.Y versions)
+Purge the host directories containing the LDAP database and the OpenLDAP server configuration of previous version. E.g.:
+```console
+$ sudo rm -r /var/local/dcm4chee-arc/ldap
+$ sudo rm -r /var/local/dcm4chee-arc/slapd.d
+```
+
+Run the new version with skipping the initial configuration and passing the export configuration for initial import.
+(Be aware of the changed path of the data and configuration directory inside of the container between 2.4.44-Y.Y and 2.4.48-Y.Y!)
+```console
+$ docker run --rm \
+   -e LDAP_ROOTPASS=secret \
+   -e LDAP_CONFIGPASS=secret \
+   -e SKIP_INIT_CONFIG=true \
+   -e IMPORT_LDIF="/backup/data.ldif /backup/users.ldif /backup/realm-managment.ldif" \
+   -v /tmp/backup:/backup \
+   -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
+   -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
+   dcm4che/slapd-dcm4chee:2.4.48-19.1
+5db6fdeb @(#) $OpenLDAP: slapd 2.4.48 (Aug 27 2019 09:57:44) $
+	buildozer@build-3-10-x86_64:/home/buildozer/aports/main/openldap/src/openldap-2.4.48/servers/slapd
+5db6fdeb slapd starting
+adding new entry "cn=dicom,cn=schema,cn=config"
+adding new entry "cn=dcm4che,cn=schema,cn=config"
+adding new entry "cn=dcm4chee-archive,cn=schema,cn=config"
+:
+adding new entry "cn=query-realms,ou=realm-management,dc=dcm4che,dc=org"
+adding new entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
+```
+
+Stop the container by `CTRL+C`.
+
+## Run new version of OpenLDAP Server
+Run new version of OpenLDAP Server, mounting the same host directories as used with
 the previous version, e.g.:
 ```
 $ docker run --network=dcm4chee_default --name ldap \
            -p 389:389 \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
-           -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
-           -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-19.0
+           -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
+           -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
+           -d dcm4che/slapd-dcm4chee:2.4.44-19.1
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -60,13 +110,7 @@ Creating dcm4cheearc_db_1   ... done
 Creating dcm4cheearc_ldap_1 ... done
 ```
 
-## Update LDAP schema and configuration data
-Optionally backup configuration into a LDIF file, by
-```console
-$ docker exec slapd-container-name export-data > config_backup.ldif
-```
-
-### Update LDAP schema
+### Update LDAP schema (not necessary, if the LDAP configuration data was restored from backup)
 ```console
 $ docker exec slapd-container-name update-schema
 modifying entry "cn={4}dicom,cn=schema,cn=config"
@@ -76,29 +120,22 @@ modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 ```
 
-Since v5.12.0, there is an extra LDAP schema `dcm4chee-archive-ui` for storing Archive UI specific configuration.
-For upgrading from previous versions than v5.12.0, one may add this LDAP schema by
-```console
-$ docker exec ldap add-archive-ui-schema
-adding new entry "cn=dcm4chee-archive-ui,cn=schema,cn=config"
-```
-
 ### Update LDAP configuration
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.16.2 to 5.19.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.17.0 to 5.19.1,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.17.0
 $ docker exec slapd-container-name update-data 5.17.1
 $ docker exec slapd-container-name update-data 5.18.0
 $ docker exec slapd-container-name update-data 5.18.1
+$ docker exec slapd-container-name update-data 5.19.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.19.0
-modifying entry "dcmWebAppName=DCM4CHEE,dicomDeviceName=test-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
+$ docker exec slapd-container-name update-data 5.19.1
+adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
 If one made structural changes to the provided default configuration, then adjust the provided LDIF files -
@@ -110,11 +147,11 @@ $ ls -1 /tmp/data/update*
 /tmp/data/update-config-5.2.1.ldif
 :
 /tmp/data/update-config-5.18.1.ldif
-/tmp/data/update-config-5.19.0.ldif
+/tmp/data/update-config-5.19.1.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.19.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.19.1.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -206,6 +243,28 @@ modifying entry "cn=config"
 ```
 
 **before** you can enable TLS by ENV `LDAP_URLS`.
+
+## Run new version of PostgreSQL Server
+Run new version of PostgreSQL Server, mounting the same host directories as used with
+the previous version, e.g.:
+```
+$ docker run --network=dcm4chee_default --name db \
+           -p 5432:5432 \
+           -e POSTGRES_DB=pacsdb \
+           -e POSTGRES_USER=pacs \
+           -e POSTGRES_PASSWORD=pacs \
+           -v /etc/localtime:/etc/localtime:ro \
+           -v /etc/timezone:/etc/timezone:ro \
+           -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
+           -d dcm4che/postgres-dcm4chee:12.0-19
+```
+If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
+in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
+```console
+$ docker-compose -p dcm4chee-arc up -d db
+Creating network "dcm4cheearc_default" with the default driver
+Creating dcm4cheearc_db_1   ... done
+```
 
 ## Update PostgreSQL
 Not needed for upgrading from a version which differs only in the third component of the version number

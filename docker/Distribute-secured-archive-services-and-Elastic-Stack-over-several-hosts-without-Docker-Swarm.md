@@ -95,11 +95,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -e SYSLOG_HOST=<elk-node> \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
-               -v /etc/localtime:/etc/localtime:ro \
-               -v /etc/timezone:/etc/timezone:ro \
-               -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
-               -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-19.0
+               -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
+               -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
+               -d dcm4che/slapd-dcm4chee:2.4.48-19.1
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
     by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
@@ -154,7 +152,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:7.0.0
+               -d dcm4che/keycloak:7.0.1
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -176,7 +174,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 9990:9990 \
                -p 9993:9993 \
                -p 11112:11112 \
+               -p 2762:2762 \
                -p 2575:2575 \
+               -p 12575:12575 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
@@ -186,7 +186,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.19.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.19.1-secure
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -377,7 +377,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-19.0
+        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
         logging:
           driver: gelf
           options:
@@ -387,10 +387,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime:ro
-          - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
-          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+          - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
+          - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
         image: dcm4che/postgres-dcm4chee:12.0-19
         logging:
@@ -426,7 +424,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:7.0.0
+        image: dcm4che/keycloak:7.0.1
         logging:
           driver: gelf
           options:
@@ -449,7 +447,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.19.1-secure
         logging:
           driver: gelf
           options:
@@ -461,7 +459,9 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "9990:9990"
           - "9993:9993"
           - "11112:11112"
+          - "2762:2762"
           - "2575:2575"
+          - "12575:12575"
         env_file: docker-compose.env
         environment:
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage

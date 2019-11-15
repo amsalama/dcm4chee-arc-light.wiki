@@ -42,11 +42,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                -p 389:389 \
-               -v /etc/localtime:/etc/localtime:ro \
-               -v /etc/timezone:/etc/timezone:ro \
-               -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
-               -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-19.0
+               -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
+               -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
+               -d dcm4che/slapd-dcm4chee:2.4.48-19.1
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
@@ -54,12 +52,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     for running the Archive, because the Archive container connects the LDAP port of the LDAP server container over the
     created bridge network.
     
-    Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
-    host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
-    `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
-    launching the container, otherwise the container will not start.
-    
-    Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/ldap` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d`
+    Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d`
     takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
     are initialized on first container start-up if they are not already present in the specified host directories. That
     ensures that changes on the Archive configuration does not get lost on deletion and re-creation of the OpenLDAP
@@ -138,7 +131,9 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -p 9990:9990 \
                -p 9993:9993 \
                -p 11112:11112 \
+               -p 2762:2762 \
                -p 2575:2575 \
+               -p 12575:12575 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
@@ -146,7 +141,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.19.0
+               -d dcm4che/dcm4chee-arc-psql:5.19.1
     ```
 
     ```
@@ -155,12 +150,14 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     -p 9990:9990 \
     -p 9993:9993 \
     -p 11112:11112 \
+    -p 2762:2762 \
     -p 2575:2575 \
+    -p 12575:12575 \
     ```
     publishes the http (`8080`) and https (`8443`) port of the web server and the http (`9990`) and the https (`9993`)
-    port of the WildFly Administration Console, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application
-    from the container to the host to enable external http(s) clients, DICOM applications and HL7 senders to connect to
-    WildFly and the Archive application.
+    port of the WildFly Administration Console, and the DICOM (`11112`), DICOM TLS (`2762`), HL7 (`2575`) and
+    HL7 TLS (`12575`) port of the Archive application from the container to the host to enable external http(s) clients,
+    DICOM applications and HL7 senders to connect to WildFly and the Archive application.
 
     The environment variables:
     ```
@@ -231,7 +228,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
     2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 81) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
-    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.19.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.19.0-psql.ear")
+    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.19.1-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.19.1-psql.ear")
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:9990/management
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:9990
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
@@ -294,7 +291,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-19.0
+        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
         logging:
           driver: json-file
           options:
@@ -303,10 +300,8 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime:ro
-          - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
-          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+          - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
+          - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
         image: dcm4che/postgres-dcm4chee:12.0-19
         logging:
@@ -321,7 +316,7 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.0
+        image: dcm4che/dcm4chee-arc-psql:5.19.1
         logging:
           driver: json-file
           options:
@@ -332,7 +327,9 @@ Alternatively to [Docker Command Line](#use-docker-commandline) one may use
           - "9990:9990"
           - "9993:9993"
           - "11112:11112"
+          - "2762:2762"
           - "2575:2575"
+          - "12575:12575"
         env_file: docker-compose.env
         environment:
           WILDFLY_CHOWN: /opt/wildfly/standalone /storage

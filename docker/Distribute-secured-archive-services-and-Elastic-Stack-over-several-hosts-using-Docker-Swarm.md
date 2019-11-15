@@ -253,11 +253,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e SYSLOG_HOST=logstash \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
-               --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
-               --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               --mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap \
-               --mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.44-19.0
+               --mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/openldap/openldap-data \
+               --mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/etc/openldap/slapd.d \
+               -d dcm4che/slapd-dcm4chee:2.4.48-19.1
     ```
 
     You have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack node.
@@ -282,14 +280,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     ```
     specifies to emit audit logs to the Logstash container, using TLS (default: UDP).
 
-    Bind mount `--mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly` and
-    `--mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly` duplicates your host timezone inside the container.
-    Otherwise the container timezone is UTC. **Attention:** If there is no `/etc/timezone` on the Database node,
-    you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before creating the service, otherwise the
-    container will not start.
-
-    Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/ldap` and
-    `--mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/var/lib/slapd.d` takes care to store the LDAP database
+    Bind mount `--mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/openldap` and
+    `--mount type=bind,src=/var/local/dcm4chee-arc/slapd.d,dst=/etc/openldap/slapd.d` takes care to store the LDAP database
     and the OpenLDAP server configuration in the specified host directories. They are initialized on first container
     start-up if they are not already present in the specified host directories. That ensures that changes on the
     Archive configuration does not get lost on deletion and re-creation of the OpenLDAP Server container.
@@ -318,7 +310,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/standalone \
-               -d dcm4che/keycloak:7.0.0
+               -d dcm4che/keycloak:7.0.1
     ```
 
     You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
@@ -438,7 +430,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -p 9990:9990 \
                -p 9993:9993 \
                -p 11112:11112 \
+               -p 2762:2762 \
                -p 2575:2575 \
+               -p 12575:12575 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
@@ -450,7 +444,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/wildfly,dst=/opt/wildfly/standalone \
                --mount type=bind,src=/var/local/dcm4chee-arc/storage,dst=/storage \
-               -d dcm4che/dcm4chee-arc-psql:5.19.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.19.1-secure
     ```
 
     You have to replace _\<arc-node>_  and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack node.
@@ -468,11 +462,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     -p 9990:9990 \
     -p 9993:9993 \
     -p 11112:11112 \
+    -p 2762:2762 \
     -p 2575:2575 \
+    -p 12575:12575 \
     ```
     publishes the http (`8080`) and https (`8443`) port of the web server and the http (`9990`) and the https (`9993`)
-    port of the WildFly Administration Console, and the DICOM (`11112`) and HL7 (`2575`) port of the Archive application
-    to http(s) clients, DICOM applications and HL7 senders outside the swarm..
+    port of the WildFly Administration Console, and the DICOM (`11112`), DICOM TLS (`2762`), HL7 (`2575`) and
+    HL7 TLS (`12575`) port of the Archive application to http(s) clients, DICOM applications and HL7 senders
+    outside the swarm..
 
     The environment variables:
     ```
@@ -605,7 +602,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e PROXY_CLIENT_ID=kibana
                -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
                -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-               -d dcm4che/keycloak-gatekeeper:7.0.0 \
+               -d dcm4che/keycloak-gatekeeper:7.0.1 \
                --openid-provider-timeout=120s \
                --tls-cert=/etc/certs/cert.pem \
                --tls-private-key=/etc/certs/key.pem \
@@ -665,9 +662,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     ```console
     $ docker service ls
     ID                  NAME                     MODE                REPLICAS            IMAGE                                                    PORTS
-    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.19.0-secure                  *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
-    dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:7.0.0                              *:8880->8880/tcp,*:8843->8843/tcp,*:8990->8990/tcp
-    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-19.0                       *:389->389/tcp
+    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.19.1-secure                  *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
+    dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:7.0.1                              *:8880->8880/tcp,*:8843->8843/tcp,*:8990->8990/tcp
+    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.48-19.1                       *:389->389/tcp
     ku6wx87ap9y9        keycloak-gatekeeper      replicated          1/1                 dcm4che/keycloak-gatekeeper:7.0.0                        *:8643->8643/tcp
     pkkqh4zvvop0        logstash                 replicated          1/1                 dcm4che/logstash-dcm4chee:7.2.0-9                        *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
     rn7n79g36u30        db                       replicated          1/1                 dcm4che/postgres-dcm4chee:12.0-19                        *:5432->5432/tcp
@@ -679,11 +676,11 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     $ docker service ps elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
     ID                  NAME                       IMAGE                                                    NODE                DESIRED STATE       CURRENT STATE                   ERROR                       PORTS
     76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch-oss:7.2.0  elk-node            Running             Running 4 minutes ago                                
-    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.19.0-secure                  arc-node            Running             Running 4 minutes ago                                       
+    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.19.1-secure                  arc-node            Running             Running 4 minutes ago                                       
     9w2osm5k7dqy        db.1                       dcm4che/postgres-dcm4chee:12.0-19                        db-node             Running             Running about a minute ago                                  
     829g3b2jtm5m        keycloak-gatekeeper.1      dcm4che/keycloak-gatekeeper:7.0.0                        arc-node            Running             Running about a minute ago                                  
-    117jw1w92pjr        keycloak.1                 dcm4che/keycloak:7.0.0                                   arc-node            Running             Running 4 minutes ago                                       
-    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.4.44-19.0                       db-node             Running             Running about a minute ago                                  
+    117jw1w92pjr        keycloak.1                 dcm4che/keycloak:7.0.1                                   arc-node            Running             Running 4 minutes ago                                       
+    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.4.48-19.1                       db-node             Running             Running about a minute ago                                  
     mxbin0wv2h7s        logstash.1                 dcm4che/logstash-dcm4chee:7.2.0-9                        elk-node            Running             Running about a minute ago                                  
     qfj2x7ny6p0d        kibana.1                   docker.elastic.co/kibana/kibana-oss:7.2.0                elk-node            Running             Running about a minute ago                                  
     ```
@@ -778,7 +775,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.44-19.0
+        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
         logging:
           driver: json-file
           options:
@@ -787,15 +784,13 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "389:389"
         env_file: docker-compose.env
         volumes:
-          - /etc/localtime:/etc/localtime:ro
-          - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/ldap:/var/lib/ldap
-          - /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d
+          - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
+          - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
         deploy:
           placement:
             constraints: [node.hostname == <db-node>]
       keycloak:
-        image: dcm4che/keycloak:7.0.0
+        image: dcm4che/keycloak:7.0.1
         logging:
           driver: gelf
           options:
@@ -866,7 +861,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
            placement:
              constraints: [node.hostname == <db-node>]
      arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.19.1-secure
         logging:
           driver: gelf
           options:
@@ -878,7 +873,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           - "9990:9990"
           - "9993:9993"
           - "11112:11112"
+          - "2762:2762"
           - "2575:2575"
+          - "12575:12575"
         env_file: docker-compose.env
         environment:
           LOGSTASH_HOST: logstash
@@ -934,9 +931,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ID                  NAME                           MODE                REPLICAS            IMAGE                                                    PORTS
     0nlodmc3exg4        dcm4chee_keycloak-gatekeeper   replicated          1/1                 dcm4che/keycloak-gatekeeper:7.0.0                        *:8643->8643/tcp
     7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch-oss:7.2.0  *:9200->9200/tcp,*:9300->9300/tcp
-    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:7.0.0                              *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp,*:8993->8993/tcp
-    a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.19.0-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
-    d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.44-19.0                       *:389->389/tcp
+    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:7.0.1                              *:8843->8843/tcp,*:8880->8880/tcp,*:8990->8990/tcp,*:8993->8993/tcp
+    a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.19.1-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
+    d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.4.48-19.1                       *:389->389/tcp
     lxh9h2oaoe9a        dcm4chee_logstash              replicated          1/1                 dcm4che/logstash-dcm4chee:7.2.0-9                        *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
     o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana-oss:7.2.0                *:5601->5601/tcp
     vu5ufiv4cixx        dcm4chee_db                    replicated          1/1                 dcm4che/postgres-dcm4chee:12.0-19                        *:5432->5432/tcp
@@ -946,12 +943,12 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     $ docker stack ps dcm4chee
     ID                  NAME                             IMAGE                                                    NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
     lq3sahd5akg0        dcm4chee_keycloak-gatekeeper.1   dcm4che/keycloak-gatekeeper:7.0.0                        arc-node            Running             Running 6 minutes ago                       
-    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:7.0.0                                   arc-node            Running             Running 3 minutes ago                       
-    wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.4.44-19.0                       db-node             Running             Running 3 minutes ago                       
+    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:7.0.1                                   arc-node            Running             Running 3 minutes ago                       
+    wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.4.48-19.1                       db-node             Running             Running 3 minutes ago                       
     odxv7xanq173        dcm4chee_logstash.1              dcm4che/logstash-dcm4chee:7.2.0-9                        elk-node            Running             Running 6 minutes ago                       
     x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana-oss:7.2.0                elk-node            Running             Running 6 minutes ago                       
     bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch-oss:7.2.0  elk-node            Running             Running 6 minutes ago                       
-    589p3yv4vlus        dcm4chee_arc.1                   dcm4che/dcm4chee-arc-psql:5.19.0-secure                  arc-node            Running             Running 4 minutes ago                       
+    589p3yv4vlus        dcm4chee_arc.1                   dcm4che/dcm4chee-arc-psql:5.19.1-secure                  arc-node            Running             Running 4 minutes ago                       
     xeh6u4zg205u        dcm4chee_db.1                    dcm4che/postgres-dcm4chee:12.0-19                        db-node             Running             Running 4 minutes ago                       
     ```
 
