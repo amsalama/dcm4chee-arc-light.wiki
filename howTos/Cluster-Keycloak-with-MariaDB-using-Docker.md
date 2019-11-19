@@ -1,6 +1,6 @@
 ## Cluster [Keycloak](http://www.keycloak.org/) with [MariaDB](https://mariadb.com) using Docker
 
-[[/uml/cluster-keycloak-with-mariadb.svg]]
+[[/uml/cluster_keycloak_with_mariadb.svg]]
 
 s.o.:
 - [Keycloak - Blog - Keycloak Cluster Setup](https://www.keycloak.org/2019/04/keycloak-cluster-setup.html)
