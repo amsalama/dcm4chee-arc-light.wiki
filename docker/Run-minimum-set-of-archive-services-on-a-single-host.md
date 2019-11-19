@@ -26,7 +26,7 @@ drwxr-sr-x 2 1023 1023 4096 Sep  3 22:34 log
 drwxr-sr-x 5 1023 1023 4096 Sep  4 00:53 tmp
 ```
 
-Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compose](#use-docker-compose) alternatively:
 
 ### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
 
@@ -280,7 +280,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 3 containers:
 
 1. ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services as described [above](#optional-create-system-groups-and-users-with-particular-group-and-user-ids-used-by-the-archive-services-on-the-host).

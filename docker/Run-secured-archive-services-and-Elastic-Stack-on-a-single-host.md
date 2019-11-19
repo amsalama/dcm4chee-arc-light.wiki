@@ -42,7 +42,7 @@ $ sudo mkdir -p /var/local/dcm4chee-arc/logstash
 $ sudo chown 1000:1000 /var/local/dcm4chee-arc/logstash  
 ```
 
-Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compose](#use-docker-compose) alternatively:
 
 ### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
 
@@ -385,7 +385,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 8 containers:
 
 1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):

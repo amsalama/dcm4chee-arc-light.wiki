@@ -15,7 +15,7 @@ $ sudo -i
 # exit
 ```
 
-Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose](#use-docker-compose) alternatively:
+Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compose](#use-docker-compose) alternatively:
 
 ### [Use Docker Command Line](https://docs.docker.com/engine/reference/commandline/cli/)
 
@@ -259,7 +259,7 @@ Continue using [Docker Command Line](#use-docker-commandline) or [Docker Compose
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
 
-Alternatively to [Docker Command Line](#use-docker-commandline) one may use
+Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 [Docker Compose](https://docs.docker.com/compose/) to take care for starting all 4 containers:
 
 1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
