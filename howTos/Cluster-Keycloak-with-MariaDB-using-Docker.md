@@ -18,7 +18,8 @@ whereas Postgres shall be the database used for Archive backend.
    POSTGRES_PASSWORD=pacs
    AUTH_SERVER_URL=http://keycloak:8880/auth
    ````
-   Note the AUTH_SERVER_URL here uses `keycloak` in its hostname. Map this to IP Address of first node in your `/etc/hosts` file.
+   Note the `AUTH_SERVER_URL` here uses `keycloak` in its hostname. Map this to IP Address of first node in your 
+   `/etc/hosts` file. This is done in order to partially simulate a loadbalancer for two clusters.
    
 2. ### Start in first cluster : LDAP and MariaDB 
 
