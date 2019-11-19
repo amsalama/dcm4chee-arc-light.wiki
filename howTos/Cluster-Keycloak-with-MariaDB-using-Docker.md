@@ -21,7 +21,7 @@ whereas Postgres shall be the database used for Archive backend.
    Note the `AUTH_SERVER_URL` here uses `keycloak` in its hostname. Map this to IP Address of first node in your 
    `/etc/hosts` file. This is done in order to partially simulate a loadbalancer for two clusters.
    
-2. ### Start in first cluster : LDAP and MariaDB 
+2. ##### Start in first cluster : LDAP and MariaDB 
 
     Start the first LDAP and MariaDB server container on one node with activated binary log via [Docker Compose](https://docs.docker.com/compose)
     
@@ -78,7 +78,7 @@ for the MariaDB in first cluster.
    AUTH_SERVER_URL=http://keycloak:8880/auth
    ````
 
-5. ### Start in second cluster : LDAP and MariaDB 
+5. ##### Start in second cluster : LDAP and MariaDB 
 
     Start the second LDAP and MariaDB server container on one node with activated binary log via [Docker Compose](https://docs.docker.com/compose)
     
@@ -128,7 +128,7 @@ for the MariaDB in second cluster.
 
 7. Next [Connect first MariaDB instance as Slave to second MariaDB instance as Master](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Master-to-Master-Replication-between-two-MariaDB-Servers#connect-first-mariadb-instance-as-slave-to-second-mariadb-instance-as-master)
 
-8. ### Start in first cluster : Keycloak, Postgres (as DB for archive) & Archive containers
+8. ##### Start in first cluster : Keycloak, Postgres (as DB for archive) & Archive containers
 
     Start the first Keycloak, Postgres and Archive server containers via [Docker Compose](https://docs.docker.com/compose)
     Replace `IP-OF-FIRST-HOST` and `IP-OF-SECOND-HOST` with the respective IP Addresses / Hostnames, as required.
@@ -201,7 +201,7 @@ for the MariaDB in second cluster.
           - /var/local/dcm4chee-arc/storage:/storage
     ```
  
-9. ### Start in second cluster : Keycloak, Postgres (as DB for archive) & Archive containers
+9. ##### Start in second cluster : Keycloak, Postgres (as DB for archive) & Archive containers
 
     Start the second Keycloak, Postgres and Archive server containers via [Docker Compose](https://docs.docker.com/compose)
     Replace `IP-OF-FIRST-HOST` and `IP-OF-SECOND-HOST` with the respective IP Addresses / Hostnames, as required.
@@ -309,8 +309,8 @@ If you changed the default realm name: `dcm4che` by environment variable `REALM_
 Container, you also have to replace dcm4che by the that value in the URL.
 
 12. By default, the Keycloak container startup is done in a way which uses `LDAP` as `User Federation` and LDAP container 
-is also initialized with imported users. For this case of clustering we shall not need the LDAP as User Federation. 
-In order to disable Keycloak using LDAP 
+is also initialized with imported users. For this case of clustering we shall not need the LDAP as User Federation as the 
+users shall be saved in MariaDB backend clusters. In order to disable Keycloak using LDAP 
     - Go to the User Federation and turn OFF the `Sync Registrations` and create a new user. Set Credentials to this user 
     and map all roles to it. 
     
