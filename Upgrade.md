@@ -228,7 +228,7 @@ If upgrading from a version older than 5.16.1, it requires [complete new setup o
 2. If upgrading to version 5.19.1 or newer, update jclouds libraries to 2.2.0 as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > rm -r modules/com/apache/jclouds
+        > rm -r modules/org/apache/jclouds
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.0-noguava.zip
 
 3. **Only if upgrading archive upto versions 5.16.0** : Update querydsl libraries to 4.2.1 as JBoss modules (if upgrading to version 5.13.2 upto 5.16.0)
