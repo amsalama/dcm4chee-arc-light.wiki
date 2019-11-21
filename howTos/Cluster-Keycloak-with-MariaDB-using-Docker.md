@@ -141,7 +141,7 @@ for the MariaDB in second cluster.
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:7.0.1
+        image: dcm4che/keycloak:8.0.0
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -214,7 +214,7 @@ for the MariaDB in second cluster.
     version: "3"
     services:
       keycloak:
-        image: dcm4che/keycloak:7.0.1
+        image: dcm4che/keycloak:8.0.0
         ports:
           - "8880:8880"
           - "8843:8843"
