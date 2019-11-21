@@ -250,7 +250,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --log-opt tag=slapd \
                -p 389:389 \
                -e STORAGE_DIR=/storage/fs1 \
-               -e SYSLOG_HOST=logstash \
+               -e ARCHIVE_HOST=<arc-host> \
+               -e SYSLOG_HOST=<elk-node> \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
                --mount type=bind,src=/var/local/dcm4chee-arc/ldap,dst=/var/lib/openldap/openldap-data \
@@ -258,7 +259,8 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/slapd-dcm4chee:2.4.48-19.1
     ```
 
-    You have to replace _\<db-node>_ and _\<elk-node>_ by the hostnames of the Database and the Elastic Stack node.
+    You have to replace _\<arc-node>, _\<db-node>_ and _\<elk-node>_ by the hostnames of the Archive, the Database and
+    the Elastic Stack node.
 
     ```
     --log-driver gelf \

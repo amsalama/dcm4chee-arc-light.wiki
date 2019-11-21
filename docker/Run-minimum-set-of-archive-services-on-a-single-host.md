@@ -42,6 +42,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                -p 389:389 \
+               -e ARCHIVE_HOST=<docker-host> \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
                -d dcm4che/slapd-dcm4chee:2.4.48-19.1
@@ -51,6 +52,11 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     external LDAP clients, like [Apache LDAP Directory Studio](http://directory.apache.org/studio/). It is not required
     for running the Archive, because the Archive container connects the LDAP port of the LDAP server container over the
     created bridge network.
+    
+    Pass hostname or IP of the docker host by Environment variable [ARCHIVE_HOST](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#archive_host)
+    to the container. Required for the new Study page, which depends on configured [Web Applications](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html),
+    referring `http(s)` [Network Connections](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html),
+    which _Hostname_ must match the actual hostname or IP address of the docker host and not `127.0.0.1`.
     
     Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d`
     takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
@@ -66,7 +72,6 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     -e LDAP_ROOTPASS=mypass \
     -e ARCHIVE_DEVICE_NAME=central-archive \
     -e AE_TITLE=CENTRAL \
-    -e ARCHIVE_HOST=central-archive \
     -e DICOM_PORT=10104 \
     -e HL7_PORT=12575
     -e STORAGE_DIR=/storage/fs1
@@ -76,7 +81,6 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `mypass` (default: `secret`) as root password for accessing the LDAP directory,
     - `central-archive` (default: `dcm4chee-arc`) as Archive _Device Name_,
     - `CENTRAL` (default: `DCM4CHEE`) as primary _Application Entity Title_ of the Archive,
-    - `central-archive` (default: `127.0.0.1`) as hostname of the Archive,
     - `10104` (default: `11112`) as listening port for DICOM connections to the Archive,
     - `12575` (default: `2575`) as listening port for the HL7 receiver of the Archive,
     - `/storage/fs1` (default: `/opt/wildfly/standalone/data/fs1`) as path to the directory - inside of the Archive
@@ -346,11 +350,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
+    ARCHIVE_HOST=<docker-host>
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
     ```
+    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 4. ##### Create and start the 3 containers by invoking
     ```console

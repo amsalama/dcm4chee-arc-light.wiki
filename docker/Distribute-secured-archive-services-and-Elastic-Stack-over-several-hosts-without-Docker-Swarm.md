@@ -89,9 +89,10 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                --log-driver gelf \
-               --log-opt gelf-address=udp://<arc>:12201 \
+               --log-opt gelf-address=udp://<elk-node>:12201 \
                --log-opt tag=slapd
                -p 389:389 \
+               -e ARCHIVE_HOST=<arc-host> \
                -e SYSLOG_HOST=<elk-node> \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
@@ -100,7 +101,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -d dcm4che/slapd-dcm4chee:2.4.48-19.1
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-openldap-server)
-    by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
+    by `--log-opt gelf-address=udp://<elk-node>:12201` and `-e SYSLOG_HOST=<elk-node>` - you have to replace
+    _\<arc-node>_and _\<elk-node>_ by the hostnames of the Archive and the Elastic Stack Node.
 
 3. ##### Start PostgreSQL Server
 
@@ -350,6 +352,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
+    ARCHIVE_HOST=<arc-node>
     SYSLOG_HOST=<elk-node>
     SYSLOG_PORT=8514
     SYSLOG_PROTOCOL=TLS
@@ -505,8 +508,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env`, e.g:
     ```INI
-    LOGSTASH_HOST=<elk-node>
-    SYSLOG_HOST=logstash
+    SYSLOG_HOST=<elk-node>
     SYSLOG_PORT=8514
     SYSLOG_PROTOCOL=TLS
     STORAGE_DIR=/storage/fs1

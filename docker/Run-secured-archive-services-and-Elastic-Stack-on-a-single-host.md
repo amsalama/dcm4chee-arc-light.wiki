@@ -161,6 +161,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                --log-opt gelf-address=udp://<docker-host>:12201 \
                --log-opt tag=slapd \
                -p 389:389 \
+               -e ARCHIVE_HOST=<archive-host>
                -e SYSLOG_HOST=logstash \
                -e SYSLOG_PORT=8514 \
                -e SYSLOG_PROTOCOL=TLS \
@@ -552,6 +553,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
     LOGSTASH_HOST=logstash
+    ARCHIVE_HOST=<docker-host>
     SYSLOG_HOST=logstash
     SYSLOG_PORT=8514
     SYSLOG_PROTOCOL=TLS

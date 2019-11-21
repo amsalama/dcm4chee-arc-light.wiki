@@ -81,10 +81,16 @@ Stop the container by `CTRL+C`.
 
 ### Run new version of OpenLDAP Server
 Run new version of OpenLDAP Server, mounting the same host directories as used with
-the previous version, e.g.:
+the previous version. Take care to pass the hostname or IP address of the Archive by
+Environment Variable [ARCHIVE_HOST](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#archive_host),
+which is required for the new Study page, which depends on configured [Web Applications](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html),
+referring `http(s)` [Network Connections](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html),
+which _Hostname_ must match the actual hostname or IP address of the Archive and not `localhost`!
+E.g.:
 ```
 $ docker run --network=dcm4chee_default --name ldap \
            -p 389:389 \
+           -e ARCHIVE_HOST=<archive-host> \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \

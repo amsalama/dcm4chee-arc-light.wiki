@@ -344,6 +344,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
+    ARCHIVE_HOST=<docker-host>
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
