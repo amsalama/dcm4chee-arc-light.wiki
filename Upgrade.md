@@ -209,6 +209,10 @@ using Property (`dcmProperty`) in the format `<name>=<value>`.
     Property (dcmProperty) | Web Application | IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
     Property (dcmProperty) | Web Application | IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
 
+- Version 5.19.1 onwards, the new Study page uses Web Applications also for querying the own archive. In default configuration, 
+the Web Applications uses `http` and `https` connection references which are configured with hostname as `localhost` by default. 
+If one is accessing the archive UI from a browser which is not on the same host as that of archive, then one needs to change 
+the hostname of these connections from `localhost` to actual hostname or IP address where the archive is running.  
 
 If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#ldap-configuration)
 
