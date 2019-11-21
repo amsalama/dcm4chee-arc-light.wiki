@@ -394,6 +394,16 @@ Import default configuration into LDAP Server
 9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
     to which the Archive shall be able to connect.
 
+10. One may [change the default Web Application(s)](Web-Application(s)):
+    `AS_RECEIVED`, `AS_RECEIVED-WADO`, `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, 
+    `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, 
+    `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO` and `dcm4chee-arc`.
+    
+11. Version 5.19.1 onwards, the new Study page uses Web Applications also for querying the own archive. In default configuration, 
+    the Web Applications uses `http` and `https` connection references which are configured with hostname as `localhost` by default. 
+    If one is accessing the archive UI from a browser which is not on the same host as that of archive, then one needs to change 
+    the hostname of these connections from `localhost` to actual hostname or IP address where the archive is running.  
+
 Setup WildFly
 ------------
 

@@ -110,6 +110,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[PDQ Service]]
 - [[S3 Storage]]
 - [[Study Retention Policy]]
+- [[Web Application(s)]]
 - [[XDS Exporter]]
 
 ### UI Configuration (child of `Device Extension`)
