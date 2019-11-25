@@ -140,6 +140,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ## Misc
 - [[Compare Studies in Archive with CSV Entries]]
-- [[Clustering Keycloak with MariaDB and LDAP using Docker]]
+- [[Cluster Keycloak with MariaDB and LDAP using Docker]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Weasis Viewer Integration]]
