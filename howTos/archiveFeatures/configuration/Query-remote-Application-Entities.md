@@ -1,11 +1,11 @@
-In order to enable the UI to perform queries to an [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html) it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
+In order to enable the UI to perform queries to an [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html) it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
 
 There are two options:
 
 1. The target AET supports QIDO-RS
 2. The target AET does not support QIDO-RS, but supports DICOM C-FIND 
 
-We are going to address these two cases separately. In both cases, we expect that the target [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html) has already been defined in the config i.e.:
+We are going to address these two cases separately. In both cases, we expect that the target [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html) has already been defined in the config i.e.:
 ```
 dicomDeviceName=ext_aet
 ... cn=dicom,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -43,11 +43,11 @@ dicomAETitle: EXT_AET
 In this case, there is no QIDO-RS endpoint available for the `EXT_AET`. Instead, the related QIDO queries will be directed towards the [FIND-RS](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/FIND-RS) service endpoint of the underlying dcm4chee archive  . The [FIND-RS](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/FIND-RS) service will then take care of:
 
 1. Translating the QIDO requests to DICOM C-FIND queries to `EXT_AET`
-2. Translating the C-FIND responses provided by `EXT_AET` back to to QIDO compatible responses that can be interpreted by the UI 
+2. Translating the C-FIND responses from `EXT_AET` back to to QIDO compatible responses that can be interpreted by the UI 
  
 We further expect that the dcm4chee archive's main AET is `DCM4CHEE`. 
 
-The target Web Application, associated with the FIND-RS endpoint of the dcm4chee archive, shall be defined as
+The target [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) shall be defined as
 
 ```
 dn: dcmWebAppName=EXT_AET,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -59,9 +59,9 @@ dicomAETitle: EXT_AET
 dicomDescription: QIDO-RS Web Application for EXT_AET
 ```
 
-Note that the `dcmWebServicePath` is defined as `/dcm4chee-arc/aets/{dcm4chee archive AET}/dimse/{external AET}`. Also note, that there is no associated network connection. Due to https://github.com/dcm4che/dcm4chee-arc-light/issues/2263, in such a case, the missing connection is supplemented from the current UI Web Application connection. 
+Note that the `dcmWebServicePath` is defined as `/dcm4chee-arc/aets/{dcm4chee archive AET}/dimse/{external AET}`. Also note, that there is no associated network connection. Due to https://github.com/dcm4che/dcm4chee-arc-light/issues/2263, in such a case, the missing connection is supplemented with the current UI Web Application network connection - i.e. the URL from which the UI was loaded to the browser. 
 
-In both cases, after reloading the configuration, you shall be able to select the newly created `EXT_AET` Web Application in the UI and query the `EXT_AET`.
+In both cases, after reloading the configuration, you shall be able to select the newly created `EXT_AET` Web Application in the UI and perform queries.
 
 The next related steps are:
 * [Retrieve from remote Application Entities](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-from-remote-Application-Entities)
