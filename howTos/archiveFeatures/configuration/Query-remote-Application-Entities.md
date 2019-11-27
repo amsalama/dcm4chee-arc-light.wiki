@@ -1,4 +1,4 @@
-In order to enable the UI to perform queries to a Remote AET it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
+In order to enable the UI to perform queries to a remote AET it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
 
 There are two options:
 
