@@ -7,7 +7,8 @@ s.o.:
 - [Master to Master Replication between two MariaDB Servers](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Master-to-Master-Replication-between-two-MariaDB-Servers)
 
 Note : The whole setup entitles starting two types of Databases. MariaDB shall be the database used for Keycloak backend, 
-whereas Postgres shall be the database used for Archive backend.
+whereas Postgres shall be the database used for Archive backend. The LDAP containers of both clusters are also synced which 
+shall be used by archive containers for its configurations and by the Keycloak containers for accessing their User Federation.
 
 1. Create `docker-compose.env` for first and second clusters as follows : 
    ```INI
