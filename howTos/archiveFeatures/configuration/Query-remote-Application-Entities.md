@@ -1,11 +1,11 @@
-In order to enable the UI to perform queries to an [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html) it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
+In order to enable the UI to perform queries to a Remote AET it is necessary that a [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html) providing the the [QIDO-RS Web Service Class](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#dcmwebserviceclass) is defined for the AET. Such a web application then can be selected and used for queries from the UI. 
 
 There are two options:
 
 1. The target AET supports QIDO-RS
 2. The target AET does not support QIDO-RS, but supports DICOM C-FIND 
 
-We are going to address these two cases separately. In both cases, we expect that the target [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html) has already been defined in the config i.e.:
+We are going to address these two cases separately. In both cases, we expect that the [AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkAE.html) has already been defined in the config i.e.:
 ```
 dicomDeviceName=ext_aet
 ... cn=dicom,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
