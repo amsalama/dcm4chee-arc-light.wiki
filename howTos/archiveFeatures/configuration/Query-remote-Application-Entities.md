@@ -5,7 +5,7 @@ There are two options:
 1. The target AET supports QIDO-RS
 2. The target AET does not support QIDO-RS, but supports DICOM C-FIND 
 
-That we are going to address these two cases separately. In both cases, we expect that the target [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html) has already been defined in the config i.e.:
+We are going to address these two cases separately. In both cases, we expect that the target [External AET](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html) has already been defined in the config i.e.:
 ```
 dicomDeviceName=ext_aet
 ... cn=dicom,dicomDeviceName=ext_aet,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
