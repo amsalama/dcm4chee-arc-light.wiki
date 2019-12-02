@@ -32,14 +32,14 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/count | Count Series
 GET | /dcm4chee-arc/aets/{aet}/rs | /instances/count | Count Instances
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances/count | Count Instances of Study
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/count | Count Instances of Series of Study
-GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​aets| /patients | Search for Patients external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies | Search for Studies external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies/{study}/series | Search for Series of Study external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp/dcm4chee-arc}​aets | /patients/count | Count Patients external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies/count | Count Studies external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies/{study}/series/count | Count Series of Study external
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp}​aets | /studies/{study}/series/{series}/instances/count | Count Instances of Series external
+GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​ | /patients | Search for Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies | Search for Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /patients/count | Count Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/count | Count Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
 
 #### WADO_RS
 Method | Service Path | URL | Service Name
@@ -60,40 +60,46 @@ Method | Service Path | URL | Service Name
 #### MOVE
 Method | Service Path | URL | Service Name
 -- | -- | -- | --
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/export/dicom:{destination} | Retrieve Study from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/export/dicom:{destination} | Retrieve Series from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/{instance}/export/dicom:{destination} | Retrieve Instance from external C-MOVE SCP
-POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/mark4retrieve/dicom:{destination} | Mark Study for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/mark4retrieve/dicom:{destination} | Mark Series for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/{instance}/mark4retrieve/dicom:{destination} | Mark Instance for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/csv:{field}/export/dicom:{destination} | Retrieve Studies specified in CSV from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/csv:{field}/mark4retrieve/dicom:{destination} | Mark Studies specified in CSV from external C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/export/dicom:{destination} | Retrieve Study from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/export/dicom:{destination} | Retrieve Series from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/{instance}/export/dicom:{destination} | Retrieve Instance from C-MOVE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/mark4retrieve/dicom:{destination} | Mark Study for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/mark4retrieve/dicom:{destination} | Mark Series for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/{instance}/mark4retrieve/dicom:{destination} | Mark Instance for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/csv:{field}/export/dicom:{destination} | Retrieve Studies specified in CSV from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/csv:{field}/mark4retrieve/dicom:{destination} | Mark Studies specified in CSV from C-MOVE SCP
 
 #### MOVE_MATCHING
 Method | Service Path | URL | Service Name
 -- | -- | -- | --
-POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/export/dicom:{destination} | Query and Retrieve matching Studies from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/export/dicom:{destination} | Query and Retrieve matching Series from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/export/dicom:{destination} | Query and Retrieve matching Instances from external C-MOVE SCP
-POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/mark4retrieve/dicom:{destination} | Query and Mark matching Studies for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/mark4retrieve/dicom:{destination} | Query and Mark matching Series for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/mark4retrieve/dicom:{destination} | Query and Mark matching Instances for retrieve from external C-MOVE SCP
-POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Studies from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Series from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/{series}/instances/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Instances from external C-MOVE SCP
-POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Studies for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Series for retrieve from external C-MOVE SCP
-​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/{series}/instances/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Instances for retrieve from external C-MOVE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/export/dicom:{destination} | Query and Retrieve matching Studies from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/export/dicom:{destination} | Query and Retrieve matching Series from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/export/dicom:{destination} | Query and Retrieve matching Instances from C-MOVE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/mark4retrieve/dicom:{destination} | Query and Mark matching Studies for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/mark4retrieve/dicom:{destination} | Query and Mark matching Series for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/instances/mark4retrieve/dicom:{destination} | Query and Mark matching Instances for retrieve from C-MOVE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Studies from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Series from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/{series}/instances/export/dicom:{destination} | Query from C-FIND SCP and Retrieve matching Instances from C-MOVE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Studies for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Series for retrieve from C-MOVE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/{series}/instances/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Instances for retrieve from C-MOVE SCP
 
 #### REJECT
 Method | Service Path | URL | Service Name
 -- | -- | -- | --
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp} | /studies/{study}/reject/{codeValue}^{codeSchemeDesignator} | Query and Reject Study from C-STORE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp} | /studies/{study}/series/{series}/reject/{codeValue}^{codeSchemeDesignator} | Query and Reject Series from C-STORE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp} | /studies/{study}/series/{series}/instances/{instance}/reject/{codeValue}^{codeSchemeDesignator} | Query and Reject Instance from C-STORE SCP
+POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp}/query:{findscp} | /studies/{study}/reject/{codeValue}^{codeSchemeDesignator} | Query from C-FIND SCP and Reject Study from C-STORE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp}/query:{findscp} | /studies/{study}/series/{series}/reject/{codeValue}^{codeSchemeDesignator} | Query from C-FIND SCP and Reject Series from C-STORE SCP
+​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp}/query:{findscp} | /studies/{study}/series/{series}/instances/{instance}/reject/{codeValue}^{codeSchemeDesignator} | Query from C-FIND SCP and Reject Instance from C-STORE SCP
 
 #### PAM
 Method | Service Path | URL | Service Name
 -- | -- | -- | --
-POST | /dcm4chee-arc/hl7apps/{hl7app}​/hl7/{exthl7app} | /patients | Create Patient external
-PUT | /dcm4chee-arc/hl7apps/{hl7app}​/hl7/{exthl7app} | /patients/{patientID} | Update, Merge or Change Patient ID external
+POST | /dcm4chee-arc/hl7apps/{sending}​/hl7/{receiving} | /patients | Create Patient external
+PUT | /dcm4chee-arc/hl7apps/{sending}​/hl7/{receiving} | /patients/{patientID} | Update, Merge or Change Patient ID external
 
 #### DCM4CHEE_ARC_AET
 Method | Service Path | URL | Service Name
@@ -110,6 +116,16 @@ POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/export/{exporterID} 
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/export/{exporterID} | Export matching Instances
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/export/{exporterID} | Export matching Instances of Study
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/export/{exporterID} | Export matching Instances of Series
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/reject/{codeValue}^{codeSchemeDesignator} | Reject Study
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/reject/{codeValue}^{codeSchemeDesignator} | Reject Series
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/{instance}/reject/{codeValue}^{codeSchemeDesignator} | Reject Instance
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Studies
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /series/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Series
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Series of Study
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Instances
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Instances of Study
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Instances of Series
+​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/csv:{field}/reject/{codeValue}^{codeSchemeDesignator} | Reject Studies specified in CSV
 
 #### DCM4CHEE_ARC_AET_DIFF
 Method | Service Path | URL | Service Name
