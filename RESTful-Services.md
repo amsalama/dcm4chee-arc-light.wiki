@@ -3,6 +3,7 @@
 
 ## Service Classes
 - [QIDO_RS](#qido_rs)
+- [COUNT_RS](#count_rs)
 - [WADO_RS](#wado_rs)
 - [WADO_URI](#wado_uri)
 - [STOW_RS](#stow_rs)
@@ -24,6 +25,14 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series | Search for Series 
 GET | /dcm4chee-arc/aets/{aet}/rs | /instances | Search for Instances
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances | Search for Instances of Study
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances | Search for Instances of Series
+GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​ | /patients | Search for Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies | Search for Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
+
+#### COUNT_RS
+Method | Service Path | Append URL | Service Name
+-- | -- | -- | --
 GET | /dcm4chee-arc/aets/{aet}/rs | /patients/count | Count Patients
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/count | Count Studies
 GET | /dcm4chee-arc/aets/{aet}/rs | /series/count | Count Series
@@ -31,10 +40,6 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/count | Count Series
 GET | /dcm4chee-arc/aets/{aet}/rs | /instances/count | Count Instances
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances/count | Count Instances of Study
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/count | Count Instances of Series of Study
-GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​ | /patients | Search for Patients from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies | Search for Studies from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /patients/count | Count Patients from C-FIND SCP
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/count | Count Studies from C-FIND SCP
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
@@ -51,6 +56,7 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series} | Retrieve 
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/metadata | Retrieve Series Metadata
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/rendered | Retrieve Rendered Series
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/thumbnail | Retrieve Series Thumbnail
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance} | Retrieve Instance
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/bulkdata/{bulkdata} | Retrieve Bulkdata
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames} | Retrieve Frames
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/thumbnail | Retrieve Frames Thumbnail
@@ -80,6 +86,14 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /workitems/count | Count Workitems
 POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem} | Update existing Workitem
 PUT | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/state/{requester} | Change Workitem State
 POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/cancelrequest/{requester} | Request Cancellation of Workitem
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/subscribers/{subscriber} | Subscribe to Workitem
+DELETE | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/subscribers/{subscriber} | Unsubscribe from Workitem
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5/subscribers/{subscriber} | Subscribe to Worklist
+DELETE | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5/subscribers/{subscriber} | Unsubscribe from Worklist
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subscribers/{subscriber} | Subscribe to Filtered Worklist
+DELETE | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subscribers/{subscriber} | Unsubscribe from Filtered Worklist
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5/subscribers/{subscriber}/suspend | Suspend subscription from Worklist
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subscribers/{subscriber}/suspend | Suspend subscription from Filtered Worklist
 
 #### MOVE
 Method | Service Path | Append URL | Service Name
@@ -158,6 +172,10 @@ POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/move/{CodeValue}^{Co
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /mwlitems/{study}/{spsID}/move/{CodeValue}^{CodingSchemeDesignator} | Link Instances with MWL Entry
 DELETE | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study} | Delete Study Permanently
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /expire/series | Apply Retention Policy
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/access/{accessControlID} | Update Study Access Control ID of matching Studies
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/access/{accessControlID} | Update Study Access Control ID
+GET | /dcm4chee-arc/aets​/{aet}​/rs | /studies/size | Size of Studies
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/storage/{storageID} | Import Instances
 
 #### DCM4CHEE_ARC_AET_DIFF
 Method | Service Path | Append URL | Service Name
