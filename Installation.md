@@ -233,6 +233,11 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         olcRootDN: cn=admin,dc=dcm4che,dc=org
         -
 
+    **Note:** In order to execute the commands on CentOS7 use
+    _dn: olcDatabase={2}hdb,cn=config_
+    instead of
+    _dn: olcDatabase={1}hdb,cn=config_.
+
     and applying it using OpenLDAP CL utility ldapmodify, e.g.:
 
         > sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f modify-baseDN.ldif
@@ -262,10 +267,6 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
         > ldapmodify -x -W -D cn=admin,dc=dcm4che,dc=org -H ldapi:/// -f slapd_setup_basic.ldif
 
-    **Note:** In order to execute the commands on CentOS7 use
-    _dn:olcDatabase={2}hdb,cn=config_
-    instead of
-    _dn: olcDatabase={0}config,cn=config_.
 
 ### OpenDJ
 1.  Copy LDAP schema files for OpenDJ from DCM4CHEE Archive distribution to
