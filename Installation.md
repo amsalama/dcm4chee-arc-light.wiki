@@ -331,6 +331,8 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
 Note : One may need to restart the Apache DS service to effect the above changes.
 
+Alternatively, one may also run [ApacheDS using docker](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-ApacheDS-on-Docker)
+
 Import default configuration into LDAP Server
 ---------------------------------------------
 1.  If not already done, install
