@@ -139,6 +139,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Storage Verification]]
 
 ## Misc
+- [[Running ApacheDS on Docker]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
