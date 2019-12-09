@@ -16,7 +16,7 @@
 - [DCM4CHEE_ARC](#dcm4chee_arc)
 
 #### QIDO_RS
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 GET | /dcm4chee-arc/aets/{aet}/rs | /patients | Search for Patients
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies | Search for Studies
@@ -42,23 +42,48 @@ GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/coun
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
 
 #### WADO_RS
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study} | Retrieve Study
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/metadata | Retrieve Study Metadata
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/rendered | Retrieve Rendered Study
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/thumbnail | Retrieve Study Thumbnail
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series} | Retrieve Series
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/metadata | Retrieve Series Metadata
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/rendered | Retrieve Rendered Series
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/thumbnail | Retrieve Series Thumbnail
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/bulkdata/{bulkdata} | Retrieve Bulkdata
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames} | Retrieve Frames
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/thumbnail | Retrieve Frames Thumbnail
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/frames/{frames}/rendered | Retrieve Rendered Frames
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/thumbnail | Retrieve Instance Thumbnail
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/rendered | Retrieve Rendered Instance
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/metadata | Retrieve Instance Metadata
 
 #### WADO_URI
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
+GET | /dcm4chee-arc/aets/{aet}/wado | | Retrieve Instance by WADO-URI
 
 #### STOW_RS
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
+POST | /dcm4chee-arc/aets/{aet}/rs | /studies | Store Instances
+POST | /dcm4chee-arc/aets/{aet}/rs | /studies/{study} | Store Instances to a Study
 
 #### UPS_RS
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
+GET | /dcm4chee-arc/aets/{aet}/rs | /workitems | Search for Workitems
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems | Creates a new Workitem
+GET | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem} | Retrieve Workitem
+GET | /dcm4chee-arc/aets/{aet}/rs | /workitems/count | Count Workitems
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem} | Update existing Workitem
+PUT | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/state/{requester} | Change Workitem State
+POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/{workitem}/cancelrequest/{requester} | Request Cancellation of Workitem
 
 #### MOVE
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/export/dicom:{destination} | Retrieve Study from C-MOVE SCP
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/{series}/export/dicom:{destination} | Retrieve Series from C-MOVE SCP
@@ -70,7 +95,7 @@ POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/mark
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/csv:{field}/mark4retrieve/dicom:{destination} | Mark Studies specified in CSV from C-MOVE SCP
 
 #### MOVE_MATCHING
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/export/dicom:{destination} | Query and Retrieve matching Studies from C-MOVE SCP
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp} | /studies/{study}/series/export/dicom:{destination} | Query and Retrieve matching Series from C-MOVE SCP
@@ -86,7 +111,7 @@ POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /stud
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{movescp}/query:{findscp} | /studies/{study}/series/{series}/instances/mark4retrieve/dicom:{destination} | Query from C-FIND SCP and Mark matching Instances for retrieve from C-MOVE SCP
 
 #### REJECT
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp} | /studies/{study}/reject/{codeValue}^{codeSchemeDesignator} | Query and Reject Study from C-STORE SCP
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp} | /studies/{study}/series/{series}/reject/{codeValue}^{codeSchemeDesignator} | Query and Reject Series from C-STORE SCP
@@ -96,13 +121,13 @@ POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp}/query:{findscp} | /stu
 ​POST | /dcm4chee-arc/aets​/{aet}​/dimse​/{storescp}/query:{findscp} | /studies/{study}/series/{series}/instances/{instance}/reject/{codeValue}^{codeSchemeDesignator} | Query from C-FIND SCP and Reject Instance from C-STORE SCP
 
 #### PAM
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 POST | /dcm4chee-arc/hl7apps/{sending}​/hl7/{receiving} | /patients | Create Patient external
 PUT | /dcm4chee-arc/hl7apps/{sending}​/hl7/{receiving} | /patients/{patientID} | Update, Merge or Change Patient ID external
 
 #### DCM4CHEE_ARC_AET
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /patients | Create Patient
 PUT | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID} | Update, Merge or Change Patient ID
@@ -128,10 +153,10 @@ POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/reject/{codeValue}^{codeSche
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/csv:{field}/reject/{codeValue}^{codeSchemeDesignator} | Reject Studies specified in CSV
 
 #### DCM4CHEE_ARC_AET_DIFF
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 
 #### DCM4CHEE_ARC
-Method | Service Path | URL | Service Name
+Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 
