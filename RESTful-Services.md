@@ -13,7 +13,6 @@
 - [PAM](#pam)
 - [DCM4CHEE_ARC_AET](#dcm4chee_arc_aet)
 - [DCM4CHEE_ARC_AET_DIFF](#dcm4chee_arc_aet_diff)
-- [DCM4CHEE_ARC](#dcm4chee_arc)
 
 #### QIDO_RS
 Method | Service Path | Append URL | Service Name
@@ -131,6 +130,7 @@ Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /patients | Create Patient
 PUT | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID} | Update, Merge or Change Patient ID
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies | Update Study
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/export/{exporterID} | Export Study
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/export/{exporterID} | Export Series
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/{instance}/export/{exporterID} | Export Instance
@@ -151,12 +151,17 @@ POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/reject/{codeValue}^{codeSche
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Instances of Study
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/reject/{codeValue}^{codeSchemeDesignator} | Reject matching Instances of Series
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/csv:{field}/reject/{codeValue}^{codeSchemeDesignator} | Reject Studies specified in CSV
+PUT | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/expire/{expirationDate} | Update Study Expiration Date
+PUT | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/expire/{expirationDate} | Update Series Expiration Date
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/copy | Copy Instances to Study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/move/{CodeValue}^{CodingSchemeDesignator} | Move Instances to Study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /mwlitems/{study}/{spsID}/move/{CodeValue}^{CodingSchemeDesignator} | Link Instances with MWL Entry
+DELETE | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study} | Delete Study Permanently
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /expire/series | Apply Retention Policy
 
 #### DCM4CHEE_ARC_AET_DIFF
 Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
-
-#### DCM4CHEE_ARC
-Method | Service Path | Append URL | Service Name
--- | -- | -- | --
-
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies | Compare Studies
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies/count | Compare Studies Count
+POST | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies/csv:{field} | Compare Studies specified in CSV
