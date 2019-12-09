@@ -72,6 +72,7 @@ to [create tables and indexes using H2 Console](#h2-create-tables) before deploy
        
         > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-psql.sql
         > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-fk-index.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/create-case-insensitive-index.sql
 
 ### MySQL and MariaDB
 1. Create database and grant access to user::
