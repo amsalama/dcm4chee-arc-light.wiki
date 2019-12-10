@@ -3,7 +3,6 @@
 
 ## Service Classes
 - [QIDO_RS](#qido_rs)
-- [COUNT_RS](#count_rs)
 - [WADO_RS](#wado_rs)
 - [WADO_URI](#wado_uri)
 - [STOW_RS](#stow_rs)
@@ -14,6 +13,7 @@
 - [PAM](#pam)
 - [DCM4CHEE_ARC_AET](#dcm4chee_arc_aet)
 - [DCM4CHEE_ARC_AET_DIFF](#dcm4chee_arc_aet_diff)
+- [COUNT](#count)
 
 #### QIDO_RS
 Method | Service Path | Append URL | Service Name
@@ -29,21 +29,6 @@ GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​ | /patients | Sear
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies | Search for Studies from C-FIND SCP
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
 GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
-
-#### COUNT_RS
-Method | Service Path | Append URL | Service Name
--- | -- | -- | --
-GET | /dcm4chee-arc/aets/{aet}/rs | /patients/count | Count Patients
-GET | /dcm4chee-arc/aets/{aet}/rs | /studies/count | Count Studies
-GET | /dcm4chee-arc/aets/{aet}/rs | /series/count | Count Series
-GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/count | Count Series of Study
-GET | /dcm4chee-arc/aets/{aet}/rs | /instances/count | Count Instances
-GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances/count | Count Instances of Study
-GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/count | Count Instances of Series of Study
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /patients/count | Count Patients from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/count | Count Studies from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
 
 #### WADO_RS
 Method | Service Path | Append URL | Service Name
@@ -142,8 +127,12 @@ PUT | /dcm4chee-arc/hl7apps/{sending}​/hl7/{receiving} | /patients/{patientID}
 #### DCM4CHEE_ARC_AET
 Method | Service Path | Append URL | Service Name
 -- | -- | -- | --
+GET | /dcm4chee-arc/aets​/{aet}​/rs | /studies/size | Size of Studies
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /patients | Create Patient
-PUT | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID} | Update, Merge or Change Patient ID
+PUT | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{priorPatientID} | Update, Merge or Change Patient ID
+DELETE | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID} | Delete Patient Permanently
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID}/pdq/{PDQServiceID} | Update Patient Demographics
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /patients/{patientID}/merge | Merge Patients
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies | Update Study
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/export/{exporterID} | Export Study
 ​POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/export/{exporterID} | Export Series
@@ -174,8 +163,37 @@ DELETE | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study} | Delete Study Per
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /expire/series | Apply Retention Policy
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/access/{accessControlID} | Update Study Access Control ID of matching Studies
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/access/{accessControlID} | Update Study Access Control ID
-GET | /dcm4chee-arc/aets​/{aet}​/rs | /studies/size | Size of Studies
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/ian/{ianscp} | Schedule IAN of matching studies to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /series/ian/{ianscp} | Schedule IAN of matching series to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/ian/{ianscp} | Schedule IAN of matching series of study to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/ian/{ianscp} | Schedule IAN of matching instances to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/ian/{ianscp} | Schedule IAN of matching instances of study to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/ian/{ianscp} | Schedule IAN of matching instances of series to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/ian/dicom:{ianscp} | Send IAN of study to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/ian/dicom:{ianscp} | Send IAN of series to IANSCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/{instance}/ian/dicom:{ianscp} | Send IAN of instance to IANSCP
 POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/storage/{storageID} | Import Instances
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching studies from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /series/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching series from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching series of study from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching instances from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching instances of study from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/stgcmt/{stgCmtSCP} | Schedule Storage Commitment of matching instances of series from Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/stgcmt/dicom:{stgCmtSCP} | Request Storage Commitment of Study from external Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/stgcmt/dicom:{stgCmtSCP} | Request Storage Commitment of Series from external Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/{instance}/stgcmt/dicom:{stgCmtSCP} | Request Storage Commitment of Instance from external Storage Commitment SCP
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/stgver | Schedule Storage Verification of matching studies
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /series/stgver | Schedule Storage Verification of matching series
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/stgver | Schedule Storage Verification of matching series of study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /instances/stgver | Schedule Storage Verification of matching instances
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/stgver | Schedule Storage Verification of matching instances of study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/stgver | Schedule Storage Verification of matching instances of series
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/stgver | Verify Storage of study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/stgver | Verify Storage of series of study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/stgver | Verify Storage of series
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/instances/stgver | Verify Storage of instances of study
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/stgver | Verify Storage of instances of series
+POST | /dcm4chee-arc/aets​/{aet}​/rs | /studies/{study}/series/{series}/instances/{instance}/stgver | Verify Storage of instance
 
 #### DCM4CHEE_ARC_AET_DIFF
 Method | Service Path | Append URL | Service Name
@@ -183,3 +201,20 @@ Method | Service Path | Append URL | Service Name
 GET | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies | Compare Studies
 GET | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies/count | Compare Studies Count
 POST | /dcm4chee-arc/aets/{aet}/dimse/{findSCP}/diff/{secondaryFindSCP} | /studies/csv:{field} | Compare Studies specified in CSV
+
+#### COUNT
+Method | Service Path | Append URL | Service Name
+-- | -- | -- | --
+GET | /dcm4chee-arc/aets/{aet}/rs | /patients/count | Count Patients
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/count | Count Studies
+GET | /dcm4chee-arc/aets/{aet}/rs | /series/count | Count Series
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/count | Count Series of Study
+GET | /dcm4chee-arc/aets/{aet}/rs | /instances/count | Count Instances
+GET | /dcm4chee-arc/aets/{aet}/rs | /mwlitems/count | Count Scheduled Procedure Steps
+GET | /dcm4chee-arc/aets/{aet}/rs | /workitems/count | Count Workitems
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances/count | Count Instances of Study
+GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/count | Count Instances of Series of Study
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /patients/count | Count Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/count | Count Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
