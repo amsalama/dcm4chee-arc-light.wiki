@@ -3,7 +3,7 @@ create table content_item (pk number(19,0) not null, rel_type varchar2(255 char)
 create table dicomattrs (pk number(19,0) not null, attrs blob not null, primary key (pk));
 create table diff_task (pk number(19,0) not null, check_different number(1,0) not null, check_missing number(1,0) not null, compare_fields varchar2(255 char), created_time timestamp not null, different number(10,0) not null, local_aet varchar2(255 char) not null, matches number(10,0) not null, missing number(10,0) not null, primary_aet varchar2(255 char) not null, query_str varchar2(255 char) not null, secondary_aet varchar2(255 char) not null, updated_time timestamp not null, queue_msg_fk number(19,0) not null, primary key (pk));
 create table diff_task_attrs (diff_task_fk number(19,0) not null, dicomattrs_fk number(19,0) not null);
-create table export_task (pk number(19,0) not null, created_time timestamp not null, device_name varchar2(255 char) not null, exporter_id varchar2(255 char) not null, modalities varchar2(255 char), num_instances number(10,0), scheduled_time timestamp not null, series_iuid varchar2(255 char) not null, sop_iuid varchar2(255 char) not null, study_iuid varchar2(255 char) not null, updated_time timestamp not null, version number(19,0), queue_msg_fk number(19,0), primary key (pk));
+create table export_task (pk number(19,0) not null, batch_id varchar2(255 char), created_time timestamp not null, device_name varchar2(255 char) not null, exporter_id varchar2(255 char) not null, modalities varchar2(255 char), num_instances number(10,0), scheduled_time timestamp not null, series_iuid varchar2(255 char) not null, sop_iuid varchar2(255 char) not null, study_iuid varchar2(255 char) not null, updated_time timestamp not null, version number(19,0), queue_msg_fk number(19,0), primary key (pk));
 create table global_subscription (pk number(19,0) not null, deletion_lock number(1,0) not null, subscriber_aet varchar2(255 char) not null, matchkeys_fk number(19,0), primary key (pk));
 create table hl7psu_task (pk number(19,0) not null, aet varchar2(255 char) not null, created_time timestamp not null, device_name varchar2(255 char) not null, scheduled_time timestamp, study_iuid varchar2(255 char), mpps_fk number(19,0), primary key (pk));
 create table ian_task (pk number(19,0) not null, calling_aet varchar2(255 char) not null, device_name varchar2(255 char) not null, ian_dests varchar2(255 char) not null, scheduled_time timestamp, study_iuid varchar2(255 char), mpps_fk number(19,0), primary key (pk));
@@ -54,6 +54,7 @@ create index UK_7iil4v32vf234i75edsxkdr8f on export_task (created_time);
 create index UK_p5jjs08sdp9oecvr93r2g0kyq on export_task (updated_time);
 create index UK_j1t0mj3vlmf5xwt4fs5xida1r on export_task (scheduled_time);
 create index UK_q7gmfr3aog1hateydhfeiu7si on export_task (exporter_id);
+create index UK_mt8p2iqcmkoxodkjtfcw1635v on export_task (batch_id);
 create index UK_hb9rftf7opmg56nkg7dkvsdc8 on export_task (study_iuid, series_iuid, sop_iuid);
 alter table global_subscription add constraint UK_4n26cxir6d3tksb2cd1kd86ch  unique (subscriber_aet);
 alter table hl7psu_task add constraint UK_p5fraoqdbaywmlyumaeo16t56  unique (study_iuid);
