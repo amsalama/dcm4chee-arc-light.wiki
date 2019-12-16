@@ -434,8 +434,8 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
     `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
-2.  The Java EE 7 Full Profile configuration can be used as base configuration. To preserve the original
-    WildFly configuration one may copy the original configuration file for JavaEE 7 Full Profile:
+2.  The Jakarta Full Platform certified configuration can be used as base configuration. To preserve the original
+    WildFly configuration one may copy the original configuration file for Jakarta Full Platform Profile:
     
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
@@ -462,45 +462,25 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-7.  Except for H2, one has to install the JDBC Driver for the database. DCM4CHEE Archive light 5.x binary
-    distributions do not include a JDBC driver for the database for license issues. One may download it from:
+7.  Except for H2, one has to install the JDBC Driver for the database.
+
+    The JDBC driver can be installed either as a deployment or as a core module.
+
+    For installation as a core module extract the corresponding ZIP file into $WILDFLY_HOME, e.g.:
+
+        > cd $WILDFLY_HOME
+        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-mysql-8.0.18.zip
+
+    [Installation as deployment](https://docs.wildfly.org/18/Admin_Guide.html#jdbc-driver-installation) is limited
+    to JDBC 4-compliant driver consisting of **one** JAR. You may either take the JDBC driver JAR from included
+    core module ZIP, or download it from:
+
     -   [MySQL](http://www.mysql.com/products/connector/)
     -   [PostgreSQL](http://jdbc.postgresql.org/)
     -   [Firebird](http://www.firebirdsql.org/en/jdbc-driver/)
-    -   [DB2](http://www-306.ibm.com/software/data/db2/java/), also included in DB2 Express-C
-    -   [Oracle](http://www.oracle.com/technetwork/apps-tech/jdbc-112010-090769.html),
-        also included in Oracle 11g XE)
+    -   [DB2](https://www.ibm.com/support/pages/db2-jdbc-driver-versions-and-downloads)
+    -   [Oracle](https://www.oracle.com/database/technologies/jdbc-ucp-122-downloads.html)
     -   [Microsoft SQL Server](http://msdn.microsoft.com/data/jdbc/)
-
-    The JDBC driver can be installed either as a deployment or as a core module.
-    [See](https://docs.jboss.org/author/display/WFLY8/Developer+Guide#DeveloperGuide-InstalltheJDBCdriver)
-    
-    Installation as deployment is limited to JDBC 4-compliant driver consisting of **one** JAR.
-
-    For installation as a core module, `$DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-<database>.zip`
-    already provides a module definition file `module.xml`. Just extract the ZIP file into
-    $WILDFLY_HOME and copy the JDBC Driver file(s) into the sub-directory, e.g.:
-
-        > cd $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-1.0.0-db2.zip
-        > cd $DB2_HOME/java
-        > cp db2jcc4.jar db2jcc_license_cu.jar $WILDFLY_HOME/modules/com/ibm/db2/main/
-
-    Verify, that the actual JDBC Driver file(s) name matches the path(s) in the provided
-    `module.xml`, e.g.:
-
-         <?xml version="1.0" encoding="UTF-8"?>
-         <module xmlns="urn:jboss:module:1.1" name="com.ibm.db2">
-             <resources>
-                 <resource-root path="db2jcc4.jar"/>
-                 <resource-root path="db2jcc_license_cu.jar"/>
-             </resources>
-         
-             <dependencies>
-                 <module name="javax.api"/>
-                 <module name="javax.transaction.api"/>
-             </dependencies>
-         </module>
 
 8.  Start WildFly in standalone mode with the correct configuration file:
         
@@ -529,7 +509,8 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
-10. Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
+9. If you installed the JDBC Driver as a core module in step 7, you have to add it into the server configuration
+    using JBoss CLI in a new console window:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
@@ -538,9 +519,9 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     One may choose any `<driver-name>` for the JDBC Driver, `<module-name>` must match the name
     defined in the module definition file `module.xml` of the JDBC driver, e.g.:
 
-        [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=db2:add(driver-name=db2,driver-module-name=com.ibm.db2)
+        [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=mysql:add(driver-name=mysql,driver-module-name=com.mysql)
 
-11. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
+10. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
 
         [standalone@localhost:9990 /] data-source add --name=PacsDS \
         >     --driver-name=<driver-name> \
@@ -564,10 +545,10 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-12. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
+11. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
     the H2 Console:
 
-    1. Download the H2 Console WAR file from https://github.com/sgilda/wildfly-quickstart/tree/master/h2-console
+    1. Download the H2 Console WAR file from https://github.com/jboss-developer/jboss-eap-quickstarts/tree/7.1.0.GA/h2-console
     2. Deploy it using JBoss CLI, e.g.:
 
             [standalone@localhost:9990 /] deploy ~/Downloads/h2-console.war
@@ -577,8 +558,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
             RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
 
-
-13. Create JMS Queues using JBoss CLI:
+12. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
@@ -618,14 +598,13 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-14. One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the
-    managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes
-    thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple
-    association requests at the same time. 
-    Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the managed-executor-services and
-    managed-scheduled-executor-service configuration using JBoss CLI as given below:
+13. Enable property replacement in deployment descriptors by setting attribute `jboss-descriptor-property-replacement`
+    of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the
+    `managed-scheduled-executor-service` configuration of the `ee` subsystem to avoid thread-pool related issues on
+    long running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
+    according your needs:
     
-
+        [standalone@localhost:9990 /] /subsystem=ee:write-attribute(name=jboss-descriptor-property-replacement,value=true)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=core-threads,value=2)
@@ -633,15 +612,23 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=queue-length,value=0)
         [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:write-attribute(name=long-running-tasks,value=true)
-        [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:write-attribute(name=core-threads,value=2)
 
-15. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+    There is also a CLI script `$DCM4CHEE_ARC/cli/adjust-managed-executor.cli` provided, containing these commands,
+    which one may execute:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/adjust-managed-executor.cli
+
+    You have to reload the configuration - or restart Wildfly - to make the changes effective:
+    
+        [standalone@localhost:9990 /] :reload
+
+14. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
     configuration in the LDAP Server. One may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
 
-16. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+15. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
 
