@@ -109,7 +109,9 @@ using OpenLDAP CL utility ldapmodify:
 1.  Delete the `ou=objectclasses` child entry from the schema entries
 
         ou=schema
-        + cn=dcm4chee-arc
+        + cn=dcm4chee-archive-ui
+          + ou=objectclasses
+        + cn=dcm4chee-archive
           + ou=objectclasses
         + cn=dcm4che
           + ou=objectclasses
