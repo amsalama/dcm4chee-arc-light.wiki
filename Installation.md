@@ -598,13 +598,13 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-13. Enable property replacement in deployment descriptors by setting attribute `jboss-descriptor-property-replacement`
+13. Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
     of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the
     `managed-scheduled-executor-service` configuration of the `ee` subsystem to avoid thread-pool related issues on
     long running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
     according your needs:
     
-        [standalone@localhost:9990 /] /subsystem=ee:write-attribute(name=jboss-descriptor-property-replacement,value=true)
+        [standalone@localhost:9990 /] /subsystem=ee:write-attribute(name=spec-descriptor-property-replacement,value=true)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)
         [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=core-threads,value=2)
