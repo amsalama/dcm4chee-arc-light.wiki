@@ -128,15 +128,16 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Getting OIDC Access Token using curl]]
 
 ## Tests
-- [[TLS Handshake Tests]]
+- [[Archive UI Testplan]]
+- [[Cache Storage over Several Filesystems]]
+- [[Nearline Storage Testplan]]
+- [[Predict the size of database growth]]
+- [[Retrieve Cache for Nearline Storage]]
 - [[Run MESA Image Manager Tests]]
 - [[Run MESA Report Repository Tests]]
-- [[Test IHE SWF using dcm4che-tools]]
-- [[Nearline Storage Testplan]]
-- [[Retrieve Cache for Nearline Storage]]
-- [[Cache Storage over Several Filesystems]]
-- [[Predict the size of database growth]]
 - [[Storage Verification]]
+- [[Test IHE SWF using dcm4che-tools]]
+- [[TLS Handshake Tests]]
 
 ## Misc
 - [[Running ApacheDS on Docker]]
