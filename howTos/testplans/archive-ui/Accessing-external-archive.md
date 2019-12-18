@@ -1,8 +1,7 @@
-## Configuration
+## Overview 
 
-### Using Archive UI
+In addition to [[Accessing own archive]] configure [[Remote Application Entities]] for an external archive in order to 
+start using the Web services on an external archive. One can also access other DICOM Upper Layer services and HL7 services 
+on external archive by using RESTful services on one's own archive (acting as a proxy) 
 
-### Using LDAP
-
-
-## Tests
+- [[Accessing external archive Web Services]]

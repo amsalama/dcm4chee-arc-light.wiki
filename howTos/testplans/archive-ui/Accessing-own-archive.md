@@ -4,16 +4,23 @@ The default configuration of archive already provides the below two Web Applicat
 
 ### Using Archive UI
 
-- Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
--> Add new Web Application`.
--  Specify 
+- Add a Web Application for `QIDO`, `WADO`, `STOW` and all other `proprietary DCM4CHEE Archive RESTful services`. Go to 
+`Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
+-> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/rs`   (Replace `DCM4CHEE` by your AE if you have 
    [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) 
    - `Web Service Classes` : `WADO_RS`, `STOW_RS`, `QIDO_RS`, `QIDO_COUNT` and `DCM4CHEE_ARC_AET`
    - `AE Title` : `DCM4CHEE`   (Replace `DCM4CHEE` by your AE if you have 
+   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) and `Save`.
+- Add a Web Application for `WADO_URI`: Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
+-> Child Objects -> Web Application -> Add new Web Application`. Specify 
+   - `Web Application name`
+   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/wado`   (Replace `DCM4CHEE` by your AE if you have 
    [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) 
-and `Save`.
+   - `Web Service Classes` : `WADO_URI`
+   - `AE Title` : `DCM4CHEE`   (Replace `DCM4CHEE` by your AE if you have 
+   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) and `Save`.
 
 ### Using LDAP
 One may either
@@ -67,7 +74,7 @@ more filters) and proceed with :
            - `Synchronised DICOM exporter`
            - `Queued exporter` : [DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) required.
         - `Download as CSV` : To save list of series of study as a `CSV file`.
-        - `Upload file` : To upload either an image, video or pdf file to study.    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2321)
+        - `Upload file` : To upload either an image, video or pdf file to study.    
         - `Retrieve Study as stored at the archive` : To retrieve study as stored at the archive as a `zip file`.
         - `Retrieve Study uncompressed` : To retrieve uncompressed study as a `zip file`.
         - `Show Series` : To see series of study.
@@ -99,7 +106,7 @@ more filters) and proceed with :
         - `View DICOM object` : To view the DICOM object as image, video or pdf. 
     - From `More functions` dropdown :   
         - `Create patient` : To create a new patient.        
-        - `Upload DICOM object` : To upload/store one or more DICOM objects to archive.    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2321)
+        - `Upload DICOM object` : To upload/store one or more DICOM objects to archive. 
         - `Export matching studies` : To export all of the matching studies to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) 
         using [Queued DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter).
@@ -121,7 +128,7 @@ more filters) and proceed with :
         - `Toggle Attributes` : To view the patient attributes.
         - `Edit this Patient` : To update one or more patient attributes.
         - `Add new MWL` : To update one or more patient attributes.
-        - `Upload file` : To upload either an image, video or pdf file to study.    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2321)
+        - `Upload file` : To upload either an image, video or pdf file to patient.    
         - `Download as CSV` : To save list of studies of patient as a `CSV file`. 
         - `Show Studies` : To see studies of patient.  
         - `Delete this Patient` : To delete a patient permanently. 
@@ -137,7 +144,7 @@ more filters) and proceed with :
         - `Show Attributes` : To view the Modality Worklist entry attributes.
         - `Edit MWL` : To update one or more Modality Worklist entry attributes.
         - `Delete MWL` : To delete Modality Worklist entry.
-        - `Upload file` : To upload either an image, video or pdf file to study.    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2321)
+        - `Upload file` : To upload either an image, video or pdf file to study.    
 - Select `UWLs` tab, (you may specify one or more filters) and proceed with : 
     - `SUBMIT` : To see list of Unified Worklist entries.
     - On any of the Unified Worklist entries from the list :
