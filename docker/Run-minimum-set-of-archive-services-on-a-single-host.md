@@ -221,33 +221,31 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Check the Wildfly server log if the Archive started successfully:
     ```console
     $ tail -f /var/local/dcm4chee-arc/wildfly/log/server.log 
-    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 64) WFLYUT0021: Registered web context: /dcm4chee-arc
-    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 73) WFLYUT0021: Registered web context: /dcm4chee-arc/ui2
-    2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 81) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
-    2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
-    2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
-    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.20.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.20.0-psql.ear")
-    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:9990/management
-    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:9990
-    2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
+    2019-12-20 17:18:47,070 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
+    2019-12-20 17:18:47,080 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
+    2019-12-20 17:18:47,081 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
+    2019-12-20 17:18:47,650 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.20.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.20.0-psql.ear")
+    2019-12-20 17:18:47,967 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://0.0.0.0:9990/management and https://0.0.0.0:9993/management
+    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://0.0.0.0:9990 and https://0.0.0.0:9993
+    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.1.Final (WildFly Core 10.0.3.Final) started in 21657ms - Started 3968 of 4211 services (552 services are lazy, passive or on-demand)
     ```  
 
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
-    Scanned 16 files in 0.04s (=2ms/file)
-    12:06:39,161 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to arc:11112
-    12:06:39,165 INFO  - Established connection Socket[addr=arc/172.18.0.4,port=11112,localport=52786]
-    12:06:39,172 DEBUG - /172.18.0.5:52786->arc/172.18.0.4:11112(1): enter state: Sta4 - Awaiting transport connection opening to complete
-    12:06:39,173 INFO  - STORESCU->DCM4CHEE(1) << A-ASSOCIATE-RQ
+    Scanned 16 files in 0.053s (=3ms/file)
+    17:20:53,552 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to 192.168.2.131:11112
+    17:20:53,560 INFO  - Established connection Socket[addr=/192.168.2.131,port=11112,localport=59369]
+    17:20:53,570 DEBUG - /172.18.0.2:59369->/192.168.2.131:11112(1): enter state: Sta4 - Awaiting transport connection opening to complete
+    17:20:53,571 INFO  - STORESCU->DCM4CHEE(1) << A-ASSOCIATE-RQ
     :
-    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1) >> A-RELEASE-RP
-    12:06:39,758 INFO  - STORESCU->DCM4CHEE(1): close Socket[addr=arc/172.18.0.4,port=11112,localport=52786]
-    12:06:39,758 DEBUG - STORESCU->DCM4CHEE(1): enter state: Sta1 - Idle
-    Sent 16 objects (=2.027MB) in 0.575s (=3.525MB/s)
+    17:20:54,657 INFO  - STORESCU->DCM4CHEE(1) >> A-RELEASE-RP
+    17:20:54,657 INFO  - STORESCU->DCM4CHEE(1): close Socket[addr=/192.168.2.131,port=11112,localport=59369]
+    17:20:54,657 DEBUG - STORESCU->DCM4CHEE(1): enter state: Sta1 - Idle
+    Sent 16 objects (=2.027MB) in 1.06s (=1.912MB/s)
     ```
 
     The received images should show up in the UI of the Archive at http://localhost:8080/dcm4chee-arc/ui2 or
