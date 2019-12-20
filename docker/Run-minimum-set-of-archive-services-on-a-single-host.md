@@ -42,21 +42,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     $ docker run --network=dcm4chee_default --name ldap \
                -p 389:389 \
-               -e ARCHIVE_HOST=<docker-host> \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.48-19.1
+               -d dcm4che/slapd-dcm4chee:2.4.48-20.0
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
     external LDAP clients, like [Apache LDAP Directory Studio](http://directory.apache.org/studio/). It is not required
     for running the Archive, because the Archive container connects the LDAP port of the LDAP server container over the
     created bridge network.
-    
-    Pass hostname or IP of the docker host by Environment variable [ARCHIVE_HOST](https://github.com/dcm4che-dockerfiles/slapd-dcm4chee#archive_host)
-    to the container. Required for the new Study page, which depends on configured [Web Applications](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html),
-    referring `http(s)` [Network Connections](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html),
-    which _Hostname_ must match the actual hostname or IP address of the docker host and not `127.0.0.1`.
     
     Bind mount `-v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data` and `-v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d`
     takes care to store the LDAP database and the OpenLDAP server configuration in the specified host directories. They
@@ -98,7 +92,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:12.0-19
+               -d dcm4che/postgres-dcm4chee:12.1-20
     ```
 
     Publishing PostgreSQL Server port `5432` from the container to the host by `-p 5432:5432` enables to access the
@@ -145,7 +139,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.19.1
+               -d dcm4che/dcm4chee-arc-psql:5.20.0
     ```
 
     ```
@@ -232,7 +226,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     2017-09-03 20:34:38,934 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 81) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
     2017-09-03 20:34:39,219 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
-    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.19.1-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.19.1-psql.ear")
+    2017-09-03 20:34:39,253 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 37) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.20.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.20.0-psql.ear")
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:9990/management
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:9990
     2017-09-03 20:34:39,399 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 10.1.0.Final (WildFly Core 2.2.0.Final) started in 9354ms - Started 2464 of 2849 services (647 services are lazy, passive or on-demand) 
@@ -241,7 +235,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools:5.16.3 storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.04s (=2ms/file)
@@ -295,7 +289,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
+        image: dcm4che/slapd-dcm4chee:2.4.48-20.0
         logging:
           driver: json-file
           options:
@@ -307,7 +301,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:12.0-19
+        image: dcm4che/postgres-dcm4chee:12.1-20
         logging:
           driver: json-file
           options:
@@ -320,7 +314,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.1
+        image: dcm4che/dcm4chee-arc-psql:5.20.0
         logging:
           driver: json-file
           options:
@@ -350,7 +344,6 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
-    ARCHIVE_HOST=<docker-host>
     STORAGE_DIR=/storage/fs1
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
