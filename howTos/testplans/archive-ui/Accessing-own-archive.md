@@ -104,8 +104,7 @@ more filters) and proceed with :
         - `Download DICOM object` : To retrieve DICOM object as stored at the archive.
         - `Download Uncompressed DICOM object` : To retrieve uncompressed DICOM object.    
         - `View DICOM object` : To view the DICOM object as image, video or pdf. 
-    - From `More functions` dropdown :   
-        - `Create patient` : To create a new patient.        
+    - From `More functions` dropdown :
         - `Upload DICOM object` : To upload/store one or more DICOM objects to archive. 
         - `Export matching studies` : To export all of the matching studies to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) 
@@ -134,9 +133,11 @@ more filters) and proceed with :
         - `Delete this Patient` : To delete a patient permanently. 
         ([Allow Delete Patient](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#dcmallowdeletepatient) 
         configuration required)        
+    - From `More functions` dropdown :   
+        - `Create patient` : To create a new patient.        
     - Select `Toggle checkboxes` from `Actions for selections` dropdown
         - Select any patient and `Mark selected patient for merge`. Next select any other patient and 
-        `Start process of copying/moving/linking or merging` and `Merge`.    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2328)
+        `Start process of copying/moving/linking or merging` and `Merge`.
 - Select `MWLs` tab, (you may specify one or more filters) and proceed with : 
     - `SUBMIT` : To see list of Modality Worklist entries.
     - `COUNT` : To see count of Modality Worklist entries.

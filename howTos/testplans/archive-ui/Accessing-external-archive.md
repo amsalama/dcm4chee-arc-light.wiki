@@ -5,3 +5,4 @@ start using the Web services on an external archive. One can also access other D
 on external archive by using RESTful services on one's own archive (acting as a proxy) 
 
 - [[Accessing external archive Web Services]]
+- [[Accessing external archive PAM Services]]
