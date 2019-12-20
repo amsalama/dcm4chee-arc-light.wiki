@@ -6,3 +6,4 @@ on external archive by using RESTful services on one's own archive (acting as a 
 
 - [[Accessing external archive Web Services]]
 - [[Accessing external archive PAM Services]]
+- [[Accessing external archive DIMSE Services]]

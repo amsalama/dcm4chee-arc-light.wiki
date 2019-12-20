@@ -3,18 +3,16 @@
 If the external archive supports [Patient Administration Management](https://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol1.pdf#page=134), 
 profile, below configurations can be done to work on patients of external archive from your own archive.
 
-Configure [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
-for an external archive and a [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) for that 
-archive as well.
+Configure [[Remote Application Entity]] for an external archive and a [[HL7 Receiver]] for that archive as well.
 
-Configure also a specific [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) for your own archive. 
-By default configuration, `*` is configured as a HL7 Application for the archive (which means that archive is able to 
-receive HL7 messages from any sender. This facilitates any HL7 Sender to send HL7 messages to DCM4CHEE Archive without 
-those systems having to configure DCM4CHEE Archive's HL7 Application on their side). 
+Configure also a specific [[HL7 Receiver]] for your own archive. By default configuration, `*` is configured as a 
+HL7 Application for the archive (which means that archive is able to receive HL7 messages from any sender. This 
+facilitates any HL7 Sender to send HL7 messages to DCM4CHEE Archive without those systems having to configure DCM4CHEE 
+Archive's HL7 Application on their side). 
 
 ### Using Archive UI
 
-- Add a Web Application for `PAM` : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
+- Add a Web Application for `PAM` on external archive : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
 -> Child Objects -> Web Application -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/hl7apps/HL7App|HL7Facility/hl7/HL7CLONEApp|HL7CLONEFacility` 

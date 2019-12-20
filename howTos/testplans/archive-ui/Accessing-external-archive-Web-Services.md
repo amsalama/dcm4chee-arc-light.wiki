@@ -10,13 +10,13 @@ configuration of a http network connection is required.
 or host name where your external archive is running. `Port` shall be the http port which is enabled for the external 
 archive and `Save`. Next go to its `Extensions` and add `Network Connection Extension`; select `Protocol` as `HTTP` and 
 `Save`.
-- Add a Web Application for `QIDO`, `WADO`, `STOW` DICOM Web Services: Go to `Configuration page -> Devices tab 
+- Add a Web Application for `QIDO`, `WADO`, `STOW` DICOM Web Services on external archive : Go to `Configuration page -> Devices tab 
 -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE_CLONE/rs` (Replace `DCM4CHEE_CLONE` by AE of your external archive) 
    - `Web Service Classes` : `WADO_RS`, `STOW_RS`, and `QIDO_RS`.
    - `AE Title` : `DCM4CHEE_CLONE` (Replace `DCM4CHEE_CLONE` by AE of your external archive) and `Save`.
-- Add a Web Application for `WADO_URI`: Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
+- Add a Web Application for `WADO_URI` on external archive : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
 -> Child Objects -> Web Application -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE_CLONE/wado` (Replace `DCM4CHEE_CLONE` by AE of your external archive) 
