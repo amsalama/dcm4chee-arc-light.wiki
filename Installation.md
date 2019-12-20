@@ -47,6 +47,8 @@ DCM4CHEE Archive 5.x binary distributions for different databases can be obtaine
 from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5).
 Extract (unzip) one's chosen download to the directory of one's choice.
 
+For PostgreSQL, MySQL and Oracle, there are also versions provided, with [[Secure Archive UI and RESTful Services using Keycloak]].
+
 Initialize Database
 -------------------
 *Note*: DCM4CHEE Archive 5.x does not provide SQL scripts and utilities to
