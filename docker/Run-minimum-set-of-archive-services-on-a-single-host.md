@@ -348,7 +348,6 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
     ```
-    you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 4. ##### Create and start the 3 containers by invoking
     ```console
