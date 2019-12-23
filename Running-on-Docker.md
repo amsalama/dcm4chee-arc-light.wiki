@@ -6,7 +6,7 @@ Repository | Tag(s) | Description
 [dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.20.0`, `5.20.0-secure`, `5.20.0-secure-ui` | Wildfly 17 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
 [dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `8.0.1` | Keycloak 8.0.1
 [dcm4che/keycloak-gatekeeper](https://hub.docker.com/r/dcm4che/keycloak-gatekeeper) | `7.0.0` | Keycloak gatekeeper 7.0.0 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `7.2.0-9` | Logstash 7.2.0 for dcm4che Archive 5.x
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `7.5.1-9` | Logstash 7.5.1 for dcm4che Archive 5.x
 [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.20.0` | dcm4che Library and Tools 
 
 
