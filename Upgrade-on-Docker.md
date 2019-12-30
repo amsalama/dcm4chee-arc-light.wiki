@@ -43,7 +43,7 @@ $ docker run --name prev-ldap --rm -d \
    dcm4che/slapd-dcm4chee:2.4.44-19.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
-$ docker exec prev-ldap export-realm-managment > /tmp/backup/realm-managment.ldif
+$ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif
 $ docker stop prev-ldap
 ```
 
@@ -61,7 +61,7 @@ $ docker run --rm \
    -e LDAP_ROOTPASS=secret \
    -e LDAP_CONFIGPASS=secret \
    -e SKIP_INIT_CONFIG=true \
-   -e IMPORT_LDIF="/backup/data.ldif /backup/users.ldif /backup/realm-managment.ldif" \
+   -e IMPORT_LDIF="/backup/data.ldif /backup/users.ldif /backup/realm-management.ldif" \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
