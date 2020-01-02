@@ -46,11 +46,11 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Tests
 
-- Go to `Navigation page -> Patients tab`, select `DCM4CHEE_CLONE` from `Web App Service` dropdown and proceed with : 
+- Go to `Navigation page -> Patients tab`, select `DCM4CHEE_CLONE_PAM` from `Web App Service` dropdown and proceed with : 
     - `SUBMIT` : To see list of patients.
     - From `More functions` dropdown, `Create Patient` : To create a new patient on the external archive.
     - Select any patient from the list and `Edit patient` : To update the patient attributes on the external archive. 
-    [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2331)
+    [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2331)
     - Select `Toggle checkboxes` from `Actions for selections` dropdown and select any patient and 
     `Mark selected patient for merge`, next select a target patient and 
     `Start the process of copying/moving/linking or merging` and `Merge`.

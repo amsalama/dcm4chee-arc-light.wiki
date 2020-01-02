@@ -6,4 +6,6 @@ on external archive by using RESTful services on one's own archive (acting as a 
 
 - [[Accessing external archive Web Services]]
 - [[Accessing external archive PAM Services]]
-- [[Accessing external archive DIMSE Services]]
+- Accessing external archive DIMSE Services
+  - [[C-FIND AE same as C-MOVE AE and or C-STORE AE]]
+  - [[C-FIND AE different from C-MOVE AE and or C-STORE AE]]

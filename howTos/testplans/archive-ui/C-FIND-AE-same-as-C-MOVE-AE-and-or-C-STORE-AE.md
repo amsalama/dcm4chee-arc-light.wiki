@@ -14,7 +14,7 @@ Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> 
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE` (Replace `DCM4CHEE` and `DCM4CHEE_CLONE` by AE of 
    your internal (if renamed) and external archive respectively) 
    - `Web Service Classes` : `QIDO_RS`, `QIDO_COUNT`, `MOVE`, `MOVE_MATCHING` and `REJECT`.
-   - `AE Title` : `DCM4CHEE_CLONE` (Replace `DCM4CHEE_CLONE` by AE of your external archive) and `Save`.
+   - `AE Title` : `DCM4CHEE` (Replace `DCM4CHEE` by AE of your internal archive) and `Save`.
 
 ### Using LDAP
 
@@ -23,15 +23,15 @@ One may either
     
         version: 1
         
-        dn: dcmWebAppName=DCM4CHEE_CLONE-QUERY-MOVE-REJECT,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmWebAppName=DCM4CHEE-EXT-QUERY-MOVE-REJECT,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmWebServiceClass: QIDO_RS
         dcmWebServiceClass: QIDO_COUNT
         dcmWebServiceClass: MOVE
         dcmWebServiceClass: MOVE_MATCHING
         dcmWebServiceClass: REJECT
         objectClass: dcmWebApp
-        dicomAETitle: DCM4CHEE_CLONE
-        dcmWebAppName: DCM4CHEE_CLONE-QUERY-MOVE-REJECT
+        dicomAETitle: DCM4CHEE
+        dcmWebAppName: DCM4CHEE-EXT-QUERY-MOVE-REJECT
         dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE
 
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
@@ -46,28 +46,28 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Tests
 
-- Go to `Navigation page -> Studies tab`, select `DCM4CHEE_CLONE` from `Web App Service` dropdown and proceed with : 
+- Go to `Navigation page -> Studies tab`, select `DCM4CHEE-EXT-QUERY-MOVE-REJECT` from `Web App Service` dropdown and proceed with : 
     - `SUBMIT` : To see list of studies on external archive.
     - `COUNT` : To see count of studies on external archive.
     - On any of the Study from the list :
         - `Export Study` : To retrieve study from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
+           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
         - `Show Series` : To see series of study in external archive.
         - `Reject Study` : To reject a study from an external archive.
     - On any of the Series of the Study from the list :
         - `Export Series` : To retrieve series from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
+           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
         - `Show Instances` : To see instances of series in external archive.
         - `Reject Series` : To reject a series of the study from an external archive.
     - On any of the Instances of Series from the list :
         - `Export Instance` : To retrieve instance from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [CURRENTLY NOT WORKING](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
-        - `Reject Instance` : To reject a series of the study from an external archive.        
+           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
+        - `Reject Instance` : To reject a instance of the series from an external archive.        
     - From `More functions` dropdown :
-        - `Retrieve Matching Studies` : [Function currently not available in UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2336)        
+        - `Retrieve Matching Studies` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2336)        
