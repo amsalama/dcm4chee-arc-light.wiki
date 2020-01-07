@@ -27,6 +27,7 @@
 - [[Reject Instances of Study]]
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
+- [[Restrict retrieve silently]]
 - [[Storage Commitment]]
 - [[Update MWL status to COMPLETED for received studies]]
 - [[Validate hostname or IP address of association requester]]
