@@ -629,8 +629,18 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
+        
+15. At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
+as shown below
 
-15. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=max-post-size,value=10000000000) 
+        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=max-post-size,value=10000000000) 
+
+    You have to reload the configuration - or restart Wildfly - to make the changes effective:
+    
+        [standalone@localhost:9990 /] :reload
+
+16. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
 

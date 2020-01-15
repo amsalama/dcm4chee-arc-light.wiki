@@ -387,6 +387,15 @@ bit and Mac OS X caused by missing native components for these platforms):
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
   to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak 
   Standalone Server is running.
+- At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
+as shown below
+
+        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=max-post-size,value=10000000000) 
+        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=max-post-size,value=10000000000) 
+
+    You have to reload the configuration - or restart Wildfly - to make the changes effective:
+    
+        [standalone@localhost:9990 /] :reload
 - You may now choose to either use [Secured UI and Unsecured RESTful services](#Secured-UI-and-Unsecured-RESTful-services) 
 or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-services)
 - Login to DCM4CHEE Archive UI at 
