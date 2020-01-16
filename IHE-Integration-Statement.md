@@ -23,7 +23,7 @@
         <th colspan="4">Cardiology</th>
     </tr>
     <tr>
-        <td rowspan="6">Cardiac Catheterization Workflow</td>
+        <td rowspan="6">Cardiac Catheterization Workflow (CATH)</td>
         <td rowspan="5">Image Manager/Image Archive</td>
         <td colspan="2">Cardiac Cath</td>
     </tr>
@@ -44,12 +44,12 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Cardiology Evidence Documents</td>
+        <td>Cardiology Evidence Documents (ED)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="5">Echocardiography Workflow</td>
+        <td rowspan="5">Echocardiography Workflow (ECHO)</td>
         <td rowspan="4">Image Manager/Image Archive</td>
         <td colspan="2">Echocardiography</td>
     </tr>
@@ -66,12 +66,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Evidence Documents</td>
-        <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
-    </tr>
-    <tr>
-        <td rowspan="3">Resting Electrocardiography Workflow</td>
+        <td rowspan="3">Resting Electrocardiography Workflow (REWF)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2">Intermittently Connected Modality</td>
     </tr>
@@ -84,7 +79,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="6">Stress Testing Workflow</td>
+        <td rowspan="6">Stress Testing Workflow (STRESS)</td>
         <td rowspan="5">Image Manager/Image Archive</td>
         <td colspan="2">Intermittently Connected Modality</td>
     </tr>
@@ -182,7 +177,7 @@
         <th colspan="4">IT Infrastructure</th>
     </tr>
     <tr>
-        <td rowspan="2">Audit Trail and Node Authentication</td>
+        <td rowspan="2">Audit Trail and Node Authentication (ATNA)</td>
         <td>Audit Record Repository</td>
         <td colspan="2"/>
     </tr>
@@ -209,7 +204,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Patient Administration Management</td>
+        <td>Patient Administration Management (PAM)</td>
         <td>Patient Demographics Consumer</td>
         <td colspan="2">Merge</td>
     </tr>
@@ -217,7 +212,7 @@
         <th colspan="4">Pathology</th>
     </tr>
     <tr>
-        <td>Pathology Workflow</td>
+        <td>Anatomic Pathology Workflow (APW)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -225,7 +220,7 @@
         <th colspan="4">Radiology</th>
     </tr>
     <tr>
-        <td rowspan="2">Access to Radiology Information</td>
+        <td rowspan="2">Access to Radiology Information (ARI)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -234,7 +229,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Basic Image Review</td>
+        <td>Basic Image Review (BIR)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -244,22 +239,22 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Chest X-Ray CAD Display</td>
+        <td>Chest X-Ray CAD Display (CXCAD)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Consistent Presentation of Images</td>
+        <td>Consistent Presentation of Images (CPI)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>CT/MR Perfusion Imaging with Contrast</td>
+        <td>CT/MR Perfusion Imaging with Contrast (PERF)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="4">Digital Breast Tomosynthesis</td>
+        <td rowspan="4">Digital Breast Tomosynthesis (DBT)</td>
         <td rowspan="4">Image Manager/Image Archive</td>
         <td colspan="2">Key Images</td>
     </tr>
@@ -273,17 +268,17 @@
         <td colspan="2">User Annotation</td>
     </tr>
     <tr>
-        <td>Evidence Documents</td>
+        <td>Evidence Documents (ED)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Image Fusion</td>
+        <td>Image Fusion (FUS)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="3">Imaging Object Change Management</td>
+        <td rowspan="3">Imaging Object Change Management (IOCM)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -296,7 +291,7 @@
         <td colspan="2"/>
     </tr>    
     <tr>
-        <td rowspan="2">Import Reconciliation Workflow</td>
+        <td rowspan="2">Import Reconciliation Workflow (IRWF)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -310,12 +305,12 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Key Image Note</td>
+        <td>Key Image Note (KIN)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="2">Mammography Acquisition Workflow</td>
+        <td rowspan="2">Mammography Acquisition Workflow (MAWF)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
@@ -324,22 +319,22 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Mammography Image</td>
+        <td>Mammography Image (MAMMO) </td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>MR Diffusion Imaging</td>
+        <td>MR Diffusion Imaging (DIFF)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>NM Image</td>
+        <td>NM Image (NMI)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="3">Patient Information Reconciliation</td>
+        <td rowspan="3">Patient Information Reconciliation (PIR)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2">HL7 v2.5.1</td>
     </tr>
@@ -361,22 +356,22 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Radiation Exposure Monitoring</td>
+        <td>Radiation Exposure Monitoring (REM)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Radiation Exposure Monitoring for Nuclear Medicine</td>
+        <td>Radiation Exposure Monitoring for Nuclear Medicine (REM-NM)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="2">Radiology Remote Reading (RRR-WF)</td>
+        <td>Radiology Remote Reading Workflow (RRR-WF)</td>
         <td>Task Manager</td>
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="3">Scheduled Workflow</td>
+        <td rowspan="3">Scheduled Workflow (SWF)</td>
         <td rowspan="2">Image Manager/Image Archive</td>
         <td colspan="2">HL7 v2.5.1</td>
     </tr>
@@ -388,7 +383,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="3">Scheduled Workflow.b</td>
+        <td rowspan="3">Scheduled Workflow.b (SWF.b)</td>
         <td rowspan="2">Image Manager/Image Archive</td>
         <td colspan="2">Availability of PPS-Referenced Instances</td>
     </tr>
@@ -400,7 +395,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="2">Simple Image and Numeric Report</td>
+        <td rowspan="2">Simple Image and Numeric Report (SINR)</td>
         <td>Report Repository</td>
         <td colspan="2"/>
     </tr>
@@ -409,7 +404,7 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Stereotactic Mammography Image</td>
+        <td>Stereotactic Mammography Image (SMI)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     <tr>
