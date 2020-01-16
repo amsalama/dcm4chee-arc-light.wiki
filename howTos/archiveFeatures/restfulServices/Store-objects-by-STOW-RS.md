@@ -43,25 +43,69 @@ See `stowrs --help` for more information.
 Using curl
 ----------
 
-According [DICOM Part 18, 6.6. STOW-RS](ftp://medical.nema.org/medical/dicom/current/output/html/part18.html#sect_6.6.1.1.1) 
+According [DICOM Part 18, 10.5 Store Transaction](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.5) 
 wrap the DICOM Part 10 files into a [MIME Multipart/Related](https://tools.ietf.org/html/rfc2387) message, before sending it 
 by a HTTP POST request, e.g. on Linux:
 ```bash
-echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom\r\n\r\n" > mime.head
+echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom\r\n\r\n" > mime.dicom.head
 echo -ne "\r\n--myboundary--" > mime.tail
-cat mime.head dicom-file1.dcm mime.head dicom-file2.dcm mime.tail > study.dcm
+cat mime.dicom.head dicom-file1.dcm mime.dicom.head dicom-file2.dcm mime.tail > dicom.mime
 curl -X POST -H "Content-Type: multipart/related; type=\"application/dicom\"; boundary=myboundary" \
-     http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @study.dcm
+     http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @dicom.mime
 ```
 
-Alternatively one may directly store - [testStudy.dcm](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/testStudy.dcm). 
-This DICOM object consists of metadata of 2 images and corresponding pixel data of both the images. Store this to the archive using below command : 
-
-````
-curl -X POST -H "Content-Type: multipart/related; type=\"application/dicom+json\"; boundary=myboundary" \ 
-http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @testStudy.dcm
-
-````
-
-Corresponding JPEG data can be verified - [Anonymized1 image](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/Anonymized1.jpg)
-and [Anonymized2 image](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/Anonymized2.jpg)
+For sending plain JPEG images you have to wrap them together with the metadata in JSON or XML format in a
+[MIME Multipart/Related](https://tools.ietf.org/html/rfc2387) message, e.g.:
+```bash
+echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom+json\r\n\r\n" > mime.metadata.head
+echo -ne "\r\n--myboundary\r\nContent-Type: image/jpeg\r\nContent-Location: file1.jpg\r\n\r\n" > mime.jpeg1.head
+echo -ne "\r\n--myboundary\r\nContent-Type: image/jpeg\r\nContent-Location: file2.jpg\r\n\r\n" > mime.jpeg2.head
+echo -ne "\r\n--myboundary--" > mime.taileg
+cat mime.metadata.head metadata.json mime.jpeg1.head file1.jpg metadata.json mime.jpeg1.head file1.jpg mime.tail > metadata+jpeg.mime
+curl -X POST -H "Content-Type: multipart/related; type=\"application/dicom+json\"; boundary=myboundary" \
+     http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @metadata+jpeg.mime
+```
+with [metadata.json](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/metadata.json):
+```json
+[{
+"00080016": { "vr": "UI", "Value": [ "1.2.840.10008.5.1.4.1.1.7" ] },
+"00080018": { "vr": "UI", "Value": [ "2.25.120844308671949461864937780667935865261" ] },
+"00080020": { "vr": "DA" },
+"00080030": { "vr": "TM" },
+"00080050": { "vr": "SH" },
+"00080060": { "vr": "CS", "Value": [ "OT" ] },
+"00080064": { "vr": "CS", "Value": [ "WSD" ] },
+"00080070": { "vr": "LO" },
+"00080090": { "vr": "PN" },
+"00100010": { "vr": "PN", "Value": [{ "Alphabetic": "Patient^Name" }]},
+"00100020": { "vr": "LO", "Value": [ "PatientID" ] },
+"00100030": { "vr": "DA" },
+"00100040": { "vr": "CS" },
+"0020000D": { "vr": "UI", "Value": [ "2.25.325835831109079562541560856033484422761" ] },
+"0020000E": { "vr": "UI", "Value": [ "2.25.152887376887097953030407776906882151652" ] },
+"00200010": { "vr": "SH" },
+"00200011": { "vr": "IS", "Value": [ 1 ] },
+"00200013": { "vr": "IS", "Value": [ 1 ] },
+"7FE00010": { "vr": "OB", "BulkDataURI": "file1.jpg" }
+},{
+"00080016": { "vr": "UI", "Value": [ "1.2.840.10008.5.1.4.1.1.7" ] },
+"00080018": { "vr": "UI", "Value": [ "2.25.30207206599873576648053269184806854221" ] },
+"00080020": { "vr": "DA" },
+"00080030": { "vr": "TM" },
+"00080050": { "vr": "SH" },
+"00080060": { "vr": "CS", "Value": [ "OT" ] },
+"00080064": { "vr": "CS", "Value": [ "WSD" ] },
+"00080070": { "vr": "LO" },
+"00080090": { "vr": "PN" },
+"00100010": { "vr": "PN", "Value": [{ "Alphabetic": "Patient^Name" }]},
+"00100020": { "vr": "LO", "Value": [ "PatientID" ] },
+"00100030": { "vr": "DA" },
+"00100040": { "vr": "CS" },
+"0020000D": { "vr": "UI", "Value": [ "2.25.325835831109079562541560856033484422761" ] },
+"0020000E": { "vr": "UI", "Value": [ "2.25.152887376887097953030407776906882151652" ] },
+"00200010": { "vr": "SH" },
+"00200011": { "vr": "IS", "Value": [ 1 ] },
+"00200013": { "vr": "IS", "Value": [ 1 ] },
+"7FE00010": { "vr": "OB", "BulkDataURI": "file2.jpg" }
+}]
+```
