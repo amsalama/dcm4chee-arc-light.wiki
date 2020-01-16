@@ -49,8 +49,8 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td rowspan="6">Echocardiography Workflow</td>
-        <td rowspan="5">Image Manager/Image Archive</td>
+        <td rowspan="5">Echocardiography Workflow</td>
+        <td rowspan="4">Image Manager/Image Archive</td>
         <td colspan="2">Echocardiography</td>
     </tr>
     <tr>
@@ -60,9 +60,6 @@
     </tr>
     <tr>
         <td colspan="2">HL7 v2.5.1</td>
-    </tr>
-    <tr>
-        <td colspan="2">PPS Exception Management</td>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
@@ -332,11 +329,6 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Mobile access to Health Documents for Imaging</td>
-        <td>Imaging Document Source</td>
-        <td colspan="2">WADO-RS Option</td>
-    </tr>
-    <tr>
         <td>MR Diffusion Imaging</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
@@ -360,6 +352,15 @@
         <td colspan="2">HL7 v2.5.1</td>
     </tr>
     <tr>
+        <td rowspan="2">Post-Acquisition Workflow (PAWF)</td>
+        <td>Workitem Manager</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
+        <td>Image Manager/Image Archive</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
         <td>Radiation Exposure Monitoring</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
@@ -367,6 +368,11 @@
     <tr>
         <td>Radiation Exposure Monitoring for Nuclear Medicine</td>
         <td>Image Manager/Image Archive</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
+        <td rowspan="2">Radiology Remote Reading (RRR-WF)</td>
+        <td>Task Manager</td>
         <td colspan="2"/>
     </tr>
     <tr>
@@ -403,14 +409,18 @@
         <td colspan="2"/>
     </tr>
     <tr>
-        <td>Standardized Operational Log of Events (SOLE)</td>
-        <td>Event Reporter</td>
-        <td colspan="2"/>
-    </tr>
-    <tr>
         <td>Stereotactic Mammography Image</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
+    <tr>
+        <td rowspan="2">Web-based Image Access (WIA)</td>
+        <td>Imaging Document Responder</td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
+         <td>Imaging Document Source</td>
+         <td colspan="2"></td>
+    </tr>
     </tr>
         <td rowspan="5">Web-based Image Capture (WIC)</td>
         <td rowspan="4">Image Capturer</td>
@@ -427,15 +437,6 @@
     </tr>
     <tr>
         <td>Image Manager</td>
-        <td colspan="2"/>
-    </tr>
-    <tr>
-        <td rowspan="2">Post-Acquisition Workflow (PAWF)</td>
-        <td>Workitem Manager</td>
-        <td colspan="2"/>
-    </tr>
-    <tr>
-        <td>Image Manager/Image Archive</td>
         <td colspan="2"/>
     </tr>
 </table>
