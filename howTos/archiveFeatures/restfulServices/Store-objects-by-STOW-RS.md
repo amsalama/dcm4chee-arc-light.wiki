@@ -105,7 +105,7 @@ with [metadata.json](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc
 "0020000E": { "vr": "UI", "Value": [ "2.25.152887376887097953030407776906882151652" ] },
 "00200010": { "vr": "SH" },
 "00200011": { "vr": "IS", "Value": [ 1 ] },
-"00200013": { "vr": "IS", "Value": [ 1 ] },
+"00200013": { "vr": "IS", "Value": [ 2 ] },
 "7FE00010": { "vr": "OB", "BulkDataURI": "file2.jpg" }
 }]
 ```
