@@ -49,6 +49,11 @@
         <td colspan="2"/>
     </tr>
     <tr>
+        <td>Displayable Documents (DRPT)</td>
+        <td>Report Repository</td>
+        <td colspan="2"/>
+    </tr>
+    <tr>
         <td rowspan="5">Echocardiography Workflow (ECHO)</td>
         <td rowspan="4">Image Manager/Image Archive</td>
         <td colspan="2">Echocardiography</td>
@@ -101,6 +106,11 @@
     </tr>
     <tr>
         <th colspan="4">Eyecare</th>
+    </tr>
+    <tr>
+        <td>Eye Care Displayable Documents (ECDR)</td>
+        <td>Report Repository</td>
+        <td colspan="2"/>
     </tr>
     <tr>
         <td>Eye Care Evidence Documents (ECED)</td>
