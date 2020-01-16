@@ -60,7 +60,7 @@ For sending plain JPEG images you have to wrap them together with the metadata i
 echo -ne "\r\n--myboundary\r\nContent-Type: application/dicom+json\r\n\r\n" > mime.metadata.head
 echo -ne "\r\n--myboundary\r\nContent-Type: image/jpeg\r\nContent-Location: file1.jpg\r\n\r\n" > mime.jpeg1.head
 echo -ne "\r\n--myboundary\r\nContent-Type: image/jpeg\r\nContent-Location: file2.jpg\r\n\r\n" > mime.jpeg2.head
-echo -ne "\r\n--myboundary--" > mime.taileg
+echo -ne "\r\n--myboundary--" > mime.tail
 cat mime.metadata.head metadata.json mime.jpeg1.head file1.jpg metadata.json mime.jpeg1.head file1.jpg mime.tail > metadata+jpeg.mime
 curl -X POST -H "Content-Type: multipart/related; type=\"application/dicom+json\"; boundary=myboundary" \
      http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies --data-binary @metadata+jpeg.mime
