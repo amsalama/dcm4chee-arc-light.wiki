@@ -430,7 +430,7 @@
         <td colspan="2">JPEG Storage</td>
     </tr>
     <tr>
-        <td colspan="2">MPEG2 Storage</td>
+        <td colspan="2">MPEG4 Storage</td>
     </tr>
     <tr>
         <td colspan="2">Evidence Document Storage</td>
