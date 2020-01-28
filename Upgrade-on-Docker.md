@@ -65,7 +65,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.48-20.0
+   dcm4che/slapd-dcm4chee:2.4.48-21.0
 5db6fdeb @(#) $OpenLDAP: slapd 2.4.48 (Aug 27 2019 09:57:44) $
 	buildozer@build-3-10-x86_64:/home/buildozer/aports/main/openldap/src/openldap-2.4.48/servers/slapd
 5db6fdeb slapd starting
@@ -95,7 +95,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.44-20.0
+           -d dcm4che/slapd-dcm4chee:2.4.48-21.0
 
 $ docker run --network=dcm4chee_default --name db \
            -p 5432:5432 \
@@ -105,7 +105,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:12.0-19
+           -d dcm4che/postgres-dcm4chee:12.1-21
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -130,17 +130,16 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.17.0 to 5.20.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.18.0 to 5.20.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.17.1
-$ docker exec slapd-container-name update-data 5.18.0
 $ docker exec slapd-container-name update-data 5.18.1
 $ docker exec slapd-container-name update-data 5.19.0
+$ docker exec slapd-container-name update-data 5.20.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.20.0
+$ docker exec slapd-container-name update-data 5.21.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -154,10 +153,11 @@ $ ls -1 /tmp/data/update*
 :
 /tmp/data/update-config-5.19.1.ldif
 /tmp/data/update-config-5.20.0.ldif
+/tmp/data/update-config-5.21.0.ldif
 ```
 according to one's changes, before applying them oneself. E.g:
 ```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.20.0.ldif'
+$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.21.0.ldif'
 modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
@@ -262,7 +262,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:12.1-20
+           -d dcm4che/postgres-dcm4chee:12.1-21
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
@@ -280,16 +280,15 @@ Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.16.x to 5.20.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.18.x to 5.21.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.17
-$ docker exec postgres-container-name update-schema 5.18
 $ docker exec postgres-container-name update-schema 5.19
+$ docker exec postgres-container-name update-schema 5.20
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.20
+$ docker exec postgres-container-name update-schema 5.21
 ALTER TABLE
 :
 ```
@@ -298,18 +297,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5.20-1
+$ docker exec postgres-container-name update-schema 5.21-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5.20-2
+$ docker exec postgres-container-name update-schema 5.21-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5.20-3
+$ docker exec postgres-container-name update-schema 5.21-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
@@ -352,7 +351,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.20.0
+           -d dcm4che/dcm4chee-arc-psql:5.21.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console

@@ -44,7 +44,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 389:389 \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.48-20.0
+               -d dcm4che/slapd-dcm4chee:2.4.48-21.0
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
@@ -92,7 +92,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:12.1-20
+               -d dcm4che/postgres-dcm4chee:12.1-21
     ```
 
     Publishing PostgreSQL Server port `5432` from the container to the host by `-p 5432:5432` enables to access the
@@ -139,7 +139,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.20.0
+               -d dcm4che/dcm4chee-arc-psql:5.21.0
     ```
 
     ```
@@ -224,7 +224,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     2019-12-20 17:18:47,070 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
     2019-12-20 17:18:47,080 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
     2019-12-20 17:18:47,081 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
-    2019-12-20 17:18:47,650 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.20.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.20.0-psql.ear")
+    2019-12-20 17:18:47,650 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.21.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.21.0-psql.ear")
     2019-12-20 17:18:47,967 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
     2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://0.0.0.0:9990/management and https://0.0.0.0:9993/management
     2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://0.0.0.0:9990 and https://0.0.0.0:9993
@@ -288,7 +288,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-20.0
+        image: dcm4che/slapd-dcm4chee:2.4.48-21.0
         logging:
           driver: json-file
           options:
@@ -300,7 +300,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       db:
-        image: dcm4che/postgres-dcm4chee:12.1-20
+        image: dcm4che/postgres-dcm4chee:12.1-21
         logging:
           driver: json-file
           options:
@@ -313,7 +313,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.20.0
+        image: dcm4che/dcm4chee-arc-psql:5.21.0
         logging:
           driver: json-file
           options:
