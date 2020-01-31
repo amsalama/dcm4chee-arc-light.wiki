@@ -16,6 +16,8 @@ can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DIC
 field and `Save`.
 4. By default on archive device extension level, `HL7 Import Report Template URI` is already present, if absent the one 
 may add value to this field as `${jboss.server.temp.url}/dcm4chee-arc/hl7-oru2dsr.xsl`.
+5. On archive device level or on archive HL7 application extension level, select `IMPORT_REPORT` as an action for the 
+field `HL7 ORU Action`.
 
 ### Using LDAP
 
@@ -31,6 +33,11 @@ One may create a LDIF file and import it to the LDAP Server by using the _ldapmo
 	    changetype: modify
 	    add: hl7ImportReportTemplateURI
 	    hl7ImportReportTemplateURI: ${jboss.server.temp.url}/dcm4chee-arc/hl7-oru2dsr.xsl
+
+        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	    changetype: modify
+	    add: hl7ORUAction
+	    hl7ORUAction: IMPORT_REPORT
 
         dn: hl7ApplicationName=*,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	    changetype: modify
