@@ -77,6 +77,8 @@ of archive. One may use them as it is or also modify as per one's requirement. T
 or also on http server. In below examples we are using `${jboss.server.temp.url}/dcm4chee-arc/<stylesheet>.xsl` because 
 these are packaged by default in the vendor data.
 
+If any custom stylesheet is added, also update the [[Vendor Data]].
+
 - Overwrite received DICOM object's attributes from previously received HL7 Order Messages
 
    [Merge from MWL stylesheet example](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-conf-data/src/main/resources/mwl2series.xsl)
