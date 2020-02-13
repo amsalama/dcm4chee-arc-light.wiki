@@ -23,20 +23,18 @@ of `Archive Network AE`. As per one's application needs, enter values in field `
 
 One may either
 - create a LDIF file (e.g.):
-
-        version: 1
-		dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmStoreAccessControlID
-		dcmStoreAccessControlID: Customer1
-		-
-		
-		dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: modify
-		add: dcmStoreAccessControlID
-		dcmStoreAccessControlID: Customer2
-		-
-
+    ```
+    version: 1
+    dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: modify
+    add: dcmStoreAccessControlID
+    dcmStoreAccessControlID: Customer1
+    
+    dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: modify
+    add: dcmStoreAccessControlID
+    dcmStoreAccessControlID: Customer2
+    ```
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) in the Archive Configuration. 
@@ -71,22 +69,23 @@ as required for your application.
 
 One may either
 - create a LDIF file (e.g.):
-
-        version: 1
-        
-        dn: cn=StoreAccessControlIDRule1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        objectClass: dcmStoreAccessControlIDRule
-        cn: StoreAccessControlIDRule1
-        dcmStoreAccessControlID: INSTITUTION_ANY
-        dcmProperty: SendingApplicationEntityTitle=ACCESS_CONTROL_ANY
-        dcmProperty: InstitutionName=InstitutionAny
-
-        dn: cn=StoreAccessControlIDRule2,dicomAETitle=DCM4CHEE3,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        objectClass: dcmStoreAccessControlIDRule
-        cn: StoreAccessControlIDRule1
-        dcmStoreAccessControlID: INSTITUTION_MAIN
-        dcmProperty: InstitutionName=InstitutionMain
-
+    ```
+    version: 1
+    dn: cn=StoreAccessControlIDRule1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: add
+    objectClass: dcmStoreAccessControlIDRule
+    cn: StoreAccessControlIDRule1
+    dcmStoreAccessControlID: INSTITUTION_ANY
+    dcmProperty: SendingApplicationEntityTitle=ACCESS_CONTROL_ANY
+    dcmProperty: InstitutionName=InstitutionAny
+    
+    dn: cn=StoreAccessControlIDRule2,dicomAETitle=DCM4CHEE3,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    changetype: add
+    objectClass: dcmStoreAccessControlIDRule
+    cn: StoreAccessControlIDRule1
+    dcmStoreAccessControlID: INSTITUTION_MAIN
+    dcmProperty: InstitutionName=InstitutionMain
+    ```    
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) in the Archive Configuration. 
