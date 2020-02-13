@@ -26,13 +26,13 @@ One may either
 
         version: 1
 		dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: add
+		changetype: modify
 		add: dcmStoreAccessControlID
 		dcmStoreAccessControlID: Customer1
 		-
 		
 		dn: dicomAETitle=DCM4CHEE2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-		changetype: add
+		changetype: modify
 		add: dcmStoreAccessControlID
 		dcmStoreAccessControlID: Customer2
 		-
