@@ -32,31 +32,31 @@ OR
 - Using LDAP - One may either create a LDIF file to add attributes either on : 
     - Archive Device level (e.g.):
 
-        version: 1
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmIanDestination
-        dcmIanDestination: IANSCP
+           version: 1
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmIanDestination
+           dcmIanDestination: IANSCP
         
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmIanDelay
-        dcmIanDelay: PT5M        
+           dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmIanDelay
+           dcmIanDelay: PT5M        
 
     OR
     
     - Archive AE level (e.g.):
 
-        version: 1
-        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmIanDestination
-        dcmIanDestination: IANSCP
+           version: 1
+           dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmIanDestination
+           dcmIanDestination: IANSCP
         
-        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmIanDelay
-        dcmIanDelay: PT5M
+           dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+           changetype: modify
+           add: dcmIanDelay
+           dcmIanDelay: PT5M
             		
     and import it to the LDAP Server by using the _ldapmodify_ command line utility.
     
