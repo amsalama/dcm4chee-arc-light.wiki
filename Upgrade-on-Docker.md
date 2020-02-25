@@ -43,7 +43,8 @@ $ docker run --name prev-ldap --rm -d \
    dcm4che/slapd-dcm4chee:2.4.44-19.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
-$ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif
+$ docker exec prev-ldap export-realm-managment > /tmp/backup/realm-management.ldif  # typo before dcm4che/slapd-dcm4chee:2.4.48-20.0
+$ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # typo fixed in dcm4che/slapd-dcm4chee:2.4.48-20.0
 $ docker stop prev-ldap
 ```
 
