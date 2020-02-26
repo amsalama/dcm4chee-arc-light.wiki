@@ -1,0 +1,23 @@
+@startuml
+Modality -> DCM4CHEE: MPPS N-SET-RQ
+opt IAN Timeout configured
+DCM4CHEE -> DCM4CHEE: Start IAN Timer
+end
+Modality <-- DCM4CHEE: MPPS N-SET-RSP
+...
+loop
+    Modality -> DCM4CHEE: C-STORE-RQ(object)
+    opt all objects of MPPS received
+    DCM4CHEE -> DCM4CHEE: Stop IAN Timer
+    IANSCP <- DCM4CHEE: IAN N-CREATE-RQ
+    IANSCP --> DCM4CHEE: IAN N-CREATE-RSP
+    end
+    Modality <-- DCM4CHEE: C-STORE-RSP
+end
+...
+opt IAN Timer expires and\nIAN On Timeout = true
+IANSCP <- DCM4CHEE: IAN N-CREATE-RQ
+IANSCP --> DCM4CHEE: IAN N-CREATE-RSP
+end
+
+@enduml
