@@ -1,5 +1,5 @@
 @startuml
-loop for each object of MPPS
+loop
     Modality -> DCM4CHEE: C-STORE-RQ(object)
     Modality <-- DCM4CHEE: C-STORE-RSP
 end
