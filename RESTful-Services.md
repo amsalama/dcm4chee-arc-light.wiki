@@ -7,6 +7,7 @@
 - [WADO_URI](#wado_uri)
 - [STOW_RS](#stow_rs)
 - [UPS_RS](#ups_rs)
+- [MWL_RS](#mwl_rs)
 - [MOVE](#move)
 - [MOVE_MATCHING](#move_matching)
 - [REJECT](#reject)
@@ -77,6 +78,12 @@ POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subsc
 DELETE | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subscribers/{subscriber} | Unsubscribe from Filtered Worklist
 POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5/subscribers/{subscriber}/suspend | Suspend subscription from Worklist
 POST | /dcm4chee-arc/aets/{aet}/rs | /workitems/1.2.840.10008.5.1.4.34.5.1/subscribers/{subscriber}/suspend | Suspend subscription from Filtered Worklist
+
+#### MWL_RS
+Method | Service Path | Append URL | Service Name
+-- | -- | -- | --
+GET | /dcm4chee-arc/aets/{aet}/rs | /mwlitems| Search for Scheduled Procedure Steps
+GET | /dcm4chee-arc/aets/{aet}/rs | /mwlitems/count | Count Scheduled Procedure Steps
 
 #### MOVE
 Method | Service Path | Append URL | Service Name
