@@ -16,15 +16,15 @@ integration with archive.
  
  - Unsecured Archive or Secure Archive (only UI secured)
     - Invoke Image Display Patient URL:    
-`IID_PATIENT_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&target=_self`
+`IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&target=_self`
     - Invoke Image Display Study URL:    
-`IID_STUDY_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&target=_self`
+`IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&target=_self`
  
  - Secure Archive (both UI and RESTful secured)
      - Invoke Image Display Patient URL:    
-`IID_PATIENT_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_self`
+`IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&access_token={}&target=_self`
      - Invoke Image Display Study URL:    
-`IID_STUDY_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&access_token={}&target=_self`
+`IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&access_token={}&target=_self`
 
 and `Save` the configuration.
 
@@ -38,13 +38,13 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&target=_self
+        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&target=_self
         -
         
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&target=_self
+        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&target=_self
         
   - Secure Archive (both UI and RESTful secured)
   
@@ -53,13 +53,13 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}&target=_self
+        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&access_token={}&target=_self
         -
         
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&access_token={}&target=_self
+        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&access_token={}&target=_self
 
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
