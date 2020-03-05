@@ -27,6 +27,12 @@ in incoming objects :
 - Below DICOM attributes will be supplemented to incoming MPPS if DICOM attributes are present on device and missing 
 in objects referenced by incoming MPPS : 
 
+    - Issuer of Patient ID (0010,0021)
+    - Issuer of Patient ID Qualifier Sequence (0010,0024)
+    - Issuer of Admission ID Sequence (0038,0014)
+    - Issuer of Service Episode ID (0038,0061)
+    - Issuer of the Container Identifier Sequence (0040,0513)
+    - Issuer of the Specimen Identifier Sequence (0040,0562)
     - Issuer of Accession Number Sequence (0008,0051)
     - Order Placer Identifier Sequence (0040,0026)
     - Order Filler Identifier Sequence (0040,0027)
