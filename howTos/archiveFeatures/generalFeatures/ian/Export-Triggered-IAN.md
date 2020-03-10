@@ -39,8 +39,6 @@ acting as destination(s). (In the below case `STORESCP` acts as destination.)
 
 #### Required dcm4che Tools
 
-- [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md)
-  simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class.
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
   simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
@@ -133,11 +131,6 @@ acting as destination(s). (In the below case `STORESCP` acts as destination.)
 ````
 
 ### UI based Export triggered IAN
-
-#### Required dcm4che Tools
-
-- [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md)
-  simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class
 
 #### Verification
 

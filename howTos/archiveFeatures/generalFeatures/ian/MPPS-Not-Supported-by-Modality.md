@@ -76,8 +76,6 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ### Required dcm4che Tools
 
-- [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md)
-  simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class.
 - [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
   simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
   
