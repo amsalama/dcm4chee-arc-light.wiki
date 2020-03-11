@@ -18,7 +18,7 @@ Following configuration is required in $WILDFLY_HOME/standalone/configuration/dc
     To
 
         <ssl>
-           <keystore path="dcm4chee-arc/key.jks" relative-to="jboss.server.config.dir" keystore-password="secret" alias="dcm4chee-arc" key-password="secret"/>
+           <keystore path="keystores/key.jks" relative-to="jboss.server.config.dir" keystore-password="secret" alias="dcm4chee-arc" key-password="secret"/>
         </ssl>
 
 2. In `keycloak-server` subsystem
@@ -28,7 +28,7 @@ Following configuration is required in $WILDFLY_HOME/standalone/configuration/dc
         <spi name="truststore">
                 <provider name="file" enabled="true">
                         <properties>
-                                <property name="file" value="${jboss.server.config.dir}/dcm4chee-arc/key.jks"/>
+                                <property name="file" value="${jboss.server.config.dir}/keystores/key.jks"/>
                                 <property name="password" value="secret"/>
                                 <property name="hostname-verification-policy" value="ANY"/>
                                 <property name="disabled" value="false"/>
@@ -38,7 +38,7 @@ Following configuration is required in $WILDFLY_HOME/standalone/configuration/dc
 
 3. In `keycloak` subsystem, in `secure-deployment` of `dcm4chee-arc-ui` resource add the following : 
 
-        <truststore>${jboss.server.config.dir}/dcm4chee-arc/key.jks</truststore>
+        <truststore>${jboss.server.config.dir}/keystores/key.jks</truststore>
         <truststore-password>secret</truststore-password>
         <allow-any-hostname>true</allow-any-hostname>
 
@@ -85,11 +85,11 @@ This use case applies for validation of a _**specific**_ host trying to connect 
 
             keytool -export -storepass secret -file mykey.cer -keystore mykey.jks
 
-   Place this newly created mykey.jks and mykey.cer files in jboss location $WILDFLY_HOME/standalone/configuration/dcm4chee-arc
+   Place this newly created mykey.jks and mykey.cer files in jboss location $WILDFLY_HOME/standalone/configuration/keystores
 
 2. LDAP Configuration : On dcm4chee-arc device level change the values of following attributes : 
 
-            dcmKeystoreURL : ${jboss.server.config.url}/dcm4chee-arc/mykey.jks
+            dcmKeystoreURL : ${jboss.server.config.url}/keystores/mykey.jks
             dcmKeystorePin : secret (Note : password that was used while generating the keystore)
             userCertificate;binary : <Load the certificate mykey.cer>
 
@@ -106,7 +106,7 @@ This use case applies for validation of a _**specific**_ host trying to connect 
       To
 
            <ssl>
-              <keystore path="dcm4chee-arc/mykey.jks" relative-to="jboss.server.config.dir" keystore-password="secret" alias="mykey" key-password="secret"/>
+              <keystore path="keystores/mykey.jks" relative-to="jboss.server.config.dir" keystore-password="secret" alias="mykey" key-password="secret"/>
            </ssl>
 
    b. In `keycloak-server` subsystem
@@ -116,7 +116,7 @@ This use case applies for validation of a _**specific**_ host trying to connect 
         <spi name="truststore">
                 <provider name="file" enabled="true">
                         <properties>
-                                <property name="file" value="${jboss.server.config.dir}/dcm4chee-arc/mykey.jks"/>
+                                <property name="file" value="${jboss.server.config.dir}/keystores/mykey.jks"/>
                                 <property name="password" value="secret"/>
                                 <property name="hostname-verification-policy" value="WILDCARD"/>
                                 <property name="disabled" value="false"/>
@@ -126,7 +126,7 @@ This use case applies for validation of a _**specific**_ host trying to connect 
 
    c. In `keycloak` subsystem, in `secure-deployment` of `dcm4chee-arc-ui` resource add the following : 
 
-        <truststore>${jboss.server.config.dir}/dcm4chee-arc/mykey.jks</truststore>
+        <truststore>${jboss.server.config.dir}/keystores/mykey.jks</truststore>
         <truststore-password>secret</truststore-password>
 
 Restart wildfly and `https://localhost:8443/dcm4chee-arc/ui` should now redirect to login page. 

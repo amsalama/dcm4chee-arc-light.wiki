@@ -159,15 +159,16 @@ In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown
 
 - Unzip the Wildfly and then inside of your wildfly location unzip the Keycloak Client Adapter for Wildfly.
 - Copy configuration files into the WildFly installation:
-    ````
-    > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [Unix]
-    > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
-      (Select D = directory)
-    ````
-    Note: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `dcm4chee-arc/key.jks` used 
-in TLS connections are not stored in LDAP. Ensure that the `ldap.properties` file inside this 
-`$KEYCLOAK_HOME/standalone/configuration/keycloak` folder has values corresponding to the values you used while 
-configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server)
+
+        > cp -r $DCM4CHEE_ARC/configuration $WILDFLY_HOME/standalone [UNIX]
+        > xcopy %DCM4CHEE_ARC%\configuration %WILDFLY_HOME%\standalone\configuration [Windows]
+          (Select D = directory)
+
+    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.jks`
+     and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+
+     _**Ensure that one's [LDAP specific values](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) 
+     are present in the file `dcm4chee-arc/ldap.properties`.**_
 - The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly 
 configuration one may copy the original configuration file for JavaEE 8 Full Profile:
     ````
