@@ -422,19 +422,21 @@ Import default configuration into LDAP Server
 Setup WildFly
 ------------
 
-NOTE : _**Below configurations for Widlfy can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
-is no longer supported.**_
+NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
+rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
 
 For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 
 1.  Copy configuration files into the WildFly installation:
 
-        > cp -r $DCM4CHEE_ARC/configuration/dcm4chee-arc $WILDFLY_HOME/standalone/configuration [UNIX]
-        > xcopy %DCM4CHEE_ARC%\configuration\dcm4chee-arc %WILDFLY_HOME%\standalone\configuration\dcm4chee-arc [Windows]
+        > cp -r $DCM4CHEE_ARC/configuration $WILDFLY_HOME/standalone [UNIX]
+        > xcopy %DCM4CHEE_ARC%\configuration %WILDFLY_HOME%\standalone\configuration [Windows]
           (Select D = directory)
 
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key
-    `dcm4chee-arc/key.jks` used in TLS connections are not stored in LDAP. _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
+    `keystores/key.jks` and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+
+     _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
 2.  The Jakarta Full Platform certified configuration can be used as base configuration. To preserve the original
     WildFly configuration one may copy the original configuration file for Jakarta Full Platform Profile:
