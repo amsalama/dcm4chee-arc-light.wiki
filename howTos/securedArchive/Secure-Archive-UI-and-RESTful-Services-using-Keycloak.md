@@ -8,7 +8,7 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-18.0.0.Final](http://wildfly.org/downloads) and version 8.0.0 of [Keycloak 
+- Get the latest Java 8, [Wildfly-18.0.1.Final](http://wildfly.org/downloads) and version 9.0.0 of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-8.0.0.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
@@ -18,6 +18,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
   - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 18.0.0.Final location  
+  - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
 
 ### Keycloak Standalone Server Configuration 
 
@@ -35,10 +36,13 @@ of standard Wildfly ports (`8080, 8443, 9990, 9993`) to different values (eg. `8
 `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` of your Keycloak Standalone Server. Also change the value of 
 standard Wildfly port from `9990` to eg. `9980` in `$KEYCLOAK_HOME/bin/jboss-cli.xml`. If you intend to use Secured 
 Archive and Keycloak Standalone Server on different hosts, then this step can be skipped.
-- Copy the [keycloak folder](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration) in 
-`$KEYCLOAK_HOME/standalone/configuration` location. Ensure that the `ldap.properties` file inside this 
-`$KEYCLOAK_HOME/standalone/configuration/keycloak` folder has values corresponding to the values you used while 
-configuring [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server)
+- Copy configuration folders [keycloak](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration/keycloak) 
+and [keystores](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration/keystores) into the Keycloak 
+installation in location `$KEYCLOAK_HOME/standalone/configuration`
+   - *Note*: Beside LDAP Connection configuration `keycloak/ldap.properties`, the private key `keystores/key.jks`
+     and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+   -  _**Ensure that one's [LDAP specific values](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) 
+     are present in the file `dcm4chee-arc/ldap.properties`.**_
 - Start your Keycloak Standalone Server. 
 
     ````
@@ -77,7 +81,7 @@ file as explained in one of the points above.
 - Go to the `Administration console` and login with the user you created above. 
 - Add a new realm and name it as `dcm4che`.
 - Next create a client as `dcm4chee-arc-ui`. Enter values for following fields as shown below, rest shall be kept 
-unchanged. `Valid Redirect URI` shall have 2 values which can be added using the `+ (Add)` option.
+unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 values which can be added using the `+ (Add)` option.
     ````
     Root URL            : https://<host>:8443/dcm4chee-arc/ui2
     Admin URL           : https://<host>:8443/dcm4chee-arc/ui2
@@ -103,6 +107,14 @@ this `admin` user shall also be considered as a Keycloak Admin User which can pe
 Admin console, then select `realm-management` in `Client Roles` dropdown. Select all roles mentioned in `Available Roles` 
 and `Add Selected`.
 - For the `user` user, select `user` in `Available Roles` and `Add Selected`.
+- Go to `Events -> Config`, add `dcm4che-audit` in addition to existing `jboss-logging` for `Event Listeners` field.
+- Turn `ON` the field `Save Events`. In the list of `Saved Types`, ensure following six events are saved. 
+    - LOGIN
+    - LOGIN_ERROR
+    - LOGOUT
+    - LOGOUT_ERROR
+    - UPDATE_PASSWORD
+    - UPDATE_PASSWORD_ERROR
 
 ### LDAP Configuration and Keycloak User Federation
 
