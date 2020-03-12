@@ -369,13 +369,13 @@ bit and Mac OS X caused by missing native components for these platforms):
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
     ````
-- One of the differences between the default configurations of Wildfly 9 and 10(or higher) is in the
-    managed-executor-services of the ee subsystem (core-threads and max-threads attributes are missing) which causes
-    thread-pool related issues in the latter, typically when there are long running tasks on archive or multiple
-    association requests at the same time. 
-    Hence to make Wildfly 10(or higher) behave like default in Wildfly 9, adjust the managed-executor-services and
-    managed-scheduled-executor-service configuration using JBoss CLI as given below:    
+- Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
+  of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the
+  `managed-scheduled-executor-service` configuration of the `ee` subsystem to avoid thread-pool related issues on
+  long running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
+  according your needs:    
     ````
+    [standalone@localhost:9990 /] /subsystem=ee:write-attribute(name=spec-descriptor-property-replacement,value=true)
     [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:undefine-attribute(name=hung-task-threshold)
     [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=long-running-tasks,value=true)
     [standalone@localhost:9990 /] /subsystem=ee/managed-executor-service=default:write-attribute(name=core-threads,value=2)
