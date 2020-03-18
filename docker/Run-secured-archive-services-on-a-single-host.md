@@ -208,7 +208,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     There are two users configured by default:
     
     Name | Password | Role(s)
-    -- | -- | --
+    --- | --- | ---
     `admin` | `admin` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR`
     `user` | `user`| `user` 
 

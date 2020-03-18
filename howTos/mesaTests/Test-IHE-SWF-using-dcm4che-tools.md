@@ -19,7 +19,7 @@ Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/D
   for external IHE actors simulated by dcm4che-tools:
 
   AE Title | Connection | IHE Actor | dcm4che utility
-  -- | -- | -- | --
+  --- | --- | --- | ---
   MODALITY | dcm4che-tools:10104 | Acquisition Modality | _stgcmtscu_
   OF_MPPS | dcm4che-tools:11104 | Department System Scheduler/Order Filler (MPPS SCP) | _mppsscp_
   OF_IAN | dcm4che-tools:12104 | Department System Scheduler/Order Filler (IAN SCP) | _ianscp_
