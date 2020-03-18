@@ -11,8 +11,8 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.21.0</td>
-        <td>Jan 2020</td>
+        <td>V5.22.0</td>
+        <td>Mar 2020</td>
     </tr>
     <tr>
         <th>Integration Profiles Implemented</th>
@@ -41,17 +41,17 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Cardiology Evidence Documents (ED)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Displayable Documents (DRPT)</td>
         <td>Report Repository</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="5">Echocardiography Workflow (ECHO)</td>
@@ -68,7 +68,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Resting Electrocardiography Workflow (REWF)</td>
@@ -77,11 +77,11 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Report Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="6">Stress Testing Workflow (STRESS)</td>
@@ -102,7 +102,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <th colspan="4">Eyecare</th>
@@ -110,12 +110,12 @@
     <tr>
         <td>Eye Care Displayable Documents (ECDR)</td>
         <td>Report Repository</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Eye Care Evidence Documents (ECED)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="21">Unified Eye Care Workflow (U-EYECARE)</td>
@@ -189,7 +189,7 @@
     <tr>
         <td rowspan="2">Audit Trail and Node Authentication (ATNA)</td>
         <td>Audit Record Repository</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Secure Application</td>
@@ -198,20 +198,20 @@
     <tr>
         <td>Consistent Time</td>
         <td>Time Client</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Internet User Authorization (IUA)</td>
         <td>Auth Client</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Auth Server</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Resource Server</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Patient Administration Management (PAM)</td>
@@ -224,7 +224,7 @@
     <tr>
         <td>Anatomic Pathology Workflow (APW)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <th colspan="4">Radiology</th>
@@ -232,36 +232,36 @@
     <tr>
         <td rowspan="2">Access to Radiology Information (ARI)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Report Repository</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Basic Image Review (BIR)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Cross-Enterprise Document Sharing for Imaging (XDS-I.b)</td>
         <td>Imaging Document Source</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Chest X-Ray CAD Display (CXCAD)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Consistent Presentation of Images (CPI)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>CT/MR Perfusion Imaging with Contrast (PERF)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="4">Digital Breast Tomosynthesis (DBT)</td>
@@ -278,70 +278,92 @@
         <td colspan="2">User Annotation</td>
     </tr>
     <tr>
+        <td rowspan="6">Encounter Based Imaging Workflow (EBIW)</td>
+        <td rowspan="4">Image Manager/Image Archive</td>
+        <td colspan="2">DICOM Instance Storage Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">JPEG Storage Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">MPEG4 Storage Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">PNG Storage Option</td>
+    </tr>
+    <tr>
+        <td>Encounter Manager</td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
+        <td>Results Aggregator</td>
+        <td colspan="2"></td>
+    </tr>
+    <tr>
         <td>Evidence Documents (ED)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Image Fusion (FUS)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Imaging Object Change Management (IOCM)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Change Requester</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Imaging Document Source</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>    
     <tr>
         <td rowspan="2">Import Reconciliation Workflow (IRWF)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Invoke Image Display (IID)</td>
         <td>Image Display Invoker</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Key Image Note (KIN)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="2">Mammography Acquisition Workflow (MAWF)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Mammography Image (MAMMO) </td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>MR Diffusion Imaging (DIFF)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>NM Image (NMI)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Patient Information Reconciliation (PIR)</td>
@@ -350,7 +372,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Report Manager</td>
@@ -359,26 +381,26 @@
     <tr>
         <td rowspan="2">Post-Acquisition Workflow (PAWF)</td>
         <td>Workitem Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Radiation Exposure Monitoring (REM)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Radiation Exposure Monitoring for Nuclear Medicine (REM-NM)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Radiology Remote Reading Workflow (RRR-WF)</td>
         <td>Task Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Scheduled Workflow (SWF)</td>
@@ -390,7 +412,7 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="3">Scheduled Workflow.b (SWF.b)</td>
@@ -402,21 +424,21 @@
     </tr>
     <tr>
         <td>Performed Procedure Step Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td rowspan="2">Simple Image and Numeric Report (SINR)</td>
         <td>Report Repository</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Report Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
     <tr>
         <td>Stereotactic Mammography Image (SMI)</td>
         <td>Image Manager/Image Archive</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     <tr>
         <td rowspan="2">Web-based Image Access (WIA)</td>
         <td>Imaging Document Responder</td>
@@ -426,7 +448,7 @@
          <td>Imaging Document Source</td>
          <td colspan="2"></td>
     </tr>
-    </tr>
+    <tr>
         <td rowspan="5">Web-based Image Capture (WIC)</td>
         <td rowspan="4">Image Capturer</td>
         <td colspan="2">DICOM Instance Storage</td>
@@ -442,6 +464,6 @@
     </tr>
     <tr>
         <td>Image Manager</td>
-        <td colspan="2"/>
+        <td colspan="2"></td>
     </tr>
 </table>

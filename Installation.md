@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 18.0.0](http://wildfly.org/downloads) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
+- [Wildfly 18.0.1](http://wildfly.org/downloads) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 10.4](http://www.postgresql.org/download)
@@ -492,7 +492,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-18.0.0.Final
+          JBOSS_HOME: /home/work/wildfly-18.0.1.Final
         
           JAVA: java
         
@@ -504,7 +504,7 @@ For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.0.Final (WildFly Core 10.0.0.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.1.Final (WildFly Core 10.0.3.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
