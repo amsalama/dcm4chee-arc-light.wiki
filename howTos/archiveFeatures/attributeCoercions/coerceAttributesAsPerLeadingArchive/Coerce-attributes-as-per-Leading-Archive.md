@@ -1,2 +1,2 @@
-- [[C-FIND Query]]
+- [C-FIND Query](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Proxy-query-requests-to-another-Archive)
 - [[Query Retrieve]]
