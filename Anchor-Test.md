@@ -1,43 +1,62 @@
 # Anchor Test
 
-Install DCM4CHEE Archive light 5.x
-==================================
+## Special OS markdown headers
 
-Content
-- [[Heading|Anchor Test#heading]]
-- not in gollum: [[Subheading|Anchor Test#subheading]]
-- works in gollum: [[Subheading|Anchor Test#heading_subheading]]
+- [Requirements](#install-dcm4chee-archive-light-5-x_requirements)
 
+## normal MD headers, with gollum 4 markdown style
 
-asd
+- `[[Heading|Anchor Test#heading]]`: [[Heading|Anchor Test#heading]]
+- `[[Subheading|Anchor Test#subheading]]`: [[Subheading|Anchor Test#subheading]]
+- `[[Subheading|Anchor Test#heading_subheading]]`: [[Subheading|Anchor Test#heading_subheading]]
 
-f a
+.. with corrected page names to exact (gollum 5.X seems to require that)
+- `[[Heading|Anchor-Test#heading]]`: [[Heading|Anchor-Test#heading]]
+- `[[Subheading|Anchor-Test#subheading]]`: [[Subheading|Anchor-Test#subheading]]
+- `[[Subheading|Anchor-Test#heading_subheading]]`: [[Subheading|Anchor-Test#heading_subheading]]
 
-sdf 
+## normal MD headers
 
-asdf
+- `[[Heading|#heading]]`: [[Heading|#heading]]
+- `[[Subheading|#subheading]]`: [[Subheading|#subheading]]
 
- asd
+## dummy content before headings
 
-fasdf 
-
-asef
 a
-fasd
-f
-
-asdf
 
 
-asdf
-
-asd
-
-asdf
+a
 
 
+a
+
+
+a
+
+
+a
+
+
+a
+
+
+a
+
+
+a
+
+
+a
+
+
+a
+
+
+a
 # Heading
 
 ## Subheading
 
-asdfasdf a
+Requirements
+------------
+.. OS style header
