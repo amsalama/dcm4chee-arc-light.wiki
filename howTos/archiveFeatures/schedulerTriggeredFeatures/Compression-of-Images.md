@@ -2,9 +2,12 @@
 
 Compression of images triggered by a scheduler may be used in the following cases : 
 - images previously stored to archive were not compressed because no compression rule was configured. 
-- compression rules are configured, but avoid storage failures of objects to archive if compression of the images fails.
+- [compression rules](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveCompressionRule.html#archive-compression-rule) 
+  are configured, but avoid storage failures of objects to archive if compression of the images fails.
 
 ## Configuration
+
+- Configure [[Compression of received images]] as required by the application.
 
 ### Using Archive UI
 
