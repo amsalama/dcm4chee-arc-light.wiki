@@ -4,7 +4,7 @@ Install DCM4CHEE Archive light 5.x
 ==================================
 
 Content
-- [[Anchor Test#requirements]]
+- [[Requirements|Anchor Test#requirements]]
 
 asd
 
