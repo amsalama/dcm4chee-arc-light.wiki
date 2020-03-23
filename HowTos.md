@@ -24,6 +24,7 @@
 - [[Multiple Archives with Direct Attached Storage sharing one DB]]
 - [[Patient Information in System and Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
+- [[Proxy query requests to another Archive]] 
 - [[Reject Instances of Study]]
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
