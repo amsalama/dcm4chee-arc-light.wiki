@@ -18,7 +18,7 @@
 ## normal MD headers
 
 - 
-- `[Requirements](#requirements)`: [Requirements](#requirements)
+- `[Heading](#heading)`: [Heading](#heading)
 - `[[Heading|#heading]]`: [[Heading|#heading]]
 - `[[Subheading|#subheading]]`: [[Subheading|#subheading]]
 
