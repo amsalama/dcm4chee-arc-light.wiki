@@ -21,8 +21,7 @@ and configure a value for `IAN Task Polling Interval`.
             add: dcmIanTaskPollingInterval
             dcmIanTaskPollingInterval: PT1M
 
-Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-for system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
+Configure one or more [[Remote Application Entities]] for system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
 
 Reference this IAN destination :
 - Using Archive UI - Can be configured either on :  
