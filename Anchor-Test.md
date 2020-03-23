@@ -4,7 +4,10 @@ Install DCM4CHEE Archive light 5.x
 ==================================
 
 Content
-- [[Requirements|Anchor Test#requirements]]
+- [[Heading|Anchor Test#heading]]
+- not in gollum: [[Subheading|Anchor Test#subheading]]
+- works in gollum: [[Subheading|Anchor Test#heading_subheading]]
+
 
 asd
 
@@ -33,6 +36,8 @@ asd
 asdf
 
 
-# Requirements
+# Heading
+
+## Subheading
 
 asdfasdf a
