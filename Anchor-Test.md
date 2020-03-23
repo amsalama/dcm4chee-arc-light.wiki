@@ -2,7 +2,7 @@
 
 ## Special OS markdown headers
 
-- [Requirements](#install-dcm4chee-archive-light-5-x_requirements)
+- [Requirements](#requirements)
 
 ## normal MD headers, with gollum 4 markdown style
 
