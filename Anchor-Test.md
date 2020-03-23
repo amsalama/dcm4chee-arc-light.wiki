@@ -17,8 +17,8 @@
 
 ## normal MD headers
 
-- 
 - `[Heading](#heading)`: [Heading](#heading)
+- `[Subheading](#subheading)`: [Subheading](#subheading)
 - `[[Heading|#heading]]`: [[Heading|#heading]]
 - `[[Subheading|#subheading]]`: [[Subheading|#subheading]]
 
