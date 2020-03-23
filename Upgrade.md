@@ -224,6 +224,10 @@ Update WildFly Deployment
 -------------------------
 Latest version of DCM4CHEE Archive available is 5.22.0
 
+- Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
+from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
+accommodate the [configuration changes](https://github.com/dcm4che/dcm4chee-arc-light/issues/2494).
+
 If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
 
