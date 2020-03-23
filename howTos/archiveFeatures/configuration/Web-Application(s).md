@@ -43,3 +43,9 @@ One should also rename the corresponding entry in the Unique Web Application Nam
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 If you don't see the changed Web Application Name in other pages, try reloading the page (by pressing F5 in the most browsers).
+
+## Web Applications for new AEs of Archive
+
+If one configures / clones an existing Application Entity of archive and intends to use this new AE for RESTful services,
+then one needs to configure / clone existing pre-configured Web Applications and associate this new Application Entity Title 
+in the `Web Service Path` and `AE Title` fields of the newly configured / cloned Web Application. 
