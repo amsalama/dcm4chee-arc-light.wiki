@@ -8,8 +8,8 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-18.0.1.Final](http://wildfly.org/downloads) and version 9.0.0 of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-8.0.0.html)
+- Get the latest Java 8, [Wildfly-19.0.0.Final](http://wildfly.org/downloads) and version 9.0.2 of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-9.0.2.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
@@ -154,18 +154,22 @@ from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an ap
 imported. You may also go to `Users` from the left hand menu and verify in the `Role Mappings` tab that the `Assigned 
 Roles` have been assigned to the users. In this case for eg. `admin` user has all 3 roles mapped to it, whereas `user` 
 user has only one role mapped to it i.e `user`.
-- Next if you want that this `admin` user shall also be considered as a Keycloak Admin User which can perform various 
-actions in the Keycloak Admin console, then select the `ldap` provider you created from the `User Federation`. Go to 
-`Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as 
-`role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
-    ````
-    LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
-    Use Realm Roles Mapping : OFF
-    Client ID               : realm-management
-    ````
-  and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
-In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 
-19 realm-management roles have been assigned to this user.
+- If this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the 
+Keycloak Admin console, due to a [known issue](https://issues.redhat.com/browse/KEYCLOAK-13397) following shall not work : 
+   - Select the `ldap` provider you created from the `User Federation`. Go to 
+    `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as 
+    `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
+        ````
+        LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
+        Use Realm Roles Mapping : OFF
+        Client ID               : realm-management
+        ````
+     and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
+    In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 19 
+    realm-management roles have been assigned to this user.
+
+   - Instead (as a temporary workaround) go to `Role Mappings` of `admin` user from `Users` in left menu. Select 
+   `realm-management` from `Client Roles` and `Add selected` all `Available Roles`. 
 
 ### Wildfly Configuration 
 
@@ -259,19 +263,19 @@ bit and Mac OS X caused by missing native components for these platforms):
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-18.0.1.Final
+          JBOSS_HOME: /home/work/wildfly-19.0.0.Final
         
           JAVA: java
         
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED 
+          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED 
         
         =========================================================================
         
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.1.Final
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.10.0.Final
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.1.Final (WildFly Core 10.0.3.Final) started in 4637ms - Started 396 of 623 services (381 services are lazy, passive or on-demand)
+        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.0.0.Final (WildFly Core 11.0.0.Final) started in 5915ms - Started 429 of 696 services (455 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
