@@ -7,4 +7,4 @@ upper-right corner of the Archive UI:
 
 A user with _realm-management role_ `manage-users` can assign _realm-management roles_ to other users:
 
-[[/images/realm-management.png]]]
+[[/images/realm-management.png]]
