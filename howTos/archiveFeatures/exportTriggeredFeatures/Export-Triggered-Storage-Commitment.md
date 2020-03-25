@@ -5,11 +5,11 @@ This implies that archive here acts as a SCU whereas the destination where the o
 
 ## Configuration
 
-Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-acting as destination(s). Ensure that this destination is able to receive and respond to Storage Commitment requests.
-Also add one [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) for each destination.
-Ensure that the Exporter has value configured for `Storage Commitment SCP AE Title`.
+- Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s). Ensure that this destination is able to receive and respond to Storage Commitment requests.
+- Also add a [[DICOM Exporter]] for each destination.
+- Ensure that the Exporter has value configured for `Storage Commitment SCP AE Title`.
 
+Storage Commitment may be triggered by : 
 - [[Export Rule Triggered Storage Commitment]]
 - [[UI Export Triggered Storage Commitment]]
 - [[UI Triggered Storage Commitment Without Export]]
@@ -17,8 +17,7 @@ Ensure that the Exporter has value configured for `Storage Commitment SCP AE Tit
 ## Testing
 
 For testing purpose, 
-- Configure `DCMQRSCP` as a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities), 
-as `dcmqrscp` tool can be used to simulate the Storage Commitment SCP.
+- Configure `DCMQRSCP` as a [[Remote Application Entity]], since `dcmqrscp` tool can be used to simulate the Storage Commitment SCP.
 - Additionally, you need to modify the `Exporter` you created above.
     
     - Using Archive UI : Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. 
@@ -65,13 +64,10 @@ to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) 
 ## Monitoring Storage Commitment SCU Tasks
 
 Go to the `Menu->Monitoring` page and click on `Queues` tab. 
-- Here you need to select `Storage Commitment SCU Tasks` from `Queue` dropdown and may select one or more filters and 
-query for the Storage Commitment SCU tasks. You can also just get the `Count` of Storage Commitment SCU tasks.
-- You also have the option to `reschedule/cancel/delete` a single Storage Commitment SCU Task (icons available against 
-each task, hover for info) or use bulk operations on Storage Commitment SCU tasks i.e `Reschedule all matching tasks/Cancel 
-all matching tasks/Delete all matching tasks`.
-- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
-order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
-- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
-to see the option `Cancel all matching tasks` in the `All actions` dropdown.
-- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.
+- Select `Storage Commitment SCU Tasks` from `Queue` dropdown, set one or more filters and 
+query for the Storage Commitment SCU tasks. `Count` of Storage Commitment SCU tasks may also be obtained.
+- One may `reschedule/cancel/delete` a single Storage Commitment SCU Task (icons available against 
+each task, hover for info).
+- For rescheduling bulk Storage Commitment SCU Tasks, select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk Storage Commitment SCU Tasks, select either `SCHEDULED/IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For deleting bulk Storage Commitment SCU Tasks, select `Delete all matching tasks` from the `All actions` dropdown.
