@@ -5,11 +5,7 @@ In this case, when the study is completely received and if below configurations 
 
 [[/uml/ian-mpps-notSupported.svg]]
 
-
 ## Configuration
-
-Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-for system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
 
 Other properties/fields required for this feature can be configured either by :
 - Using Archive UI - Can be configured either on :  
