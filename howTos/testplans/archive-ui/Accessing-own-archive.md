@@ -9,18 +9,18 @@ The default configuration of archive already provides the below two Web Applicat
 -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/rs`   (Replace `DCM4CHEE` by your AE if you have 
-   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) 
+   [renamed the AE](AE-Title%28s%29-of-the-Archive) 
    - `Web Service Classes` : `WADO_RS`, `STOW_RS`, `QIDO_RS`, `QIDO_COUNT` and `DCM4CHEE_ARC_AET`
    - `AE Title` : `DCM4CHEE`   (Replace `DCM4CHEE` by your AE if you have 
-   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) and `Save`.
+   [renamed the AE](AE-Title%28s%29-of-the-Archive) and `Save`.
 - Add a Web Application for `WADO_URI`: Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
 -> Child Objects -> Web Application -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/wado`   (Replace `DCM4CHEE` by your AE if you have 
-   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) 
+   [renamed the AE](AE-Title%28s%29-of-the-Archive) 
    - `Web Service Classes` : `WADO_URI`
    - `AE Title` : `DCM4CHEE`   (Replace `DCM4CHEE` by your AE if you have 
-   [renamed the AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)) and `Save`.
+   [renamed the AE](AE-Title%28s%29-of-the-Archive) and `Save`.
 
 ### Using LDAP
 One may either
@@ -52,8 +52,7 @@ One may either
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
 to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
 
-Refer to [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#id1)  
-to understand the description of attributes.
+Refer to [Web Application](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/webApplication.html#id1) to understand the description of attributes.
         
 Go to the Control tab on Configuration page in archive UI and reload the configuration.        
 
@@ -69,10 +68,10 @@ more filters) and proceed with :
         - `Edit this Study` : To update one or more study attributes.
         - `Set/Change Expired Date` : To retain study until a certain period in future. 
         - `Verify Storage Commitment` : To schedule storage verification of study.
-        - `Export Study` : To export study to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Study` : To export study to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) required.
+           - `Queued exporter` : [[DICOM Exporter]] configuration required.
         - `Download as CSV` : To save list of series of study as a `CSV file`.
         - `Upload file` : To upload either an image, video or pdf file to study.    
         - `Retrieve Study as stored at the archive` : To retrieve study as stored at the archive as a `zip file`.
@@ -85,10 +84,10 @@ more filters) and proceed with :
     - On any of the Series of Study from the list :
         - `Show Attributes` : To view the series attributes. 
         - `Verify Storage Commitment` : To schedule storage verification of series. 
-        - `Export Series` : To export series to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Series` : To export series to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) required.
+           - `Queued exporter` : [[DICOM Exporter]] configuration required.
         - `Download as CSV` : To save list of instances of series as a `CSV file`.
         - `Retrieve Series as stored at the archive` : To retrieve series as stored at the archive as a `zip file`.
         - `Retrieve Series uncompressed` : To retrieve uncompressed series as a `zip file`.
@@ -97,18 +96,18 @@ more filters) and proceed with :
         - `Show Attributes` : To view the instance attributes as stored in database. 
         - `Show Attributes from file` : To view the instance attributes from DICOM file. 
         - `Verify Storage Commitment` : To schedule storage verification of instance.
-        - `Export Instance` : To export instance to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Instance` : To export instance to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
-           - `Queued exporter` : [DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) required.
+           - `Queued exporter` : [[DICOM Exporter]] configuration required.
         - `Download DICOM object` : To retrieve DICOM object as stored at the archive.
         - `Download Uncompressed DICOM object` : To retrieve uncompressed DICOM object.    
         - `View DICOM object` : To view the DICOM object as image, video or pdf. 
     - From `More functions` dropdown :
         - `Upload DICOM object` : To upload/store one or more DICOM objects to archive. 
-        - `Export matching studies` : To export all of the matching studies to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export matching studies` : To export all of the matching studies to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) 
-        using [Queued DICOM Exporter configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter).
+        using Queued [[DICOM Exporter]] configuration.
         - `Storage Verification` : To schedule storage verification of all matching studies.        
         - `Download Studies as CSV` : To save list of all matching studies as a `CSV file`.        
         - `Reject matching studies` : To reject all matching studies.        
