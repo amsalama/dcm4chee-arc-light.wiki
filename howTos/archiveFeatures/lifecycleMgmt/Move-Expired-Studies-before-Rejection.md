@@ -8,8 +8,7 @@ destination and only once the export has been successful, will they be rejected.
 
 ## Configuration
 
-- Configure a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
-for backup archive where objects of expired studies need to be moved/exported.
+- Configure a [[Remote Application Entity]] for backup archive where objects of expired studies need to be moved/exported.
 - Configure [[Reject Expired Studies]] so that expired studies are picked for moving/export to backup archive.
 
 ### Using Archive UI
