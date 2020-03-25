@@ -69,5 +69,5 @@ query for the Storage Commitment SCU tasks. `Count` of Storage Commitment SCU ta
 - One may `reschedule/cancel/delete` a single Storage Commitment SCU Task (icons available against 
 each task, hover for info).
 - For rescheduling bulk Storage Commitment SCU Tasks, select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
-- For cancelling bulk Storage Commitment SCU Tasks, select either `SCHEDULED/IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk Storage Commitment SCU Tasks, select either `SCHEDULED` or `IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
 - For deleting bulk Storage Commitment SCU Tasks, select `Delete all matching tasks` from the `All actions` dropdown.
