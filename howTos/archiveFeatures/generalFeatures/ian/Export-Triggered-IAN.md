@@ -4,31 +4,27 @@ Export triggered IAN is only beneficial if the destination (to which objects are
 
 This is explained in following two ways :
 
-- [Rule based export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) : Export 
-objects to the destination and then send out IAN notification.
+- [Rule based export](Forwarding-of-received-instances) : Export objects to the destination and then send out IAN notification.
 
 [[/uml/ian-export-rule-triggered.svg]]
 
-- [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) : Without export of objects 
-to the destination, send out IAN notification.
+- [[UI triggered DICOM export]] : Without export of objects to the destination, send out IAN notification.
 
 [[/uml/ian-export-ui-triggered.svg]]
 
 
 ## Configuration
 
-Configure [IANSCP as Remote AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
-(i.e. in the below explained case it is `IANSCP`) and an [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter). 
+Configure a [[DICOM Exporter]]. 
 
-Note that if you are configuring the [Exporter using Archive UI](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter#using-archive-ui)
+Note that if you are configuring the [Exporter using Archive UI](DICOM-Exporter#using-archive-ui)
 remember to configure the fields `IAN Destination` and optionally `Retrieve AE Title` and 
-`Instance Availability`. Alternatively, if you are configuring [Exporter using LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter#using-ldap), 
+`Instance Availability`. Alternatively, if you are configuring [Exporter using LDAP](DICOM-Exporter#using-ldap), 
 then configure the attributes `dcmIANDestination` and optionally `dcmRetrieveAET` and `dcmInstanceAvailability`.
 
 - Rule based Export triggered IAN : Systems will be notified of availability of objects, after exporting the objects.
-Configure one or more [Export Rule](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Rule).
-Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-acting as destination(s). (In the below case `STORESCP` acts as destination.)
+Configure [[Export Rule]](s).
+Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s). (In the below case `STORESCP` acts as destination.)
 
 - UI based Export triggered IAN : Systems will be notified of availability of objects, without exporting the objects.
 
@@ -194,8 +190,6 @@ Go to the `Menu->Monitoring` page and click on `Queues` tab.
 You can also just get the `Count` of IAN tasks.
 - You also have the option to `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) 
 or use bulk operations on IAN tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
-- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
-order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
-- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
-to see the option `Cancel all matching tasks` in the `All actions` dropdown.
-- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.
+- For rescheduling bulk export tasks , select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk  export tasks, select either `SCHEDULED/IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For deleting bulk export tasks, select `Delete all matching tasks` from the `All actions` dropdown.
