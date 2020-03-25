@@ -12,22 +12,18 @@ currently accessible only by DICOM query. Standalone devices which contain just 
 
 ## Configuration
 
-Add a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) and
-an external [HL7 Application](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already. When HL7 Application is added, ensure that the above 4 message types are also added as part of `Accepted Message Type` field and `Save`.
+Add a [[Remote Application Entity]] and an external [HL7 Application](HL7-Receiver) if not configured already. When HL7 Application is added, ensure that the above 4 message types are also added as part of `Accepted Message Type` field and `Save`.
 Ensure that the Remote Application Entity and HL7 Application are added as part of the same device. 
 
 ### Using Archive UI
 
 1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the device that was created while configuring [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities). 
 Go to `Child objects` and select the required Application Entity from the dropdown of `Network AEs`.
-2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select HL7 Application that was created while 
-configuring [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) for the field 
-`HL7 Application name` and `Save`.
+2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select HL7 Application that was created while configuring [[HL7 Receiver]] for the field `HL7 Application name` and `Save`.
 3. Repeat steps 1 and 2 also for the internal archive (in this case the archive which shall send the HL7 requests to 
 external archive.)
 
-Note : One also needs to add/update [Vendor Data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) to use 
-this feature.
+Note : One also needs to add/update [[Vendor Data]] to use this feature.
 
 ## Testing
 
