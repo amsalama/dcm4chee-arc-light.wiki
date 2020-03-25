@@ -3,10 +3,8 @@ that of** C-FIND **external AE**.
 
 ## Configuration
 
-Configure [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
-for an external archive providing C-FIND SCP. Configure a second 
-[Remote Application Entities](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) for an 
-external archive providing C-MOVE SCP and/or an external archive capable of receiving rejection notes acting as C-STORE SCP. 
+Configure a [[Remote Application Entity]] for an external archive providing C-FIND SCP. Configure a second 
+[[Remote Application Entity]] for an external archive providing C-MOVE SCP and/or an external archive capable of receiving rejection notes acting as C-STORE SCP. 
 
 ### Using Archive UI
 
