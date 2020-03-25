@@ -4,14 +4,13 @@ An PDQ service is needed if one intends to verify patients of archive with an ex
 patient demographics query provider.
  
 Patient Verification using PDQ service can be done as : 
-- [Scheduler triggered](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Patient-Verification-against-external-Patient-Demographics-Provider) 
+- [Scheduler triggered](Patient-Verification-against-external-Patient-Demographics-Provider) 
 - [User triggered Query](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/queryPatientDemographics)
 - [User triggered Update](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/updatePatientDemographics)
 
 ## Configuration
 
-Ensure to create a [Remote AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) for 
-external archive. (i.e. in the below explained case it is `EXTERNAL_ARCHIVE_AET`).
+Ensure to create a [[Remote Application Entity]] for external archive. (i.e. in the below explained case it is `EXTERNAL_ARCHIVE_AET`).
 
 ### Using Archive UI
 
