@@ -5,7 +5,7 @@ same patient.
 
 ## Configuration
 
-Configure [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) for : 
+Configure a [[Remote Application Entity]] for : 
 - C-FIND SCP which is queried for Studies matching the specified Entity Selector
 - C-MOVE SCP from which selected Studies are retrieved
 - C-STORE SCP to which selected Studies are retrieved
