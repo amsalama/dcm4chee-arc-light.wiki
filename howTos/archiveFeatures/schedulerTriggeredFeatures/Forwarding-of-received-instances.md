@@ -5,15 +5,13 @@ when one wants to back up the studies on central archive for long term purposes.
 
 [[/uml/forward-series.svg]]
 
-Alternatively, [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export) 
-is explained as well, if one chooses to export objects using Archive UI instead of based on rules .
+Alternatively, [[UI triggered DICOM export]] is explained as well, if one chooses to export objects using Archive UI instead of based on rules .
 
 ## Configuration
 
-Configure one or more [Export Rule](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Rule)
-Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-acting as destination(s).
-Also add one [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) for each destination.
+- Configure one or more [[Export Rule]] 
+- Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s).
+- Also add a [[DICOM Exporter]] for each destination.
 
 Also, one may modify `Export task polling interval`, either by :
 - Using Archive UI : Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. 
@@ -103,10 +101,9 @@ Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `
 ## Export Triggered Additional Features
 
 - Instance Availability Notification : After exporting study/series/objects, send an Instance Availability Notification 
-to one or more system(s). Refer [Export Triggered IAN](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered#rule-based-export-triggered-ian)
+to one or more system(s). Refer [Export Triggered IAN](Export-Triggered#rule-based-export-triggered-ian)
 
-- Storage Commitment request : After exporting study/series/objects, send Storage Commitment request to system.
-Refer [Archive as SCU](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+- Storage Commitment request : After exporting study/series/objects, send [[Storage Commitment]] request to system wherein [Archive is SCU](Export-Triggered-Storage-Commitment)
 
 
 ## Monitoring Export Tasks
