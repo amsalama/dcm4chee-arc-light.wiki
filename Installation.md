@@ -406,7 +406,7 @@ Import default configuration into LDAP Server
 8.  One may [change the default Storage Directory](Generic-Storage):
     `/var/local/dcm4chee-arc/fs1`.
 
-9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entities)
+9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entity)
     to which the Archive shall be able to connect.
 
 10. One may [change the default Web Application(s)](Web-Application(s)):
