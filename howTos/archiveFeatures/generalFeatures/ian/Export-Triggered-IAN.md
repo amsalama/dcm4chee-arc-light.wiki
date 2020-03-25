@@ -190,5 +190,5 @@ Go to the `Menu->Monitoring` page and click on `Queues` tab.
 `Count` of IAN tasks may be obtained as well.
 - One may `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) .
 - For rescheduling bulk IAN tasks , select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
-- For cancelling bulk  IAN tasks, select either `SCHEDULED` or `IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk IAN tasks, select either `SCHEDULED` or `IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
 - For deleting bulk IAN tasks, select `Delete all matching tasks` from the `All actions` dropdown.
