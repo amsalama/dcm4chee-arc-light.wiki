@@ -57,7 +57,7 @@ Device Entry (e.g.: `dicomDeviceName=dcm4chee-arc`) or an Application Entity Ent
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) and [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) to understand the description of attributes.
 
-**Note:** Also configure [remote Application Entities](Remote-Application-Entities) for the specified AE Titles of MPPS Forward Destinations.
+**Note:** Also configure a [[Remote Application Entity]] for each of the specified AE Titles of MPPS Forward Destinations.
 
 One may also modify the default configuration for retries of failed attempts to forward MPPS messages, by changing values of 
 attributes of the Queue Entry `dcmQueueName=MPPSSCU` 
