@@ -3,7 +3,7 @@ external archive.
 
 ## Configuration
 
-Configure [[Remote Application Entities]] for an external archive.
+Configure [[Remote Application Entity]] for an external archive.
 
 ### Using Archive UI
 
@@ -50,21 +50,21 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
     - `SUBMIT` : To see list of studies on external archive.
     - `COUNT` : To see count of studies on external archive.
     - On any of the Study from the list :
-        - `Export Study` : To retrieve study from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Study` : To retrieve study from external archive to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
            - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
         - `Show Series` : To see series of study in external archive.
         - `Reject Study` : To reject a study from an external archive.
     - On any of the Series of the Study from the list :
-        - `Export Series` : To retrieve series from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Series` : To retrieve series from external archive to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
            - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
         - `Show Instances` : To see instances of series in external archive.
         - `Reject Series` : To reject a series of the study from an external archive.
     - On any of the Instances of Series from the list :
-        - `Export Instance` : To retrieve instance from external archive to a [remote destination](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
+        - `Export Instance` : To retrieve instance from external archive to a [remote destination](Remote-Application-Entity) 
         (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
            - `Synchronised DICOM exporter`
            - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
