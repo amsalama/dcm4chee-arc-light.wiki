@@ -17,7 +17,7 @@ Ensure that the Remote Application Entity and HL7 Application are added as part 
 
 ### Using Archive UI
 
-1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the device that was created while configuring [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities). 
+1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the device that was created while configuring [[Remote Application Entity]]. 
 Go to `Child objects` and select the required Application Entity from the dropdown of `Network AEs`.
 2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`. Select HL7 Application that was created while configuring [[HL7 Receiver]] for the field `HL7 Application name` and `Save`.
 3. Repeat steps 1 and 2 also for the internal archive (in this case the archive which shall send the HL7 requests to 
