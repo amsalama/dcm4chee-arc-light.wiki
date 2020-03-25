@@ -2,13 +2,12 @@
 
 An exporter is needed if one intends to `store` objects from archive to a remote destination using the `Export` queue. 
 An `export` of objects can be done in two ways : 
-- [Rule based](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-- [UI triggered DICOM export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Triggered-DICOM-Export)
+- [Rule based](Forwarding-of-received-instances) 
+- [[UI triggered DICOM Export]]
 
 ## Configuration
 
-Ensure to create a [Remote AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) for destination 
-(i.e. in the below explained case it is `STORESCP`).
+Ensure to create a [[Remote Application Entity]] for destination (i.e. in the below explained case it is `STORESCP`).
 
 ### Using Archive UI
 
