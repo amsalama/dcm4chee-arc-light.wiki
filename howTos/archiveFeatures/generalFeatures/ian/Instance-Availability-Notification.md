@@ -21,7 +21,7 @@ and configure a value for `IAN Task Polling Interval`.
             add: dcmIanTaskPollingInterval
             dcmIanTaskPollingInterval: PT1M
 
-Configure one or more [[Remote Application Entities]] for system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
+Configure a [[Remote Application Entity]] for each of the system(s) acting as an IAN destination(s). (In below example, `IANSCP`)
 
 Reference this IAN destination :
 - Using Archive UI - Can be configured either on :  
