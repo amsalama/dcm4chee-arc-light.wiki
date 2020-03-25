@@ -9,11 +9,9 @@ This feature enables Primary Archive to work on an External/Remote Archive (also
 
 ## Configuration
 
-- Configure a [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-acting as destination(s) for the `Export` feature or the `Retrieve Multiple Studies` feature.
-- Also add a [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter).
-- Add [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) for the 
-Remote Archive.
+- Configure a [[Remote Application Entity]] acting as destination(s) for the `Export` feature or the `Retrieve Multiple Studies` feature.
+- Also add a [[DICOM Exporter]].
+- Add [[Remote Application Entity]] for the Remote Archive.
 
 ## Testing
 
