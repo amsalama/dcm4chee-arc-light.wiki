@@ -4,7 +4,7 @@ Archive UI and RESTful services provides user with two ways to export objects to
 - To export single study/series/object : Use Synchronised Export or Queued Export. 
 - To export multiple studies at a time : By default Queued Export is used.
 
-Alternatively, [Rule based export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
+Alternatively, [Rule based export](Forwarding-of-received-instances) 
 is explained as well, if one chooses to export objects based on rules instead of using Archive UI.
 
 ### Synchronised Export : 
@@ -34,10 +34,8 @@ to send C-STORE requests to the `Remote AE` configured in the `URI` field or `dc
 
 ## Configuration    
 
-- Configure one or more [Remote Application Entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities)
-acting as destination(s).
-
-- If `Queued Export` is to be used, configure one or more [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter)
+- Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s).
+- If `Queued Export` is to be used, configure one or more [[DICOM Exporter]]
 
 ## Testing
 
@@ -65,22 +63,17 @@ select the configured DICOM Exporter and click `Export`.
 
 With Queued Export one can also send out : 
 - Instance Availability Notification : Without exporting study/series/objects, send an Instance Availability Notification 
-to one or more system(s). Refer [Export Triggered IAN](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered#ui-based-export-triggered-ian)
-
-- Storage Commitment request : Without exporting study/series/objects, send Storage Commitment request to system.
-Refer [Archive as SCU](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Storage-Commitment)
+to one or more system(s). Refer [Export Triggered IAN](Export-Triggered#ui-based-export-triggered-ian)
+- Storage Commitment request : Without exporting study/series/objects, send [[Storage Commitment]] request to system wherein [Archive is SCU](Export-Triggered-Storage-Commitment)
 
 
 ## Monitoring Export Tasks for Queued Export
 
 Go to the `Menu->Monitoring` page and click on `Export` tab. 
-- Here you can select the filters and query for the Export tasks. You can also just get the `Count` of Export tasks or also
-`Download CSV` the results as per your set filters.
-- You also have the option to `reschedule/cancel/delete` a single Export Task (icons available against each task, hover for info) 
-or use bulk operations on Export tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
-- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
-order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
-- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
-to see the option `Cancel all matching tasks` in the `All actions` dropdown.
-- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.
+- Set the filters and query for the Export tasks. `Count` of Export tasks may be obtained as well or also
+`Download CSV` to get the results as per the set filters.
+- One may `reschedule/cancel/delete` a single Export Task (icons available against each task, hover for info) .
+- For rescheduling bulk Export tasks, select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk Export tasks, select either `SCHEDULED` or `IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For deleting bulk Export tasks, select `Delete all matching tasks` from the `All actions` dropdown.
 
