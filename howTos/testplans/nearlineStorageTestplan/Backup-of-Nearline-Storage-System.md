@@ -6,7 +6,7 @@ from the online cache storage system, once objects have been exported to nearlin
 which calls for backup of objects on this nearline storage system to an external archive, so that the online cache 
 storage system can continue to backup the objects without any disruptions.
 
-Note : The use case here is very similar to [Replacement of Nearline Storage System](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Replacement-of-Nearline-Storage-System).
+Note : The use case here is very similar to [[Replacement of Nearline Storage System]].
 The only difference is that, instead of replacing the old nearline storage system altogether, the objects are sent to 
 external archive (which acts as long term archive) from where they can be retrieved later.
 
@@ -59,8 +59,7 @@ external archive (which acts as long term archive) from where they can be retrie
 
 Backing up of objects present on old nearline storage system is explained below :
 
-- To do this, add a [Remote Application Entities](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Remote-Application-Entities) 
-for the external archive. 
+- To do this, add a [[Remote Application Entity]] for the external archive. 
 - Add a separate retrieve cache storage system. Ensure it has a deleter threshold set to it and also it is cache storage.
 - Newly created Retrieve cache storage is acting as retrieve cache for the nearline storage system (`dcmRetrieveCacheStorageID: rc`).  
 - Nearline storage system shall start acting as cache for the external archive (`dcmStorageDuration: CACHE`). 
@@ -132,7 +131,6 @@ External Archive Configuration :
 and passing the query parameter `storageID=nearline1` 
 
 - One may also do a C-Move from external archive to `rc` storage system to retrieve the objects when needed. To do this, 
-configure a new [AE Title of the Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive) 
-and select only `rc` as `Object Storage ID` in its `Archive Network AE Extension`. Use this newly configured AE as 
+configure a new [[AE Title(s) of the Archive]] and select only `rc` as `Object Storage ID` in its `Archive Network AE Extension`. Use this newly configured AE as 
 destination in the C-Move. Ensure that external archive configuration has your newly configured AE which is acting as 
 the destination. 
