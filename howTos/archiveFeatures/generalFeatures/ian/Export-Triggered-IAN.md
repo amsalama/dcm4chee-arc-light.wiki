@@ -23,8 +23,8 @@ remember to configure the fields `IAN Destination` and optionally `Retrieve AE T
 then configure the attributes `dcmIANDestination` and optionally `dcmRetrieveAET` and `dcmInstanceAvailability`.
 
 - Rule based Export triggered IAN : Systems will be notified of availability of objects, after exporting the objects.
-Configure [[Export Rule]](s).
-Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s). (In the below case `STORESCP` acts as destination.)
+   - Configure one or more [[Export Rule]]
+   - Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s). (In the below case `STORESCP` acts as destination.)
 
 - UI based Export triggered IAN : Systems will be notified of availability of objects, without exporting the objects.
 
