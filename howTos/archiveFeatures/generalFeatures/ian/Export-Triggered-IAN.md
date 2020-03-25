@@ -186,10 +186,9 @@ Configure a [[Remote Application Entity]] for each of the system(s) acting as de
 ## Monitoring IAN Tasks
 
 Go to the `Menu->Monitoring` page and click on `Queues` tab. 
-- Here you need to select `IAN Tasks` from `Queue` dropdown and may select one or more filters and query for the IAN tasks. 
-You can also just get the `Count` of IAN tasks.
-- You also have the option to `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) 
-or use bulk operations on IAN tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
-- For rescheduling bulk export tasks , select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
-- For cancelling bulk  export tasks, select either `SCHEDULED/IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
-- For deleting bulk export tasks, select `Delete all matching tasks` from the `All actions` dropdown.
+- Select `IAN Tasks` from `Queue` dropdown and set one or more filters and query for the IAN tasks. 
+`Count` of IAN tasks may be obtained as well.
+- One may `reschedule/cancel/delete` a single IAN Task (icons available against each task, hover for info) .
+- For rescheduling bulk IAN tasks , select a `Status` and `Reschedule all matching tasks` from the `All actions` dropdown.
+- For cancelling bulk  IAN tasks, select either `SCHEDULED/IN PROCESS` as `Status` and `Cancel all matching tasks` from the `All actions` dropdown.
+- For deleting bulk IAN tasks, select `Delete all matching tasks` from the `All actions` dropdown.
