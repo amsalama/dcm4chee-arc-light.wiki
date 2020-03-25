@@ -1,7 +1,6 @@
 ## Overview
 
-One can retain studies/series for specified periods of time and [reject the expired studies/series automatically once 
-the retention period is over](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Reject-Expired-Studies).
+One can retain studies/series for specified periods of time and [[Reject Expired Studies]] or series automatically once the retention period is over.
 
 - [[Study Retention Policy triggered on C-Store]]
 - [[Apply Retention Policy]]
