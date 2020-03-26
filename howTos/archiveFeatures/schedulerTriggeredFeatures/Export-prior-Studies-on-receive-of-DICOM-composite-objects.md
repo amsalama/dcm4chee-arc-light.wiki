@@ -4,8 +4,7 @@ One can choose to export some or all relevant prior studies of a patient on rece
 
 ## Configuration
 
-Configure one or more [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) for each 
-destination.
+Configure one or more [[DICOM Exporter]] for each destination.
 
 ### Using Archive UI
 
@@ -40,8 +39,7 @@ older than 5 years containing at least one CT Series`.
 3. Export Prior Studies only if rule is triggered in certain time schedules.
 - Add one or more `Time Conditions` and `Save`.
 
-  This ensures that if new studies of a patient was received in the specified time schedule(s) and the Export Priors Rule 
-matched any remaining condition(s), if specified, then some or all relevant prior studies of this patient shall be exported.
+  This ensures that if new studies of a patient was received in the specified time schedule(s) and the Export Priors Rule matched any remaining condition(s), if specified, then some or all relevant prior studies of this patient shall be exported.
 
 ### Using LDAP 
 
