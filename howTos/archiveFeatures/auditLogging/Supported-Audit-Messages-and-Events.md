@@ -19,7 +19,7 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | Patient Service (Changes done by UI/HL7 messages/PDQ Service) | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
 | Procedure Service (Changes done by UI/[HL7 Order messages](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=92)) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | Procedure Status Update (MPPS Triggered or Study Received Completely) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
-| [[Provide Authentication and logging HTTP proxy to Kibana]] | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
+| [[Authentication and logging HTTP proxy to Kibana]] | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
 | Query Instances (C-FIND) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
 | [QIDO Query](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.7) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
 | Rejection Note Stored (Only some instances of study rejected) | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
