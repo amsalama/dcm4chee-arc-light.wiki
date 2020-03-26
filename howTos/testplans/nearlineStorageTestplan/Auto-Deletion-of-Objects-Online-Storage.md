@@ -10,8 +10,7 @@ and `Update Series Metadata Polling Interval` and `Save`.
 - Go to `Child Objects` and select the `Storage Descriptor` used for Online Storage `fs1`. Ensure one has values set for 
 fields `Deleter Threshold` and `Export Storage ID` (which should have value as `nearline`) and `Save`.
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
@@ -27,8 +26,7 @@ next `Edit extension` of `Archive Device` and then to `Attributes` section.
 - Go to `Child Objects` and select the `Storage Descriptor` used for Online Storage `fs1`. Ensure one has values set for 
 fields `Deleter Threshold` and `Export Storage ID` (which should have value as `nearline`) and `Save`.
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
@@ -47,8 +45,7 @@ and `Save`.
 - Go to `Child Objects` and select the `Storage Descriptor` used for Online Storage `fs1`. Ensure one has values set for 
 fields `Deleter Threshold` and `Export Storage ID` (which should have value as `nearline`) and `Save`.
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
@@ -59,7 +56,7 @@ on Object level as `nearline`.
 ### After Purging of Instance Records from Database
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
-- Ensure [Purge instance records from DB](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Purge-instance-records-from-DB) is configured.
+- Ensure [[Purge instance records from DB]] is configured.
 - Ensure that one has values set for fields `Purge Storage Polling Interval` and `Save`.
 - Go to `Child Objects` and select the `Storage Descriptor` used for Online Storage `fs1`. Ensure one has values set for 
 fields `Deleter Threshold` and `Export Storage ID` (which should have value as `nearline`) and `Save`.
