@@ -4,7 +4,7 @@ Export objects to the destination and send Storage Commitment request.
 
 ### Verification Logs
 
-Go through the [Export triggered Storage Commitment Testing](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered-Storage-Commitment#testing) 
+Go through the [Export triggered Storage Commitment Testing](Export-Triggered-Storage-Commitment#testing) 
 section and then verify logs similar to those indicated below.
 
 - Export single study/series/object (select the `Queued Export` option) or export multiple studies using the archive UI. 
