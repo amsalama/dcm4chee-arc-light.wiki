@@ -6,8 +6,7 @@ when the value set in deleter threshold has been reached.
 
 ## Configuration for Deletion
 
-- Configure a Storage as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Generic-Storage), if none are present in 
-archive device extension.
+- A [[Generic Storage]] is pre-configured by default.
 
 ### Using Archive UI
 
@@ -22,8 +21,7 @@ feature needs to be enable this feature. Enter value for field `Deleter Threshol
 Note : 
 - From version 5.13.1 onwards upto version 5.15.0, one has to set field `No Deletion Constraint` to `true`, if one wants unconstrained 
 deletion of studies from filesystem. This is because a feature is implemented to delete studies when threshold is reached 
-only if studies are available on [Nearline Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Nearline-Storage) 
-specified by `Export Storage ID` or on External Retrieve Location specified by `External Retrieve AET`.
+only if studies are available on [[Nearline Storage]] specified by `Export Storage ID` or on External Retrieve Location specified by `External Retrieve AET`.
 - From version 5.16.0 onwards, `No Deletion Constraint` has been removed and enumeration for `Storage Duration` has been added 
 instead. The value may be set to `TEMPORARY`, if it is the only storage system. It can be set to `CACHE`, and it would 
 make sense to also have objects either on External Retrieve Location or Nearline Storage, so that the objects can be 
