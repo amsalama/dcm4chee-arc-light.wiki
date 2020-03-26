@@ -3,8 +3,7 @@
 ### Reject Instances
 
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
@@ -16,8 +15,7 @@ nearline storage system. If exported, the same private attributes can also be ch
 ### Copy Instances
 
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
@@ -29,8 +27,7 @@ Study/Series/Object level as `fs1,nearline` and `Other Storage Sequence` private
 ### Move Instances
 
 - Store objects to archive and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
+[[Forwarding of received instances]] or go back to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting Exporter as 
 `CopyToNearlineStorage`.
 - Verify that the objects are exported by going to `Monitoring` page `Export` tab; the status should be `COMPLETED`. One 
 can also verify the objects stored on nearline storage system.
