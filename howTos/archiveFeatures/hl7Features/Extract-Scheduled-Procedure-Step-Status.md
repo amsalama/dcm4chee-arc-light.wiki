@@ -20,7 +20,7 @@ The values configured on Archive HL7 Application Extension level will overwrite 
 - _hl7OrderControlStatus_ attribute value as indicated in below configuration should be the _ORC1_ORC5_ fields of the 
 HL7 message that is being sent. If the values in the HL7 message are different from those configured in the 
 _hl7OrderControlStatus_, then MWL item is not created/updated in the archive. A log message will be generated indicating the same. 
-- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+- Ensure that one has [[Vendor data]] on Archive Device level.
 
 ### Using Archive UI
 
