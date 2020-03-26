@@ -6,7 +6,7 @@ from the online cache storage system, once objects have been exported to nearlin
 which calls for replacement of this nearline storage system with a new one, so that the online cache storage system can 
 continue to backup the objects without any disruptions.
 
-Note : The use case here is very similar to [Backup of Nearline Storage System](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Backup-of-Nearline-Storage-System).
+Note : The use case here is very similar to [[Backup of Nearline Storage System]].
 The only difference is that, instead of sending the objects to an external archive (which acts as long term archive) 
 from where they can be retrieved later, the old nearline storage system is replaced altogether.
 
