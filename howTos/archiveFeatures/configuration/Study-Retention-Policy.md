@@ -1,8 +1,6 @@
 ## Overview
 
-Study Retention Policies are needed when one wants to expire/freeze/protect certain studies in archive. These policies 
-may get applied either when [studies are stored to the archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Study-Retention-Policy-triggered-on-C-Store) 
-or using the [[Apply Retention Policy]].
+Study Retention Policies are needed when one wants to expire/freeze/protect certain studies in archive. These policies may get applied either when [studies are stored to the archive](Study-Retention-Policy-triggered-on-C-Store) or using the [[Apply Retention Policy]].
 
 ## Configuration
 
