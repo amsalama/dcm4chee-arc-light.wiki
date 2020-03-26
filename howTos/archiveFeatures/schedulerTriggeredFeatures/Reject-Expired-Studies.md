@@ -1,11 +1,9 @@
 ## Overview
 
-- Rule based application of a retention period for study/series can be referred [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Study-Retention-Policy). 
+- Configure a [[Study Retention Policy]] for rule based application of a retention period for study/series. 
 - Expired studies/series may be rejected or moved/exported automatically using a scheduler as explained below. 
-If [[Move Expired Studies before Rejection]] is configured then objects will not be directly rejected first but will be 
-rather moved/exported to a destination or storage system and only once the export has been successful, will they be 
-rejected.
-- Once these expired studies/series are __*rejected*__, optionally one can also [delete automatically such rejected instances and rejection notes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-Rejected-Instances)
+If [[Move Expired Studies before Rejection]] is configured then objects will not be directly rejected first but will be rather moved/exported to a destination or storage system and only once the export has been successful, will they be rejected.
+- Once these expired studies/series are __*rejected*__, optionally one can also [delete automatically such rejected instances and rejection notes](Deletion-of-Rejected-Instances)
 
 ## Configuration
 
