@@ -5,18 +5,18 @@ threshold is reached on the retrieve cache storage system, also after the instan
 
 ## Configuration
 
-In addition to basic [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-cache-for-nearline-storage#configuration),
+In addition to basic [configuration](Retrieve-cache-for-nearline-storage#configuration),
 configure the following : 
-- [Series Metadata](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-with-series-metadata#configuration)
-- [Purging Instance Records from database](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-after-instance-records-purged#configuration)
-- [Deletion of least recently accessed studies](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-least-recently-accessed-study-from-retrieve-cache#configuration)
+- [Series Metadata](Query-Retrieve-with-series-metadata#configuration)
+- [Purging Instance Records from database](Query-Retrieve-after-instance-records-purged#configuration)
+- [Deletion of least recently accessed studies](Deletion-of-least-recently-accessed-study-from-retrieve-cache#configuration)
 
 Note : Configure the `Purge Storage Polling Interval` significantly higher than the `Series Metadata Polling Interval` and the 
 `Purge Instance Records Polling Interval` in order to do the test and corresponding verifications.
 
 ## Steps
 
-- Perform test [steps](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-after-Instance-Records-Purged#steps) 
+- Perform test [steps](Query-Retrieve-after-Instance-Records-Purged#steps) 
 as mentioned.
 
 - Once the verifications are done in the series-metadata zip files and private attributes having references to `retrieve-cache` 
