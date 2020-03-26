@@ -1,4 +1,4 @@
-Refer [Forwarding for unsecured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Unsecured-Archive-Non-TLS) 
+Refer [Forwarding for unsecured archive non TLS](Unsecured-Archive-Non-TLS) 
 for doing the basic configuration.
 
 To enable TLS with Unsecured Archive, one would need to add `dcmTLSAllowAnyHostname` attribute in the `RS Forward Rule`. 
