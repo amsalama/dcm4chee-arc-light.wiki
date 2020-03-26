@@ -1,5 +1,4 @@
-Storage commitment of objects can be triggered based on [[Forwarding of received instances]] which is triggered by an 
-Export Rule. 
+Storage commitment of objects can be triggered based on [[Forwarding of received instances]] which is triggered by an Export Rule. 
 
 [[/uml/rule-based-export-triggered-stgcmt.svg]]
 
@@ -26,7 +25,7 @@ to add attributes on Exporter Descriptor level (e.g.: `dcmExporterID=STORESCP`) 
 
 ### Verification Logs
 
-Go through the [Export triggered Storage Commitment Testing](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered-Storage-Commitment#testing) 
+Go through the [Export triggered Storage Commitment Testing](Export-Triggered-Storage-Commitment#testing) 
 section and then verify logs similar to those indicated below.
 
 - Store object(s) to the archive using `storescu` tool, and after the configured delay see in the `dcmqrscp` tool window.
