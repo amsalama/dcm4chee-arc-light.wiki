@@ -4,7 +4,7 @@ This feature allows the user to configure multiple Audit Record Repositories in 
 
 ## Configuration
 
-One needs to do the basic configuration first for audit logging as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages). To configure more than one Audit Record repository, one may
+One needs to do the basic configuration first for audit logging as explained in [[Emission of Audit Messages]]. To configure more than one Audit Record repository, one may
 
  - create a LDIF file (e.g.):
 
@@ -42,5 +42,5 @@ One needs to do the basic configuration first for audit logging as explained [he
 
 One may refer to [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#id1), [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1), [Audit Logger](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditLogger.html#id1) and [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) to understand the description of attributes.
 
-Note that above configuration shows entries for second audit record repository to be added to the archive in addition to the first one explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages). 
-One may add as many number of audit record repositories as required by one's application in above configuration and import them at once in LDAP. Ensure that each of the audit record repository is configured as a device as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages#logstash) and it should be referenced in the `dcm4chee-arc` device as explained [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages/#audit-logger-reference-in-archive-device)
+Note that above configuration shows entries for second audit record repository to be added to the archive in addition to the first one explained in [[Emission of Audit Messages]]. 
+One may add as many number of audit record repositories as required by one's application in above configuration and import them at once in LDAP. Ensure that each of the audit record repository is configured as a device as explained [here](Emission-of-Audit-Messages#logstash) and it should be referenced in the `dcm4chee-arc` device as explained [here](Emission-of-Audit-Messages#audit-logger-reference-in-archive-device)
