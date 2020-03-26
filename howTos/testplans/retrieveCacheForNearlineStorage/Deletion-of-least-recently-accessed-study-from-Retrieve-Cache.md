@@ -5,7 +5,7 @@ threshold is reached on the retrieve cache storage system.
 
 ## Configuration
 
-In addition to basic [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-cache-for-nearline-storage#configuration) 
+In addition to basic [configuration](Retrieve-cache-for-nearline-storage#configuration) 
 done for retrieve cache, below configuration is needed to enable deletion of least recently accessed studies from retrieve 
 cache if the deleter threshold is reached.
 
@@ -98,7 +98,7 @@ it is seen in Wildfly server log
             uri=file:/home/vrinda/work/wildfly-11.0.0.Final/standalone/data/retrieve-cache/]
 
 - Note that the least recently accessed studies are deleted only if they are also available on `fs1` storage system. Hence 
-`dcmExportStorageID` need to be configured as shown above in [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Deletion-of-least-recently-accessed-study-from-Retrieve-Cache#configuration)
+`dcmExportStorageID` need to be configured as shown above in [configuration](Deletion-of-least-recently-accessed-study-from-Retrieve-Cache#configuration)
 
 - Repeat the test by ensuring that complete study is present on `fs1`, but only some of the object(s) of study are available on 
 `retrieve-cache`. Once polling interval is reached, object(s) of study get deleted from `retrieve-cache` as can be seen in below 
