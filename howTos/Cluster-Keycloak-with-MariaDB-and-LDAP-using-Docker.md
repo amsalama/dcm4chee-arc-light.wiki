@@ -4,7 +4,7 @@
 
 s.o.:
 - [Keycloak - Blog - Keycloak Cluster Setup](https://www.keycloak.org/2019/04/keycloak-cluster-setup.html)
-- [Master to Master Replication between two MariaDB Servers](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Master-to-Master-Replication-between-two-MariaDB-Servers)
+- [[Master to Master Replication between two MariaDB Servers]]
 
 Note : The whole setup entitles starting two types of Databases. MariaDB shall be the database used for Keycloak backend, 
 whereas Postgres shall be the database used for Archive backend. The LDAP containers of both clusters are also synced which 
@@ -350,7 +350,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
    2019-11-25 16:51:09,967 INFO  [org.infinispan.CLUSTER] (thread-13,ejb,cd93fdec978e) ISPN100000: Node 3ff29e403864 joined the cluster
    ```` 
 
-17. Once clustering of Keycloaks has been verified, proceed to [Register Archive UI as OIDC Client in Keycloak](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak) 
+17. Once clustering of Keycloaks has been verified, proceed to [Register Archive UI as OIDC Client in Keycloak](Run-secured-archive-services-on-a-single-host#register-the-archive-ui-as-oidc-client-in-keycloak) 
    on Keycloak of first cluster. 
    Note that the `Valid Redirect URIs` and `Web Origins` it shall contain URLs of both sides, (e.g.) :
    ````
