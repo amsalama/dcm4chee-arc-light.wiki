@@ -5,7 +5,7 @@ can be enabled to store the text reports in incoming HL7 ORU^R01 messages as DIC
 
 ## Configuration
 
-- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+- Ensure that one has [[Vendor data]] on Archive Device level.
 
 ### Using Archive UI
 
