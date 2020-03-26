@@ -7,8 +7,8 @@ of the object(s) in the updated `series-metadata` zip files should now also cont
 
 ## Configuration
 
-In addition to basic [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-cache-for-nearline-storage#configuration) 
-done for retrieve cache and [series metadata configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-with-series-metadata#configuration), 
+In addition to basic [configuration](Retrieve-cache-for-nearline-storage#configuration) 
+done for retrieve cache and [series metadata configuration](Query-Retrieve-with-series-metadata#configuration), 
 below configuration is needed to enable the purging of instance records from database.
 
 ### Using Archive UI
@@ -54,7 +54,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Steps
 
-- Perform test [steps](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-Retrieve-with-series-metadata#steps) 
+- Perform test [steps](Query-Retrieve-with-series-metadata#steps) 
 and the corresponding verifications.
 - In addition, verify the value of private attribute `Instance Record Purge State of Series` is `PURGED` on Series and Object level.
   
