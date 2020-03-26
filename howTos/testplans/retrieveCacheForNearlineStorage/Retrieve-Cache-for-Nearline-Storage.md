@@ -3,8 +3,7 @@ access of objects from storage systems which provides more bandwidth using multi
 
 ## Configuration 
 
-Below is the basic configuration of nearline and retrieve cache storage systems that need to be done for each of the 
-[tests](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-Cache-for-Nearline-Storage#tests).
+Below is the basic configuration of nearline and retrieve cache storage systems that need to be done for each of the [tests](Retrieve-Cache-for-Nearline-Storage#tests).
 
 ### Using Archive UI
 
