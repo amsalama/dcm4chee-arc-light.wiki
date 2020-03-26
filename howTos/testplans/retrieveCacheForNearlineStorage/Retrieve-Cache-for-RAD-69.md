@@ -22,8 +22,7 @@ copied to the retrieve cache from nearline storage and then will be used for RAD
          iuid=1.3.12.2.1107.5.8.1.12345678.199508041417040742898 - ?
          tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
 
-- Trigger RAD-69 transaction by using the [XDS toolkit](https://github.com/dcm4che/dcm4chee-arc-light/wiki/XDS-Exporter) 
-or use following curl command (Note : Replace the values of `studyInstanceUID`, `seriesInstanceUID` and `DocumentUniqueId`
+- Trigger RAD-69 transaction using [[XDS Exporter]] or use following curl command (Note : Replace the values of `studyInstanceUID`, `seriesInstanceUID` and `DocumentUniqueId`
 below with the values of the Study Instance UID, Series Instance UID and SOP Instance UID respectively of the object being used 
 for this test) : 
 
