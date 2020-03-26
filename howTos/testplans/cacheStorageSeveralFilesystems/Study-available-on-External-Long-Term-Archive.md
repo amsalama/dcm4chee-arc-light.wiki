@@ -1,13 +1,10 @@
 ## Brief Description
 
-It is presumed that study is also available on long term archive. Refer 
-[Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-to-Long-Term-Archive) 
-for understanding.
+It is presumed that study is also available on long term archive. Refer [[Forward to Long Term Archive]] for understanding.
 
 ## Configuration
 
-- Refer [Forward to Long Term Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forward-to-Long-Term-Archive#configuration) 
-configuration.
+- Refer [Forward to Long Term Archive configuration](Forward-to-Long-Term-Archive#configuration).
 
 ## Test
 
