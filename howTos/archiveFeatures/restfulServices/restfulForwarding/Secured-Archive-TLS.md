@@ -1,7 +1,6 @@
 _**This is available only from archive version 5.13.1 onwards.**_
 
-Refer [Forwarding for secured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS) 
-for doing the basic configuration.
+Refer [Forwarding for secured archive non TLS](Secured-Archive-Non-TLS) for doing the basic configuration.
 
 To enable TLS with Secured Archive, one would need to add `dcmTLSAllowAnyHostname` attribute in the `RS Forward Rule`. 
 Also, `https` connection shall be configured on `Archive 2`, and the same shall be referenced in the `Web Application` 
@@ -9,9 +8,7 @@ configured on `Archive 2`.
 
 ## Configuration
 
-- Ensure [Keycloak Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS#keycloak-configuration) 
-and [Wildfly Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secured-Archive-Non-TLS#wildfly-configuration) 
-are done.
+- Ensure [Keycloak Configuration](Secured-Archive-Non-TLS#keycloak-configuration) and [Wildfly Configuration](Secured-Archive-Non-TLS#wildfly-configuration) are done.
 
 ### LDAP Configuration
 One may either
