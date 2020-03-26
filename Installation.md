@@ -344,7 +344,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
 Note : One may need to restart the Apache DS service to effect the above changes.
 
-Alternatively, one may also run [ApacheDS using docker](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Running-ApacheDS-on-Docker)
+Alternatively, one may also run [ApacheDS using docker](Running-ApacheDS-on-Docker)
 
 Import default configuration into LDAP Server
 ---------------------------------------------
@@ -420,7 +420,7 @@ Setup WildFly
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
 
-For secured version of archive, refer [here](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
+For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 
 1.  Copy configuration files into the WildFly installation:
 
