@@ -1,7 +1,6 @@
 ## Overview
 
-This page explains how one can add an Audit Record Repository, to make use of [Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HowTos#audit-logging) 
-features.
+This page explains how one can add an Audit Record Repository, to make use of [Audit logging](HowTos#audit-logging) features.
 
 ## Configuration
 
@@ -50,7 +49,6 @@ One may refer [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networkin
 [dcm4che Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/dcmNetworkConnection.html#id1) and
 [Audit Record Repository](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditRecordRepository.html#id1) to understand the description of attributes.
 
-Ensure that after creation of an Audit Record Repository as explained above, 
-[Audit logger](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Logger) is configured as well.
+Ensure that after creation of an Audit Record Repository as explained above, [[Audit logger]] is configured as well.
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
