@@ -33,12 +33,12 @@ Adjust entries for Application Entity Title, host and port of DCM4CHEE in the ME
 
 ### DCM4CHEE Configuration
 
-Refer [configure archive AE titles](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors (except MESA Post-proc workflow manager) as defined in $MESA_TARGET/mesa_tests/rad/actors/imgmgr/imgmgr_test.cfg
+Refer [configure archive AE titles](AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors (except MESA Post-proc workflow manager) as defined in $MESA_TARGET/mesa_tests/rad/actors/imgmgr/imgmgr_test.cfg
 
 Notes : 
 
 1. For the MESA actors MESA_IMGMGR and MESA_FILLER; only the DICOM ports need to be configured in the ldif files. HL7 port should not be configured because currently archive configuration is present to receive HL7 messages but not to send HL7 messages
-2. For Test 105, [forwarding of MPPS N-CREATE and N-SET messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-MPPS-N‒CREATE-and-N‒SET-messages) to AE MESA_FILLER have to be configured.
+2. For Test 105, [forwarding of MPPS N-CREATE and N-SET messages](Forwarding-of-MPPS-N‒CREATE-and-N‒SET-messages) to AE MESA_FILLER have to be configured.
 3. A separate ldif file needs to be created for MR3T on similar lines as done for MESA_MOD. This is because MR3T is considered as a separate modality in one of the tests.
 
 ### Scheduled Workflow Tests and Other Tests
