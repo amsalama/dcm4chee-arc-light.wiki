@@ -15,12 +15,12 @@ if required and `Save`.
 
 ### Using LDAP
 
-Note : Below shown configuration is done to handle both cases explained in [Store Access Control](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control) 
+Note : Below shown configuration is done to handle both cases explained in [[Store Access Control]]
 
 One may either
 - create a LDIF file (e.g.):
 
-    1. For [Store Access Control : Configured on AE](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#configuring-directly-on-application-entity) 
+    1. For [Store Access Control : Configured on AE](Store-Access-Control#configuring-directly-on-application-entity) 
 
             version: 1
             dn: dicomAETitle=DCM4CHEE1,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -35,7 +35,7 @@ One may either
             dcmAccessControlID: Customer2
             -
 
-    2. For [Store Access Control : Configured using Rule](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control#using-store-access-control-rule) 
+    2. For [Store Access Control : Configured using Rule](Store-Access-Control#using-store-access-control-rule) 
     
             version: 1
             dn: dicomAETitle=DCM4CHEE3,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -50,7 +50,7 @@ One may either
             dcmAccessControlID: INSTITUTION_ANY
             -
     
-    3. For _**No**_ [Store Access Control](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Store-Access-Control) configured by any of the two ways described, 
+    3. For _**No**_ [[Store Access Control]] configured by any of the two ways described, 
     one may still restrict accessing the studies by providing a list of Access Control IDs. This means that `DCM4CHEE` AE
     can see only the studies assigned `*` or `Access1` or `Access2`. (You may or may not choose to configure `Access1` and/or `Access2` as `StoreAccessControlID`) 
 
