@@ -172,7 +172,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     [[/images/keycloak-client-dcm4chee-arc-ui.png]]
 
     Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
-    [UI Permission Configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
+    [[UI Permission Configuration]]
     particular UI features are restricted to additional user roles. Users with role `admin` - or the value 
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.
@@ -229,7 +229,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     [[/images/keycloak-users.png]]
 
     You may add additional [Realm Roles](https://www.keycloak.org/docs/latest/server_admin/index.html#roles) associated
-    with particular [UI Permissions](https://github.com/dcm4che/dcm4chee-arc-light/wiki/UI-Permission-Configuration)
+    with particular [[UI Permission Configuration]]
     and assign them to users to grant them the associated UI Permissions. (Users with role `admin` - or the value
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.)
