@@ -11,8 +11,8 @@ or [more](http://petstore.swagger.io/index.html?url=https://raw.githubuserconten
 
 ## Configuration
 
-Add a [HL7 Receiver](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) if not configured already.
-Upload [Vendor Data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) if not already uploaded.
+- Add a [[HL7 Receiver]] if not configured already.
+- Upload [[Vendor Data]] if not already uploaded.
 
 ### Using Archive UI
 
