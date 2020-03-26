@@ -2,7 +2,7 @@
 
 An Export Rule is needed when one wants to export the objects to a destination, as they are received by the archive, without 
 having the need to manually export the objects using UI and RESTful services. One may refer 
-[Rule based export](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances).
+[Rule based export](Forwarding-of-received-instances).
 
 ## Configuration
 
