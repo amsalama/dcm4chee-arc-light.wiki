@@ -1,4 +1,4 @@
-- Once archive is secured with Keycloak as [explained](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
+- Once archive is secured with Keycloak as [explained](Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
 create [Google as Identity Provider](http://www.keycloak.org/docs/3.1/server_admin/topics/identity-broker/social/google.html) 
 in `dcm4che` realm. 
 - Please follow the steps exactly as mentioned in the link above. The only difference is that you create 
