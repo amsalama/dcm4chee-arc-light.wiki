@@ -10,7 +10,7 @@ Adjust entries for Application Entity Title, host and port of DCM4CHEE in the ME
 
 ### DCM4CHEE Configuration
 
-Refer [configure archive AE titles](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors
+Refer [configure archive AE titles](AE-Title%28s%29-of-the-Archive) and create the ldif files for MESA actors
 REPORT_ARCHIVE and WORKSTATION1. 
 
 The AE title, host name and port numbers for the above MESA actors are specified in the link : http://ihewiki.wustl.edu/wiki/index.php/MESA/Report_Repository in the Configuration section 
