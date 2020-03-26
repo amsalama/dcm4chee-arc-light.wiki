@@ -28,5 +28,5 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
-Verify the changes in the outgoing [audit messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Emission-of-Audit-Messages) 
+Verify the changes in the outgoing [audit messages](Emission-of-Audit-Messages) 
 and/or the Wildfly system server logs.
