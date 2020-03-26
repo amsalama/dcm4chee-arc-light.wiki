@@ -1,5 +1,4 @@
-This page explains how one can add an Audit logger to archive device. An Audit logger is required if one wants to make use of 
-[Audit logging](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HowTos#audit-logging) features.
+This page explains how one can add an Audit logger to archive device. An Audit logger is required if one wants to make use of [Audit logging](HowTos#audit-logging) features.
 
 ## Configuration
 
@@ -14,9 +13,7 @@ Select `SYSLOG_TLS` or `SYSLOG_UDP` from `Protocol` dropdown and `Save`.
 3. Next go back to the archive device's `Extensions` and `Edit extension` of `Device Extension`. Go to its `Child Objects` 
 and `+ Add` an `Audit Logger`. Enter values in fields `Name` and `Audit Record Repository Device Name`. Ensure that the device 
 name referenced in `Audit Record Repository Device Name` has already been added in LDAP, refer 
-[Audit Record Repository](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Audit-Record-Repository).
-Select the `syslog` connection for `Network Connection Reference` field and `Save`.
-
+[[Audit Record Repository]].Select the `syslog` connection for `Network Connection Reference` field and `Save`.
 
 ### Using LDAP
 
