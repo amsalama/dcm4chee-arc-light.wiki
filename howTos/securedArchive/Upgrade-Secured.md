@@ -1,10 +1,7 @@
-Upgrade [Database](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade#update-database-schema), 
-and [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade#update-ldap-schema).
-In addition to upgrading [Wildfly](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade#update-wildfly-deployment) 
-below upgrade also needs to be done for secured archive.
+Upgrade [Database](Upgrade#update-database-schema) and [LDAP](Upgrade#update-ldap-schema).
+In addition to upgrading [Wildfly](Upgrade#update-wildfly-deployment) below upgrade also needs to be done for secured archive.
 
-NOTE : _**If upgrading from 5.16.0 (or older) to 5.16.1 (or newer), complete [new setup](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
-of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
+NOTE : _**If upgrading from 5.16.0 (or older) to 5.16.1 (or newer), complete [new setup](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
 
 
 Refer below configuration **Only if upgrading archive upto versions 5.16.0 or older OR if upgrading to 5.16.2 or newer**
@@ -41,7 +38,7 @@ subsystem using JBoss CLI.
     ````
   _**Note here that `5.x.x` should be replaced with the new archive version that needs to be deployed.**_ Also replace 
   `<host>` with the hostname where your Keycloak Standalone Server is running. Note that port `8880` should be changed 
-  if you used a different port while configuring [Keycloak Standalone Server](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak#Keycloak-Standalone-Server-Configuration), 
+  if you used a different port while configuring [Keycloak Standalone Server](Secure-Archive-UI-and-RESTful-Services-using-Keycloak#Keycloak-Standalone-Server-Configuration), 
   (see third point).
   
 ### Secured UI and Secured RESTful services
@@ -66,5 +63,5 @@ subsystem using JBoss CLI.
     ````
   _**Note here that `5.x.x` should be replaced with the new archive version that needs to be deployed.**_ Also replace 
   `<host>` with the hostname where your Keycloak Standalone Server is running. Note that port `8880` should be changed 
-  if you used a different port while configuring [Keycloak Standalone Server](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak#Keycloak-Standalone-Server-Configuration), 
+  if you used a different port while configuring [Keycloak Standalone Server](Secure-Archive-UI-and-RESTful-Services-using-Keycloak#Keycloak-Standalone-Server-Configuration), 
   (see third point).
