@@ -4,8 +4,7 @@ One can choose to export some or all studies of a patient on receive of HL7 mess
 
 ## Configuration
 
-Configure one or more [DICOM Exporter](https://github.com/dcm4che/dcm4chee-arc-light/wiki/DICOM-Exporter) for each 
-destination.
+Configure one or more [[DICOM Exporter]] for each destination.
 
 ### Using Archive UI
 
