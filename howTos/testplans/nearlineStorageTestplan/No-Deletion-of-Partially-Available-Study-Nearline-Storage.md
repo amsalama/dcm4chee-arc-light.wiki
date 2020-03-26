@@ -20,7 +20,7 @@ private attribute on _**some objects of study which were exported**_ shall have 
 ### After Purging of Instance Records from Database
 - Go to `Configuration` page of Archive UI, `Devices` tab and edit `dcm4chee-arc` device. `Edit extension` of `Device Extension`, 
 next `Edit extension` of `Archive Device` and then to `Attributes` section.
-- Ensure [Purge instance records from DB](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Purge-instance-records-from-DB) is configured.
+- Ensure [[Purge instance records from DB]] is configured.
 - Ensure that one has values set for fields `Purge Storage Polling Interval` and `Save`.
 - Go to `Child Objects` and select the `Storage Descriptor` used for Online Storage `fs1`. Ensure one has values set for 
 fields `Deleter Threshold` and `Export Storage ID` (which should have value as `nearline`) and `Save`.
