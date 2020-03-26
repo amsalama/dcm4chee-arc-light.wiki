@@ -1,9 +1,7 @@
 _**This is available only from archive version 5.13.1 onwards.**_
 
-Refer [Forwarding for unsecured archive non TLS](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Unsecured-Archive-Non-TLS) 
-for doing the basic configuration.
-Ensure [Secured Archive](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
-configurations are done for both archives. The following configuration are explained with the assumption that two archives 
+Refer [Forwarding for unsecured archive non TLS](Unsecured-Archive-Non-TLS) for doing the basic configuration.
+Ensure [Secured Archive](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) configurations are done for both archives. The following configuration are explained with the assumption that two archives 
 are connected to two different Keycloaks.
 
 A `Keycloak Client` child object shall be configured on `Archive 2`. This shall be referenced in the `Web Application` 
