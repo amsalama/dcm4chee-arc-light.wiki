@@ -8,7 +8,7 @@ threshold is not present on all filesystems but only on one filesystem.
 
 ## Basic Configuration
 
-- Configure multiple [Object Storage](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Generic-Storage).
+- Configure multiple [Object Storage](Generic-Storage).
 - For one of the Object Storage configured above, set a `Deleter Threshold`.
 - Reference each of the object storage configured above on the `DCM4CHEE` Application Entity Archive Network AE Extension 
 level `(dcm4chee-arc device -> Child Objects -> DCM4CHEE -> Network AE Extension -> Archive Network AE Extension)` against 
