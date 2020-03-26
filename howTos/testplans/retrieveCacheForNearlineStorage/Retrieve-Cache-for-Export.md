@@ -32,6 +32,5 @@ as follows :
         systemID=retrieve-cache, path=2018/05/28/5E9204E8/5E9C00D5/6459578D, tsuid=1.2.840.10008.1.2, size=529440, status=OK, objectType=DICOM_FILE]  
 
 3. Repeat Step 1 and trigger Export of objects either using Export Rule as explained in 
-[Forwarding of received instances](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-received-instances) 
-or go to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting a DICOM Exporter. 
+[[Forwarding of received instances]] or go to `Studies` page and manually trigger an Export by selecting `Queued Exporter` option and selecting a DICOM Exporter. 
 One would see again in the Wildfly server logs, log similar to the one indicated in Step 2.
