@@ -6,7 +6,7 @@ and have the display performed by an image-aware system like an Image Display (P
 
 ## Configuration
 
-- The below configuration explained is in conjunction with open source [Weasis Viewer](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Weasis-Viewer-Integration) 
+- The below configuration explained is in conjunction with open source [[Weasis Viewer Integration]]
 integration with archive.
 
 ### Using Archive UI
@@ -73,7 +73,7 @@ eg: `http://<host>:<port>/weasis-pacs-connector/weasis-pacs-connector/IHEInvokeI
 - For Secure Archive (both UI and RESTful secured), it is necessary to also send the token using `access_token={}`. One 
 may mention `target=_blank` to open URL in new window or `target=_self` to open in the same window.
 - For Secure Archive (both UI and RESTful secured), if you want users with `user` role to see the images as well, then 
-configure also [User Role Access to Viewer](https://github.com/dcm4che/dcm4chee-arc-light/wiki/User-Role-Access-to-Viewer)
+configure also [[User Role Access to Viewer]]
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
 to understand the description of attributes.
