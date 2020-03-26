@@ -69,8 +69,7 @@ One may either
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
 to add attributes on Archive device, Application Entity levels (e.g.: `dicomDeviceName=dcm4chee-arc`, `dicomAETitle=DCM4CHEE`) 
 in the Archive Configuration. 
-- Refer [Storage Directory](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Generic-Storage) for configuring storage 
-of `series-metadata`.
+- Refer [[Generic Storage]] for configuring storage of `series-metadata`.
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1), 
 [Archive Network AE](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveNetworkAE.html#id1) and 
