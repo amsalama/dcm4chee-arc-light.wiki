@@ -7,7 +7,7 @@ The [user triggered services](http://petstore.swagger.io/index.html?url=https://
 
 ## Configuration
 
-Configure one or more [PDQ Service](https://github.com/dcm4che/dcm4chee-arc-light/wiki/PDQ-Service)
+Configure one or more [[PDQ Service]]
 
 ### Using Archive UI
 
@@ -47,7 +47,7 @@ verification is longer ago as the specified Interval.
 
 5. Adjust Issuer of Patient ID
 - Set `Patient Verification Adjust Issuer of Patient ID` to true and `Save`.
-- Add `00100021` (Issuer of Patient ID) as one of the `Patient Attributes` in [PDQ Service](https://github.com/dcm4che/dcm4chee-arc-light/wiki/PDQ-Service)
+- Add `00100021` (Issuer of Patient ID) as one of the `Patient Attributes` in [[PDQ Service]]
 
 This indicates if the Issuer Of Patient ID shall be adjusted to the value returned by the PDQ Service. 
 
