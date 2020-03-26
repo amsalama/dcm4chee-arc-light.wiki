@@ -215,10 +215,9 @@ If one is accessing the archive UI from a browser which is not on the same host 
 the hostname of these connections from `localhost` to actual hostname or IP address where the archive is running.  
 
 - Version 5.21.0 onwards, a new stylesheet has been added to handle [creation of workitems in unified worklist on receive 
-of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Update the [Vendor Data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) 
-for this feature to work.
+of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Update the [[Vendor Data]] for this feature to work.
 
-If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#ldap-configuration)
+If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](Upgrade-Secured#ldap-configuration)
 
 Update WildFly Deployment
 -------------------------
@@ -228,7 +227,7 @@ Latest version of DCM4CHEE Archive available is 5.22.0
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
 accommodate the [configuration changes](https://github.com/dcm4che/dcm4chee-arc-light/issues/2494).
 
-If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-wildfly).
+If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
 
 1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
@@ -348,4 +347,4 @@ and `Export10`by default to enable greater configurability for processing tasks 
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Upgrade-Secured#wildfly-configuration)
+18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
