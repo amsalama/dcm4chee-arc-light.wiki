@@ -1,8 +1,7 @@
 ## Overview
 
 This page explains how one can configure a scheduler to delete rejected instances (seen in `IOCM_EXPIRED` view) permanently.
-The instances may have been rejected by user over UI or [Study Retention Policy](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Study-Retention-Policy) 
-trigger.
+The instances may have been rejected by user over UI or [[Study Retention Policy]] trigger.
 
 ## Configuration
 
