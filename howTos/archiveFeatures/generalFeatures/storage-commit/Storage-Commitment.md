@@ -9,4 +9,4 @@ and [Service Class](http://dicom.nema.org/medical/dicom/current/output/html/part
 Currently, the archive supports Storage Commitment transactions both, as a Service Class User and as a Service Class Provider.
 
 - [[Archive as SCP]]
-- [Archive as SCU](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Triggered-Storage-Commitment)
+- [Archive as SCU](Export-Triggered-Storage-Commitment)
