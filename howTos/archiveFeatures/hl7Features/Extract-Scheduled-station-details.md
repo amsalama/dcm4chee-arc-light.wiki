@@ -10,8 +10,8 @@ If the incoming HL7 order message is of type ORM^O01 (HL7v2.3), one may make use
 Note : 
 - Extraction of Scheduled station details can be configured on Archive Device level or on Archive HL7 Application Extension level. 
 The values configured on Archive HL7 Application Extension level will overwrite values configured on Archive Device level.
-- By default, the configuration already has a [default scheduled station](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Default-Scheduled-Station-for-HL7-Order-Messages)
-- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+- A [[Default Scheduled Station for HL7 Order Messages]] is pre-configured by default.
+- Ensure that one has [[Vendor data]] on Archive Device level.
 
 ### Using Archive UI
 
