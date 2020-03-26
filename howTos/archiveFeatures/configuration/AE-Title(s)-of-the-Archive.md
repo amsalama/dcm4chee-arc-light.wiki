@@ -49,6 +49,6 @@ If you don't see the changed AE Title in other pages, try reloading the page (by
 ## AE for Web Services
 
 If the changed / cloned Application Entity shall be used also for accessing RESTful services, configure / clone new 
-[Web Application](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Web-Application%28s%29) using existing pre-configured 
+[[Web Application(s)]] using existing pre-configured 
 web applications and associate this new Application Entity Title in the `Web Service Path` and `AE Title` fields of the 
 newly configured / cloned Web Application..
