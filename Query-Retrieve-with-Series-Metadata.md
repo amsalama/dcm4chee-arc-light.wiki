@@ -13,7 +13,7 @@ and `Purge Instance Records` and `Save`.
 
 ## Configuration
 
-In addition to basic [configuration](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Retrieve-cache-for-nearline-storage#configuration) 
+In addition to basic [configuration](Retrieve-cache-for-nearline-storage#configuration) 
 done for retrieve cache, below configuration is needed to enable the accumulation of series metadata feature.
 
 ### Using Archive UI
@@ -67,7 +67,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Steps
 
-- Perform test [steps 1-3](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Query-retrieve-using-c-move-and-c-get#steps) 
+- Perform test [steps 1-3](Query-retrieve-using-c-move-and-c-get#steps) 
 and the corresponding verifications.
 - In addition, verify the size, path and ID of series metadata storage in the private attributes `Series Metadata Storage ID`, 
 `Series Metadata Storage Path` and `Series Metadata Storage Object Size` on Series/Object level.
