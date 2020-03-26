@@ -15,8 +15,7 @@ Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/D
 
 ### Configure the Archive
 
-- [Add AE Titles](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive)
-  for external IHE actors simulated by dcm4che-tools:
+- [Add AE Titles](AE-Title%28s%29-of-the-Archive) for external IHE actors simulated by dcm4che-tools:
 
   AE Title | Connection | IHE Actor | dcm4che utility
   --- | --- | --- | ---
@@ -25,8 +24,8 @@ Test [IHE Scheduled Workflow Integration Profile](http://ihe.net/uploadedFiles/D
   OF_IAN | dcm4che-tools:12104 | Department System Scheduler/Order Filler (IAN SCP) | _ianscp_
   WORKSTATION | dcm4che-tools:13104 | Image Display (STORE SCP) | _storescp_
 
-- Configure [forward of received MPPS messages](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Forwarding-of-MPPS-N%E2%80%92CREATE-and-N%E2%80%92SET-messages) to OF_MPPS.
-- Configure [Instance Available Notification](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Instance-Availability-Notification) to OF_IAN.
+- Configure [forward of received MPPS messages](Forwarding-of-MPPS-N%E2%80%92CREATE-and-N%E2%80%92SET-messages) to OF_MPPS.
+- Configure [[Instance Available Notification]] to OF_IAN.
 
 ### Start dcm4che-tools
  
