@@ -1,6 +1,4 @@
-Follow [Database](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#initialize-database) configuration.
-Configure basic [LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) needed for 
-archive. This page guides with new installation of secured version of archive which explains configuration related to 
+Follow [Database](Installation#initialize-database) configuration. Configure basic [LDAP](Installation#setup-ldap-server) needed for archive. This page guides with new installation of secured version of archive which explains configuration related to 
 Wildfly/Keycloak and additional configuration needed for LDAP. Keycloak as authentication server is installed in Standalone Server mode.
 
 NOTE : _**Below configurations for Widlfy can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
@@ -41,7 +39,7 @@ and [keystores](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/conf
 installation in location `$KEYCLOAK_HOME/standalone/configuration`
    - *Note*: Beside LDAP Connection configuration `keycloak/ldap.properties`, the private key `keystores/key.jks`
      and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
-   -  _**Ensure that one's [LDAP specific values](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) 
+   -  _**Ensure that one's [LDAP specific values](Installation#setup-ldap-server) 
      are present in the file `dcm4chee-arc/ldap.properties`.**_
 - Start your Keycloak Standalone Server. 
 
@@ -136,7 +134,7 @@ which can be changed if required.
     Validate Password Policy : ON 
     ````
   Note here that `<host>`, `<port>` and `<rootpw>` shall be replaced with the values you used while configuring 
-[LDAP](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server). Also note that if you 
+[LDAP](Installation#setup-ldap-server). Also note that if you 
 configured a different `Bind DN` or `Users DN`, then you need to replace those values above as well. Also while filling 
 out the above fields you see 2 buttons namely `Test Connection` and `Test Authentication`. Use these to check if your 
 connections to LDAP and its authentication are working correctly. 
@@ -183,7 +181,7 @@ Keycloak Admin console, due to a [known issue](https://issues.redhat.com/browse/
     *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.jks`
      and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
 
-     _**Ensure that one's [LDAP specific values](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Installation#setup-ldap-server) 
+     _**Ensure that one's [LDAP specific values](Installation#setup-ldap-server) 
      are present in the file `dcm4chee-arc/ldap.properties`.**_
 - The Java EE 8 Full Profile configuration can be used as base configuration. To preserve the original WildFly 
 configuration one may copy the original configuration file for JavaEE 8 Full Profile:
@@ -452,9 +450,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
   You also need to replace `5.x.x` with the version of archive that you have.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that any application, 
 other than the DCM4CHEE Archive UI (for eg. Viewers), if are using the secured RESTful services then these applications 
-will have to send `Authorization` Request Header with the `Bearer <token>`. Refer [Getting OIDC Access Token using 
-curl](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Getting-OIDC-Access-Token-using-curl). The Archive UI (as a 
-Client) handles this case already.
+will have to send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. The Archive UI (as a Client) handles this case already.
 - Restart your archive and deploy the secure ear using JBoss CLI
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
