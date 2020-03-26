@@ -8,7 +8,7 @@ component 1 or component 4 in the incoming HL7 Order message.
 Note : 
 - One may configure this feature on Archive Device extension level or on Archive HL7 Application Extension level. The values
 configured on Archive HL7 Application Extension level will overwrite values configured on Archive Device level.
-- Ensure that one has [Vendor data](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Vendor-Data) on Archive Device level.
+- Ensure that one has [[Vendor data]] on Archive Device level.
 
 ### Using Archive UI
 
