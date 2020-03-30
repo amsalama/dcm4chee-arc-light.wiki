@@ -92,6 +92,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Remote Application Entity]]
 - [[Query remote Application Entities]]
 - [[Retrieve from remote Application Entities]]
+- [[Managing Multiple Archive Instances by the UI]]
 - [[Vendor Data]]
 
 ### Device Extension
