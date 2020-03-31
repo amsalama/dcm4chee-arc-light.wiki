@@ -9,9 +9,9 @@ archive) has been removed. Services to one's own archive and external archives c
 results' views on the same page.
   - Addition of UWL tab for Unified Worklist entries
 
-[[Accessing own archive]]
+[[Accessing Own Archive]]
 
-[[Accessing external archive]]
+[[Accessing External Archive]]
 
-[[Managing Multiple Archive Instances]]
+[[Managing Multiple Own Archive Instances]]
 
