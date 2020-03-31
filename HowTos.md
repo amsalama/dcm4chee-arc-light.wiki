@@ -15,6 +15,7 @@
 
 ### General Features
 - [[Access control based on Archive AEs]]
+- [[Comparing Archives]]
 - [[Compression of received images]]
 - [[Export previous entity of replaced instances]]
 - [[External DICOM Archive for long term storage]]
