@@ -10,6 +10,6 @@ results' views on the same page.
   - Addition of UWL tab for Unified Worklist entries
 
 [[Accessing own archive]]
-
 [[Accessing external archive]]
+[[Managing Multiple Archive Instances]]
 
