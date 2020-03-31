@@ -1,6 +1,6 @@
 ## Overview
 
-In a scenario wherein multiple archive instances are connected to a shared LDAP and or database, it may become necessary 
+In a scenario wherein multiple archive instances are connected to a shared LDAP and/or database, it may become necessary 
 to monitor / use the archive instances of such a clustered setup from one archive instance node. 
 
 ## Configuration
@@ -21,7 +21,7 @@ Assuming the cloned archive device as `dcm4chee-arc-2`.
 - Set `Name` as `http`, provide values for `Hostname` and `Port` where this `dcm4chee-arc-2` archive device's http connection 
 is listening and `Save`. 
 - Go to its `Network Connection Extension` and set `Protocol` as `HTTP`.
-- Repeat the steps for `https` if one wants to access `dcm4chee-arc-2` archive device web services also with secured http.
+- Repeat the steps for `https`, if one wants to access `dcm4chee-arc-2` archive device web services also with secured http.
 - If the `dcm4chee-arc` device was cloned, the web applications also are cloned to the new device. But one has to go to 
 individual web applications and change the `Web Service Path` and `AE Title` to reflect the new AETs of the cloned device.
 For eg. go to `Configuration -> Devices -> dcm4chee-arc-2 -> Device Extension -> Child Objects -> Web Applications -> DCM4CHEE_CLONE`; 
@@ -36,44 +36,44 @@ One may either
 - create a LDIF file (e.g.):
 
 
-    version: 1
+        version: 1
+        
+        dn: cn=http,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dicomHostname: localhost
+        cn: http
+        dcmProtocol: HTTP
+        dicomPort: 8780
+        
+        dn: cn=https,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmNetworkConnection
+        objectClass: dicomNetworkConnection
+        dicomHostname: localhost
+        cn: https
+        dcmProtocol: HTTP
+        dicomPort: 8743
+        
+        dn: dcmWebAppName=DCM4CHEE_CLONE,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmWebApp
+        dcmWebAppName: DCM4CHEE_CLONE
+        dcmWebServiceClass: WADO_RS
+        dcmWebServiceClass: STOW_RS
+        dcmWebServiceClass: QIDO_RS
+        dcmWebServiceClass: QIDO_COUNT
+        dcmWebServiceClass: DCM4CHEE_ARC_AET
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE_CLONE/rs
+        dicomAETitle: DCM4CHEE_CLONE
+        dicomDescription: Hide instances rejected for Quality Reasons
+        dicomNetworkConnectionReference: cn=https,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     
-    dn: cn=http,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    objectClass: dicomNetworkConnection
-    objectClass: dcmNetworkConnection
-    dicomHostname: localhost
-    cn: http
-    dcmProtocol: HTTP
-    dicomPort: 8780
-    
-    dn: cn=https,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    objectClass: dcmNetworkConnection
-    objectClass: dicomNetworkConnection
-    dicomHostname: localhost
-    cn: https
-    dcmProtocol: HTTP
-    dicomPort: 8743
-    
-    dn: dcmWebAppName=DCM4CHEE_CLONE,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    objectClass: dcmWebApp
-    dcmWebAppName: DCM4CHEE_CLONE
-    dcmWebServiceClass: WADO_RS
-    dcmWebServiceClass: STOW_RS
-    dcmWebServiceClass: QIDO_RS
-    dcmWebServiceClass: QIDO_COUNT
-    dcmWebServiceClass: DCM4CHEE_ARC_AET
-    dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE_CLONE/rs
-    dicomAETitle: DCM4CHEE_CLONE
-    dicomDescription: Hide instances rejected for Quality Reasons
-    dicomNetworkConnectionReference: cn=https,dicomDeviceName=dcm4chee-arc-2,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-
-    dn: dcmWebAppName=DCM4CHEE-WADO_CLONE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-    dicomDescription: Hide instances rejected for Quality Reasons
-    dcmWebServiceClass: WADO_URI
-    objectClass: dcmWebApp
-    dicomAETitle: DCM4CHEE_CLONE
-    dcmWebAppName: DCM4CHEE-WADO_CLONE
-    dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE_CLONE/wado
+        dn: dcmWebAppName=DCM4CHEE-WADO_CLONE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomDescription: Hide instances rejected for Quality Reasons
+        dcmWebServiceClass: WADO_URI
+        objectClass: dcmWebApp
+        dicomAETitle: DCM4CHEE_CLONE
+        dcmWebAppName: DCM4CHEE-WADO_CLONE
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE_CLONE/wado
     
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
