@@ -13,5 +13,5 @@ results' views on the same page.
 
 [[Accessing External Archive]]
 
-[[Managing Multiple Own Archive Instances]]
+[[Accessing Multiple Own Archive Instances]]
 
