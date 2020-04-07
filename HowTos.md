@@ -67,6 +67,7 @@
 - [[External Archive HL7 Services]]
 - [[Forward RESTful services to other archive]]
 - [[Imaging Object Change Management]]
+- [[Link Instances to MWL]]
 - [[Pre fetch of WADO objects]]
 - [[Rescheduling Tasks within Cluster]]
 - [[Store objects by STOW-RS]]
