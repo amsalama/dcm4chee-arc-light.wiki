@@ -56,6 +56,7 @@
 - [[External Archive HL7 Services]]
 - [[Forward received HL7 messages]]
 - [[HL7 Triggered Expire Studies]]
+- [[Ignore HL7 messages referring already merged Patient]]
 - [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
 - [[Prefetch Studies on receive of HL7 messages]]
