@@ -1,0 +1,26 @@
+@startuml
+skinparam BoxPadding 40
+participant VIEWER
+box "ARCHIVE1"
+control "Archive1 RS"
+database DB1
+end box
+box "ARCHIVE2"
+control "Archive2 RS"
+database DB2
+end box
+"VIEWER" -> "Archive1 RS": GET http://<arc1-host>:<arc1-port>\n/dcm4chee-arc/aets/{arc1AET}/wado\n?requestType=WADO\n&studyUID=<studyUID>\n&seriesUID=<seriesUID>\n&objectUID=<objectUID>
+"Archive1 RS" -> "Archive1 RS": Process GET request. \nRead query params and \nset them in Query predicate.
+"Archive1 RS" -> "DB1": Query database for matches.
+alt object found in ARCHIVE1
+"DB1" -> "Archive1 RS": Matching results sent back based \non filters.
+else object not found in ARCHIVE1 \nand redirection configured
+"Archive1 RS" -> "Archive2 RS": Forward GET request to ARCHIVE2 \nby replacing host:port and aet of arc2 \nWADO-URI web app in the request
+"Archive2 RS" -> "Archive2 RS": Process GET request. \nRead query params and \nset them in Query predicate.
+"Archive2 RS" -> "DB2": Query database for matches.
+"DB2" -> "Archive2 RS": Matching results sent back based \non filters.
+"Archive2 RS" -> "Archive1 RS": Send object in response to ARCHIVE1
+end
+"Archive1 RS" -> "Archive1 RS": Prepare Http Response. Set Media \nType based on type of object
+"Archive1 RS" -> "VIEWER": Send back the object based \non the MIME type.
+@enduml

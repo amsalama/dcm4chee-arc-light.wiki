@@ -70,6 +70,7 @@
 - [[Imaging Object Change Management]]
 - [[Link Instances to MWL]]
 - [[Pre fetch of WADO objects]]
+- [[Redirect WADO URI Requests]]
 - [[Rescheduling Tasks within Cluster]]
 - [[Store objects by STOW-RS]]
 - [[UI Triggered DICOM Export]]
