@@ -179,3 +179,7 @@ curl -v -L 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WA
 100 19169    0 19169    0     0   283k      0 --:--:-- --:--:-- --:--:--  283k
 * Connection #1 to host localhost left intact
 ````
+
+For redirection of WADO-URI requests using secured archives, ensure that either the two archives are connected to the 
+same Keycloak or if they are connected to different Keycloaks then they shall be synchronized. 
+Refer [[Cluster Keycloak with MariaDB and LDAP using Docker]]
