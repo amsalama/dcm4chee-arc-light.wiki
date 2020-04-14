@@ -74,5 +74,5 @@ and want to receive correct `PatientName` from Leading Archive)
 
 - Ensure the study or patient is available on your archive as well as on archive which acts as a Leading Archive.
 - Ensure one (or more) attribute(s) have different values on the two archives.
-- On Studies page, select `External AET`, then select your archive AET from dropdown and do a Study/Patient query to see 
+- On Studies page, select the Web Application of the external archive and do a Study/Patient query to see 
 the result shows attribute(s) from the Leading Archive.

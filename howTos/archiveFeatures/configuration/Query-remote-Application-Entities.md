@@ -59,7 +59,7 @@ dicomAETitle: EXT_AET
 dicomDescription: QIDO-RS Web Application for EXT_AET
 ```
 
-Note that the `dcmWebServicePath` is defined as `/dcm4chee-arc/aets/{dcm4chee archive AET}/dimse/{external AET}`. Also note, that there is no associated network connection. As [HTTP Connection for Web Applications can be optional](https://github.com/dcm4che/dcm4chee-arc-light/issues/2263), the missing connection is supplemented with the current UI Web Application network connection - i.e. the URL from which the UI was loaded to the browser. 
+Note that the `dcmWebServicePath` is defined as `/dcm4chee-arc/aets/{dcm4cheeArchiveAET}/dimse/{externalAET}`. Also note, that there is no associated network connection. As [HTTP Connection for Web Applications can be optional](https://github.com/dcm4che/dcm4chee-arc-light/issues/2263), the missing connection is supplemented with the current UI Web Application network connection - i.e. the URL from which the UI was loaded to the browser. 
 
 In both cases, after reloading the configuration, you shall be able to select the newly created `EXT_AET` Web Application in the UI and perform queries.
 

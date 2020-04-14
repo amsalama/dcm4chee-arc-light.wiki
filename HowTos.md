@@ -49,11 +49,11 @@
 - [[Export Triggered Rejection of objects with Data Retention Expired]]
 
 ### HL7 Related Features
+- [[Accessing external archive PAM Services]]
 - [[Conditional extraction of Scheduled Protocol Code]]
 - [[Export Studies on receive of HL7 messages]]
 - [[Extract Scheduled Procedure Step Status]]
 - [[Extract Scheduled station details]]
-- [[External Archive HL7 Services]]
 - [[Forward received HL7 messages]]
 - [[HL7 Triggered Expire Studies]]
 - [[Ignore HL7 messages referring already merged Patient]]
@@ -64,8 +64,7 @@
 - [[Synchronize external HL7 receivers]]
 
 ### RESTful Services
-- [[External Archive DICOM Services]]
-- [[External Archive HL7 Services]]
+- [[Accessing External Archive]]
 - [[Forward RESTful services to other archive]]
 - [[Imaging Object Change Management]]
 - [[Link Instances to MWL]]
