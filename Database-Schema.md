@@ -29,7 +29,7 @@
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-case-insensitive-index.sql)
 - [drop-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/drop-psql.sql)
-- [update-5.22-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.21-psql.sql)
+- [update-5.22-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.22-psql.sql)
 - [update-5.21-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.21-psql.sql)
 - [update-5.20-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.20-psql.sql)
 - [update-5.19-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.19-psql.sql)
