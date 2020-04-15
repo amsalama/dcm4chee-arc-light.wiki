@@ -167,7 +167,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.48-22.0
+               -d dcm4che/slapd-dcm4chee:2.4.48-22.1
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -198,7 +198,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:9.0.0
+               -d dcm4che/keycloak:9.0.2
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -257,7 +257,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.22.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.22.1-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -311,7 +311,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e PROXY_CLIENT_ID=kibana
                -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
                -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-               -d dcm4che/keycloak-gatekeeper:9.0.0 \
+               -d dcm4che/keycloak-gatekeeper:9.0.2 \
                --openid-provider-timeout=120s \
                --tls-cert=/etc/certs/cert.pem \
                --tls-private-key=/etc/certs/key.pem \
@@ -356,7 +356,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       assigned for all http methods on any URL of Kibana.
 
     ```
-    $ docker run --rm dcm4che/keycloak-gatekeeper:9.0.0 help
+    $ docker run --rm dcm4che/keycloak-gatekeeper:9.0.2 help
     ```
     will show all available environment variables and command options. See also [Keycloak Gatekeeper](https://www.keycloak.org/docs/latest/securing_apps/index.html#_keycloak_generic_adapter)
     in the [Securing Applications and Services Guide](https://www.keycloak.org/docs/latest/securing_apps/index.html) of
@@ -438,7 +438,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-22.0
+        image: dcm4che/slapd-dcm4chee:2.4.48-22.1
         logging:
           driver: gelf
           options:
@@ -451,7 +451,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:9.0.0
+        image: dcm4che/keycloak:9.0.2
         logging:
           driver: gelf
           options:
@@ -475,7 +475,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       keycloak-gatekeeper:
-        image: dcm4che/keycloak-gatekeeper:9.0.0
+        image: dcm4che/keycloak-gatekeeper:9.0.2
         logging:
           driver: gelf
           options:
@@ -518,7 +518,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.22.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.22.1-secure
         logging:
           driver: gelf
           options:
