@@ -150,4 +150,5 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Cluster Keycloak with MariaDB and LDAP using Docker]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Weasis Viewer Integration]]
+- [[Archive services with import adapter on single host]]
 
