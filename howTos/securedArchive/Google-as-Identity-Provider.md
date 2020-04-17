@@ -1,5 +1,5 @@
 - Once archive is secured with Keycloak as [explained](Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
-create [Google as Identity Provider](http://www.keycloak.org/docs/3.1/server_admin/topics/identity-broker/social/google.html) 
+create [Google as Identity Provider](https://www.keycloak.org/docs/latest/server_admin/#_general-idp-config) 
 in `dcm4che` realm. 
 - Please follow the steps exactly as mentioned in the link above. The only difference is that you create 
 the identity provider in `dcm4che` realm instead of `master` realm. Except for `Client ID` and `Client Secret`, that one 
