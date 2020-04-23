@@ -65,12 +65,12 @@ Here you can see a list of all combinations that are possible and can be used:
     <td><i>action-studies-download</i></td>
     <td><i>visible</i></td>
     <td>Controls the Visibility of <i>Download</i>-Button for the Studies in the <b>Studies</b> page</td>
-    <td>Action - Studies - Delete study</td>
+    <td>Action - Studies - Download study</td>
 </tr>
 <tr>
-    <td><i>action-studies-restore_study</i></td>
-    <td><i>visible</i></td>
-    <td>Controls the Visibility of <i>Restore Studie</i>-Button in the <b>Studies</b> page</td>
+    <td><i>action-studies-study</i></td>
+    <td><i>restore</i></td>
+    <td>Controls the Visibility of <i>Restore Study</i>-Button in the <b>Studies</b> page</td>
     <td>Action - Studies - Restore Study</td>
 </tr>
 <tr>
