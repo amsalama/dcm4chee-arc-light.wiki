@@ -1,10 +1,8 @@
-# Archive services with import adapter on single host
+This guide walks through a minimal example of connecting dcm4chee-arc-light to the [Google Cloud Healthcare API](https://cloud.google.com/healthcare) by leveraging the [DICOM -> DICOMweb Adapter](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter).
 
-Configuration based on [[Run minimum set of archive services on a single host]] to run dcm4chee-arc-light with [import adapter](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter) to perform connectivity with [Cloud Healthcare API](https://cloud.google.com/healthcare)
+This guide is a combination of the instructions in [Run-minimum-set-of-archive-services-on-a-single-host](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Run-minimum-set-of-archive-services-on-a-single-host#use-docker-compose) and the [DICOM -> DICOMweb Adapter README](https://github.com/GoogleCloudPlatform/healthcare-dicom-dicomweb-adapter), so instructions in those files should take precedent.
 
-## [Docker Compose](https://docs.docker.com/compose)
-
-1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
+1. #### Copy the follow configuration into a local file called `docker-compose.yml`:
 
     ```yaml
     version: "3"
@@ -88,6 +86,8 @@ Configuration based on [[Run minimum set of archive services on a single host]] 
 	      - arc
     ```
 
+**NOTE:** For MacOS you need to prefix `/private` to any local `/var` paths. So for example, use `/private/var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data` instead of `/var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data`.
+
 2. ##### Specify the ldap configuration in the file `adapter-config.ldif` alternitavly same configuration may be done in [UI](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Rule) after service is started:
     ```LDIF
 	version: 1
@@ -139,10 +139,10 @@ Configuration based on [[Run minimum set of archive services on a single host]] 
 	POSTGRES_PASSWORD=pacs
     ```
 
-4. ##### Specify the environment variables for adapter configuration 
+4. ##### Specify the environment variables for adapter configuration. See [Creating and Managing Service Account Keys](https://cloud.google.com/iam/docs/creating-managing-service-account-keys) to get the credentials if you don't already have a service account set up.
     ```console
-    $ export GOOGLE_APPLICATION_CREDENTIALS=#path/to/credentials.json
-	$ export DICOMWEB_ADDRESS=#https://healthcare.googleapis.com/v1beta1/projects/$PROJECT/locations/$LOCATION/datasets/$DATASET/dicomStores/$STORE/dicomWeb
+    $ export GOOGLE_APPLICATION_CREDENTIALS=path/to/credentials.json
+	$ export DICOMWEB_ADDRESS=https://healthcare.googleapis.com/v1beta1/projects/$PROJECT/locations/$LOCATION/datasets/$DATASET/dicomStores/$STORE/dicomWeb
     ```
 
 5. ##### Create and start the 4 containers by invoking
@@ -154,28 +154,20 @@ Configuration based on [[Run minimum set of archive services on a single host]] 
 
 ### Testing
 
-#### Required dcm4che Tools
+#### Required tools
 
 - [stowrs](https://github.com/dcm4che/dcm4che/tree/master/dcm4che-tool/dcm4che-tool-stowrs) sends multiple dicom files or directories containing DICOM files to STOW-RS receiver at a time.
-
 - [movescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-movescu/README.md) implements both 
   an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class
-  
 
-### Export rule
-
-#### Steps
+#### Steps to send a file through dcm4chee to the Healthcare API
 
 - `stowrs --url "http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/" /path/to/test/file.dcm`
 - Open http://localhost:8080/dcm4chee-arc/ui2/#/monitoring/export
 - Submit search request
 - "IMPORTADAPTER" should have status "COMPLETED" in 1 minute after file is uploaded
 
-
-
-### Retrieve from Healthcare API
-
-#### Steps
+#### Steps to retrieve a file from the Healthcare API and push it into dcm4chee
 
 - `movescu -c IMPORTADAPTER@localhost:2676 -m SOPInstanceUID=$UID --dest DCM4CHEE`
 - Open http://localhost:8080/dcm4chee-arc/ui2/#/study/study
