@@ -151,4 +151,5 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Weasis Viewer Integration]]
 - [[Archive services with import adapter on single host]]
+- [[Connecting to the Google Cloud Healthcare API]]
 
