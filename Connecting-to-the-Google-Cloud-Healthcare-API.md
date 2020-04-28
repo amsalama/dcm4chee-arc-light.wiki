@@ -169,7 +169,7 @@ This guide is a combination of the instructions in [Run-minimum-set-of-archive-s
 
 #### Steps to retrieve a file from the Healthcare API and push it into dcm4chee
 
-- `movescu -c IMPORTADAPTER@localhost:2676 -m SOPInstanceUID=$UID --dest DCM4CHEE`
+- `movescu -c IMPORTADAPTER@localhost:2676 -m SOPInstanceUID=$UID --relational -L IMAGE --dest DCM4CHEE`
 - Open http://localhost:8080/dcm4chee-arc/ui2/#/study/study
 - Submit search request
 - Expected $UID should be in search results
