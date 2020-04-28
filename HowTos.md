@@ -136,7 +136,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Archive UI Testplan]]
 - [[Cache Storage over Several Filesystems]]
 - [[Nearline Storage Testplan]]
-- [[Predict the size of database growth]]
 - [[Retrieve Cache for Nearline Storage]]
 - [[Run MESA Image Manager Tests]]
 - [[Run MESA Report Repository Tests]]
@@ -145,6 +144,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[TLS Handshake Tests]]
 
 ## Misc
+- [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker]]
