@@ -70,7 +70,7 @@ This guide is a combination of the instructions in [Run-minimum-set-of-archive-s
 	      options:
 	        max-size: "10m"
 	    command: 
-	     - '--dimse_aet=IMPORTADAPTER'
+	     - '--dimse_aet=HEALTHCARE_API'
 	     - '--dimse_port=2676'
 	     - '--dicomweb_address=$DICOMWEB_ADDRESS'
 	     - '--oauth_scopes=https://www.googleapis.com/auth/cloud-platform'
@@ -92,42 +92,42 @@ This guide is a combination of the instructions in [Run-minimum-set-of-archive-s
     ```LDIF
 	version: 1
 	
-	dn: dicomAETitle=IMPORTADAPTER,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: dicomAETitle=HEALTHCARE_API,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dicomUniqueAETitle
-	dicomAETitle: IMPORTADAPTER
+	dicomAETitle: HEALTHCARE_API
 	
-	dn: dicomDeviceName=IMPORTADAPTER,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: dicomDeviceName=HEALTHCARE_API,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dicomDevice
-	dicomDeviceName: IMPORTADAPTER
+	dicomDeviceName: HEALTHCARE_API
 	dicomInstalled: TRUE
 	
-	dn: cn=dicom,dicomDeviceName=IMPORTADAPTER,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: cn=dicom,dicomDeviceName=HEALTHCARE_API,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dicomNetworkConnection
 	cn: dicom
 	dicomHostname: adapter
 	dicomPort: 2676
 	
-	dn: dicomAETitle=IMPORTADAPTER,dicomDeviceName=IMPORTADAPTER,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: dicomAETitle=HEALTHCARE_API,dicomDeviceName=HEALTHCARE_API,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dicomNetworkAE
-	dicomAETitle: IMPORTADAPTER
-	dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=IMPORTADAPTER,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dicomAETitle: HEALTHCARE_API
+	dicomNetworkConnectionReference: cn=dicom,dicomDeviceName=HEALTHCARE_API,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	dicomAssociationInitiator: TRUE
 	dicomAssociationAcceptor: TRUE
 	
-	dn: dcmExporterID=IMPORTADAPTER,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: dcmExporterID=HEALTHCARE_API,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dcmExporter
-	dcmExporterID: IMPORTADAPTER
-	dcmURI: dicom:IMPORTADAPTER
+	dcmExporterID: HEALTHCARE_API
+	dcmURI: dicom:HEALTHCARE_API
 	dicomAETitle: DCM4CHEE
 	dcmQueueName: Export1
-	dicomDescription: IMPORTADAPTER
+	dicomDescription: HEALTHCARE_API
 	
-	dn: cn=Forward to IMPORT,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+	dn: cn=Forward to HEALTHCARE_API,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
 	objectClass: dcmExportRule
-	cn: Forward to IMPORTADAPTER
+	cn: Forward to HEALTHCARE_API
 	dcmEntity: Series
 	dcmDuration: PT1M
-	dcmExporterID: IMPORTADAPTER
+	dcmExporterID: HEALTHCARE_API
     ```
     
 3. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
@@ -149,8 +149,7 @@ This guide is a combination of the instructions in [Run-minimum-set-of-archive-s
     ```console
     $ docker-compose -p dcm4chee up
     ```
-    in the directory containing `docker-compose.yml` `adapter-config.ldif` and `docker-compose.env`.
-    
+    in the directory containing `docker-compose.yml` `adapter-config.ldif` and `docker-compose.env`. This command will bring up all the docker binaries and run dcm4chee starter scripts to initialize the database and ldap servers. The command won't terminate, but will continue printing server logs after it has finished bringing up the environment.
 
 ### Testing
 
@@ -165,11 +164,20 @@ This guide is a combination of the instructions in [Run-minimum-set-of-archive-s
 - `stowrs --url "http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/" /path/to/test/file.dcm`
 - Open http://localhost:8080/dcm4chee-arc/ui2/#/monitoring/export
 - Submit search request
-- "IMPORTADAPTER" should have status "COMPLETED" in 1 minute after file is uploaded
+- "HEALTHCARE_API" should have status "COMPLETED" in 1 minute after file is uploaded
 
 #### Steps to retrieve a file from the Healthcare API and push it into dcm4chee
 
-- `movescu -c IMPORTADAPTER@localhost:2676 -m SOPInstanceUID=$UID --relational -L IMAGE --dest DCM4CHEE`
+- `movescu -c HEALTHCARE_API@localhost:2676 -m SOPInstanceUID=$UID --relational -L IMAGE --dest DCM4CHEE`
 - Open http://localhost:8080/dcm4chee-arc/ui2/#/study/study
 - Submit search request
 - Expected $UID should be in search results
+
+### Troubleshooting
+
+#### Image can be stored, but isn't being sent to Cloud Healthcare API
+
+If you can successfully send an image to dcm4chee-arc-light, but don't see any HEALTHCARE_API entries in the /monitoring/export UI. You can double check the configuration in the `adapter-config.ldif` was correctly applied:
+
+- Check http://localhost:8080/dcm4chee-arc/ui2/#/device/devicelist to ensure HEALTHCARE_API is listed as a device. If not, you can create it on that page using the same settings as in the `adapter-config.ldif` file.
+- Follow the instructions in [Adding an Export Rule](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-Rule) to check whether the "Forward to IMPORT" export rule has been applied to the dcm4chee-arc device. If not, you can manually add it there.
