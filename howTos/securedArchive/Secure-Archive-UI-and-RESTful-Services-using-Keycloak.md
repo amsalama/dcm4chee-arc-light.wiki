@@ -6,8 +6,8 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-19.0.1.Final](http://wildfly.org/downloads) and version 9.0.3 of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-9.0.3.html)
+- Get the latest Java 8, [Wildfly-19.0.1.Final](http://wildfly.org/downloads) and version 10.0.0 of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-10.0.0.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
@@ -15,7 +15,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
                                   `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 18.0.0.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 19.0.1.Final location  
   - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
 
 ### Keycloak Standalone Server Configuration 
@@ -71,9 +71,9 @@ in Keycloak admin console.
     ````
 - Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
     ````
-    http://<host>:8880/auth/
+    http://localhost:8880/auth/
     ````
-  Ensure to replace `<host>` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
+  Ensure to replace `localhost` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
 the port, if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` 
 file as explained in one of the points above.
 - Go to the `Administration console` and login with the user you created above. 
@@ -81,14 +81,14 @@ file as explained in one of the points above.
 - Next create a client as `dcm4chee-arc-ui`. Enter values for following fields as shown below, rest shall be kept 
 unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 values which can be added using the `+ (Add)` option.
     ````
-    Root URL            : https://<host>:8443/dcm4chee-arc/ui2
-    Admin URL           : https://<host>:8443/dcm4chee-arc/ui2
-    Web Origins         : http://<host>:8080
-                        : https://<host>:8443
-    Valid Redirect URI  : http://<host>:8080/dcm4chee-arc/ui2/*
-                          https://<host>:8443/dcm4chee-arc/ui2/*
+    Root URL            : https://localhost:8443/dcm4chee-arc/ui2
+    Admin URL           : https://localhost:8443/dcm4chee-arc/ui2
+    Web Origins         : http://localhost:8080
+                        : https://localhost:8443
+    Valid Redirect URI  : http://localhost:8080/dcm4chee-arc/ui2/*
+                          https://localhost:8443/dcm4chee-arc/ui2/*
     ````
-  Note here that `<host>` shall be replaced with the hostname where your Secured Archive will be running. 
+  Note here that `localhost` shall be replaced with the hostname where your Secured Archive will be running. 
 - Next you may choose to manually add roles and users and the map the roles to the users as explained in the following 
 points or use [LDAP Configuration add Keycloak User Federation](#LDAP-Configuration-and-Keycloak-User-Federation) 
 to maintain your users/roles etc and sync the LDAP user changes to Keycloak. The advantage of the latter is that you have 
@@ -127,13 +127,12 @@ which can be changed if required.
     Edit Mode                : WRITABLE
     Sync Registrations       : ON
     Vendor                   : Other
-    Connection URL           : ldap://<host>:<port>
+    Connection URL           : ldap://localhost:389
     Users DN                 : ou=users,dc=dcm4che,dc=org
     Bind DN                  : cn=admin,dc=dcm4che,dc=org
-    Bind Credential          : <rootpw>
-    Validate Password Policy : ON 
+    Bind Credential          : <rootpw> 
     ````
-  Note here that `<host>`, `<port>` and `<rootpw>` shall be replaced with the values you used while configuring 
+  Note here that `localhost`, `389` and `<rootpw>` shall be replaced with the values you used while configuring 
 [LDAP](Installation#setup-ldap-server). Also note that if you 
 configured a different `Bind DN` or `Users DN`, then you need to replace those values above as well. Also while filling 
 out the above fields you see 2 buttons namely `Test Connection` and `Test Authentication`. Use these to check if your 
@@ -257,9 +256,9 @@ bit and Mac OS X caused by missing native components for these platforms):
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-19.0.0.Final
+          JBOSS_HOME: /home/work/wildfly-19.0.1.Final
         
-          JAVA: java
+          JAVA: /usr/lib/jvm/java-13-oracle/bin/java
         
           JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED 
         
@@ -269,7 +268,7 @@ bit and Mac OS X caused by missing native components for these platforms):
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.0.0.Final (WildFly Core 11.0.0.Final) started in 5915ms - Started 429 of 696 services (455 services are lazy, passive or on-demand)
+        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.0.1.Final (WildFly Core 11.1.1.Final) started in 5915ms - Started 429 of 696 services (455 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
@@ -392,11 +391,11 @@ bit and Mac OS X caused by missing native components for these platforms):
     ````
     [standalone@localhost:9990 /] /system-property=super-user-role:add(value=admin)
     [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
-    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=http://<host>:8880/auth)
+    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=http://localhost:8880/auth)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
-  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak 
+  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak 
   Standalone Server is running.
 - At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
 as shown below
@@ -411,19 +410,19 @@ as shown below
 or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-services)
 - Login to DCM4CHEE Archive UI at 
     ````
-    http://<host>:8080/dcm4chee-arc/ui2
+    http://localhost:8080/dcm4chee-arc/ui2
     ````
-  Replace the `<host>` with hostname where your archive is running.
+  Replace the `localhost` with hostname where your archive is running.
 
 #### Secured UI and Unsecured RESTful services
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://<host>:8880/auth,ssl-required=external,public-client=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://localhost:8880/auth,ssl-required=external,public-client=true)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
-  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak.
+  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak.
   You also need to replace `5.x.x` with the version of archive that you have.
 - Restart your archive and deploy the secure-ui ear using JBoss CLI
     ````
@@ -437,16 +436,17 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://<host>:8880/auth,ssl-required=external,public-client=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=http://<host>:8880/auth,ssl-required=external,bearer-only=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://localhost:8880/auth,ssl-required=external,public-client=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=http://localhost:8880/auth,ssl-required=external,bearer-only=true) 
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
-  to use that port number instead of `8880` as shown above. Also replace `<host>` by the hostname where your Keycloak.
+  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak.
   You also need to replace `5.x.x` with the version of archive that you have.
-- Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that any application, 
-other than the DCM4CHEE Archive UI (for eg. Viewers), if are using the secured RESTful services then these applications 
-will have to send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. The Archive UI (as a Client) handles this case already.
+- Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
+other than the DCM4CHEE Archive UI (for eg. Viewers), are using the secured RESTful services, then these applications 
+shall send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. 
+The Archive UI (as a Client) handles this case already.
 - Restart your archive and deploy the secure ear using JBoss CLI
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
