@@ -6,7 +6,7 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-19.0.1.Final](http://wildfly.org/downloads) and version 10.0.0 of [Keycloak 
+- Get the latest Java 8, [Wildfly-19.1.0.Final](http://wildfly.org/downloads) and version 10.0.0 of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-10.0.0.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
