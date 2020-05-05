@@ -6,8 +6,8 @@ is no longer supported.**_
 
 ## Configurations
 
-- Get the latest Java 8, [Wildfly-19.0.0.Final](http://wildfly.org/downloads) and version 9.0.2 of [Keycloak 
-Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-9.0.2.html)
+- Get the latest Java 8, [Wildfly-19.0.1.Final](http://wildfly.org/downloads) and version 9.0.3 of [Keycloak 
+Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-9.0.3.html)
 - Note the following have been used in the below Configuration steps : 
   - `$KEYCLOAK_HOME`            : replace by your unzipped Keycloak Standalone Server location
   - `$KEYCLOAK_WILDFLY_ADAPTER` : replace by your unzipped Keycloak Client Adapter for Wildfly location 
@@ -153,21 +153,17 @@ imported. You may also go to `Users` from the left hand menu and verify in the `
 Roles` have been assigned to the users. In this case for eg. `admin` user has all 3 roles mapped to it, whereas `user` 
 user has only one role mapped to it i.e `user`.
 - If this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the 
-Keycloak Admin console, due to a [known issue](https://issues.redhat.com/browse/KEYCLOAK-13397) following shall not work : 
-   - Select the `ldap` provider you created from the `User Federation`. Go to 
-    `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as 
-    `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
-        ````
-        LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
-        Use Realm Roles Mapping : OFF
-        Client ID               : realm-management
-        ````
+Keycloak Admin console, Select the `ldap` provider you created from the `User Federation`. Go to `Mappers` tab and select 
+`Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as `role-ldap-mapper` and enter values 
+for following fields as shown below, rest shall be kept unchanged.
+    ````
+    LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
+    Use Realm Roles Mapping : OFF
+    Client ID               : realm-management
+    ````
      and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
     In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 19 
     realm-management roles have been assigned to this user.
-
-   - Instead (as a temporary workaround) go to `Role Mappings` of `admin` user from `Users` in left menu. Select 
-   `realm-management` from `Client Roles` and `Add selected` all `Available Roles`. 
 
 ### Wildfly Configuration 
 
