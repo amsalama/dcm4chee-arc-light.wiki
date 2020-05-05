@@ -2,12 +2,13 @@ Below is the list of trigger events and emitted audit messages supported by the 
 
 | Event | Audit Message |
 | --- | --- |
+| [[Accessing external archive PAM Services]] | [Patient Record for Source](http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2a.pdf#page=47) (pages 47 and 50) |
 | Archive Start/Stop | [Application Activity](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.1) |
 | Association Rejected by Archive | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
 | Association Initiation to Remote AE Failure | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| [[Authentication and logging HTTP proxy to Kibana]] | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
 | Export Instances | [Begin Transferring DICOM Instances](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.3), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Export Study, Series, Instance from External Archive | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
-| [[External Archive HL7 Services]] | [Patient Record for Source](http://ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_TF_Vol2a.pdf#page=47) (pages 47 and 50) |
 | [[Forward received HL7 messages]] | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14), [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | [[Forward Authorization Requests]] | [User Authentication](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) |
 | HL7 Triggered Update Study/Series Expiration Date | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
@@ -16,10 +17,10 @@ Below is the list of trigger events and emitted audit messages supported by the 
 | IOCM triggered HL7 messages | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
 | Link Instances with MWL Entry | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15), [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6)/[DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | LDAP Changes over archive UI | [Security Alert](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) |
+| MPPS received by archive | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15), [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6)/[DICOM Study Deleted](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.8), [DICOM Instances Transferred](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.7) |
 | Patient Service (Changes done by UI/HL7 messages/PDQ Service) | [Patient Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.14) |
 | Procedure Service (Changes done by UI/[HL7 Order messages](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#page=92)) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
 | Procedure Status Update (MPPS Triggered or Study Received Completely) | [Procedure Record](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.15) |
-| [[Authentication and logging HTTP proxy to Kibana]] | [Audit Log Used](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.2) |
 | Query Instances (C-FIND) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
 | [QIDO Query](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_6.7) | [Query](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.10) |
 | Rejection Note Stored (Only some instances of study rejected) | [DICOM Instances Accessed](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.6) |
