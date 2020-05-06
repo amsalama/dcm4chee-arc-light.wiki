@@ -188,7 +188,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 7. ##### Register the WildFly Administration Console as OIDC client in Keycloak
 
-    Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak).
+    Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
     You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
     the Archive container - as `Client ID` and `https://<docker-host>:9993/console` as `Root URL`.
