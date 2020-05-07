@@ -69,9 +69,33 @@ in Keycloak admin console.
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
     ````
+- For logins to work with https as well, add the following
+    ````
+    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=JKS,path=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/key.jks)
+    [standalone@localhost:9980 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
+    [standalone@localhost:9980 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
+    [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:remove()    
+    [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore:add()    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:add(enabled=true)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=file,value=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.jks)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=password,value=secret)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=hostname-verification-policy,value=ANY)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=x509cert-lookup:remove()    
+    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=properties:remove()    
+    [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")    
+    [standalone@localhost:9980 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()    
+    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)    
+    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)    
+    [standalone@localhost:9980 /] /core-service=management/management-interface=http-interface:undefine-attribute(name=security-realm)    
+    [standalone@localhost:9980 /] /core-service=management/ldap-connection=ldap:add(url=ldap://localhost:389,search-dn="cn=admin,dc=dcm4che,dc=org",search-credential=secret)    
+    ````
+  Note replace `localhost` and `389` by the hostname and port where your LDAP is running. Also, replace the paths for 
+  `keystore` and `truststore` with your keystore and truststore locations respectively. 
 - Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
     ````
-    http://localhost:8880/auth/
+    https://localhost:8843/auth/
     ````
   Ensure to replace `localhost` with the hostname where you are running the Keycloak Standalone Server. Also ensure to change 
 the port, if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml` 
@@ -131,6 +155,7 @@ which can be changed if required.
     Users DN                 : ou=users,dc=dcm4che,dc=org
     Bind DN                  : cn=admin,dc=dcm4che,dc=org
     Bind Credential          : <rootpw> 
+    Validate Password Policy : ON
     ````
   Note here that `localhost`, `389` and `<rootpw>` shall be replaced with the values you used while configuring 
 [LDAP](Installation#setup-ldap-server). Also note that if you 
@@ -391,12 +416,31 @@ bit and Mac OS X caused by missing native components for these platforms):
     ````
     [standalone@localhost:9990 /] /system-property=super-user-role:add(value=admin)
     [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
-    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=http://localhost:8880/auth)
+    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=https://localhost:8843/auth)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
   to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak 
   Standalone Server is running.
+- To enable archive UI login with `https` as well, configure the following : 
+    ````
+    [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=JKS,path=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/key.jks)
+    [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
+    [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
+    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
+    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
+    [standalone@localhost:9990 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()
+    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
+    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)
+    [standalone@localhost:9990 /] /subsystem=elytron/constant-realm-mapper=keycloak-oidc-realm-mapper:add(realm-name=KeycloakOIDCRealm)
+    [standalone@localhost:9990 /] /subsystem=elytron/custom-realm=KeycloakOIDCRealm:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter,class-name=org.keycloak.adapters.elytron.KeycloakSecurityRealm)
+    [standalone@localhost:9990 /] /subsystem=elytron/security-domain=KeycloakDomain:add(default-realm=KeycloakOIDCRealm,permission-mapper=default-permission-mapper,security-event-listener=local-audit,realms=[{realm=KeycloakOIDCRealm}])
+    [standalone@localhost:9990 /] /subsystem=elytron/service-loader-http-server-mechanism-factory=keycloak-oidc-http-server-mechanism-factory:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter)
+    [standalone@localhost:9990 /] /subsystem=elytron/aggregate-http-server-mechanism-factory=keycloak-http-server-mechanism-factory:add(http-server-mechanism-factories=[global,keycloak-oidc-http-server-mechanism-factory])
+    [standalone@localhost:9990 /] /subsystem=elytron/http-authentication-factory=keycloak-http-authentication:add(security-domain=KeycloakDomain,http-server-mechanism-factory=keycloak-http-server-mechanism-factory,mechanism-configurations=[{mechanism-name=KEYCLOAK,mechanism-realm-configurations=[{realm-name=KeycloakOIDCRealm,realm-mapper=keycloak-oidc-realm-mapper}]}])
+    [standalone@localhost:9990 /] /subsystem=undertow/application-security-domain=other:add(http-authentication-factory=keycloak-http-authentication)
+    ````
+  Note : Replace `path` pointing to your keystore location.
 - At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
 as shown below
 
@@ -418,12 +462,12 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://localhost:8880/auth,ssl-required=external,public-client=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
-  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak.
-  You also need to replace `5.x.x` with the version of archive that you have.
+  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak,
+  `5.x.x` with the version of archive that you have and `truststore` path pointing to your truststore location.
 - Restart your archive and deploy the secure-ui ear using JBoss CLI
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
@@ -436,13 +480,13 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=http://localhost:8880/auth,ssl-required=external,public-client=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=http://localhost:8880/auth,ssl-required=external,bearer-only=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true) 
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
-  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak.
-  You also need to replace `5.x.x` with the version of archive that you have.
+  to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak, 
+  `5.x.x` with the version of archive that you have and `truststore` path pointing to your truststore location.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
 other than the DCM4CHEE Archive UI (for eg. Viewers), are using the secured RESTful services, then these applications 
 shall send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. 
