@@ -15,7 +15,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
                                   `dcm4chee-arc-5.x.x-psql-secure-ui.zip` or `dcm4chee-arc-5.x.x-psql-secure.zip`. The only 
                                   difference is that in the former only UI is secured whereas in the latter both UI and the 
                                   RESTful services are secured.
-  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 19.0.1.Final location  
+  - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 19.1.0.Final location  
   - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
 
 ### Keycloak Standalone Server Configuration 
@@ -281,7 +281,7 @@ bit and Mac OS X caused by missing native components for these platforms):
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-19.0.1.Final
+          JBOSS_HOME: /home/work/wildfly-19.1.0.Final
         
           JAVA: /usr/lib/jvm/java-13-oracle/bin/java
         
@@ -293,7 +293,7 @@ bit and Mac OS X caused by missing native components for these platforms):
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.0.1.Final (WildFly Core 11.1.1.Final) started in 5915ms - Started 429 of 696 services (455 services are lazy, passive or on-demand)
+        08:30:45,634 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.1.0.Final (WildFly Core 11.1.1.Final) started in 5915ms - Started 429 of 696 services (455 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
