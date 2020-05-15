@@ -1,7 +1,9 @@
-Follow [Database](Installation#initialize-database) configuration. Configure basic [LDAP](Installation#setup-ldap-server) needed for archive. This page guides with new installation of secured version of archive which explains configuration related to 
-Wildfly/Keycloak and additional configuration needed for LDAP. Keycloak as authentication server is installed in Standalone Server mode.
+Follow [Database](Installation#initialize-database) configuration. Configure basic [LDAP](Installation#setup-ldap-server) 
+needed for archive. This page guides with new installation of secured version of archive which explains configuration 
+related to Wildfly/Keycloak and additional configuration needed for LDAP. Install Keycloak as authentication server in 
+Standalone Server mode.
 
-NOTE : _**Below configurations for Widlfy can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
+NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
 is no longer supported.**_
 
 ## Configurations
@@ -69,6 +71,17 @@ in Keycloak admin console.
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
     ````
+- Add CA certificate present in Keycloak configuration at `$KEYCLOAK_HOME/standalone/configuration/keystores/cacerts.jks` 
+to JDK truststore
+    ````
+    sudo -i
+    keytool -importkeystore -srckeystore /work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.jks -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
+    exit
+    ````
+- To be able to connect to LDAP over TLS, add following system property in Keycloak configuration
+    ````
+    [standalone@localhost:9980 /] /system-property=com.sun.jndi.ldap.object.disableEndpointIdentification:add(value=true)
+    ````  
 - For logins to work with https as well, add the following
     ````
     [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=JKS,path=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/key.jks)
@@ -78,11 +91,10 @@ in Keycloak admin console.
     [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore:add()    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:add(enabled=true)    
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=file,value=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.jks)    
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=password,value=secret)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=file,value=/usr/lib/jvm/java-13-oracle/lib/security/cacerts)    
+    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=password,value=changeit)    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=hostname-verification-policy,value=ANY)    
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=truststore/provider=file:map-put(name=properties,key=disabled,value=false)    
-    [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=x509cert-lookup:remove()    
     [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=properties:remove()    
     [standalone@localhost:9980 /] /core-service=management/security-realm=ManagementRealm/authentication=ldap:add(connection=ldap,base-dn="ou=users,dc=dcm4che,dc=org",advanced-filter="(&(uid={0})(uid=admin))")    
     [standalone@localhost:9980 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()    
@@ -92,7 +104,7 @@ in Keycloak admin console.
     [standalone@localhost:9980 /] /core-service=management/ldap-connection=ldap:add(url=ldap://localhost:389,search-dn="cn=admin,dc=dcm4che,dc=org",search-credential=secret)    
     ````
   Note replace `localhost` and `389` by the hostname and port where your LDAP is running. Also, replace the paths for 
-  `keystore` and `truststore` with your keystore and truststore locations respectively. 
+  `keystore` and `truststore` with your keystore (in Keycloak configuration) and truststore (of JDK) locations respectively. 
 - Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
     ````
     https://localhost:8843/auth/
