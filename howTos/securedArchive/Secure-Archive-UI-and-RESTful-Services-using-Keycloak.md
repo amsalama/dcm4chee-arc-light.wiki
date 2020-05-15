@@ -201,6 +201,8 @@ for following fields as shown below, rest shall be kept unchanged.
     In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 19 
     realm-management roles have been assigned to this user.
 
+For logins with an Identity Provider refer [[Forward Authorization Requests]]
+
 ### Wildfly Configuration 
 
 - Unzip the Wildfly and then inside of your wildfly location unzip the Keycloak Client Adapter for Wildfly.
