@@ -9,7 +9,7 @@ As per the [Internet User Authorization](http://www.ihe.net/uploadedFiles/Docume
 the secured archive currently supports Authorization Client and Resource Server as one entity. Future versions of archive 
 shall eventually support these 2 actors as separate entities.
 
-As per one's needs, one may choose to authenticate users via different [Social Logins](http://www.keycloak.org/docs/3.1/server_admin/topics/identity-broker/social-login.html).
+As per one's needs, one may choose to authenticate users via different [Social Identity Providers](https://www.keycloak.org/docs/latest/server_admin/#social-identity-providers).
 - [[Google as Identity Provider]]
 
 To explain forwarding of authorization requests to an identity provider supporting protocol OpenID Connect, we use a 
