@@ -52,7 +52,7 @@ gets from Google, remaining field values are unchanged and set to defaults.
     ]
     ]
     ````
-- If this is not available or one has an older JDK version add Google's CA in the JDK truststore
+- If this is not available or one has an older JDK version, add Google's CA in the JDK truststore
     ````
     sudo -i
     cat /Downloads/www-google-com.pem >> /usr/lib/jvm/<JDKOlderThan11>/lib/security/cacerts
