@@ -534,7 +534,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
 
     The format of `<jdbc-url>` is JDBC Driver specific, e.g.:
     -  H2: `jdbc:h2:<directory-path>/<database-name>`
-    -  MySQL: `jdbc:mysql://<host>:3306/<database-name>`
+    -  MySQL: `jdbc:mysql://<host>:3306/<database-name>?serverTimezone=<timezone>`
     -  PostgreSQL: `jdbc:postgresql://<host>:5432/<database-name>`
     -  Firebird: `jdbc:firebirdsql:<host>/3050:<database-name>`
     -  DB2: `jdbc:db2://<host>:50000/<database-name>`
@@ -542,8 +542,9 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
     -  Microsoft SQL Server: `jdbc:sqlserver://<host>:1433;databaseName=<database-name>`
 
     There is also a CLI script `$DCM4CHEE_ARC/cli/add-data-source-<db>.cli` provided, which just applies the
-    command to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`,
-    `<user-name>` and `<user-password>` by their actual values before executing it:
+    command to add the JDBC driver and creating the Data Source. Replace `<host>`, `<database-name>`, `<timezone>`
+    (one may get this value from the system's timezone file), `<user-name>` and `<user-password>` by their actual values 
+    before executing it:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
