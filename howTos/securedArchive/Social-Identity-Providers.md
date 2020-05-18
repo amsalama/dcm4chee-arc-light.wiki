@@ -19,8 +19,9 @@ then logon to Keycloak admin console using one of the existing users have admini
 ## Skip Update Profile
 
 By default, when a user logs in using a Social Identity Provider, if the user did not have the `First/Last name` fields 
-set in their profile with the Social Identity Provider, Keycloak displays an `Update Profile` page. This page shows the fields 
-`Username`, `Email`, `First Name`, and `Last Name`. On updating these fields, user can proceed to the archive UI page.
+set in their profile with the Social Identity Provider, Keycloak displays an `Update Account Information` page. This page 
+shows the fields `Username`, `Email`, `First Name`, and `Last Name`. On updating these fields, user can proceed to the 
+archive UI page.
 
 If one wants to disable this `Update Profile`, login to Keycloak admin console and go to 
 `Authentication -> Flows -> First Broker Login -> Review Profile(review profile config) -> Actions (Config) -> 
@@ -47,3 +48,16 @@ db or LDAP), without having the need to authenticate via Social Identity Provide
 ## Verification
 
 Access archive UI and use a Social Identity Provider for login.
+
+Note : If a user has already logged in once with an email ID registered with a particular Social Identity Provider and 
+then chooses to login with another Social Identity Provider with same email ID, then Keycloak displays an `Account already 
+exists` page with options to `Review Profile` or `Add to existing account`. 
+By continuing with :
+- `Add to existing account` option and if [Update Password on First Logon](#update-password-on-first-logon) 
+was configured, then user can directly login with the password used on updating password on first logon with first Social 
+Identity Provider. Doing this, links the second Social Identity Provider with this user in Keycloak. Verify this linking 
+of Social Identity Providers by logging in to Keycloak admin console and go to `Identity Provider Links` of a particular 
+user logged with a Social Identity Provider.
+- `Review Profile` option, Keycloak displays the `Update Account Information` page. This option is not of help as Keycloak 
+doesn't accept the request even on an update of the fields, since the email ID remains the same and is used to identify 
+with the user in Keycloak.  
