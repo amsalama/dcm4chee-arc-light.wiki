@@ -224,7 +224,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-               -d dcm4che/postgres-dcm4chee:11.2-16
+               -d dcm4che/postgres-dcm4chee:11.7-22
     ```
 
     which differs from [Run secured archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server)
@@ -502,7 +502,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - kibana
           - keycloak
       db:
-        image: dcm4che/postgres-dcm4chee:11.2-16
+        image: dcm4che/postgres-dcm4chee:11.7-22
         logging:
           driver: gelf
           options:
