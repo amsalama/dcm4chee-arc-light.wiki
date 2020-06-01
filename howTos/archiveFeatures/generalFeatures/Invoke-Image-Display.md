@@ -28,7 +28,7 @@ integration with archive.
 
  - To avoid opening a new empty window in the web browser
      - `IID_PATIENT_URL_TARGET=_self`
-     - `IID_STUDY_URL_TARGE=_self`
+     - `IID_STUDY_URL_TARGET=_self`
 
 and `Save` the configuration.
 
