@@ -16,15 +16,19 @@ integration with archive.
  
  - Unsecured Archive or Secure Archive (only UI secured)
     - Invoke Image Display Patient URL:    
-`IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&target=_self`
+`IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}`
     - Invoke Image Display Study URL:    
-`IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&target=_self`
+`IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"`
  
  - Secure Archive (both UI and RESTful secured)
      - Invoke Image Display Patient URL:    
-`IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&access_token={}&target=_self`
+`IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false"`
      - Invoke Image Display Study URL:    
-`IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&access_token={}&target=_self`
+`IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"`
+
+ - To avoid opening a new empty window in the web browser
+     - `IID_PATIENT_URL_TARGET=_self`
+     - `IID_STUDY_URL_TARGE=_self`
 
 and `Save` the configuration.
 
@@ -38,13 +42,13 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&target=_self
+        dcmProperty: IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false"
         -
         
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&target=_self
+        dcmProperty: IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"
         
   - Secure Archive (both UI and RESTful secured)
   
@@ -53,13 +57,13 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_PATIENT_URL=../../weasis-pacs-connector/weasis?patientID={}&access_token={}&target=_self
+        dcmProperty: IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}
         -
         
         dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         changetype: modify
         add: dcmProperty
-        dcmProperty: IID_STUDY_URL=../../weasis-pacs-connector/weasis?studyUID={}&access_token={}&target=_self
+        dcmProperty: IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"
 
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
@@ -67,13 +71,8 @@ to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the 
 
 
 ### Note 
-- The values above starting by "../" are the default relative path when weasis-pacs-connector is installed in the same 
-JBoss as dcm4chee archive. Otherwise replace the relative URL by an absolute value, 
-eg: `http://<host>:<port>/weasis-pacs-connector/weasis-pacs-connector/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}`
-- For Secure Archive (both UI and RESTful secured), it is necessary to also send the token using `access_token={}`. One 
-may mention `target=_blank` to open URL in new window or `target=_self` to open in the same window.
-- For Secure Archive (both UI and RESTful secured), if you want users with `user` role to see the images as well, then 
-configure also [[User Role Access to Viewer]]
+- For more about the URL parameters and for configuration before dcm4chee-arc-light 5.22.2, see this [page](https://nroduit.github.io/en/getting-started/dcm4chee/).
+- For Secure Archive (both UI and RESTful secured), if you want users with `user` role to see the images as well, then configure also [[User Role Access to Viewer]]
 
 One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
 to understand the description of attributes.
