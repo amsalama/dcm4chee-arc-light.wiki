@@ -293,7 +293,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
         > $OPENDJ_HOME/setup
     
-    Log the values choosen for
+    Log the values chosen for
     -  LDAP Listener port (1389)
     -  Root User DN (cn=Directory Manager)
     -  Root User Password (secret)
@@ -495,7 +495,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
         
           JBoss Bootstrap Environment
         
-          JBOSS_HOME: /home/work/wildfly-18.0.1.Final
+          JBOSS_HOME: /home/work/wildfly-19.1.0.Final
         
           JAVA: java
         
@@ -503,11 +503,11 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
         
         =========================================================================
         
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.9.1.Final
+        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.10.0.Final
         08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
         08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.1.Final (WildFly Core 10.0.3.Final) started in 3313ms - Started 330 of 552 services (324 services are lazy, passive or on-demand)
+        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.1.0.Final (WildFly Core 11.1.1.Final) started in 3313ms - Started 4022 of 4266 services (566 services are lazy, passive or on-demand)
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
