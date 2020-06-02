@@ -27,8 +27,7 @@ integration with archive.
 `IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"`
 
  - To avoid opening a new empty window in the web browser
-     - `IID_PATIENT_URL_TARGET=_self`
-     - `IID_STUDY_URL_TARGET=_self`
+     - `IID_URL_TARGET=_self`
 
 and `Save` the configuration.
 
