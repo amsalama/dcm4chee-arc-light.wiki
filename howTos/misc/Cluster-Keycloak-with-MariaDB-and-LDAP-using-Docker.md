@@ -26,7 +26,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host1-ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
+        image: dcm4che/slapd-dcm4chee:2.4.48-22.2
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -61,7 +61,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:8.0.0
+        image: dcm4che/keycloak:10.0.1
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -70,7 +70,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - "7600:7600"
         environment:
           DB_VENDOR: mysql
-          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak
+          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
           JGROUPS_DISCOVERY_EXTERNAL_IP: host1
           JGROUPS_DISCOVERY_PROTOCOL: TCPPING
           JGROUPS_DISCOVERY_INITIAL_HOSTS: "host2[7600],host1[7600]"
@@ -92,7 +92,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       db:
-        image: dcm4che/postgres-dcm4chee:10.10-19
+        image: dcm4che/postgres-dcm4chee:12.2-22
         logging:
           driver: json-file
           options:
@@ -105,7 +105,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.22.2-secure
         logging:
           driver: json-file
           options:
@@ -143,7 +143,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
     version: "3"
     services:
       host2-ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-19.1
+        image: dcm4che/slapd-dcm4chee:2.4.48-22.2
         ports:
           - "389:389"
         env_file: docker-compose.env
@@ -179,7 +179,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/mysql:/var/lib/mysql
       keycloak:
-        image: dcm4che/keycloak:8.0.0
+        image: dcm4che/keycloak:10.0.1
         ports:
           - "8880:8880"
           - "8843:8843"
@@ -188,7 +188,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
         env_file: docker-compose.env
         environment:
           DB_VENDOR: mysql
-          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak
+          KEYCLOAK_DB_CONNECTION_URL: jdbc:mysql://mariadb:3306/keycloak?serverTimezone=Europe/Vienna
           JGROUPS_DISCOVERY_EXTERNAL_IP: host2
           JGROUPS_DISCOVERY_PROTOCOL: TCPPING
           JGROUPS_DISCOVERY_INITIAL_HOSTS: "host1[7600],host2[7600]"
@@ -211,7 +211,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/keycloak:/opt/keycloak/standalone
       db:
-        image: dcm4che/postgres-dcm4chee:10.10-19
+        image: dcm4che/postgres-dcm4chee:12.2-22
         ports:
           - "5432:5432"
         env_file: docker-compose.env
@@ -220,7 +220,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc2/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.19.1-secure
+        image: dcm4che/dcm4chee-arc-psql:5.22.2-secure
         ports:
           - "8080:8080"
           - "8443:8443"
@@ -283,13 +283,13 @@ shall be used by archive containers for its configurations and by the Keycloak c
    ```
    docker exec <host2-ldap-container-name> enable-replication
    ```
-    replace _<host2-ldap-container-name>_ with the ldap container name on host1 
+    replace _<host2-ldap-container-name>_ with the ldap container name on host2 
 
 10. Enable replication for ldap on host 1 as follows :
    ```
    docker exec <host1-ldap-container-name> enable-replication
    ```
-   replace _<host1-ldap-container-name>_ with the ldap container name on host2
+   replace _<host1-ldap-container-name>_ with the ldap container name on host1
 
 11. You may test replication of LDAP was successful or not, by logging in to LDAP of second cluster using 
    [Apache Directory Studio](https://directory.apache.org/studio/) and verify that it has pulled the configuration from 
@@ -311,7 +311,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
    2019-11-25 16:49:29,553 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
    2019-11-25 16:49:29,558 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://172.22.0.4:8990/management and https://172.22.0.4:8993/management
    2019-11-25 16:49:29,558 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://172.22.0.4:8990 and https://172.22.0.4:8993
-   2019-11-25 16:49:29,559 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 8.0.0 (WildFly Core 10.0.0.Final) started in 49640ms - Started 686 of 974 services (682 services are lazy, passive or on-demand)
+   2019-11-25 16:49:29,559 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 10.0.1 (WildFly Core 11.1.1.Final) started in 49640ms - Started 686 of 974 services (682 services are lazy, passive or on-demand)
    ```
    This is done so that, when Keycloak is started on second cluster, it shall find the `dcm4che` realm in the clustered 
    MariaDB database and shall not override the settings of the same.   
