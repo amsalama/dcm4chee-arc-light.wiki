@@ -238,11 +238,11 @@ If upgrading from a version older than 5.16.1, it requires [complete new setup o
         > rm -r modules/org/dcm4che
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-dcm4chee-arc-light-5.x.x.zip
         
-2. If upgrading to version 5.19.1 or newer, update jclouds libraries to 2.2.0 as JBoss modules:
+2. If upgrading to version 5.19.1 or newer, update jclouds libraries to 2.2.1 as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > rm -r modules/org/apache/jclouds
-        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.0-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.1-noguava.zip
 
 3. **Only if upgrading archive upto versions 5.16.0** : Update querydsl libraries to 4.2.1 as JBoss modules (if upgrading to version 5.13.2 upto 5.16.0)
 

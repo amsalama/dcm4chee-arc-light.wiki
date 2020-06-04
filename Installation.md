@@ -454,10 +454,10 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-5.  Install jclouds 2.2.0 libraries as JBoss modules:
+5.  Install jclouds 2.2.1 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.0-noguava.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.1-noguava.zip
 
 6.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
