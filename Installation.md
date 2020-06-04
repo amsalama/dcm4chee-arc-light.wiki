@@ -471,7 +471,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
     For installation as a core module extract the corresponding ZIP file into $WILDFLY_HOME, e.g.:
 
         > cd $WILDFLY_HOME
-        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-mysql-8.0.18.zip
+        > unzip $DCM4CHEE_ARC/jboss-modules/jdbc-jboss-modules-mysql-8.0.20.zip
 
     [Installation as deployment](https://docs.wildfly.org/18/Admin_Guide.html#jdbc-driver-installation) is limited
     to JDBC 4-compliant driver consisting of **one** JAR. You may either take the JDBC driver JAR from included
