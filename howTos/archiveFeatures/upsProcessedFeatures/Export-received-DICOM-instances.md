@@ -4,9 +4,8 @@ This is an alternative to [[Forwarding of received instances]] which makes use o
 [[DICOM Exporter]]. To export received DICOM instances using [Unified Procedure Step Service Class](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) 
 
 ## Configuration
-
-Configure [[UPS on Store]] and [[UPS Processing Rule]]. 
-Note the following on UPS on Store rule : 
+ 
+Configure a [[UPS on Store]] and note the following : 
 - To be able to export objects to more than one destination, you would need to have a UPS on Store rule for each destination, 
 by associating the `Destination AE` in each of the respective UPS on Store rules. 
 - To create a different UPS for each received Study or Series or Instance, set `UPS Instance UID based on name` as 
@@ -25,3 +24,7 @@ no value is set, the objects are exported immediately once the UPS polling inter
 have a UPS record whenever objects are stored to archive, set value for this field as `APPEND_OR_CREATE`. This implies 
 that either an existing UPS record is updated (if status of previous UPS record is `SCHEDULED`) or created (if status of 
 previous UPS record is `COMPLETED`)   
+
+Configure a [[UPS Processing Rule]] and note the following :
+- If processing of a UPS fails, the `Procedure Step State` is set to `CANCELED`. To reschedule such records again, set 
+`Maximum Number of Rescheduling`. By default, this field is set to `0` which implies that there is no rescheduling.  
