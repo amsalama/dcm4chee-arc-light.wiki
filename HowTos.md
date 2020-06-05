@@ -90,6 +90,9 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Reject Expired Studies]]
 - [[Storage Verification]]
 
+### Unified Procedure Step (UPS) Processed Features
+- [[Export received DICOM instances]]
+
 ## Configuration
 ### Device
 - [[Remote Application Entity]]
@@ -115,6 +118,8 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[PDQ Service]]
 - [[S3 Storage]]
 - [[Study Retention Policy]]
+- [[UPS on Store]]
+- [[UPS Processing Rule]]
 - [[Web Application(s)]]
 - [[XDS Exporter]]
 
