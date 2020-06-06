@@ -248,6 +248,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 2575:2575 \
                -p 12575:12575 \
                -p 2575:2575 \
+               -p 11112:11112 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
