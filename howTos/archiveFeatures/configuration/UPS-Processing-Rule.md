@@ -1,9 +1,11 @@
 ## Overview
 
-A created [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) 
-may be processed using a UPS Processing rule. Default configuration of archive is already pre-configured with an UPS 
-processing rule for `DICOM_EXPORT` which exports the DICOM objects received by archive if also an [[UPS on Store]] is 
-configured. 
+A [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) created 
+using [[UPS on Store]] may be processed using a UPS Processing rule. Default LDAP configuration of archive is already 
+pre-configured with UPS processing rules for : 
+- DICOM_EXPORT : export of received DICOM objects 
+- STUDY_SIZE : calculates size of received studies and each of its series 
+- QUERY_ATTRS : calculates query attributes of received study and each of its series 
 
 ## Configuration
 
@@ -15,3 +17,9 @@ Extension -> Child Objects -> UPS Processing Rules` and add one. This rule shall
 DCM4CHEE -> Network AE Extension -> Archive Network AE Extension -> Child Objects -> UPS Processing Rules` and add one. 
 This rule shall be applied on DICOM objects received by **this** AE. 
 
+- To process only those workitems which match with a certain `Procedure Step Label` set the value to corresponding value 
+of Procedure Step Label from configured [[UPS on Store]] or UPS on HL7 rules. If this field is not configured with any 
+values, this UPS Processor shall process all available created UPS records. 
+- If processing of a UPS fails for any reason, for eg. destination was down or not started in case of [[Export received DICOM instances]], 
+the `Procedure Step State` is set to `CANCELED`. To reschedule such records again, set `Maximum Number of Rescheduling`. 
+By default, this field is set to `0` which implies that there is no rescheduling. 
