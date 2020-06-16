@@ -13,9 +13,7 @@ Extension -> Child Objects -> UPS on Store Rules` and add one. This rule shall b
 DCM4CHEE -> Network AE Extension -> Archive Network AE Extension -> Child Objects -> UPS on Store Rules` and add one. 
 This rule shall be applied on DICOM objects received by **this** AE. 
 
-- A `Procedure Step Label` is a mandatory field and must always have a value set to it. 
-- Configure value for field `Scheduled Workitem Code` to be same as value of `Scheduled Workitem Code` in the corresponding 
-[[UPS Processing Rule]] so that matching UPS Processing Rule is selected for processing a created UPS. 
+- A `Procedure Step Label` is a mandatory field and must always have a value set to it.  
 - To process workitems after a certain delay set `Scheduled Procedure Step Start DateTime Delay`. If 
 no value is set, the created UPS is processed immediately once the `UPS Processing Polling Interval` is reached. 
 (Pre-configured default value for `UPS Processing Polling Interval` is set to `PT1M`)

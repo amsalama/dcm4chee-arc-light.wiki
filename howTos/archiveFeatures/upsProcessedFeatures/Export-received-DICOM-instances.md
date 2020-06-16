@@ -10,12 +10,15 @@ process export of DICOM instances as a workitem.
 Configure a [[UPS on Store]] and note the following : 
 - To be able to export objects to more than one destination, configure a UPS on Store rule for each destination, 
 by associating the respective `Destination AE` in each of the UPS on Store rules. In such a case, set value of 
-`UPS Instance UID based on name` with a meaningful prefix, for eg. `DicomExport-Destination1-{StudyInstanceUID}`
-- If there are more than one UPS on Store rules configured for different purposes like for eg. _Calculate Study Size_ or 
-_Calculate Query Attributes_, set the value of `UPS Instance UID based on name` with a meaningful prefix, 
-for eg. `DicomExport-{StudyInstanceUID}`. 
+`UPS Instance UID based on name` with a unique prefix for each of the UPS on Store rules, 
+for eg. `DicomExport-Destination1-{StudyInstanceUID}`
+- Similarly, if there are more than one UPS on Store rules configured for different purposes like 
+for eg. _Calculate Study Size_ or _Calculate Query Attributes_, set the value of `UPS Instance UID based on name` with a 
+unique prefix for such UPS on Store rules, for eg. `DicomExport-{StudyInstanceUID}`. 
 - By default, instances are retrieved from the database on object level. If `Scope of Accumulation` is set to `Study` or 
 `Series`, these will be retrieved per study or series respectively.
+- Set `Scheduled Workitem Code` as `(DICOM_EXPORT, 99DCM4CHEE, "Export by DICOM Storage")`, so that this shall match with 
+the value configured on the pre-configured `DICOM_EXPORT` UPS Processing Rule, for processing of the created UPS records. 
 
 Archive is already pre-configured with an [[UPS Processing Rule]]. Note the following :
 - `UPS Processor URI` is set as `storescu:STORESCP`. Replace the value of `STORESCP` with your destination AET, if there 
