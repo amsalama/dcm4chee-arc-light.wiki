@@ -5,6 +5,8 @@ This is an alternative to [[Forwarding of received instances]] which makes use o
 [Unified Procedure Step Service Class](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) to 
 process export of DICOM instances as a workitem. 
 
+[[/uml/forward-series_ups.svg]]
+
 ## Configuration
  
 Configure a [[UPS on Store]] and note the following : 
