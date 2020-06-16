@@ -17,8 +17,8 @@ Extension -> Child Objects -> UPS Processing Rules` and add one. This rule shall
 DCM4CHEE -> Network AE Extension -> Archive Network AE Extension -> Child Objects -> UPS Processing Rules` and add one. 
 This rule shall be applied on DICOM objects received by **this** AE. 
 
-- To process only those workitems which match with a certain `Procedure Step Label` set the value to corresponding value 
-of Procedure Step Label from configured [[UPS on Store]] or UPS on HL7 rules. If this field is not configured with any 
+- To process only those workitems which match with a certain `Scheduled Workitem Code` set the value to corresponding value 
+of `Scheduled Workitem Code` from configured [[UPS on Store]] or UPS on HL7 rules. If this field is not configured with any 
 values, this UPS Processor shall process all available created UPS records. 
 - If processing of a UPS fails for any reason, for eg. destination was down or not started in case of [[Export received DICOM instances]], 
 the `Procedure Step State` is set to `CANCELED`. To reschedule such records again, set `Maximum Number of Rescheduling`. 

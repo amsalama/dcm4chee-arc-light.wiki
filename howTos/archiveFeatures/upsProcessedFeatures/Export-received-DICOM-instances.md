@@ -11,16 +11,15 @@ Configure a [[UPS on Store]] and note the following :
 - To be able to export objects to more than one destination, configure a UPS on Store rule for each destination, 
 by associating the respective `Destination AE` in each of the UPS on Store rules. In such a case, set value of 
 `UPS Instance UID based on name` with a meaningful prefix, for eg. `DicomExport-Destination1-{StudyInstanceUID}`
-- If there are more than one UPS on Store rules configured for different purposes like for eg. [[Calculate Study Size]] or 
-[[Calculate Query Attributes]], set the value of `UPS Instance UID based on name` with a meaningful prefix, 
+- If there are more than one UPS on Store rules configured for different purposes like for eg. _Calculate Study Size_ or 
+_Calculate Query Attributes_, set the value of `UPS Instance UID based on name` with a meaningful prefix, 
 for eg. `DicomExport-{StudyInstanceUID}`. 
 - By default, instances are retrieved from the database on object level. If `Scope of Accumulation` is set to `Study` or 
 `Series`, these will be retrieved per study or series respectively.
 
-Configure a [[UPS Processing Rule]] and note the following :
-- Set `UPS Processor URI` as `storescu:STORESCP`. Replace the value of `STORESCP` with your destination AET. Note that, 
-the AE Title present in the `UPS Processor URI` is only effective if there is no `Destination AE` selected in the 
-UPS on Store configuration as indicated above. 
+Archive is already pre-configured with an [[UPS Processing Rule]]. Note the following :
+- `UPS Processor URI` is set as `storescu:STORESCP`. Replace the value of `STORESCP` with your destination AET, if there 
+is no `Destination AE` selected in the UPS on Store configuration as indicated above. 
 
 ## Verification
 
@@ -30,4 +29,4 @@ Information Sequence` of the created UPS records.
 - Once the delay and polling intervals are reached, verify the `Procedure Step State` of the UPS record (changed from 
 `SCHEDULED` to `COMPLETED`)
 - Verify that `Performed Procedure Step Description` in `Unified Procedure Step Performed Procedure Sequence` is set to 
-`Success`. Also the `Output Information Sequence` consists references of the SOP instances exported to the destination.
+`Success`. Also, the `Output Information Sequence` consists references of the SOP instances exported to the destination.

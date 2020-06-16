@@ -92,8 +92,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ### Unified Procedure Step (UPS) Processed Features
 - [[Export received DICOM instances]]
-- [[Calculate Study Size]]
-- [[Calculate Query Attributes]]
 
 ## Configuration
 ### Device
