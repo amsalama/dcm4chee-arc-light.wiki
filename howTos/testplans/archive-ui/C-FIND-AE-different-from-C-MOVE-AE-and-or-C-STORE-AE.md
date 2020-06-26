@@ -77,14 +77,14 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Tests
 
-- Go to `Navigation page -> Studies tab`, select `DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE` from `Web App Service` dropdown and proceed with : 
+- Go to `Navigation page -> Studies tab`, select `DCM4CHEE-EXT-QIDO-EXT_AET` from `Web App Service` dropdown and proceed with : 
     - `SUBMIT` : To see list of studies on first external archive.
     - `COUNT` : To see count of studies on first external archive.
-- (OPTIONAL) Go to `Navigation page -> Studies tab`, select `DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE2` from `Web App Service` dropdown and proceed with : 
+- (OPTIONAL) Go to `Navigation page -> Studies tab`, select `DCM4CHEE-EXT-QIDO-EXT_AET_2` from `Web App Service` dropdown and proceed with : 
     - `SUBMIT` : To see list of studies on second external archive.
     - `COUNT` : To see count of studies on second external archive.
 - For use cases, where one wants to reject study/series/instance only from second external archive, which are also available 
-on first external archive, select again `DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE` from `Web App Service` dropdown and `SUBMIT` and : 
+on first external archive, select again `DCM4CHEE-EXT-QIDO-EXT_AET` from `Web App Service` dropdown and `SUBMIT` and : 
     - On any of the Study from the list :
         - `Show Series` : To see series of study on first external archive.
         - `Reject Study` : Study will be rejected from second external archive.
