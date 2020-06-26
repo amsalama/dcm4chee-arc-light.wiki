@@ -12,7 +12,7 @@ Configure a [[Remote Application Entity]] for an external archive providing C-FI
 Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
 -> Add new Web Application`. Specify 
    - `Web Application name`
-   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE` (Replace `DCM4CHEE` and `DCM4CHEE_CLONE` by AE of 
+   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET` (Replace `DCM4CHEE` and `EXT_AET` by AE of 
    your internal (if renamed) and first external archive respectively) 
    - `Web Service Classes` : `QIDO_RS` and `QIDO_COUNT`.
    - `AE Title` : `DCM4CHEE` (Replace `DCM4CHEE` by AE of your internal archive, if changed) and `Save`.
@@ -20,8 +20,8 @@ Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> 
 Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
 -> Add new Web Application`. Specify 
    - `Web Application name`
-   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE2/query:DCM4CHEE_CLONE` 
-   (Replace `DCM4CHEE`, `DCM4CHEE_CLONE` (C-FIND SCP) and `DCM4CHEE_CLONE2` (C-MOVE SCP and/or C-STORE SCP), as per your 
+   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET_2/query:EXT_AET` 
+   (Replace `DCM4CHEE`, `EXT_AET` (C-FIND SCP) and `EXT_AET_2` (C-MOVE SCP and/or C-STORE SCP), as per your 
    configurations.) 
    - `Web Service Classes` : `MOVE_MATCHING` and `REJECT`.
    - `AE Title` : `DCM4CHEE` (Replace `DCM4CHEE` by AE of your internal archive, if changed) and `Save`.
@@ -29,7 +29,7 @@ Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> 
 Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
 -> Add new Web Application`. Specify 
    - `Web Application name`
-   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE2` (Replace `DCM4CHEE` and `DCM4CHEE_CLONE2` by AE of 
+   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET_2` (Replace `DCM4CHEE` and `EXT_AET_2` by AE of 
    your internal (if renamed) and second external archive respectively) 
    - `Web Service Classes` : `QIDO_RS` and `QIDO_COUNT`.
    - `AE Title` : `DCM4CHEE` (Replace `DCM4CHEE` by AE of your internal archive, if changed) and `Save`.
@@ -41,13 +41,13 @@ One may either
     
         version: 1
         
-        dn: dcmWebAppName=DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmWebAppName=DCM4CHEE-EXT-QIDO-EXT_AET,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmWebServiceClass: QIDO_RS
         dcmWebServiceClass: QIDO_COUNT
         objectClass: dcmWebApp
         dicomAETitle: DCM4CHEE
-        dcmWebAppName: DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE
-        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE
+        dcmWebAppName: DCM4CHEE-EXT-QIDO-EXT_AET
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET
 
         dn: dcmWebAppName=DCM4CHEE-EXT-MOVE-REJECT,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmWebServiceClass: MOVE_MATCHING
@@ -55,15 +55,15 @@ One may either
         objectClass: dcmWebApp
         dicomAETitle: DCM4CHEE
         dcmWebAppName: DCM4CHEE-EXT-MOVE-REJECT
-        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE2/query:DCM4CHEE_CLONE
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET_2/query:EXT_AET
 
-        dn: dcmWebAppName=DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmWebAppName=DCM4CHEE-EXT-QIDO-EXT_AET_2,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         dcmWebServiceClass: QIDO_RS
         dcmWebServiceClass: QIDO_COUNT
         objectClass: dcmWebApp
         dicomAETitle: DCM4CHEE
-        dcmWebAppName: DCM4CHEE-EXT-QIDO-DCM4CHEE_CLONE
-        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE2
+        dcmWebAppName: DCM4CHEE-EXT-QIDO-EXT_AET_2
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET_2
 
 
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
