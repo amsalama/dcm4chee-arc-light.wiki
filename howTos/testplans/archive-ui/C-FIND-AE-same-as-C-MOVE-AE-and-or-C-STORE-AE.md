@@ -11,7 +11,7 @@ Configure [[Remote Application Entity]] for an external archive.
 Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application 
 -> Add new Web Application`. Specify 
    - `Web Application name`
-   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE` (Replace `DCM4CHEE` and `DCM4CHEE_CLONE` by AE of 
+   - `Web Service Path` : `/dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET` (Replace `DCM4CHEE` and `EXT_AET` by AE of 
    your internal (if renamed) and external archive respectively) 
    - `Web Service Classes` : `QIDO_RS`, `QIDO_COUNT`, `MOVE`, `MOVE_MATCHING` and `REJECT`.
    - `AE Title` : `DCM4CHEE` (Replace `DCM4CHEE` by AE of your internal archive) and `Save`.
@@ -32,7 +32,7 @@ One may either
         objectClass: dcmWebApp
         dicomAETitle: DCM4CHEE
         dcmWebAppName: DCM4CHEE-EXT-QUERY-MOVE-REJECT
-        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/DCM4CHEE_CLONE
+        dcmWebServicePath: /dcm4chee-arc/aets/DCM4CHEE/dimse/EXT_AET
 
    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
