@@ -6,9 +6,10 @@ to access the services on external archive over a proxy.
 
 ## Configuration
 
-- Configure a `Proxy Upstream URL` on `dcm4chee-arc` device for accessing WADO-URI request of external archive. (`Configuration page -> Devices tab -> dcm4chee-arc 
-  -> Device Extension -> Archive Device Extension -> Attributes -> Proxy Upstream URL`). Set the value to the absolute 
-  URL of `WADO-URI` service of the external archive. (For eg. `http://test-ng:8080/dcm4chee-arc/aets/TEST/wado`)
+- Configure a `Proxy Upstream URL` on `dcm4chee-arc` device for accessing WADO-URI request of external archive. 
+  (`Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device Extension -> Attributes 
+  -> Proxy Upstream URL`). Set the value to the absolute URL of `WADO-URI` service of the external archive. 
+  (For eg. `http://test-ng:8080/dcm4chee-arc/aets/TEST/wado`)
 
 - Configure a [[Remote Application Entity]] for the external archive capable of responding to `C-FIND` and `WADO-URI` 
 requests.
