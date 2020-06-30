@@ -65,7 +65,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch:7.6.0
+               -d docker.elastic.co/elasticsearch/elasticsearch:7.8.0
     ```
 
     `-e ES_JAVA_OPTS="-Xms1024m -Xmx1024m"` - sets the [JVM heap size used by Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/master/heap-size.html).
@@ -102,7 +102,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     $ docker run --network=dcm4chee_default --name kibana \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -d docker.elastic.co/kibana/kibana:7.6.0
+               -d docker.elastic.co/kibana/kibana:7.8.0
     ```
 
     You may enable accessing Kibana from any web browser without user authentication publishing the http port of Kibana
@@ -127,7 +127,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree \
-               -d dcm4che/logstash-dcm4chee:7.6.0-10
+               -d dcm4che/logstash-dcm4chee:7.8.0-10
     ```
 
     ```
@@ -167,7 +167,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e SYSLOG_PROTOCOL=TLS \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.4.48-22.2
+               -d dcm4che/slapd-dcm4chee:2.4.50-22.3
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
@@ -198,7 +198,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:10.0.1
+               -d dcm4che/keycloak:10.0.2
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-keycloak-authentication-server)
     by
@@ -258,7 +258,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.22.2-secure
+               -d dcm4che/dcm4chee-arc-psql:5.22.3-secure
     ```
     which differs from [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     by
@@ -395,7 +395,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:7.6.0
+        image: docker.elastic.co/elasticsearch/elasticsearch:7.8.0
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
@@ -412,7 +412,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/elasticsearch:/usr/share/elasticsearch/data
       kibana:
-        image: docker.elastic.co/kibana/kibana:7.6.0
+        image: docker.elastic.co/kibana/kibana:7.8.0
         logging:
           driver: json-file
           options:
@@ -423,7 +423,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
       logstash:
-        image: dcm4che/logstash-dcm4chee:7.6.0-10
+        image: dcm4che/logstash-dcm4chee:7.8.0-10
         logging:
           driver: json-file
           options:
@@ -439,7 +439,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/logstash/filter-hashtree:/usr/share/logstash/data/filter-hashtree
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.48-22.2
+        image: dcm4che/slapd-dcm4chee:2.4.50-22.3
         logging:
           driver: gelf
           options:
@@ -452,7 +452,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:10.0.1
+        image: dcm4che/keycloak:10.0.2
         logging:
           driver: gelf
           options:
@@ -519,7 +519,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.22.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.22.3-secure
         logging:
           driver: gelf
           options:
