@@ -14,7 +14,7 @@ to access the services on external archive over a proxy.
 - Configure a [[Remote Application Entity]] for the external archive capable of responding to `C-FIND` and `WADO-URI` 
 requests.
 
-- If you are using dockerized secure version and if you want to choose a role different than `user` for proxy services, then on archive container startup, set environment variable [PROXY_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql/tree/secure#proxy_user_role) with a value as required.
+- If you are using dockerized secure version of archive and if you want to choose a role different than `user` for proxy services, then on archive container startup, set environment variable [PROXY_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql/tree/secure#proxy_user_role) with a value as required.
 
 ### Proxy for QIDO
 
