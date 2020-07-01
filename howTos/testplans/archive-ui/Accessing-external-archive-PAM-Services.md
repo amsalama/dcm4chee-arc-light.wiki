@@ -12,7 +12,7 @@ Archive's HL7 Application on their side).
 
 ### Using Archive UI
 
-- Add a Web Application for `PAM` on external archive : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension 
+- Add a Web Application for `PAM` on external archive : Go to `Configuration page -> Devices tab -> <your-external-archive-device> -> Device Extension 
 -> Child Objects -> Web Application -> Add new Web Application`. Specify 
    - `Web Application name`
    - `Web Service Path` : `/dcm4chee-arc/hl7apps/HL7App|HL7Facility/hl7/HL7CLONEApp|HL7CLONEFacility` 
