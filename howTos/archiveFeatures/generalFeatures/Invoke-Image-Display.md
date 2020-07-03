@@ -6,8 +6,7 @@ and have the display performed by an image-aware system like an Image Display (P
 
 ## Configuration
 
-- The below configuration explained is in conjunction with open source [[Weasis Viewer Integration]]
-integration with archive.
+- The below configuration explained is in conjunction with open source [[Weasis Viewer Integration]] with archive.
 
 ### Using Archive UI
 
@@ -15,16 +14,16 @@ integration with archive.
 2. Select web application(s) and add following properties :
  
  - Unsecured Archive or Secure Archive (only UI secured)
-    - Invoke Image Display Patient URL:    
-`IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}`
-    - Invoke Image Display Study URL:    
-`IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"`
- 
- - Secure Archive (both UI and RESTful secured)
      - Invoke Image Display Patient URL:    
 `IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false"`
      - Invoke Image Display Study URL:    
 `IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"`
+ 
+ - Secure Archive (both UI and RESTful secured)
+    - Invoke Image Display Patient URL:    
+`IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}`
+    - Invoke Image Display Study URL:    
+`IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"`
 
  - To avoid opening a new empty window in the web browser
      - `IID_URL_TARGET=_self`
@@ -48,6 +47,11 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         changetype: modify
         add: dcmProperty
         dcmProperty: IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"
+
+        dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: IID_URL_TARGET=_self
         
   - Secure Archive (both UI and RESTful secured)
   
@@ -64,6 +68,10 @@ One may either create a LDIF file and import it to the LDAP Server by using the 
         add: dcmProperty
         dcmProperty: IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"
 
+        dn: dcmWebAppName=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        changetype: modify
+        add: dcmProperty
+        dcmProperty: IID_URL_TARGET=_self
 
 - or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
 to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 

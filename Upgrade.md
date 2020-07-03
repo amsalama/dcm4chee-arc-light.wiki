@@ -182,16 +182,17 @@ Device level. The corresponding lines in `update-config-5.10.2.ldif` are
   If one changed the default Storage ID `fs1`, one may either adjust `update-config-5.10.2.ldif` before applying it oneself,
 or apply one's change afterwards again - either directly in LDAP or using the UI.
 
-- In v5.19.1, following configurations for the Invoke Image Display URLs have changed : 
-  - Attribute Coercions (used either on Archive Device or Archive Network AE level) : The LDAP attribute which 
-  referenced the _**AE Title**_ (`dcmAETitle`) and _**Hostname**_ (`dcmHostname`) have been now removed and no longer supported. These 
-  can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on their _**DICOM Transfer Role**_ (`dicomTransferRole`). 
-  
-      Restriction | SCU | SCP
-      --- | --- | ---
-      AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
-      Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
-  - Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
+- Attribute Coercions (used either on Archive Device or Archive Network AE level) : The LDAP attribute which 
+referenced the _**AE Title**_ (`dcmAETitle`) and _**Hostname**_ (`dcmHostname`) have been now removed and no longer supported. These 
+can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on their _**DICOM Transfer Role**_ (`dicomTransferRole`). 
+
+  Restriction | SCU | SCP
+  --- | --- | ---
+  AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
+  Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
+      
+- In v5.19.1, following configurations for Invoke Image Display URLs have changed. 
+Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
 _**Invoke Image Display Study URL**_ (`dcmInvokeImageDisplayStudyURL`) used either on Archive Device or Archive Network AE 
 level have been now removed and no longer supported. This has been now moved on Web Application level, where it can be set 
 using Property (`dcmProperty`) in the format `<name>=<value>`. 
@@ -207,8 +208,11 @@ using Property (`dcmProperty`) in the format `<name>=<value>`.
     
     Name (LDAP Attribute) | Configure on Level | Value (example)
     --- | --- | ---
-    Property (dcmProperty) | Web Application | IID_PATIENT_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}
-    Property (dcmProperty) | Web Application | IID_STUDY_URL=http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}
+    Property (dcmProperty) | Web Application | IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false"
+    Property (dcmProperty) | Web Application | IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"
+    Property (dcmProperty) | Web Application | IID_URL_TARGET=_self
+
+  For secured version of archive, skip the above point and instead follow the changes mentioned in [Upgrade Secured IID](Upgrade-Secured#update-ldap-schema)
 
 - Version 5.19.1 onwards, the new Study page uses Web Applications also for querying the own archive. In default configuration, 
 the Web Applications uses `http` and `https` connection references which are configured with hostname as `localhost` by default. 

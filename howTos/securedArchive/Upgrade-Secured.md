@@ -1,10 +1,39 @@
 Upgrade [Database](Upgrade#update-database-schema) and [LDAP](Upgrade#update-ldap-schema).
 In addition to upgrading [Wildfly](Upgrade#update-wildfly-deployment) below upgrade also needs to be done for secured archive.
 
-NOTE : _**If upgrading from 5.16.0 (or older) to 5.16.1 (or newer), complete [new setup](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
+NOTE : _**If upgrading from any older versions to 5.16.1 (or newer versions), complete [new setup](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
+of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
 
+Update LDAP Data
+----------------
+- In v5.19.1, following configurations for the Invoke Image Display URLs have changed.
+Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
+_**Invoke Image Display Study URL**_ (`dcmInvokeImageDisplayStudyURL`) used either on Archive Device or Archive Network AE 
+level have been now removed and no longer supported. This has been now moved on Web Application level, where it can be set 
+using Property (`dcmProperty`) in the format `<name>=<value>`. 
+    
+    Replace any existing configuration 
+    
+    Name (LDAP Attribute) | Configured on Level | Value (example)
+    --- | --- | ---
+    Invoke Image Display Patient URL (dcmInvokeImageDisplayPatientURL) | Archive Device or Archive Network AE | http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=PATIENT&patientID={}&access_token={}
+    Invoke Image Display Study URL (dcmInvokeImageDisplayStudyURL) | Archive Device or Archive Network AE | http(s)://<viewer-host>:<viewer-port>/IHEInvokeImageDisplay?requestType=STUDY&studyUID={}&access_token={}
 
-Refer below configuration **Only if upgrading archive upto versions 5.16.0 or older OR if upgrading to 5.16.2 or newer**
+    By Either ([For only UI secured](Upgrade-Secured#secured-ui-and-unsecured-restful-services))
+    
+    Name (LDAP Attribute) | Configure on Level | Value (example)
+    --- | --- | ---
+    Property (dcmProperty) | Web Application | IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false"
+    Property (dcmProperty) | Web Application | IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false"
+    Property (dcmProperty) | Web Application | IID_URL_TARGET=_self
+
+    Or ([For both UI & RESTful secured](Upgrade-Secured#secured-ui-and-secured-restful-services))
+
+    Name (LDAP Attribute) | Configure on Level | Value (example)
+    --- | --- | ---
+    Property (dcmProperty) | Web Application | IID_PATIENT_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "patientID={{patientID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}
+    Property (dcmProperty) | Web Application | IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"
+    Property (dcmProperty) | Web Application | IID_URL_TARGET=_self
 
 ## Wildfly Configuration
 
