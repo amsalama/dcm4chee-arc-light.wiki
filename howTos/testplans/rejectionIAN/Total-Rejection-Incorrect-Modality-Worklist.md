@@ -6,10 +6,10 @@
     - Create a KOS object with [mkkos tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-mkkos/README.md) 
   using `Document Title` as `DCM-113038` (i.e. for `Incorrect Modality Worklist Entry`)
   
-        mkkos --title DCM-113038 -o studyTotalRejectIncorrectMWL /path-to-study 
+            mkkos --title DCM-113038 -o studyTotalRejectIncorrectMWL /path-to-study 
     - Store this KOS object to the archive using [storescu tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
   
-        storescu -c DCM4CHEE@localhost:11112 studyTotalRejectIncorrectMWL
+            storescu -c DCM4CHEE@localhost:11112 studyTotalRejectIncorrectMWL
 - The number of `Referenced SOP Instance UID` and their value in the `Current Requested Procedure Evidence Sequence -> 
 Referenced Series Sequence -> Referenced SOP Sequence` in the created KOS object should match with the values of 
 `Referenced SOP Instance UID` in the `Referenced Series Sequence -> Referenced SOP Sequence` of IAN's dataset. 

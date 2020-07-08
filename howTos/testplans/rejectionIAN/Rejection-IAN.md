@@ -21,8 +21,7 @@ The only configuration necessary to send out Instance Availability Notification 
 - For each use case, start [ianscp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-ianscp/README.md) 
 simulating the Service Class Provider (SCP) for the Instance Available Notification (IAN) SOP Class
 
-
-    ianscp -b IANSCP:11117
+        ianscp -b IANSCP:11117
 
 - For each use case, verify in `Monitoring page -> Queues tab -> IAN Tasks` queue, that IAN sent out has been `COMPLETED`. 
 Additionally, the `SOP Instance UID` from the queue message should match with the value of `Media Storage SOP Instance UID` 
