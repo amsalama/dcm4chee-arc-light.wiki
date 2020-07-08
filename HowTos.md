@@ -141,6 +141,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Archive UI Testplan]]
 - [[Cache Storage over Several Filesystems]]
 - [[Nearline Storage Testplan]]
+- [[Rejection IAN]]
 - [[Retrieve Cache for Nearline Storage]]
 - [[Run MESA Image Manager Tests]]
 - [[Run MESA Report Repository Tests]]
