@@ -36,7 +36,7 @@ in the dataset of IAN.
 - [[Total Rejection Incorrect Modality Worklist]]
 - [[Total Rejection Incorrect Modality Worklist with PPS]]
 
-Activate [[Purge Instance Records from DB feature]] and repeat the tests. Trigger complete / partial rejections of studies 
+Activate [[Purge instance records from DB]] feature and repeat the tests. Trigger complete / partial rejections of studies 
 _**after**_ the series metadata is aggregated and instance records are purged from the database. The IAN dataset for each 
 of the rejection use cases post purging of instance records from DB should be identical to the IAN datasets of rejection 
 use cases when purging instance records was not activated.
