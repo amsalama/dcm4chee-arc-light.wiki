@@ -67,6 +67,7 @@
 - [[Accessing External Archive]]
 - [[Forward RESTful services to other archive]]
 - [[Imaging Object Change Management]]
+- [[Import Instances on Storage]]
 - [[Link Instances to MWL]]
 - [[Pre fetch of WADO objects]]
 - [[Redirect WADO URI Requests]]
