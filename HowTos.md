@@ -151,11 +151,12 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[TLS Handshake Tests]]
 
 ## Misc
+- [[Cluster Keycloak with MariaDB and LDAP using Docker]]
+- [[Compare Studies in Archive with CSV Entries]]
+- [[Connecting to the Google Cloud Healthcare API]]
+- [[Different languages for Archive UI]]
+- [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
-- [[Compare Studies in Archive with CSV Entries]]
-- [[Cluster Keycloak with MariaDB and LDAP using Docker]]
-- [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Weasis Viewer Integration]]
-- [[Connecting to the Google Cloud Healthcare API]]
 
