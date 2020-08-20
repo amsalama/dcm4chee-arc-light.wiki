@@ -1,16 +1,17 @@
-Add a new Device providing one Application Entity available on one Network connection
-Register a new application entity on an existing device or on a new device.
+Register a new application entity on an existing remote device or on a new created remote device.
 
-Using Archive UI
-----------------
+## Configuration 
+
+### Using Archive UI
+
 1. Go to `Menu -> Configuration`, then on `Devices` page, select `AE list` tab which displays the complete list of configured AE titles.
 Use `+` to register a new application entity.
 2. One may register the new application entity on by creating a new device or by selecting an existing device. 
 3. By default the network connection information is populated. One may choose to keep the values same or change them. 
 Add an `AE Title` and select a `Network Connection Reference` and `Apply` it.
 
-Using LDAP
-----------
+### Using LDAP
+
 One may adjust following [LDIF file](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-device.ldif):
 
     version: 1
@@ -74,3 +75,10 @@ One may refer to [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/l
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 See also [DICOM Part 15: Data Model Component Objects](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_H.1.1)
+
+## Test
+
+To test the connectivity to remote application entity, one may [echo](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_A) it. To do this : 
+- Go to `Configuration -> Devices -> AE list -> Echo (icon available against each AE)`. 
+- On the popup that opens up, select a calling AET (available from configured own archive i.e. `dcm4chee-arc` AETs) to echo the remote application entity. 
+- If the remote application entity is started, installed (on remote device) and listening on the configured port, the C-ECHO response is successful
