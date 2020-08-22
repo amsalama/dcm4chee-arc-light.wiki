@@ -158,5 +158,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
+- [[Use Custom Keystore with Archive]]
 - [[Weasis Viewer Integration]]
 
