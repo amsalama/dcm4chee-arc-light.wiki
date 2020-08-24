@@ -33,6 +33,10 @@ instead of the default keystore provided by the archive.
       ````
       KEYSTORE_TYPE=PKCS12
       ```` 
+    - Provide read permission to all users to this folder
+      ````
+      sudo chmod a+r /var/local/dcm4chee-arc/custom-dir/*
+      ````
 - Start the containers as [specified](Run-minimum-set-of-archive-services-on-a-single-host#use-docker-compose)
 - If you used a secure version of archive, to enable Keycloak adapter in archive to accept requests from Keycloak server, 
 add the CA certificate
