@@ -93,6 +93,8 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ### Unified Procedure Step (UPS) Processed Features
 - [[Export received DICOM instances]]
+- [[Replace Queuing of Export Tasks using UWL]]
+- [[Replace Queuing of Retrieve Tasks using UWL]]
 
 ## Configuration
 ### Device
@@ -121,6 +123,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Study Retention Policy]]
 - [[UPS on Store]]
 - [[UPS Processing Rule]]
+- [[UPS Template]]
 - [[Web Application(s)]]
 - [[XDS Exporter]]
 
