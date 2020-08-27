@@ -1,5 +1,14 @@
+Upgrade Secure DCM4CHEE Archive light
+=====================================
+
 Upgrade [Database](Upgrade#update-database-schema) and [LDAP](Upgrade#update-ldap-schema).
 In addition to upgrading [Wildfly](Upgrade#update-wildfly-deployment) below upgrade also needs to be done for secured archive.
+
+Content
+- [Update LDAP Data](#update-ldap-data)
+- [Wildfly Configuration](#wildfly-configuration)
+  - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
+  - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
 
 NOTE : _**If upgrading from any older versions to 5.16.1 (or newer versions), complete [new setup](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
 of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
@@ -35,7 +44,8 @@ using Property (`dcmProperty`) in the format `<name>=<value>`.
     Property (dcmProperty) | Web Application | IID_STUDY_URL=weasis://$dicom:rs --url "{{qidoBaseURL}}{{qidoBasePath}}" -r "studyUID={{studyUID}}" --query-ext "&includedefaults=false" -H "Authorization: Bearer {{access_token}}"
     Property (dcmProperty) | Web Application | IID_URL_TARGET=_self
 
-## Wildfly Configuration
+Wildfly Configuration
+---------------------
 
 - Start WildFly in standalone mode with the correct configuration file:
     ````

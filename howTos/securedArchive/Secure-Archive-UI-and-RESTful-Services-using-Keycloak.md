@@ -1,12 +1,24 @@
+Install Secured DCM4CHEE Archive light 5.x
+==========================================
+
 Follow [Database](Installation#initialize-database) configuration. Configure basic [LDAP](Installation#setup-ldap-server) 
 needed for archive. This page guides with new installation of secured version of archive which explains configuration 
 related to Wildfly/Keycloak and additional configuration needed for LDAP. Install Keycloak as authentication server in 
 Standalone Server mode.
 
+Content
+- [Configurations](#configurations)
+  - [Keycloak Standalone Server Configuration](#keycloak-standalone-server-configuration)
+  - [LDAP Configuration and Keycloak User Federation](#ldap-configuration-and-keycloak-user-federation)
+  - [Wildfly Configuration](#wildfly-configuration)
+    - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
+    - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
+
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
 is no longer supported.**_
 
-## Configurations
+Configurations
+--------------
 
 - Get the latest Java 8, [Wildfly-19.1.0.Final](http://wildfly.org/downloads) and version 10.0.0 of [Keycloak 
 Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archive/downloads-10.0.0.html)
@@ -20,7 +32,7 @@ Standalone Server and Client Adapter for Wildfly](https://www.keycloak.org/archi
   - `$WILDFLY_HOME`             : replace by your unzipped Wildfly 19.1.0.Final location  
   - `$KEYCLOAK`                 : replace by [keycloak and keystores folders](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration)  
 
-### Keycloak Standalone Server Configuration 
+### Keycloak Standalone Server Configuration
 
 - Unzip the Keycloak Standalone Server.
 - Unzip the `modules/system/add-ons` from Keycloak Client Adapter for Wildfly zip into `$KEYCLOAK_HOME/modules/system`. 
@@ -203,7 +215,7 @@ for following fields as shown below, rest shall be kept unchanged.
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
 
-### Wildfly Configuration 
+### Wildfly Configuration
 
 - Unzip the Wildfly and then inside of your wildfly location unzip the Keycloak Client Adapter for Wildfly.
 - Copy configuration files into the WildFly installation:

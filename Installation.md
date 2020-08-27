@@ -423,7 +423,10 @@ Setup WildFly
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
 
-For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Services-using-Keycloak)
+Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
+- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
+using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
+- Using secured version of archive.
 
 1.  Copy configuration files into the WildFly installation:
 
@@ -442,7 +445,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
     
-3.  Install DCM4CHE libraries as JBoss modules:
+3.  Install DCM4CHE libraries as JBoss modules. This also contains the Keycloak Admin Client (Version 5.22.4 onwards, this module is required)
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
@@ -464,7 +467,13 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-7.  Except for H2, one has to install the JDBC Driver for the database.
+7. Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
+   and unzip it inside `WILDFLY_HOME`.
+
+        > cd  $WILDFLY_HOME
+        > unzip $Downloads/keycloak-wildfly-adapter-dist-11.0.1.zip
+
+8.  Except for H2, one has to install the JDBC Driver for the database.
 
     The JDBC driver can be installed either as a deployment or as a core module.
 
@@ -484,7 +493,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
     -   [Oracle](https://www.oracle.com/database/technologies/jdbc-ucp-122-downloads.html)
     -   [Microsoft SQL Server](http://msdn.microsoft.com/data/jdbc/)
 
-8.  Start WildFly in standalone mode with the correct configuration file:
+9.  Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
@@ -511,7 +520,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
-9. If you installed the JDBC Driver as a core module in step 7, you have to add it into the server configuration
+10. If you installed the JDBC Driver as a core module in step 7, you have to add it into the server configuration
     using JBoss CLI in a new console window:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
@@ -523,7 +532,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
 
         [standalone@localhost:9990 /] /subsystem=datasources/jdbc-driver=mysql:add(driver-name=mysql,driver-module-name=com.mysql)
 
-10. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
+11. Create and enable a new Data Source bound to JNDI name `java:/PacsDS` using JBoss CLI:
 
         [standalone@localhost:9990 /] data-source add --name=PacsDS \
         >     --driver-name=<driver-name> \
@@ -548,7 +557,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-data-source-<db>.cli
 
-11. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
+12. <a name="h2-create-tables"></a>If one is using H2 as database, create tables and indexes using
     the H2 Console:
 
     1. Download the H2 Console WAR file from https://github.com/jboss-developer/jboss-eap-quickstarts/tree/7.1.0.GA/h2-console
@@ -561,7 +570,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
 
             RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
 
-12. Create JMS Queues using JBoss CLI:
+13. Create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
@@ -601,7 +610,7 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
-13. Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
+14. Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
     of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the
     `managed-scheduled-executor-service` configuration of the `ee` subsystem to avoid thread-pool related issues on
     long running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
@@ -625,13 +634,13 @@ For secured version of archive, refer [here](Secure-Archive-UI-and-RESTful-Servi
     
         [standalone@localhost:9990 /] :reload
 
-14. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
+15. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
     configuration in the LDAP Server. One may specify a different Device Name by system property
     `dcm4chee-arc.DeviceName` using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
         
-15. At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
+16. At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
 as shown below
 
         [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=max-post-size,value=10000000000) 
@@ -641,7 +650,7 @@ as shown below
     
         [standalone@localhost:9990 /] :reload
 
-16. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
+17. Deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
 
@@ -672,4 +681,3 @@ as shown below
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
-

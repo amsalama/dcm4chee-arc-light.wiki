@@ -223,7 +223,16 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 - Version 5.21.0 onwards, a new stylesheet has been added to handle [creation of workitems in unified worklist on receive 
 of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Update the [[Vendor Data]] for this feature to work.
 
-If upgrading secured version of archive, then also refer [Secured Archive LDAP Upgrade](Upgrade-Secured#ldap-configuration)
+- Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
+and unzip it inside `WILDFLY_HOME`.
+
+        > cd  $WILDFLY_HOME
+        > unzip $Downloads/keycloak-wildfly-adapter-dist-11.0.1.zip
+
+Refer [Secured Archive LDAP Upgrade](Upgrade-Secured#ldap-configuration), for : 
+- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
+using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
+- Upgrading secured version of archive.
 
 Update WildFly Deployment
 -------------------------
