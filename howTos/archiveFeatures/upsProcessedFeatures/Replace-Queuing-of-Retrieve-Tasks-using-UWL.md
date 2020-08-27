@@ -1,9 +1,11 @@
 ## Overview
 
-This page briefly describes an alternative to current existing implementation of [Retrieve studies specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/RetrieveStudiesCSV), 
-[Mark studies for retrieve specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/MarkForRetrieveStudiesCSV), 
-[Retrieve matching studies from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryRetrieveMatchingStudies) 
-and [Mark matching studies for retrieve from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryAndMarkMatchingStudiesForRetrieve). 
+This page briefly describes an alternative to current existing implementation of : 
+- [Retrieve studies specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/RetrieveStudiesCSV), 
+- [Mark studies for retrieve specified in CSV from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/MarkForRetrieveStudiesCSV), 
+- [Retrieve matching studies from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryRetrieveMatchingStudies) 
+- [Mark matching studies for retrieve from external archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/MOVE-RS/QueryAndMarkMatchingStudiesForRetrieve). 
+
 These services are currently processed by Wildfly's Java Message Service API (JMS) subsystem, which is slated to be  
 completely replaced by [Unified Worklist](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) 
 as part of future archive development.
