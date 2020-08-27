@@ -12,6 +12,7 @@ as part of future archive development.
 
 ## Configuration
 
+- Configure a [[Remote Application Entity]] for external archive.
 - Archive is pre-configured with a [[UPS Processing Rule]] for retrieving DICOM instances.
 - Configure a [[UPS Template]] with required values. 
   - In order that the UPS records created by this UPS template gets processed by the pre-configured UPS processing rule, 
