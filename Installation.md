@@ -423,11 +423,6 @@ Setup WildFly
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
 
-Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
-- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
-using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
-- Using secured version of archive.
-
 1.  Copy configuration files into the WildFly installation:
 
         > cp -r $DCM4CHEE_ARC/configuration $WILDFLY_HOME/standalone [UNIX]
@@ -681,3 +676,8 @@ as shown below
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
         11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
+
+Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
+- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
+using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
+- Using secured version of archive.
