@@ -1,8 +1,10 @@
 ## Overview
 
-This page briefly describes an alternative to current existing implementation of [Export Studies specified in CSV](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/ExportStudiesCSV), 
-[Mark studies for Export](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/MarkForExportStudiesCSV), 
-and [Export matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies). 
+This page briefly describes an alternative to current existing implementation of : 
+- [Export Studies specified in CSV](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/ExportStudiesCSV), 
+- [Mark studies for Export](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/MarkForExportStudiesCSV), 
+- [Export matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/EXPORT-RS/exportMatchingStudies). 
+
 These services are currently processed by Wildfly's Java Message Service API (JMS) subsystem, which is slated to be  
 completely replaced by [Unified Worklist](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) 
 as part of future archive development.
@@ -32,7 +34,7 @@ instance UID and Patient ID with issuer in HL7CX format.
 - [Create UPS records for local studies present in CSV using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsLocalStudiesCSV) 
 
   ````
-  curl -v -H "Content-type: text/csv" -X POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/csv:1/workitems/dicomExportCSV?csvPatientID=2' --data-binary @testRetrieveCSV.csv
+  curl -v -H "Content-type: text/csv" -X POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/csv:1/workitems/dicomExportCSV?csvPatientID=2' --data-binary @testExportCSV.csv
   ```` 
 
 ### UPS records creation for local matching studies
