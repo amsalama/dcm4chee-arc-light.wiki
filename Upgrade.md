@@ -223,17 +223,6 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 - Version 5.21.0 onwards, a new stylesheet has been added to handle [creation of workitems in unified worklist on receive 
 of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Update the [[Vendor Data]] for this feature to work.
 
-- Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
-and unzip it inside `WILDFLY_HOME`.
-
-        > cd  $WILDFLY_HOME
-        > unzip $Downloads/keycloak-wildfly-adapter-dist-11.0.1.zip
-
-Refer [Secured Archive LDAP Upgrade](Upgrade-Secured#ldap-configuration), for : 
-- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
-using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
-- Upgrading secured version of archive.
-
 Update WildFly Deployment
 -------------------------
 Latest version of DCM4CHEE Archive available is 5.22.4
@@ -242,10 +231,17 @@ Latest version of DCM4CHEE Archive available is 5.22.4
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
 accommodate the [configuration changes](https://github.com/dcm4che/dcm4chee-arc-light/issues/2494).
 
+- Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
+and unzip it inside `WILDFLY_HOME`.
+
+        > cd  $WILDFLY_HOME
+        > unzip $Downloads/keycloak-wildfly-adapter-dist-11.0.1.zip
+
+
 If upgrading from a version older than 5.16.1, it requires [complete new setup of Wildfly (version 14 onwards)](Installation#setup-wildfly).
 **QueryDSL is no longer supported with DCM4CHEE Archive version 5.16.1 onwards.**
 
-1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules:
+1. Update DCM4CHE dcm4chee-arc-light libraries as JBoss modules. This also contains the Keycloak Admin Client (Version 5.22.4 onwards, this module is required)
 
         > cd  $WILDFLY_HOME
         > rm -r modules/org/dcm4che
@@ -363,3 +359,9 @@ and `Export10`by default to enable greater configurability for processing tasks 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
 18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
+
+
+Refer [Secured Archive Upgrade](Upgrade-Secured), for : 
+- Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
+using [dcm4che tools](https://github.com/dcm4che/dcm4che/issues/768).
+- Upgrading secured version of archive.
