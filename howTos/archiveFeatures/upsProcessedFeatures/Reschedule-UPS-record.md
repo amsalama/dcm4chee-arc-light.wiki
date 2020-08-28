@@ -1,5 +1,5 @@
 This page briefly describes test and verification for rescheduling single UPS record which already exist in the archive. 
-On rescheduling a UPS record a new UPS will be created with `SCHEDULED` status with a `Replaced Procedure Step Sequence` 
+On rescheduling a UPS record a new UPS will be created with `SCHEDULED` status and with a `Replaced Procedure Step Sequence` 
 with an item in it referring the to SOP Class UID and SOP Instance UID of the old UPS record  
 
 As the feature is [yet to be implemented in the archive UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2748), 
