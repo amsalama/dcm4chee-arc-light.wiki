@@ -92,7 +92,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Storage Verification]]
 
 ### Unified Procedure Step (UPS) Processed Features
-- [[Export received DICOM instances]]
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
 - [[Reschedule UPS record]]

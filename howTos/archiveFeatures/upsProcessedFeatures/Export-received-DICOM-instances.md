@@ -8,7 +8,7 @@ process export of DICOM instances as a workitem.
 [[/uml/forward_series_ups.svg]]
 
 ## Configuration
- 
+
 Configure a [[UPS on Store]] and note the following : 
 - To be able to export objects to more than one destination, configure a UPS on Store rule for each destination, 
 by associating the respective `Destination AE` in each of the UPS on Store rules. In such a case, set value of 
