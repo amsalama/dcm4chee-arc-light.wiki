@@ -95,6 +95,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Export received DICOM instances]]
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
+- [[Reschedule UPS record]]
 
 ## Configuration
 ### Device
