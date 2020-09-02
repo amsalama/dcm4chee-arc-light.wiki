@@ -17,8 +17,6 @@ retried to be processed).
   
 ## Use Case
 
-A very simple use case for UPS records processing failed is explained below w.r.t the feature [[Export received DICOM instances]]
-
 For the sake of testing this feature, a very simple use case for UPS records processing failed is explained below w.r.t 
 the feature [[Export received DICOM instances]]. [Configure everything](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Export-received-DICOM-instances#configuration) 
 except the destination [storescp tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md).
