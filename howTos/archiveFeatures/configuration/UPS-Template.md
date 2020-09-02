@@ -15,7 +15,7 @@ A UPS template shall be configured on :
 - Archive Device level : Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device 
 Extension -> Child Objects -> UPS Templates` and add one.  
 
-- A `Procedure Step Label` is a mandatory field and must always have a value set to it.  This can act as a `Batch ID` 
+- A `Procedure Step Label` is a mandatory field and must always have a value set to it. This can act as a `Batch ID` 
 normally (currently) used in scheduled Export / Retrieve tasks.
 - To process workitems after a certain delay set `Scheduled Procedure Step Start DateTime Delay`. If 
 no value is set, the created UPS is processed immediately once the `UPS Processing Polling Interval` is reached. 

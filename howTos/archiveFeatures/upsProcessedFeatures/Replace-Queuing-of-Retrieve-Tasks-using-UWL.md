@@ -26,7 +26,7 @@ as part of future archive development.
   - [Create UPS records for external studies specified in CSV file](https://github.com/dcm4che/dcm4chee-arc-light/issues/2713) 
   - [Create UPS records for external matching studies](https://github.com/dcm4che/dcm4chee-arc-light/issues/2711)
 
-  the same can be tested using RESTful service directly with curl.
+  the same can be tested using RESTful service directly with [curl](https://curl.haxx.se/).
 
 - Start [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) which acts as a destination.
 

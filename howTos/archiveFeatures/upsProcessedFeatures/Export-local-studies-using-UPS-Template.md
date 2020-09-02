@@ -16,21 +16,18 @@ This page briefly describes an alternative to current existing implementation of
 
 ## Use Cases
 
-- As UPS records creation using UPS template feature are yet to be implemented in the UI : 
-  - [Create UPS records for local studies specified in CSV file](https://github.com/dcm4che/dcm4chee-arc-light/issues/2712) 
-  - [Create UPS records for local matching studies](https://github.com/dcm4che/dcm4chee-arc-light/issues/2710)
-
-  the same can be tested using RESTful service directly with curl.
-
 - Start [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) which acts as a destination.
 
 ### UPS records creation for local studies using CSV file
 
+- As [Create UPS records for local studies specified in CSV file using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsLocalStudiesCSV) 
+  is [yet to be implemented in the UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2712), the same can be tested 
+  using RESTful service directly with [curl](https://curl.haxx.se/)
 - Create / obtain a CSV file containing study instance UIDs and (preferably also) Patient IDs with issuer in HL7CX format 
 associated with those studies on the local archive. Note that, if there are no Patient IDs in the CSV file then UPS 
 records for different studies get created under a single **dummy** patient. Specify the field numbers containing study 
 instance UID and Patient ID with issuer in HL7CX format.
-- [Create UPS records for local studies present in CSV using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsLocalStudiesCSV) 
+- Invoke service as shown : 
 
   ````
   curl -v -H "Content-type: text/csv" -X POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/csv:1/workitems/dicomExportCSV?csvPatientID=2' --data-binary @testExportCSV.csv
@@ -38,10 +35,10 @@ instance UID and Patient ID with issuer in HL7CX format.
 
 ### UPS records creation for local matching studies
 
-- [Create UPS records for local matching studies using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy)
-  ````
-  curl -v  -X POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/workitems/dicomExportCSV?upsLabel=matchingExport'
-  ````
+- Test [Create UPS records for local matching studies using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy) 
+  using `UPS records for matching studies` from `More Functions` dropdown in `Navigation` page `Studies` tab.
+- Select configured UPS Template and optionally specify `Procedure Step Label` (can be used similar to existing `Batch ID` in export tasks) 
+  and `Scheduled Time`
 
 ## Verification
 
