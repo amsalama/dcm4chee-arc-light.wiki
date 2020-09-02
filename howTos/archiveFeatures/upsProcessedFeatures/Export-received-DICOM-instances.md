@@ -28,6 +28,7 @@ is no `Destination AE` selected in the UPS on Store configuration as indicated a
 
 ## Verification
 
+- Start [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) which acts as a destination.
 - Store studies to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
 - Verify in `Navigation` page -> `UWL` tab for created UPS records. Verify the UIDs of SOP Instances in the `Input 
 Information Sequence` of the created UPS records.
