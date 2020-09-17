@@ -2,7 +2,7 @@
 
 [Archive secured with Keycloak](Secure-Archive-UI-and-RESTful-Services-using-Keycloak) 
 can be used to forward the authorization requests to other identity providers for authorizing user requests. 
-[Keycloak as an Identity Broker](http://www.keycloak.org/docs/3.1/server_admin/topics/identity-broker.html) 
+[Keycloak as an Identity Broker](https://www.keycloak.org/docs/latest/server_admin/#_identity_broker) 
 supports various Social Login sites as Identity Providers and also supports Identity Provider following protocols SAML v2.0, 
 OpenID Connect v1.0 or OAuth v2.0. 
 As per the [Internet User Authorization](http://www.ihe.net/uploadedFiles/Documents/ITI/IHE_ITI_Suppl_IUA.pdf) profile, 
