@@ -41,9 +41,19 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 ## Testing 
 
 - [store](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) objects to 
-archive and verify its attributes using UI or [dcmdump](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmdump/README.md) 
-tool.
+archive 
 
+    ````
+    storescu -c DCM4CHEE@localhost:11112 /path-to-study-object.dcm
+    ````
+  
+    and verify its attributes using UI or [dcmdump](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmdump/README.md) 
+tool.
+    
+    ````
+    dcmdump /path-to-study-object.dcm
+    ````
+    
     ````
     428: (0008,0020) DA #8 [19950608] StudyDate
     476: (0008,0030) TM #8 [131646.0] StudyTime
@@ -66,9 +76,23 @@ tool.
 tool to [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) 
 destination. 
 
+    ````
+    storescp -b STORESCP:11115 
+    ````
+
+    ````
+    movescu -c DCM4CHEE@localhost:11112 -m StudyInstanceUID=<StudyIUID> --dest STORESCP 
+    ````
+
+  Replace `<StudyIUID>` with value as required. 
+
 - Use [dcmdump](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-dcmdump/README.md) tool to 
 check that attributes are anonymized when received at the destination. 
 
+    ````
+    dcmdump /path-to-study-object-retrieved-at-STORESCP.dcm
+    ````
+  
     ````
     444: (0008,0020) DA #8 [] StudyDate
     484: (0008,0030) TM #8 [] StudyTime
