@@ -429,8 +429,8 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         > xcopy %DCM4CHEE_ARC%\configuration %WILDFLY_HOME%\standalone\configuration [Windows]
           (Select D = directory)
 
-    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.jks`
-     and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.p12`
+     and the trusted CA certificate `keystores/cacerts.p12` used in TLS connections are not stored in LDAP.
 
      _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
