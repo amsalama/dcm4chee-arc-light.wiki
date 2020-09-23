@@ -2,7 +2,7 @@
 
 If external archive neither supports [CORS preflight requests](https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request) 
 nor certain [DICOM Web Services](http://dicom.nema.org/medical/dicom/current/output/html/part18.html), then it is recommended 
-to access the services on external archive over a proxy.
+to access the services on external archive over a proxy (i.e. using DICOM C-FIND in the background).
 
 ## Configuration
 

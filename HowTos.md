@@ -100,8 +100,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 ## Configuration
 ### Device
 - [[Remote Application Entity]]
-- [[Query remote Application Entities]]
-- [[Retrieve from remote Application Entities]]
 - [[Vendor Data]]
 
 ### Device Extension
