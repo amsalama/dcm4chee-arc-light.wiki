@@ -16,7 +16,7 @@ For the verification in the last point, also note down the `SOP Class UID`.
 ![rescheduleUPS.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/rescheduleUPS.png)
 
   ````
-  curl -vX POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/<workitem-sop-iuid>/reschedule' 
+  curl -vX POST 'http[s]://<archive-host>:<port>/dcm4chee-arc/aets/<LocalArchiveAET>/rs/<workitem-sop-iuid>/reschedule' 
   ```` 
 - Once the `Scheduled Procedure Step Start DateTime` is reached, the UPS shall be processed according to its configured 
 `Scheduled Workitem Code`.

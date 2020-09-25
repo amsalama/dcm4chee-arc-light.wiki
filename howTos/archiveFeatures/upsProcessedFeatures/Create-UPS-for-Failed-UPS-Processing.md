@@ -10,10 +10,9 @@ retried to be processed).
 
 ## Configuration
 
-- Configure a [[UPS Template]] as required. The values set in the fields for this template shall be used in the attributes 
-  of the new created UPS records.
-- Select a UPS processor from the pre-configured list of [[UPS Processing Rule]] for which the above configured 
-  `UPS Template` shall be applied as `Create UPS on Cancel` and `Save`.
+- Refer [[UPS Template Workitem]] to create / search UPS Template Workitems.
+- Select the `SOP Instance UID (0008,0018)` of the desired UPS Template Workitem received in [search UPS template workitem](UPS-Template-Workitem#search-ups-template-workitems) 
+  response and use this value in required UPS processor field `Create UPS on Cancel` from the pre-configured list of [[UPS Processing Rule]] and `Save`.
   
 ## Use Case
 
@@ -26,10 +25,16 @@ to reschedule has been reached, then on failure to process the UPS record, a new
 `SCHEDULED` status. 
 
 ### Test
-
+  
 - Do not start [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) 
 which acts as a destination.
-- Store studies to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
+- Store studies to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) 
+tool.
+    
+    ````
+    storescu -c <AET>@<archive-host>:<dicom-port> /path-to-study.dcm
+    ````
+
 - Verify in `Navigation` page -> `UWL` tab for created UPS records. Verify the UIDs of SOP Instances in the `Input 
 Information Sequence` of the created UPS records.
 - Once the delay and polling intervals are reached, verify the `Procedure Step State` of the UPS record (changed from 

@@ -96,6 +96,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
 - [[Reschedule UPS record]]
+- [[UPS Template Workitem]]
 
 ## Configuration
 ### Device
@@ -122,7 +123,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Study Retention Policy]]
 - [[UPS on Store]]
 - [[UPS Processing Rule]]
-- [[UPS Template]]
 - [[Web Application(s)]]
 - [[XDS Exporter]]
 

@@ -8,37 +8,50 @@ This page briefly describes an alternative to current existing implementation of
 ## Configuration
 
 - Archive is pre-configured with a [[UPS Processing Rule]] for exporting DICOM instances to [STORESCP](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md).
-- Configure a [[UPS Template]] with required values. 
-  - In order that the UPS records created by this UPS template gets processed by the pre-configured UPS processing rule, 
-  set the value of `Scheduled Workitem Code` in UPS template to match that of UPS processing rule.
-  - To change the default destination (STORESCP), configure a [[Remote Application Entity]] and select that value in 
-  `Destination AE` dropdown. 
+- Create a [UPS Template Workitem](UPS-Template-Workitem#create-new-ups-template-workitems) with following modifications 
+  in the request payload json. 
+  - In order that the UPS records created by UPS template workitem gets processed by the pre-configured UPS processing rule, 
+  set the value of `Scheduled Workitem Code Sequence (0040,4018)` to match that of UPS processing rule.
+  - To change the default destination (STORESCP), configure a [[Remote Application Entity]] and use that value in 
+  `Destination AE` of `DICOM Storage Sequence` of `Output Destination Sequence`. 
 
 ## Use Cases
 
+- As UPS records creation using UPS template feature are yet to be implemented in the UI : 
+  - [Create UPS records for local studies specified in CSV file](https://github.com/dcm4che/dcm4chee-arc-light/issues/2712) 
+  - [Create UPS records for local matching studies](https://github.com/dcm4che/dcm4chee-arc-light/issues/2710)
+  the same can be tested using RESTful service directly with [curl](https://curl.haxx.se/).
+  
 - Start [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) which acts as a destination.
+- Refer [[UPS Template Workitem]] to create / search UPS Template Workitems.
 
 ### UPS records creation for local studies using CSV file
 
-- As [Create UPS records for local studies specified in CSV file using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsLocalStudiesCSV) 
-  is [yet to be implemented in the UI](https://github.com/dcm4che/dcm4chee-arc-light/issues/2712), the same can be tested 
-  using RESTful service directly with [curl](https://curl.haxx.se/)
 - Create / obtain a CSV file containing study instance UIDs and (preferably also) Patient IDs with issuer in HL7CX format 
 associated with those studies on the local archive. Note that, if there are no Patient IDs in the CSV file then UPS 
 records for different studies get created under a single **dummy** patient. Specify the field numbers containing study 
 instance UID and Patient ID with issuer in HL7CX format.
-- Invoke service as shown : 
+- Select the `SOP Instance UID (0008,0018)` of the desired UPS Template Workitem received in [search UPS template workitem](UPS-Template-Workitem#search-ups-template-workitems) 
+  response and use this value as `upsTemplateUID` in followings service.
 
   ````
-  curl -v -H "Content-type: text/csv" -X POST 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/csv:1/workitems/dicomExportCSV?csvPatientID=2' --data-binary @testExportCSV.csv
+  curl -v -H "Content-type: text/csv" -X POST 'http[s]://<archive-host>:<port>/dcm4chee-arc/aets/<LocalArchiveAET>/rs/studies/csv:1/workitems/<upsTemplateUID>?csvPatientID=2' --data-binary @testExportCSV.csv
   ```` 
+  Optionally following query filters can be sent in the above request whose value shall be set in created UPS workitems
+  - `upsLabel` : `Procedure Step Label` (can be used similar to existing `Batch ID` in export tasks) 
+  - `upsScheduledTime` : `Scheduled Procedure Step Start DateTime`
 
 ### UPS records creation for local matching studies
 
-- Test [Create UPS records for local matching studies using configured template](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy) 
-  using `UPS records for matching studies` from `More Functions` dropdown in `Navigation` page `Studies` tab.
-- Select configured UPS Template and optionally specify `Procedure Step Label` (can be used similar to existing `Batch ID` in export tasks) 
-  and `Scheduled Time`
+Test [Create UPS records for local matching studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/UPS-RS/CreateWorkitemsForLocalMatchingStudy).
+- Select the desired UPS Template Workitem attributes received in [response](UPS-Template-Workitem#search-ups-template-workitems) 
+  and create a JSON file using this dataset. This JSON file shall be sent as request payload in the invoked service.
+  ````
+  curl -v -H "Content-type:application/dicom+json" -X POST 'http[s]://<archive-host>:<port>/dcm4chee-arc/aets/<LocalArchiveAET>/rs/studies/workitems' --data @upsTemplateWorkitemAttrs.json
+  ````
+  Optionally following query filters can be sent in the above request whose value shall be set in created UPS workitems
+  - `upsLabel` : `Procedure Step Label` (can be used similar to existing `Batch ID` in export tasks) 
+  - `upsScheduledTime` : `Scheduled Procedure Step Start DateTime`
 
 ## Verification
 
