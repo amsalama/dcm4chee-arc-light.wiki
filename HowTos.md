@@ -65,6 +65,7 @@
 
 ### RESTful Services
 - [[Accessing External Archive]]
+- [[Activate GZip Compression for QIDO and WADO Metadata responses in Wildfly]]
 - [[Forward RESTful services to other archive]]
 - [[Imaging Object Change Management]]
 - [[Import Instances on Storage]]
