@@ -31,7 +31,6 @@
 - [[Restrict AE Titles opening associations with Archive]]
 - [[Restrict retrieve silently]]
 - [[Storage Commitment]]
-- [[Update MWL status to COMPLETED for received studies]]
 - [[Validate hostname or IP address of association requester]]
 - [[Validate objects on storage]]
 
@@ -49,19 +48,24 @@
 - [[Export Triggered Rejection of objects with Data Retention Expired]]
 
 ### HL7 Related Features
-- [[Accessing external archive PAM Services]]
-- [[Conditional extraction of Scheduled Protocol Code]]
+#### General
 - [[Export Studies on receive of HL7 messages]]
-- [[Extract Scheduled Procedure Step Status]]
-- [[Extract Scheduled station details]]
 - [[Forward received HL7 messages]]
 - [[HL7 Triggered Expire Studies]]
-- [[Ignore HL7 messages referring already merged Patient]]
-- [[Import Text Report as DICOM SR]]
 - [[Log received HL7 messages]]
 - [[Prefetch Studies on receive of HL7 messages]]
 - [[Suppress Patient Creation by HL7 Messages]]
 - [[Synchronize external HL7 receivers]]
+#### HL7 Patient Administration Management
+- [[Accessing external archive PAM Services]]
+- [[Ignore HL7 messages referring already merged Patient]]
+#### HL7 Order Management
+- [[Conditional extraction of Scheduled Protocol Code]]
+- [[Extract Scheduled Procedure Step Status]]
+- [[Extract Scheduled station details]]
+- [[Update MWL status to COMPLETED for received studies]]
+#### HL7 Observation Reporting
+- [[Import Report as DICOM]]
 
 ### RESTful Services
 - [[Accessing External Archive]]
