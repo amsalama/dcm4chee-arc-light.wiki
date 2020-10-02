@@ -18,7 +18,8 @@ settings in Wildfly. This enables the client to accept responses compressed and 
 service requesting response to be compressed in gzip format using [curl](https://curl.haxx.se/)
 
     ```
-    $ curl -v -o /tmp/studies.json.gz  -H "Accept-Encoding: gzip" 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies'
+    $ curl -v -o /tmp/studies.json.gz -H "Accept-Encoding: gzip" \
+      http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                      Dload  Upload   Total   Spent    Left  Speed
       0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8080...
@@ -32,8 +33,8 @@ service requesting response to be compressed in gzip format using [curl](https:/
     > 
       0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0* Mark bundle as not supporting multiuse
     < HTTP/1.1 200 OK
-    < Cache-Control: no-cache
     < Content-Encoding: gzip
+    < Cache-Control: no-cache
     < Access-Control-Allow-Headers: origin, content-type, accept, authorization
     < Date: Fri, 02 Oct 2020 08:59:42 GMT
     < Connection: keep-alive
@@ -58,7 +59,8 @@ service requesting response to be compressed in gzip format using [curl](https:/
 service requesting response to be compressed in gzip format using [curl](https://curl.haxx.se/)
 
     ```
-    $ curl -v -o /tmp/metadata.json.gz  -H "Accept-Encoding: gzip" 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/1.3.12.2.1107.5.8.3.485251.834954.83838049.2020073010062484/metadata'
+    $ curl -v -o /tmp/metadata.json.gz -H "Accept-Encoding: gzip" \
+      http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/1.3.12.2.1107.5.8.3.485251.834954.83838049.2020073010062484/metadata
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                      Dload  Upload   Total   Spent    Left  Speed
       0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 127.0.0.1:8080...
