@@ -17,7 +17,7 @@ settings in Wildfly. This enables the client to accept responses compressed and 
 - Invoke QIDO [Search for Studies](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/QIDO-RS/SearchForStudies) 
 service requesting response to be compressed in gzip format using [curl](https://curl.haxx.se/)
 
-    ````
+    ```
     $ curl -v -o /tmp/studies.json.gz  -H "Accept-Encoding: gzip" 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies'
       % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                      Dload  Upload   Total   Spent    Left  Speed
