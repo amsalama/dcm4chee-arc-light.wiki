@@ -25,10 +25,10 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series | Search for Series 
 GET | /dcm4chee-arc/aets/{aet}/rs | /instances | Search for Instances
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances | Search for Instances of Study
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances | Search for Instances of Series
-GET | /dcm4chee-arc/​aets​/{aet}​/dimse​/{findscp}​ | /patients | Search for Patients from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies | Search for Studies from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /patients | Search for Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies | Search for Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/{study}/series | Search for Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/{study}/series/{series}/instances | Search for Instances of Series of Study from C-FIND SCP
 
 #### WADO_RS
 Method | Service Path | Append URL | Service Name
@@ -226,7 +226,7 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /mwlitems/count | Count Scheduled Procedure 
 GET | /dcm4chee-arc/aets/{aet}/rs | /workitems/count | Count Workitems
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/instances/count | Count Instances of Study
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/count | Count Instances of Series of Study
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /patients/count | Count Patients from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/count | Count Studies from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
-GET | /dcm4chee-arc/aets/{aet}/dimse​/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /patients/count | Count Patients from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/count | Count Studies from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/{study}/series/count | Count Series of Study from C-FIND SCP
+GET | /dcm4chee-arc/aets/{aet}/dimse/{findscp} | /studies/{study}/series/{series}/instances/count | Count Instances of Series from C-FIND SCP
