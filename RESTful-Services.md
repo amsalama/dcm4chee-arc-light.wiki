@@ -50,6 +50,8 @@ GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/rendered | Retrieve Rendered Instance
 GET | /dcm4chee-arc/aets/{aet}/rs | /studies/{study}/series/{series}/instances/{instance}/metadata | Retrieve Instance Metadata
 
+[Response media types by service](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/mtml/wado-rs-retrieve-mediatypes.html)
+
 #### WADO_URI
 Method | Service Path | Append URL | Service Name
 --- | --- | --- | ---
