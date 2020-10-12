@@ -439,6 +439,7 @@
         <td>Stereotactic Mammography Image (SMI)</td>
         <td>Image Manager/Image Archive</td>
         <td colspan="2"></td>
+    </tr>
     <tr>
         <td rowspan="2">Web-based Image Access (WIA)</td>
         <td>Imaging Document Responder</td>
