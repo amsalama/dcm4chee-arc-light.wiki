@@ -449,22 +449,43 @@
          <td>Imaging Document Source</td>
          <td colspan="2"></td>
     </tr>
-    <tr>
-        <td rowspan="5">Web-based Image Capture (WIC)</td>
-        <td rowspan="4">Image Capturer</td>
-        <td colspan="2">DICOM Instance Storage</td>
-    </tr>
-    <tr>
-        <td colspan="2">JPEG Storage</td>
-    </tr>
-    <tr>
-        <td colspan="2">MPEG4 Storage</td>
-    </tr>
-    <tr>
-        <td colspan="2">Evidence Document Storage</td>
-    </tr>
-    <tr>
-        <td>Image Manager</td>
-        <td colspan="2"></td>
-    </tr>
+     <tr>
+         <td rowspan="14">Web-based Image Capture (WIC)</td>
+         <td rowspan="6">Image Capturer</td>
+         <td colspan="2">DICOM Instance Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">JPEG Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">MPEG4 Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">PNG Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">QuickTime Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">Evidence Document Storage</td>
+     </tr>
+     <tr>
+         <td rowspan="6">Image Manager</td>
+         <td colspan="2">DICOM Instance Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">JPEG Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">MPEG4 Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">PNG Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">QuickTime Storage</td>
+     </tr>
+     <tr>
+         <td colspan="2">Evidence Document Storage</td>
+     </tr>
 </table>
