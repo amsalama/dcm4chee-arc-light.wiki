@@ -95,6 +95,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Purge Queue Messages]]
 - [[Reject Expired Studies]]
 - [[Storage Verification]]
+- [[Study Size Query Attributes Calculation]]
 
 ### Unified Procedure Step (UPS) Processed Features
 - [[Create UPS for Failed UPS Processing]]

@@ -14,9 +14,8 @@ Configure a [[UPS on Store]] and note the following :
 by associating the respective `Destination AE` in each of the UPS on Store rules. In such a case, set value of 
 `UPS Instance UID based on name` with a unique prefix for each of the UPS on Store rules, 
 for eg. `DicomExport-Destination1-{StudyInstanceUID}`
-- Similarly, if there are more than one UPS on Store rules configured for different purposes like 
-for eg. _Calculate Study Size_ or _Calculate Query Attributes_, set the value of `UPS Instance UID based on name` with a 
-unique prefix for such UPS on Store rules, for eg. `DicomExport-{StudyInstanceUID}`. 
+- Similarly, if there are more than one UPS on Store rules configured for different purposes like set the value of 
+`UPS Instance UID based on name` with a unique prefix for such UPS on Store rules, for eg. `DicomExport-{StudyInstanceUID}`. 
 - By default, instances are retrieved from the database on object level. If `Scope of Accumulation` is set to `Study` or 
 `Series`, these will be retrieved per study or series respectively.
 - Set `Scheduled Workitem Code` as `(DICOM_EXPORT, 99DCM4CHEE, "Export by DICOM Storage")`, so that this shall match with 

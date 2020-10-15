@@ -3,9 +3,7 @@
 A [Unified Procedure Step (UPS)](http://dicom.nema.org/medical/dicom/current/output/html/part03.html#sect_7.11.1) created 
 using [[UPS on Store]] may be processed using a UPS Processing rule. Default LDAP configuration of archive is already 
 pre-configured with UPS processing rules for : 
-- DICOM_EXPORT : export of received DICOM objects 
-- STUDY_SIZE : calculates size of received studies and each of its series 
-- QUERY_ATTRS : calculates query attributes of received study and each of its series 
+- DICOM_EXPORT : export of received DICOM objects  
 
 ## Configuration
 
