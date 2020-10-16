@@ -6,7 +6,7 @@ Eager calculation of study size and study series query attributes can now be tri
 | --- | --- | --- |
 | upto 5.22.5 | Calculation of Study Size & Study Series Query Attributes independent form each other | ([[UPS On Store]] Rule) + [[UPS Processing Rule]] | 
 |  |  | ([[Export Rule]]) + [Exporter Descriptor](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html) | 
-| 5.22.6 onwards | Post calculation of Study Size, Study Series Query Attributes calculation is triggered | Configurable on archive device properties |
+| 5.22.6 onwards | Post calculation of Study Size, Study Series Query Attributes calculation is triggered | Configurable using archive device properties |
 
 ## Configuration
 
