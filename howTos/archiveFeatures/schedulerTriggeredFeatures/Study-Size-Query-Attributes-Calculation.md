@@ -47,6 +47,6 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 ## Verification
 
 - Store studies to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool.
-- Once the configured `Calculate Study Size Delay` and `Calculate Study Size Polling Interval`, verify using Archive UI 
+- Once the configured `Calculate Study Size Delay` and `Calculate Study Size Polling Interval` are reached, verify using Archive UI 
 `Navigation (page) -> Studies (tab) -> SIZE` to view the calculated study size(s). Additionally, the same can be verified in 
 the database tables `study`, `series`, `study_query_attrs` and `series_query_attrs`
