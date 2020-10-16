@@ -14,7 +14,7 @@ Eager calculation of study size and study series query attributes can now be tri
     - Go to `Configuration (page) -> Devices (tab) -> dcm4chee-arc -> Extensions -> Device Extension (Edit) -> Extensions -> 
     Archive Device Extension (Edit) -> Attributes`
     - Set `Calculate Study Size Delay`, `Calculate Study Size Polling Interval`, `Calculate Study Size Fetch Size` and 
-    `Calculate Query Attributes View ID` and `Save`.
+    `Calculate Query Attributes` and `Save`.
 - Using LDAP : Either create a LDIF file to add following attributes 
 
     ````
@@ -22,8 +22,8 @@ Eager calculation of study size and study series query attributes can now be tri
   
     dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     changetype: modify
-    add: dcmCalculateQueryAttributesViewID
-    dcmCalculateQueryAttributesViewID: hideRejected
+    add: dcmCalculateQueryAttributes
+    dcmCalculateQueryAttributes: TRUE
     
     dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     changetype: modify
