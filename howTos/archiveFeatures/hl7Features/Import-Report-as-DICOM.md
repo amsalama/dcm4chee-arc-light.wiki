@@ -66,7 +66,7 @@ tool and archive UI.
          hl7snd -c localhost:2575  /path_to_msg.hl7
 
 - Query for studies from Archive UI. An [encapsulated CDA document](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/cda-rad128.hl7) 
-or a [text report](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/sr-rad128.hl7) is store with 
+or a [text report](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/sr-rad128.hl7) is stored with 
 `Modality` as `SR`. An [encapsulated PDF document](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/pdf-rad128.hl7) 
 is stored with `Modality` as `DOC`. 
 - Expand to object level and verify the attributes of object with those from the HL7 message that was sent to the archive.
