@@ -25,9 +25,7 @@ alt On UPS state change to COMPLETED
     opt matching UPSOnUPSCompleted rule
     "UWL" -> "UWL": requires other UPS \nto be **COMPLETED**?
         alt result = true
-        "UWL" -> "UWL": LOG //Suspend <UPSOnUPSCompleted> rule// \n//on completion of <UPS> caused by **N**// \n//not completed required other UPS// and exit
-        else result = false
-        "UWL" -> "UWL": create & (re-)schedule UPS record\nafter configured delay. \nUPS record set to SCHEDULED state
+        "UWL" -> "UWL": LOG //Suspend <UPSOnUPSCompleted> rule// \n//on completion of <UPS> caused by **1**// \n//not completed required other UPS// and exit
         end
     end
 end
@@ -38,12 +36,11 @@ end
 "HumanPerformer2" -> "UWL": Update UPS record (using UI / DIMSE) to \ncontain attributes as per Final State Requirements
 "HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to COMPLETED
 alt On UPS state change to COMPLETED
-opt matching UPSOnUPSCompleted rule
-"UWL" -> "UWL": requires other UPS \nto be COMPLETED?
-    alt result = true
-    "UWL" -> "UWL": Log and exit
-    else result = false
-    "UWL" -> "UWL": create & (re-)schedule UPS record\nafter configured delay. \nUPS record set to SCHEDULED state
+    opt matching UPSOnUPSCompleted rule
+    "UWL" -> "UWL": requires other UPS \nto be **COMPLETED**?
+        alt result = false
+        "UWL" -> "UWL": create & (re-)schedule UPS record\nafter configured delay. \nUPS record set to SCHEDULED state
+        end
     end
 end
 @enduml

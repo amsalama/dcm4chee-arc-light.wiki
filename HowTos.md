@@ -102,7 +102,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
 - [[Reschedule UPS record]]
-- [[Multiple Reading UPS]]
+- [[Double Reading UPS]]
 - [[UPS Template Workitem]]
 
 ## Configuration
