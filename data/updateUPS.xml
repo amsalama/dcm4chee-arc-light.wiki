@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NativeDicomModel xml:space="preserve">
+    <DicomAttribute keyword="TransactionUID" tag="00081195" vr="UI">
+                <Value number="1">1.2.3.4.5.6.7.8.9.10.1</Value>
+            </DicomAttribute>
+    <DicomAttribute keyword="UnifiedProcedureStepPerformedProcedureSequence" tag="00741216" vr="SQ">
+        <Item number="1">
+            <DicomAttribute keyword="PerformedProcedureStepStartDateTime" tag="00404050" vr="DT">
+                <Value number="1">20201029010101</Value>
+            </DicomAttribute>
+            <DicomAttribute keyword="PerformedProcedureStepEndDateTime" tag="00404051" vr="DT">
+                <Value number="1">20201029020202</Value>
+            </DicomAttribute>
+            <DicomAttribute keyword="PerformedStationNameCodeSequence" tag="00404028" vr="SQ">
+                <Item number="1">
+                    <DicomAttribute keyword="CodeValue" tag="00080100" vr="SH">
+                        <Value number="1">RADIOLOGY_MR</Value>
+                    </DicomAttribute>
+                    <DicomAttribute keyword="CodingSchemeDesignator" tag="00080102" vr="SH">
+                        <Value number="1">99DCM4CHEE</Value>
+                    </DicomAttribute>
+                    <DicomAttribute keyword="CodeMeaning" tag="00080104" vr="LO">
+                        <Value number="1">MR department</Value>
+                    </DicomAttribute>
+                </Item>
+            </DicomAttribute>
+            <DicomAttribute keyword="PerformedWorkitemCodeSequence" tag="00404019" vr="SQ">
+                <Item number="1">
+                    <DicomAttribute keyword="CodeValue" tag="00080100" vr="SH">
+                        <Value number="1">MR_INTERPRETATION</Value>
+                    </DicomAttribute>
+                    <DicomAttribute keyword="CodingSchemeDesignator" tag="00080102" vr="SH">
+                        <Value number="1">99DCM4CHEE</Value>
+                    </DicomAttribute>
+                    <DicomAttribute keyword="CodeMeaning" tag="00080104" vr="LO">
+                        <Value number="1">MR studies interpretation</Value>
+                    </DicomAttribute>
+                </Item>
+            </DicomAttribute>
+        </Item>
+    </DicomAttribute>
+</NativeDicomModel>

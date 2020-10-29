@@ -1,0 +1,49 @@
+@startuml
+participant STORESCU
+box "VNA_ARCHIVE"
+boundary "DCM4CHEE"
+control "UWL"
+end box
+actor HumanPerformer1
+actor HumanPerformer2
+"STORESCU" -> "DCM4CHEE": A-ASSOCIATE-RQ(STORESCU,DCM4CHEE)
+"STORESCU" <-- "DCM4CHEE": A-ASSOCIATE-AC
+loop for each object of Series
+    "STORESCU" -> "DCM4CHEE": C-STORE-RQ(object)
+    opt matching UPSOnStore rule
+        "DCM4CHEE" -> "DCM4CHEE": create & (re-)schedule UPS record\nafter configured delay. \nUPS records set to SCHEDULED state
+    end
+    "STORESCU" <-- "DCM4CHEE": C-STORE-RSP
+end
+"HumanPerformer1" -> "UWL": Queries UWL (using UI / DIMSE) to view and claim tasks
+"UWL" -> "HumanPerformer1": Send back matching UPS records based on filters
+"HumanPerformer1" -> "UWL": Change State of UPS (using UI / DIMSE) to **IN PROGRESS**
+"HumanPerformer1" -> "HumanPerformer1": Works on UPS records assigned to it
+"HumanPerformer1" -> "UWL": Update UPS record (using UI / DIMSE) to \ncontain attributes as per Final State Requirements
+"HumanPerformer1" -> "UWL": Change State of UPS (using UI / DIMSE) to **COMPLETED**
+alt On UPS state change to COMPLETED
+    opt matching UPSOnUPSCompleted rule
+    "UWL" -> "UWL": requires other UPS \nto be **COMPLETED**?
+        alt result = true
+        "UWL" -> "UWL": LOG //Suspend <UPSOnUPSCompleted> rule// \n//on completion of <UPS> caused by **N**// \n//not completed required other UPS// and exit
+        else result = false
+        "UWL" -> "UWL": create & (re-)schedule UPS record\nafter configured delay. \nUPS record set to SCHEDULED state
+        end
+    end
+end
+"HumanPerformer2" -> "UWL": Queries UWL (using UI / DIMSE) to view and claim tasks
+"UWL" -> "HumanPerformer2": Send back matching UPS records based on filters
+"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to IN PROGRESS
+"HumanPerformer2" -> "HumanPerformer2": Works on UPS records assigned to it
+"HumanPerformer2" -> "UWL": Update UPS record (using UI / DIMSE) to \ncontain attributes as per Final State Requirements
+"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to COMPLETED
+alt On UPS state change to COMPLETED
+opt matching UPSOnUPSCompleted rule
+"UWL" -> "UWL": requires other UPS \nto be COMPLETED?
+    alt result = true
+    "UWL" -> "UWL": Log and exit
+    else result = false
+    "UWL" -> "UWL": create & (re-)schedule UPS record\nafter configured delay. \nUPS record set to SCHEDULED state
+    end
+end
+@enduml

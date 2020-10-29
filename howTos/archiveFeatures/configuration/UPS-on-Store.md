@@ -15,8 +15,9 @@ This rule shall be applied on DICOM objects received by **this** AE.
 
 - A `Procedure Step Label` is a mandatory field and must always have a value set to it.  
 - To process workitems after a certain delay set `Scheduled Procedure Step Start DateTime Delay`. If 
-no value is set, the created UPS is processed immediately once the `UPS Processing Polling Interval` is reached. 
-(Pre-configured default value for `UPS Processing Polling Interval` is set to `PT1M`)
+no value is set, the created UPS is processed immediately once the `UPS Processing Polling Interval` is reached and if a 
+matching [[UPS Processing Rule]] is also configured. (Pre-configured default value for `UPS Processing Polling Interval` 
+is set to `PT1M`)
 - The references to each of the stored objects are stored in the `Input Information Sequence` in the created UPS. To always 
 have a UPS record whenever objects are stored to archive, set value for this field as `APPEND_OR_CREATE`. This implies 
 that either an existing UPS record is updated (if status of previous UPS record is `SCHEDULED`) or created (if status of 

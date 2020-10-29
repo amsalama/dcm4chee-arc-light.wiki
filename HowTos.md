@@ -102,6 +102,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Replace Queuing of Export Tasks using UWL]]
 - [[Replace Queuing of Retrieve Tasks using UWL]]
 - [[Reschedule UPS record]]
+- [[Multiple Reading UPS]]
 - [[UPS Template Workitem]]
 
 ## Configuration
@@ -128,6 +129,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[S3 Storage]]
 - [[Study Retention Policy]]
 - [[UPS on Store]]
+- [[UPS On UPS Completed]]
 - [[UPS Processing Rule]]
 - [[Web Application(s)]]
 - [[XDS Exporter]]
