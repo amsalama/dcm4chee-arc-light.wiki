@@ -9,7 +9,7 @@ on a single type of UPS record assigned to each one of them. When both of them c
 records, a new UPS record is created based on the configured rule (optionally with certain attributes derived from previous 
 UPS record) 
 
-[[/uml/multiple-reading-UPS.svg]]
+[[/uml/double-reading-UPS.svg]]
 
 ## Configuration
 
