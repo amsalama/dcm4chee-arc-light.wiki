@@ -31,10 +31,10 @@ alt On UPS state change to COMPLETED
 end
 "HumanPerformer2" -> "UWL": Queries UWL (using UI / DIMSE) to view and claim tasks
 "UWL" -> "HumanPerformer2": Send back matching UPS records based on filters
-"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to IN PROGRESS
+"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to **IN PROGRESS**
 "HumanPerformer2" -> "HumanPerformer2": Works on UPS records assigned to it
 "HumanPerformer2" -> "UWL": Update UPS record (using UI / DIMSE) to \ncontain attributes as per Final State Requirements
-"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to COMPLETED
+"HumanPerformer2" -> "UWL": Change State of UPS (using UI / DIMSE) to **COMPLETED**
 alt On UPS state change to COMPLETED
     opt matching UPSOnUPSCompleted rule
     "UWL" -> "UWL": requires other UPS \nto be **COMPLETED**?
