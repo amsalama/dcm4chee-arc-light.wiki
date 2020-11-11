@@ -12,6 +12,7 @@ in incoming objects :
     - Device Serial Number (0018,1000)
     - Software Versions (0018,1020)
     - Institution Name (0008,0080)
+    - Institution Address (0008,0081)
     - Institution Code Sequence (0008,0082)
     - Institutional Department Name (0008,1040)
     - Issuer of Patient ID (0010,0021)
