@@ -63,7 +63,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 ## Keycloak Client
 
 Configure a [Keycloak Client](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/keycloakClient.html#id1) 
-if the WADO export is used with [secured version of archive (UI and RESTful services secured)](#Secure-Archive-UI-and-RESTful-Services-using-Keycloak). 
+if the WADO export is used with [secured version of archive (UI and RESTful services secured)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak). 
 This configuration is required to pass the _Authorization Bearer Token_ on invocation of WADO requests.
 
 Using Archive UI : 
