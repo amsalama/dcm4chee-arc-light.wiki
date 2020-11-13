@@ -20,3 +20,25 @@ RESTful service can be invoked as follows :
 $ cd path/to/old/storage/directory
 $ find 2010 -type f | curl -v -H "Content-Type: text/plain" --data-binary @- http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/instances/storage/migrated-data
 ```
+
+### Coerce attributes on Import of Instances on Storage
+
+There may be scenarios wherein while importing objects from a storage you may want to coerce / correct one or more 
+attributes to these objects on the insertion of their records in DCM4CHEE Archive 5.x database. Consider following 
+examples where you may want to correct the Patient Name or supplement Issuer of Patient ID for certain studies while 
+importing them from an older storage into the new archive. 
+
+1) Correct the Patient Name for a particular CT Study (wherein the folder of this study is known on the old storage 
+directory)
+    ```
+    $ cd path/to/old/storage/directory
+    $ find 2020/11/13/4210C2A3 -type f | curl -v -H "Content-Type: text/plain" --data-binary @- 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/instances/storage/migrated-data?PatientName=CorrectFN%5ECorrectGN&reasonForModification=CORRECT&sourceOfPreviousValues=DCM4CHEE2'
+    ```
+
+2) Supplement Issuer Of Patient ID if it's not present for a particular study (wherein the folder of this study is known 
+on the old storage directory)
+
+    ```
+    $ cd path/to/old/storage/directory
+    $ find 2020/11/13/F18C0EF9 -type f | curl -v -H "Content-Type: text/plain" --data-binary @- 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/instances/storage/migrated-data?IssuerOfPatientID=PIDIssuer&updatePolicy=SUPPLEMENT'
+    ```
