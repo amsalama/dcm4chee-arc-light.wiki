@@ -27,7 +27,7 @@ Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ do
 
 #### Exporter
 
-Note : Properties `StorageID.1=wado-json`, `StorageID=wado-jpeg` and `KeycloakClientID=dcm4chee-arc-ui` are OPTIONAL. 
+Note : Properties `StorageID.1=wado-json`, `StorageID=wado-jpeg` and `KeycloakClientID=wado-export` are OPTIONAL. 
 Refer [Storage](Pre-fetch-of-WADO-objects#storage) and [Keycloak Client](Pre-fetch-of-WADO-objects#keycloak-client) if the 
 additional functionality provided by these properties are required by your application.
 
@@ -42,7 +42,7 @@ Add an exporter by creating a LDIF file (e.g.):
         dcmProperty: URL.1=http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies/[0]/metadata
         dcmProperty: StorageID.1=wado-json
         dcmProperty: StorageID=wado-jpeg
-        dcmProperty: KeycloakClientID=dcm4chee-arc-ui
+        dcmProperty: KeycloakClientID=wado-export
         objectClass: dcmExporter
         dicomAETitle: DCM4CHEE
         dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]
