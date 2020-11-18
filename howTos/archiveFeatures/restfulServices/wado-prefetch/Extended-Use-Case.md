@@ -23,7 +23,7 @@ Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Duration
 
 #### Exporter
 
-Note : Properties `StorageID.1=wado-json` and `KeycloakClientID=dcm4chee-arc-ui` are OPTIONAL. 
+Note : Properties `StorageID.1=wado-json` and `KeycloakClientID=wado-export` are OPTIONAL. 
 Refer [Storage](Pre-fetch-of-WADO-objects#storage) and [Keycloak Client](Pre-fetch-of-WADO-objects#keycloak-client) if the 
 additional functionality provided by these properties are required by your application.
 
@@ -37,7 +37,7 @@ Add an exporter by creating a LDIF file (e.g.):
         dcmProperty: Cache-Control=no-cache
         dcmProperty: Accept=application/json
         dcmProperty: StorageID=wado-json
-        dcmProperty: KeycloakClientID=dcm4chee-arc-ui
+        dcmProperty: KeycloakClientID=wado-export
         dicomAETitle: DCM4CHEE
         dicomDescription: Export to WADO
 ````
