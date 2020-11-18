@@ -62,35 +62,45 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 ## Keycloak Client
 
-Configure a [Keycloak Client](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/keycloakClient.html#id1) 
-if the WADO export is used with [secured version of archive (UI and RESTful services secured)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak). 
-This configuration is required to pass the _Authorization Bearer Token_ on invocation of WADO requests.
+Following configurations are only needed if the WADO export is used with [secured version of archive (UI and RESTful services secured)](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Secure-Archive-UI-and-RESTful-Services-using-Keycloak). These configurations are required to pass the _Authorization Bearer Token_ on invocation of WADO requests.
 
-Using Archive UI : 
-- Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Keycloak Clients`
-- Add a new Keycloak Client with following field values : 
+- Login to Keycloak's admin console at `http[s]://<host>:<port>/auth/admin/dcm4che/console`  
+  - Create a new client
+
+        Client Id : wado-export  (This will be required for dcmKeycloakClientID in LDAP Configuration)
+        Access Type : Confidential
+        Service Accounts Enabled : ON
+        Standard Flow Enabled : OFF
+        Note down its Secret-Key under the Credentials tab (This will be required for dcmKeycloakClientSecret in LDAP Configuration)
+
+  - Once the client is created, go to the `Service Account Roles` tab and assign the role `user`.
+
+- Configure a [Keycloak Client](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/keycloakClient.html#id1) in archive
+  - Using Archive UI : 
+     - Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Child Objects -> Keycloak Clients`
+     - Add a new Keycloak Client with following field values : 
   
-      Keycloak Client ID : dcm4chee-arc-ui
-      Server URL : http://localhost:8880/auth
-      Keycloak Realm : dcm4che
-      Keycloak grant type : password
-      TLS Allow Any Hostname : True
-      User ID : admin
-      User Password : admin
+            Keycloak Client ID : wado-export
+            Server URL : http://localhost:8880/auth
+            Keycloak Realm : dcm4che
+            Keycloak grant type : client_credentials
+            Keycloak Client secret : 1e04f856-9c76-46f3-91ae-c5624a82fa6d
+            TLS Allow Any Hostname : True
       
-Using LDAP :
+  - Using LDAP :
 
         version: 1
         
-        dn: dcmKeycloakClientID=dcm4chee-arc-ui,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmKeycloakClientID=wado-export,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmKeycloakClient
-        dcmKeycloakClientID: dcm4chee-arc-ui
+        dcmKeycloakClientID: wado-export
         dcmKeycloakRealm: dcm4che
         dcmURI: http://localhost:8880/auth
-        dcmKeycloakGrantType: password
+        dcmKeycloakGrantType: client_credentials
+        dcmKeycloakClientSecret: 1e04f856-9c76-46f3-91ae-c5624a82fa6d
         dcmTLSAllowAnyHostname: TRUE
-        uid: admin
-        userPassword: admin
+
+NOTE : `Server URL` or `dcmURI` value *shall* be same as the Keycloak's auth server URL that was configured when setting up the secured archive.
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
@@ -98,6 +108,6 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 - Store studies to archive using [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md) tool
 - Once the configured `Export Delay` and `Export Polling Interval` is reached, verify in `Monitoring page -> Export tab` 
-by selecting the configured `Exporter ID` to check if the WADO export task is `COMPLETED`.
+by selecting the configured `Exporter ID` to check if the WADO export task is `COMPLETED`. If no `Export Rule`, was configured, one may still use archive UI to use WADO exporter to export the objects.
 - Verify at the WADO retrieve destination or optionally in the configured wado storages that the jpegs / metadata were 
 retrieved.
