@@ -25,7 +25,7 @@ Reasons as to why the pre-fetch of WADO objects' JPEG image data is _**not**_ do
 
 #### Exporter
 
-Note : Properties `StorageID=wado-jpeg` and `KeycloakClientID=dcm4chee-arc-ui` are OPTIONAL. 
+Note : Properties `StorageID=wado-jpeg` and `KeycloakClientID=wado-export` are OPTIONAL. 
 Refer [Storage](Pre-fetch-of-WADO-objects#storage) and [Keycloak Client](Pre-fetch-of-WADO-objects#keycloak-client) if the 
 additional functionality provided by these properties are required by your application.
 
@@ -38,7 +38,7 @@ Add an exporter by creating a LDIF file (e.g.):
         dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]&contentType=image/jpeg
         dcmProperty: Cache-Control=no-cache
         dcmProperty: StorageID=wado-jpeg
-        dcmProperty: KeycloakClientID=dcm4chee-arc-ui
+        dcmProperty: KeycloakClientID=wado-export
         dicomAETitle: DCM4CHEE
         dicomDescription: Export to WADO
 ````
@@ -62,7 +62,7 @@ Instance.
  object shall be returned.
  - contentType - This parameter is OPTIONAL. Its value shall contain one or more media types.
 - The HTTP header fields can be defined in [dcmProperty](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#dcmproperty). _**Cache-Control=no-cache**_ indicates that whenever there is change in study, the cache will be invalidated and WADO data should be reloaded again from archive.
-- Use `dcmProperty: KeycloakClientID=dcm4chee-arc-ui` wherein `dcm4chee-arc-ui` is configured as a [Keycloak Client]
+- Use `dcmProperty: KeycloakClientID=wado-export` wherein `wado-export` is configured as a [Keycloak Client]
 - One may optionally choose to return image heights and widths by using optional query parameters in the URL as 
 
         dcmURI: wado:http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WADO&studyUID=[0]&seriesUID=[1]&objectUID=[2]&frameNumber=[3]&rows=64&columns=64&contentType=image/jpeg
