@@ -4,9 +4,9 @@ By enabling this feature, user can configure the pre fetch of WADO objects by a 
 [[/uml/wado-cache.svg]]
 
 ## Use Cases with Configuration
-- [[Simple Use Case]]
-- [[Extended Use Case]]
-- [[Combined Use Case]]
+- [[Prefetch WADO Bulkdata]]
+- [[Prefetch WADO Metadata]]
+- [[Prefetch WADO Bulkdata and Metadata]]
 
 ## Storage 
 This section is OPTIONAL and briefly explains Configuration of Storage of WADO objects' JPEG image data and/or metadata 
@@ -19,13 +19,13 @@ Using Archive UI :
 
 - Go to `Configuration page -> Devices tab -> dcm4chee-arc -> Device Extension -> Archive Device Extension -> Child Objects 
 -> Storage Descriptors`
-- For [[Simple Use Case]] and [[Combined Use Case]] add a new Storage Descriptor with following field values : 
+- For [[Prefetch WADO Bulkdata]] and [[Prefetch WADO Bulkdata and Metadata]] add a new Storage Descriptor with following field values : 
   
       Storage ID : wado-jpeg
       Storage URI : ${jboss.server.data.url}/wado/
       Storage Property : pathFormat={0020000D}/{0020000E}/{00080018}/{00081160}.jpeg
       Storage Property : checkMountFile=NO_MOUNT
-- For [[Extended Use Case]] and [[Combined Use Case]] add a new Storage Descriptor with following field values : 
+- For [[Prefetch WADO Metadata]] and [[Prefetch WADO Bulkdata and Metadata]] add a new Storage Descriptor with following field values : 
   
       Storage ID : wado-metadata
       Storage URI : ${jboss.server.data.url}/wado/
@@ -34,7 +34,7 @@ Using Archive UI :
 
 Using LDAP :
 
-- For [[Simple Use Case]] and [[Combined Use Case]]
+- For [[Prefetch WADO Bulkdata]] and [[Prefetch WADO Bulkdata and Metadata]]
 
         version: 1
         
@@ -45,7 +45,7 @@ Using LDAP :
         dcmProperty: pathFormat={0020000D}/{0020000E}/{00080018}/{00081160}.jpeg
         dcmProperty: checkMountFile=NO_MOUNT
 
-- For [[Extended Use Case]] and [[Combined Use Case]]
+- For [[Prefetch WADO Metadata]] and [[Prefetch WADO Bulkdata and Metadata]]
 
         version: 1
         
