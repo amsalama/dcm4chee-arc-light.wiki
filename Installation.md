@@ -515,7 +515,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
                 
     Running JBoss in domain mode should work, but was not yet tested.
 
-10. If you installed the JDBC Driver as a core module in step 7, you have to add it into the server configuration
+10. If you installed the JDBC Driver as a core module in step 8, you have to add it into the server configuration
     using JBoss CLI in a new console window:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
