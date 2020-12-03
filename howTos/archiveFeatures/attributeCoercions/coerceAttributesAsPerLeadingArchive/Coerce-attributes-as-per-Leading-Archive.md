@@ -1,2 +1,2 @@
-- [C-FIND Query](Proxy-query-requests-to-another-Archive)
-- [[Query Retrieve]]
+- [[Proxy-query-requests-to-another-Archive]]
+- [[Proxy-query-retrieve-requests-to-another-Archive]]
