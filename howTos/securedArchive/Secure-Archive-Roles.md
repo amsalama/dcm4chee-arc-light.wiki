@@ -29,7 +29,7 @@ one or more roles mapped to it.
     </tr>    
     <tr>
         <td rowspan="1">&lt;SUPER_USER_ROLE&gt;</td>
-        <td rowspan="1">Access to all functionality in archive UI. Security Alert - Emergency Override Started / Stopped audit emitted on logins by users with this role</td>
+        <td rowspan="1">Access to all functionality / RESTful services in archive UI. Additionally, <i>Security Alert - Emergency Override Started / Stopped</i> audits emitted on logins(-outs) by users with this role</td>
         <td colspan="2">Does not require [[UI Permission Configuration]].</td>
     </tr>
     <tr>
