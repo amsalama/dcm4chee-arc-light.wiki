@@ -30,7 +30,7 @@ one or more roles mapped to it.
     <tr>
         <td rowspan="1">&lt;SUPER_USER_ROLE&gt;</td>
         <td rowspan="1">Access to all functionality in archive UI. Security Alert - Emergency Override Started / Stopped audit emitted on logins by users with this role</td>
-        <td colspan="2">Does not require [[UI Permission Configuration]]. In default dockerized archive, this env variable has value as <i>admin</i>, but it may be decoupled to a different value for eg. <i>root</i>. Accordingly a <i>root</i> user with <i>root</i> role may be configured</td>
+        <td colspan="2">Does not require [[UI Permission Configuration]].</td>
     </tr>
     <tr>
         <td rowspan="1">ADMINISTRATOR</td>
