@@ -22,6 +22,7 @@
 - [[Forwarding of MPPS N‒CREATE and N‒SET messages]]
 - [[Instance Availability Notification]]
 - [[Invoke Image Display]]
+- [[Metrics]]
 - [[Multiple Archives with Direct Attached Storage sharing one DB]]
 - [[Patient Information in System and Audit log]]
 - [[Proxy retrieve requests to another Archive]] 
