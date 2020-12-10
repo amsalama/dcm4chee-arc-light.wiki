@@ -51,6 +51,7 @@ one or more roles mapped to it.
 
 As required by one's project needs, one may choose to decouple various roles by creating different users to restrict or 
 limit the functionalities / usage to only a certain group of users mapped to a particular type of role. 
-For eg. in default dockerized archive, _SUPER_USER_ROLE_ environment variable is set to _admin_, but it may be decoupled 
-to a different value by setting it to for eg. _root_. Accordingly, a _root_ user may be configured with _root_ role 
-mapped to it. Similarly, one may choose to separate a Wildfly administrator from a normal _admin_ user and so on.  
+For eg. 
+- In default dockerized archive, _SUPER_USER_ROLE_ environment variable is set to _admin_, but it may be decoupled 
+to a different value by setting it to for eg. _root_. To enable using archive by super users, a _root_ role and _root_ user shall be configured with _root_ role mapped to it in Keycloak's admin console. 
+- Similarly, one may choose to separate a Wildfly administrator from a normal _admin_ user and so on.  
