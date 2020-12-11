@@ -1,5 +1,5 @@
 Install Secured DCM4CHEE Archive light 5.x
-==========================================
+========================================== 
 
 Follow [Database](Installation#initialize-database) configuration. Configure basic [LDAP](Installation#setup-ldap-server) 
 needed for archive. This page guides with new installation of secured version of archive which explains configuration 
@@ -126,7 +126,7 @@ the port, if you used a different port while doing the changes in the `$KEYCLOAK
 file as explained in one of the points above.
 - Go to the `Administration console` and login with the user you created above. 
 - Add a new realm and name it as `dcm4che`.
-- Next create a client as `dcm4chee-arc-ui`. Enter values for following fields as shown below, rest shall be kept 
+- Next create an OIDC client as `dcm4chee-arc-ui`. Enter values for following fields as shown below, rest shall be kept 
 unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 values which can be added using the `+ (Add)` option.
     ````
     Root URL            : https://localhost:8443/dcm4chee-arc/ui2
@@ -214,6 +214,30 @@ for following fields as shown below, rest shall be kept unchanged.
     realm-management roles have been assigned to this user.
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
+
+### Register the WildFly Administration Console as OIDC client in Keycloak
+
+One may also protect access to the [Wildfly Adminstration Console with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
+
+- Create another OIDC client with `wildfly-console` as `Client ID`. Enter values for following fields as shown below, rest 
+shall be kept unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 values which can be added using the 
+`+ (Add)` option.
+
+    ````
+    Root URL            : https://localhost:9993/console
+    Admin URL           : https://localhost:9993/console
+    Web Origins         : http://localhost:9990
+                        : https://localhost:9993
+    Valid Redirect URI  : http://localhost:9990/console
+                          https://localhost:9993/console
+    ````
+
+- Create a role `ADMINISTRATOR` and a new user and map this role to the new created user. Alternatively, one may reuse 
+the above created `admin` user and map this `ADMINISTRATOR` role to it.
+
+Sign out, before verifying that accessing the WildFly Administration Console at `http://localhost:9990` or
+`https://localhost:9993` will redirect you to the login page of Keycloak. Sign in with the newly created User/Password or
+`admin`/`admin`.
 
 ### Wildfly Configuration
 
