@@ -111,7 +111,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:12.2-22
+           -d dcm4che/postgres-dcm4chee:13.1-23
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -136,7 +136,7 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.22.2 to 5.22.6,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.22.2 to 5.23.0,
 apply the update scripts for the previous versions, e.g.:
 ```
 $ docker exec slapd-container-name update-data 5.22.3
@@ -145,26 +145,9 @@ $ docker exec slapd-container-name update-data 5.22.5
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.22.6
+$ docker exec slapd-container-name update-data 5.23.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
-```
-If one made structural changes to the provided default configuration, then adjust the provided LDIF files -
-extracting them from the container:
-```
-$ docker cp slapd-container-name:/etc/ldap/data /tmp
-$ ls -1 /tmp/data/update*
-/tmp/data/update-config-5.2.0.ldif
-/tmp/data/update-config-5.2.1.ldif
-:
-/tmp/data/update-config-5.22.4.ldif
-/tmp/data/update-config-5.22.5.ldif
-/tmp/data/update-config-5.22.6.ldif
-```
-according to one's changes, before applying them oneself. E.g:
-```console
-$ docker exec -i slapd-container-name su -c 'ldapmodify -xw ${LDAP_CONFIGPASS} -D cn=admin,${LDAP_BASE_DN}' < /tmp/data/update-config-5.22.6.ldif'
-modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 ```
 
 Since v5.6.0, user names and passwords for the secured version are stored in LDAP. For upgrading from
@@ -256,6 +239,10 @@ modifying entry "cn=config"
 
 **before** you can enable TLS by ENV `LDAP_URLS`.
 
+## Upgrading PostgreSQL major version
+Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `12.2-22` to `12.5-23`.
+s. [PostgreSQL Documentation, Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/13/upgrading.html)
+
 ## Run new version of PostgreSQL Server
 Run new version of PostgreSQL Server, mounting the same host directories as used with
 the previous version, e.g.:
@@ -268,7 +255,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:12.2-22
+           -d dcm4che/postgres-dcm4chee:12.5-23
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
@@ -279,22 +266,21 @@ Creating dcm4cheearc_db_1   ... done
 ```
 
 ## Update PostgreSQL
-(e.g. from 5.22.5 to 5.22.6).
-Not needed for upgrading from a version which differs only in the third component of the version number
+Not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.22.5 to 5.22.6).
 
 Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.19.x to 5.21.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.20.x to 5.22.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.20
 $ docker exec postgres-container-name update-schema 5.21
+$ docker exec postgres-container-name update-schema 5.22
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.22
+$ docker exec postgres-container-name update-schema 5.23
 ALTER TABLE
 :
 ```
@@ -303,18 +289,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5.22-1
+$ docker exec postgres-container-name update-schema 5.23-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5.22-2
+$ docker exec postgres-container-name update-schema 5.23-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5.22-3
+$ docker exec postgres-container-name update-schema 5.23-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
@@ -357,7 +343,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.22.6
+           -d dcm4che/dcm4chee-arc-psql:5.23.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -369,14 +355,23 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.50-22.5 dcm4che/dcm4chee-arc-psql:5.22.5
-Untagged: dcm4che/slapd-dcm4chee:2.4.50-22.5
-Untagged: dcm4che/slapd-dcm4chee@sha256:1ccc415ee1771ab8ccb839872b95c23f7625a8a8030d7a3e9eb09c34ff94f80b
-Untagged: dcm4che/dcm4chee-arc-psql:5.22.5
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:1a4c165bed06ad7c7daaf9f8526fce0145b674ad7154000a0eeff0ce2774d6e4
-Deleted: sha256:339bf86ede1ba8e576b4703babec02f8335f2499c3949f5dd678a12d4381d3e9
-Deleted: sha256:5893f5ebc9f14923b70626970eae3899443d724e87a02c375b71c5ee0c8bdf56
-Deleted: sha256:94c9e11ef2d0d74c85567f44a3d358f6a4b861043a26614c600d80558866aa45
-Deleted: sha256:62d973e6f80f05b25229aac47b277793776fa6776b18e371aef85a4105ff07cc
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.50-22.6 dcm4che/dcm4chee-arc-psql:5.22.6 dcm4che/postgres-dcm4chee:12.2-22
+Untagged: dcm4che/slapd-dcm4chee:2.4.50-22.6
+Untagged: dcm4che/slapd-dcm4chee@sha256:558b16afffe7f3769febdaa60e64c6d491ba92eb94aab8a32f202546f43a1d82
+Deleted: sha256:ff419179d19bd54d26be4a5bfa6d3f2069757e0c631377a0edc39637582ea27d
+Deleted: sha256:8337652e235fbaedece0ebcc4b30ffa9f202f01be900f3c340197914f0ee72bb
+Deleted: sha256:20f195889eb7042a189fea562e43d131867cc4fe137d701a6e8bc9f4950453e4
+Deleted: sha256:4168a569cdead53e65e82d117cdeaf7c3c971782e62b0b4b82949f2fb4cacb52
+Untagged: dcm4che/dcm4chee-arc-psql:5.22.6
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:5ca18c4f1fb6c7cd1aa9e7a0a693ee6585da94cee7975189fe0d0daf425afded
+Deleted: sha256:8f8b8a3192662e4e21677cec51e79af12387344502fcde6e42dec99c18a9613e
+Deleted: sha256:d0dd79bc6755460897064232e656f5fbccdbefc56591de41e5a6e8b8448de732
+Deleted: sha256:d163714c3901b4b0544721c2698f20eea9468925f25d837b417fc1543898a6e2
+Deleted: sha256:bd155ec6ccda73fbfb1e8d4d56f1e1047cb849d9f7587ea5c3b1160947b6e0bd
+Untagged: dcm4che/postgres-dcm4chee:12.2-22
+Untagged: dcm4che/postgres-dcm4chee@sha256:2b34eda2f920180ef1ba21b72f3e1675f895bc1c3af72ccc0f4ee3199716d336
+Deleted: sha256:4d00cb7077fbbe31a05150881ba50a4fd6a96dd6f6b38eaf9306aed45bdf5d53
+Deleted: sha256:4d993d467850e3d64d0540c41a0cb59e5d5e47c49d403c55f3d8916c16f7d233
+Deleted: sha256:a806886b86fbd6184f49cedaa11f7a6ace624babf8a1a3a9364698d620175d6c
 :
 ```
