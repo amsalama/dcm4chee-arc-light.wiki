@@ -5,6 +5,7 @@
 - [[Handle Unknown UIDs in audit logs]]
 - [[Send Audit messages to Multiple Audit Loggers]]
 - [[Supported Audit Messages and Events]]
+- [[View Audit Messages in Kibana]]
 
 ### Attribute Coercions
 - [[Anonymize objects on Retrieve]]
