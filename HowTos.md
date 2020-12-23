@@ -1,5 +1,6 @@
 ## Archive Features
 ### Audit Logging
+- [[Authentication and logging HTTP proxy to Kibana]]
 - [[Emission of Audit Messages]]
 - [[Handle Unknown UIDs in audit logs]]
 - [[Send Audit messages to Multiple Audit Loggers]]
