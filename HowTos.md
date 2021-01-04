@@ -172,4 +172,5 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Running ApacheDS on Docker]]
 - [[Use Custom Keystore with Archive]]
 - [[Weasis Viewer Integration]]
+- [[Deploy Docker Images to Kubernetes]]
 
