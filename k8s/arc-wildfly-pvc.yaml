@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arc-wildfly-pvc
+spec:
+  storageClassName: local-storage
+  volumeName: arc-wildfly-pv
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Mi
