@@ -800,8 +800,7 @@ before invoking:
 microk8s kubectl apply keycloak-deployment.yaml
 ```
 
-To expose the Keycloak endpoints to external Web Browsers and other deployed applications
-- particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
+To expose the Keycloak endpoints to external Web Browsers and other deployed applications - particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
 ```yaml
 apiVersion: v1
 kind: Service
