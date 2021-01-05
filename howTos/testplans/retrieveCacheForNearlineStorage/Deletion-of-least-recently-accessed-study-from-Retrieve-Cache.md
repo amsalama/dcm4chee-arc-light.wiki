@@ -74,8 +74,8 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 
 - Ensure that you have studies both on `fs1` and `retrieve-cache` storage systems.
 
-- Once the polling interval has been reached and the space on retrieve-cache storage system is below the configured threshold 
-limit, the object(s) of studies which are least recently accessed are start getting deleted. Below is an example of how 
+- Once the polling interval has been reached, and the space on retrieve-cache storage system is below the configured threshold 
+limit, the object(s) of studies which are least recently accessed start getting deleted. Below is an example of how 
 it is seen in Wildfly server log
 
 
@@ -100,7 +100,7 @@ it is seen in Wildfly server log
 - Note that the least recently accessed studies are deleted only if they are also available on `fs1` storage system. Hence 
 `dcmExportStorageID` need to be configured as shown above in [configuration](Deletion-of-least-recently-accessed-study-from-Retrieve-Cache#configuration)
 
-- Repeat the test by ensuring that complete study is present on `fs1`, but only some of the object(s) of study are available on 
+- Repeat the test by ensuring that complete study is present on `fs1`, but only some object(s) of study are available on 
 `retrieve-cache`. Once polling interval is reached, object(s) of study get deleted from `retrieve-cache` as can be seen in below 
 Wildfly server log.
 
