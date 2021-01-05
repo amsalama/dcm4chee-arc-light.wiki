@@ -2,6 +2,7 @@
 - [[Upgrade]]
 - [[Running on Docker]]
 - [[Upgrade on Docker]]
+- [[Deploy Docker Images to Kubernetes]]
 - [[IHE Integration Statement]]
 - [DICOM Conformance Statement](http://dcm4chee-arc-cs.readthedocs.org)
 - [HL7 Conformance Statement](http://dcm4chee-arc-hl7cs.readthedocs.org)
