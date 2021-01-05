@@ -2,7 +2,7 @@ Alternatively to [[Running on Docker]], Docker images may also be deployed to a 
 
 Following steps describes how to deploy to a local Kubernetes Cluster provided by [Canonical MicroK8s](https://microk8s.io/).
 
-#### Install MicroK8s
+### Install MicroK8s
 
 So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 20.04 LTS was tested:
 
@@ -48,7 +48,7 @@ So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 2
    Address: 192.168.2.145
    ```
    
-#### (Optional) [Setup a multi-node cluster](https://microk8s.io/docs/clustering)
+### (Optional) [Setup a multi-node cluster](https://microk8s.io/docs/clustering)
 
 If you want to distribute the individual archive services over several nodes, you have to install MicroK8s on each of the nodes, but you only need to enable `dns` and `storage` add-ons and adjust the coredns configure on the initial node.
    
@@ -61,7 +61,7 @@ on the initial node, which prints a microk8s join command which should be execut
 microk8s join 192.168.2.145:25000/e27a206f7347358adb9719b1588694b8
 ```
 
-#### Create [Opaque Secrets](https://kubernetes.io/docs/concepts/configuration/secret/#opaque-secrets) for accessing
+### Create [Opaque Secrets](https://kubernetes.io/docs/concepts/configuration/secret/#opaque-secrets) for accessing
 - LDAP, e.g.:
   ```
   microk8s kubectl create secret generic ldap-secret \
@@ -84,7 +84,7 @@ microk8s join 192.168.2.145:25000/e27a206f7347358adb9719b1588694b8
     --from-literal=MYSQL_ROOT_PASSWORD=secret
   ```
 
-#### Deploy Elasticsearch
+### Deploy Elasticsearch
 
 Ensure necessary [System Configuration for Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html)
 for the node running Elasticsearch. Particularly [disable swapping](https://www.elastic.co/guide/en/elasticsearch/reference/current/setup-configuration-memory.html)
@@ -206,7 +206,7 @@ and invoke:
 microk8s kubectl apply elasticsearch-service.yaml
 ```
 
-#### Deploy Logstash
+### Deploy Logstash
 
 To ensure that Logstash has write access to the file used to persist the fingerprint of the last audit message
 you have to mount the file or parent directory specified by environment variable [HASH_FILE](https://github.com/dcm4che-dockerfiles/logstash-dcm4chee#hashtree_file)
@@ -346,7 +346,7 @@ and invoke:
 microk8s kubectl apply elasticsearch-service.yaml
 ```
 
-#### Deploy Kibana
+### Deploy Kibana
 
 Create [`kibana-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-deployment.yaml):
 ```yaml
@@ -423,7 +423,7 @@ and invoke:
 microk8s kubectl apply kibana-service.yaml
 ```
 
-#### Deploy LDAP Server
+### Deploy LDAP Server
 
 Create [`ldap-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/ldap-deployment.yaml):
 ```yaml
@@ -522,7 +522,7 @@ and invoke:
 microk8s kubectl apply ldap-service.yaml
 ```
 
-#### Deploy PostgreSQL
+### Deploy PostgreSQL
 
 Create [`db-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/db-deployment.yaml):
 ```yaml
@@ -607,7 +607,7 @@ and invoke:
 microk8s kubectl apply db-service.yaml
 ```
 
-#### Deploy MariaDB (used by Keycloak)
+### Deploy MariaDB (used by Keycloak)
 
 Create [`mariadb-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/mariadb-deployment.yaml):
 ```yaml
@@ -692,7 +692,7 @@ and invoke:
 microk8s kubectl apply mariadb-service.yaml
 ```
 
-#### Deploy Keycloak
+### Deploy Keycloak
 
 Create [`keycloak-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-deployment.yaml):
 ```yaml
@@ -834,7 +834,7 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply keycloak-service.yaml
 ```
 
-#### Register Keyclock Gatekeeper as OIDC client in Keycloak
+### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
 Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
@@ -843,7 +843,8 @@ Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace
 the URL.
 
 [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
-`kibana` as `Client ID` and `https://<elk-node>:8643` as `Root URL`. You may change the `Access Type` to
+`kibana` as `Client ID` and `https://test.ng:8643` as `Root URL`  - you have to replace `test-ng` by the
+hostname of the/a node exposing the Keycloak Gatekeeper endpoint. You may change the `Access Type` to
 `confidential` in the client `Settings` tab:
 
 [[/images/keycloak-client-kibana.png]]
@@ -858,7 +859,7 @@ and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any
 
 [[/images/keycloak-client-kibana-mapper.png]].
 
-#### Deploy Keycloak Gatekeeper securing Kibana
+### Deploy Keycloak Gatekeeper securing Kibana
 
 Create [`kibana-gatekeeper-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-gatekeeper-deployment.yaml):
 ```yaml
@@ -970,7 +971,7 @@ to the IP address(es) of the node(s) on which the endpoint shall be exposed and 
 microk8s kubectl apply kibana-gatekeeper-service.yaml
 ```
 
-#### Deploy the Archive
+### Deploy the Archive
 
 Create [`arc-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/arc-deployment.yaml):
 ```yaml
@@ -1140,7 +1141,7 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply arc-service.yaml
 ```
 
-#### Register the Archive UI as OIDC client in Keycloak
+### Register the Archive UI as OIDC client in Keycloak
 
 Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
@@ -1149,7 +1150,8 @@ Keycloak and the Archive Container, you also have to replace `dcm4che` by the th
 
 [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with
 `dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
-and `https://test-ng:8443/dcm4chee-arc/ui2` as `Root URL`.
+and `https://test-ng:8443/dcm4chee-arc/ui2` as `Root URL` - replacing `test-ng` by the hostname of
+the/a node exposing the Archive endpoint(s).
 
 If you want to be able to access the Archive UI also at `http://test-ng:8080/dcm4chee-arc/ui2`, you have to
 add `http://test-ng:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://test-ng:8080` as
@@ -1158,12 +1160,13 @@ add `http://test-ng:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http:/
 [[/images/keycloak-client-dcm4chee-arc-ui.png]]
 
 
-#### Register the WildFly Administration Console as OIDC client in Keycloak
+### Register the WildFly Administration Console as OIDC client in Keycloak
 
 Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak).
 
 You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
-the Archive container - as `Client ID` and `https://test-ng:9993/console` as `Root URL`.
+the Archive container - as `Client ID` and `https://test-ng:9993/console` as `Root URL` - replacing `test-ng` by the
+hostname of the/a node exposing the Archive endpoint(s).
 
 Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
 port, there is **no** need to add also `http://test-ng:9993/console` as `Valid Redirect URI` in the client
@@ -1174,3 +1177,73 @@ Only users with role `ADMINISTRATOR` are permitted to access the WildFly Adminis
 Sign out, before verifying that accessing the WildFly Administration Console at `http://test-ng:9990` or
 `https://test-ng:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
 `admin`/`admin`.
+
+### Verify status of deployments and services
+
+- List all Deployments
+    ```
+    microk8s kubectl get deployments -o wide
+    ```
+    ```
+    NAME                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS          IMAGES                                    SELECTOR
+    logstash            1/1     1            1           31m   logstash            dcm4che/logstash-dcm4chee:7.9.1-11        app=logstash
+    keycloak            1/1     1            1           20m   keycloak            dcm4che/keycloak:11.0.3                   app=keycloak
+    elasticsearch       1/1     1            1           35m   elasticsearch       elasticsearch:7.9.1                       app=elasticsearch
+    db                  1/1     1            1           24m   db                  dcm4che/postgres-dcm4chee:13.1-23         app=db
+    kibana              1/1     1            1           30m   kibana              kibana:7.9.1                              app=kibana
+    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.4.50-23.0        app=ldap
+    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.23.0-secure   app=arc
+    mariadb             1/1     1            1           24m   mariadb             mariadb:10.4.17                           app=mariadb
+    kibana-gatekeeper   1/1     1            1           4m    kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
+    ```
+
+- List all deployed Pods
+    ```
+    microk8s kubectl get pods -o wide
+    ```
+    ```
+    NAME                                 READY   STATUS    RESTARTS   AGE     IP            NODE      NOMINATED NODE   READINESS GATES
+    logstash-5b9bcb846-27hvt             1/1     Running   1          31m     10.1.136.17   test-ng   <none>           <none>
+    keycloak-86749b8464-l729m            1/1     Running   1          19m     10.1.136.15   test-ng   <none>           <none>
+    elasticsearch-9f6b78fb8-kc2gv        1/1     Running   1          34m     10.1.136.18   test-ng   <none>           <none>
+    db-59b5bd547d-69nsl                  1/1     Running   1          23m     10.1.136.19   test-ng   <none>           <none>
+    kibana-7cb796555f-hqxpt              1/1     Running   1          30m     10.1.136.21   test-ng   <none>           <none>
+    ldap-6cf9fdb69f-nlvng                1/1     Running   1          27m     10.1.136.23   test-ng   <none>           <none>
+    arc-774cb547d6-5bdb5                 1/1     Running   1          19m     10.1.136.24   test-ng   <none>           <none>
+    mariadb-686547dd68-lz9db             1/1     Running   1          23m     10.1.136.25   test-ng   <none>           <none>
+    kibana-gatekeeper-6b4db9d64d-qhv2r   1/1     Running   0          3m31s   10.1.136.26   test-ng   <none>           <none>
+    ```
+
+- List all Services
+    ```
+    microk8s kubectl get services -o wide
+    ```
+    ```
+    NAME                TYPE        CLUSTER-IP       EXTERNAL-IP     PORT(S)                                                                     AGE     SELECTOR
+    kubernetes          ClusterIP   10.152.183.1     <none>          443/TCP                                                                     22h     <none>
+    elasticsearch       ClusterIP   None             <none>          9200/TCP,9300/TCP                                                           34m     app=elasticsearch
+    logstash            ClusterIP   None             <none>          12201/UDP,8514/UDP,8514/TCP,6514/TCP                                        31m     app=logstash
+    kibana              ClusterIP   None             <none>          3100/TCP                                                                    30m     app=kibana
+    ldap                ClusterIP   None             <none>          389/TCP,636/TCP                                                             27m     app=ldap
+    db                  ClusterIP   None             <none>          5432/TCP                                                                    24m     app=db
+    mariadb             ClusterIP   None             <none>          3306/TCP                                                                    24m     app=mariadb
+    keycloak            ClusterIP   10.152.183.163   192.168.2.145   8880/TCP,8843/TCP,8990/TCP,8993/TCP                                         17m     app=keycloak
+    kibana-gatekeeper   ClusterIP   10.152.183.103   192.168.2.145   8643/TCP                                                                    3m57s   app=kibana-gatekeeper
+    arc                 ClusterIP   10.152.183.36    192.168.2.145   8080/TCP,8443/TCP,9990/TCP,9993/TCP,11112/TCP,2762/TCP,2575/TCP,12575/TCP   3m48s   app=arc
+    ```
+
+- Alternatively deploy Kubernetes Dashbord
+    ```
+    microk8s dashboard-proxy
+    ```
+    ```
+    Checking if Dashboard is running.
+    Warning: apiregistration.k8s.io/v1beta1 APIService is deprecated in v1.19+, unavailable in v1.22+; use apiregistration.k8s.io/v1 APIService
+    Waiting for Dashboard to come up.
+    Dashboard will be available at https://127.0.0.1:10443
+    Use the following token to login:
+    eyJhbGciOiJSUzI1NiIsImtpZCI6InU0OTZpLUJrbFRCcmdBWnFzTG5Gb05vY09SY1RWNWQtTjd5cjdkdnZsTUUifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2VydmljZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJkZWZhdWx0LXRva2VuLXdxcnM4Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6ImRlZmF1bHQiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiI4ZjMwZWU2OC02YTkyLTQ2Y2ItYTk2ZS0xMWM1MDUyNTg4NDQiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06ZGVmYXVsdCJ9.T_L24S4eVdiavBTyExalCCydyBp2S4P3yune50R0QWZDLHscX0GGR-Tqn0OH1kanvyuoDlRptOuqQ6Um9BNP2sImxep6SiArCDzTUnhmPnO0ke3AiAmzvIqDI6SxKbGckfknVfzsQkRNwERtGOM1pW-bEH-XL2d0DVzDdS9SFqbbGLnzVrsvuh7JWnOzCS2MPJ10_bUfh1lR5OunOIl1Pu7uS_PGNDEsZ6T-6sue6JWcBnzhmw-e1qzV5u2Iuw8B7X3hlMAZV89PU7L6xf4XF9wwHWocc__epwWTNnN4h2WxmTz51IUy0TVcA4ii7yovuV93YSEg4_CVP1qbkBjUrQ
+    ```
+    and access the Dashboard URL with any Web browser:
+
+    [[/images/kubernetes-dashboard.png]]
