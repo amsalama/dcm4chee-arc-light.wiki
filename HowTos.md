@@ -2,6 +2,7 @@
 ### Audit Logging
 - [[Emission of Audit Messages]]
 - [[Handle Unknown UIDs in audit logs]]
+- [[Secure Kibana using OAuth2 Proxy]]
 - [[Send Audit messages to Multiple Audit Loggers]]
 - [[Supported Audit Messages and Events]]
 - [[View Audit Messages in Kibana]]
