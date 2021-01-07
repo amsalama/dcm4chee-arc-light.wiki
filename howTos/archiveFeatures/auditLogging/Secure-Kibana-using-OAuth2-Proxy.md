@@ -67,17 +67,36 @@ services:
       - /var/local/dcm4chee-arc/oauth2proxy/certs:/etc/certs
 ````
 
-`OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
+  - `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
 [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to use for TLS support. 
 To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Proxy, replace the certificate provided in 
 `/etc/certs/cert.pem` of the docker image:
+  [[/images/cert.png]]
 
-[[/images/cert.png]]
-
-by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
+   by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
 trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
 `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
+  - `OAUTH2_PROXY_PROVIDER` specifies the OAuth provider.
+  - `OAUTH2_PROXY_CLIENT_ID` specifies the Client ID used to authenticate to the Keycloak Server.
+  - `OAUTH2_PROXY_CLIENT_SECRET` specifies the Client Secret used to authenticate to the Keycloak Authentication Server.
+  - `OAUTH2_PROXY_UPSTREAMS` specifies Kibana http URL `http://kibana:5601` as upstream endpoint.
+  - `OAUTH2_PROXY_REDIRECT_URL` specifies the redirection URL for the Keycloak Authentication Server callback URL. 
+  - `OAUTH2_PROXY_LOGIN_URL` specifies the Authentication endpoint. 
+  - `OAUTH2_PROXY_REDEEM_URL` specifies the Token redemption endpoint. 
+  - `OAUTH2_PROXY_VALIDATE_URL` specifies the Access token validation endpoint. 
+  - `OAUTH2_PROXY_EMAIL_DOMAINS` as `*` specifies to authenticate any email. 
+  - `OAUTH2_PROXY_COOKIE_SECRET` specifies the seed string for secure cookies (optionally base64 encoded). 
+  - `OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification. 
+  - `OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY` as `true` skip validation of certificates presented when using HTTPS 
+  providers. If this environment variable is not set, then to avoid SSL Handshake errors, one has to ensure that the CA 
+  is added to `/etc/ssl/certs/ca-certificates.crt` inside the OAuth2 Proxy container. 
+  - `OAUTH2_PROXY_AUTH_LOGGING` and `OAUTH2_PROXY_REQUEST_LOGGING` are optional and may be set to `true` to log 
+  authentication attempts and requests (for debugging purposes).
+  - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
+  `Sign-on with Keycloak` and directly show the Keycloak login page.
 
+Note : Replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+  
 ## Verification
 
 - Access `http://<docker-host>:8743`. After accepting and proceeding with the certificate security warnings, this should 
