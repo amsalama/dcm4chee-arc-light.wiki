@@ -88,8 +88,8 @@ trusted issuer; bind mount the PEM files with the certificate and corresponding 
   - `OAUTH2_PROXY_COOKIE_SECRET` specifies the seed string for secure cookies (optionally base64 encoded). 
   - `OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification. 
   - `OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY` as `true` skip validation of certificates presented when using HTTPS 
-  providers. If this environment variable is not set, then to avoid SSL Handshake errors, one has to ensure that the CA 
-  is added to `/etc/ssl/certs/ca-certificates.crt` inside the OAuth2 Proxy container. 
+  providers. Alternatively, one may set `OAUTH2_PROXY_PROVIDER_CA_FILES: /etc/certs/cacert.pem` if certificate is to be 
+  validated using an authorized CA.
   - `OAUTH2_PROXY_AUTH_LOGGING` and `OAUTH2_PROXY_REQUEST_LOGGING` are optional and may be set to `true` to log 
   authentication attempts and requests (for debugging purposes).
   - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
