@@ -18,23 +18,18 @@ configuration.
   
   [[/images/confidential-client-secret.png]]
 
-  Also, create a `Group Memebership` mapper for it as shown below.
+  Also, create a `User Realm Role` mapper for it as shown below.
   
-  [[/images/groupMapper.png]]
-
-- Create a group in the `Groups` which shall be used later in the OAuth2 Proxy configuration. The user(s) which shall be 
-allowed access to Kibana shall join this group as explained in the next step.
-
-  [[/images/adminGroup.png]]
+  [[/images/userRealmRoleMapper.png]]
 
 - Go to the desired user in `Users` which shall be allowed access to Kibana. Add an (dummy) email to the user. 
 
   [[/images/add-email-to-user.png]]
-  
-  Next, go to its `Groups` tab and enable this user to join the `adminGroup` created in the above point.
-  [[/images/join-user-to-adminGroup.png]]
+
 
 ### OAuth2 Proxy
+
+#### Configuring proxy for secured http
 
 ````
 version: "3"
@@ -57,14 +52,41 @@ services:
       OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8743/oauth2/callback"
       OAUTH2_PROXY_CLIENT_ID: oauth2proxy-kibana
       OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d
-      OAUTH2_PROXY_KEYCLOAK_GROUP: "/adminGroup"
       OAUTH2_PROXY_EMAIL_DOMAINS: "*"
       OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
-      OAUTH2_PROXY_COOKIE_SECRET: OAuthKibanaTests
+      OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
       OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
       OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
     volumes:
       - /var/local/dcm4chee-arc/oauth2proxy/certs:/etc/certs
+````
+
+#### Configuring proxy for http
+
+````
+version: "3"
+services:
+  kibana-oauth:
+    image: quay.io/oauth2-proxy/oauth2-proxy:v6.1.1-amd64
+    ports:
+      - "4180:4180"
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_PROVIDER: keycloak
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_COOKIE_SECURE: "false"
+      OAUTH2_PROXY_REQUEST_LOGGING: "true"
+      OAUTH2_PROXY_AUTH_LOGGING: "true"
+      OAUTH2_PROXY_SCOPE: openid
+      OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
+      OAUTH2_PROXY_LOGIN_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/auth"
+      OAUTH2_PROXY_REDEEM_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/token"
+      OAUTH2_PROXY_VALIDATE_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/userinfo"
+      OAUTH2_PROXY_REDIRECT_URL: "http://<docker-host>:4180/oauth2/callback"
+      OAUTH2_PROXY_CLIENT_ID: oauth2proxy-kibana
+      OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
 ````
 
   - `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
@@ -90,6 +112,8 @@ trusted issuer; bind mount the PEM files with the certificate and corresponding 
   - `OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY` as `true` skip validation of certificates presented when using HTTPS 
   providers. Alternatively, one may set `OAUTH2_PROXY_PROVIDER_CA_FILES: /etc/certs/cacert.pem` if certificate is to be 
   validated using an authorized CA.
+  - `OAUTH2_PROXY_COOKIE_SECURE` environment variable is by default set to `true`. In order to use OAuth2 proxy over 
+  http, explicitly set this flag to `false`.
   - `OAUTH2_PROXY_AUTH_LOGGING` and `OAUTH2_PROXY_REQUEST_LOGGING` are optional and may be set to `true` to log 
   authentication attempts and requests (for debugging purposes).
   - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
@@ -99,8 +123,8 @@ Note : Replace _\<docker-host>_ by the hostname of the docker host, which must b
   
 ## Verification
 
-- Access `http://<docker-host>:8743`. After accepting and proceeding with the certificate security warnings, this should 
-redirect to Keycloak login page.
+- Access `https://<docker-host>:8743`. After accepting and proceeding with the certificate security warnings, this should 
+redirect to Keycloak login page. Alternatively, if OAuth2 Proxy is configured to be used over http, access `http://<docker-host>:4180`.
 - Login with the desired user credentials.
 - On successful authentication the Kibana home page is displayed.
 
