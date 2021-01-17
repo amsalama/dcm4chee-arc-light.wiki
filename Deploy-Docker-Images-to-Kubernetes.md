@@ -180,7 +180,7 @@ Adjust
 ```
 to the hostname of the node running Elasticsearch and invoke:
 ```
-microk8s kubectl apply elasticsearch-deployment.yaml
+microk8s kubectl apply -f elasticsearch-deployment.yaml
 ```
 
 To expose Elasticsearch endpoints to other deployed applications - particular to Logstash - create [`elasticsearch-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/elasticsearch-service.yaml):
@@ -203,7 +203,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply elasticsearch-service.yaml
+microk8s kubectl apply -f elasticsearch-service.yaml
 ```
 
 ### Deploy Logstash
@@ -312,7 +312,7 @@ Adjust
 ```
 to the hostname of the node running Logstash and invoke:
 ```
-microk8s kubectl apply logstash-deployment.yaml
+microk8s kubectl apply -f logstash-deployment.yaml
 ```
 
 To expose Logstash endpoints to other deployed applications - particular to Keycloak and to the Archive - create [`logstash-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/logstash-service.yaml):
@@ -343,7 +343,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply elasticsearch-service.yaml
+microk8s kubectl apply -f elasticsearch-service.yaml
 ```
 
 ### Deploy Kibana
@@ -399,7 +399,7 @@ Adjust
 ```
 to the hostname of the node running Kibana and invoke:
 ```
-microk8s kubectl apply kibana-deployment.yaml
+microk8s kubectl apply -f kibana-deployment.yaml
 ```
 
 To expose the Kibana endpoint to other deployed applications - particular to Keycloak Gatekeeper - create [`kibana-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-service.yaml):
@@ -420,7 +420,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply kibana-service.yaml
+microk8s kubectl apply -f kibana-service.yaml
 ```
 
 ### Deploy LDAP Server
@@ -496,7 +496,7 @@ to the hostname of the node running LDAP and
 ```
 to the hostname of the/a node exposing the Archive endpoints and invoke:
 ```
-microk8s kubectl apply ldap-deployment.yaml
+microk8s kubectl apply -f ldap-deployment.yaml
 ```
 
 To expose the LDAP endpoints to other deployed applications - particular to Keycloak and to the Archive - create [`ldap-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/ldap-service.yaml):
@@ -519,7 +519,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply ldap-service.yaml
+microk8s kubectl apply -f ldap-service.yaml
 ```
 
 ### Deploy PostgreSQL
@@ -584,7 +584,7 @@ Adjust
 ```
 to the hostname of the node running PostgreSQL and invoke:
 ```
-microk8s kubectl apply db-deployment.yaml
+microk8s kubectl apply -f db-deployment.yaml
 ```
 
 To expose the PostgreSQL endpoint to other deployed applications - particular to the Archive - create [`db-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/db-service.yaml):
@@ -604,7 +604,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply db-service.yaml
+microk8s kubectl apply -f db-service.yaml
 ```
 
 ### Deploy MariaDB (used by Keycloak)
@@ -669,7 +669,7 @@ Adjust
 ```
 to the hostname of the node running MariaDB and invoke:
 ```
-microk8s kubectl apply mariadb-deployment.yaml
+microk8s kubectl apply -f mariadb-deployment.yaml
 ```
 
 To expose the MariaDB endpoint to other deployed applications - particular to Keycloak - create [`mariadb-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/mariadb-service.yaml):
@@ -689,7 +689,7 @@ spec:
 ```
 and invoke:
 ```
-microk8s kubectl apply mariadb-service.yaml
+microk8s kubectl apply -f mariadb-service.yaml
 ```
 
 ### Deploy Keycloak
@@ -797,7 +797,7 @@ by
 ```
 before invoking:
 ```
-microk8s kubectl apply keycloak-deployment.yaml
+microk8s kubectl apply -f keycloak-deployment.yaml
 ```
 
 To expose the Keycloak endpoints to external Web Browsers and other deployed applications - particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
@@ -830,7 +830,7 @@ Adjust
 ```
 to the IP address(es) of the node(s) on which the endpoints shall be exposed and invoke:
 ```
-microk8s kubectl apply keycloak-service.yaml
+microk8s kubectl apply -f keycloak-service.yaml
 ```
 
 ### Register Keyclock Gatekeeper as OIDC client in Keycloak
@@ -940,7 +940,7 @@ to the value copied from `Credentials` tab of the OIDC client for Keyclock Gatek
 
 Invoke:
 ```
-microk8s kubectl apply kibana-gatekeeper-deployment.yaml
+microk8s kubectl apply -f kibana-gatekeeper-deployment.yaml
 ```
 
 To expose the Keycloak Gatekeeper endpoint to external Web Browsers create [`kibana-gatekeeper-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-gatekeeper-service.yaml):
@@ -967,7 +967,7 @@ Adjust
 ```
 to the IP address(es) of the node(s) on which the endpoint shall be exposed and invoke:
 ```
-microk8s kubectl apply kibana-gatekeeper-service.yaml
+microk8s kubectl apply -f kibana-gatekeeper-service.yaml
 ```
 
 ### Deploy the Archive
@@ -1096,7 +1096,7 @@ according your needs and the amount of RAM available on your server.
 
 Invoke:
 ```
-microk8s kubectl apply arc-deployment.yaml
+microk8s kubectl apply -f arc-deployment.yaml
 ```
 
 To expose the Archive endpoints to external applications create [`arc-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/arc-service.yaml):
@@ -1137,7 +1137,7 @@ Adjust
 ```
 to the IP address(es) of the node(s) on which the endpoints shall be exposed and invoke:
 ```
-microk8s kubectl apply arc-service.yaml
+microk8s kubectl apply -f arc-service.yaml
 ```
 
 ### Register the Archive UI as OIDC client in Keycloak
