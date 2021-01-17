@@ -71,7 +71,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.50-22.5
+   dcm4che/slapd-dcm4chee:2.4.50-23.0
 5efb2d9d @(#) $OpenLDAP: slapd 2.4.50 (May  7 2020 12:49:06) $
 	openldap
 5efb2d9d slapd starting
@@ -101,24 +101,13 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.50-22.5
-
-$ docker run --network=dcm4chee_default --name db \
-           -p 5432:5432 \
-           -e POSTGRES_DB=pacsdb \
-           -e POSTGRES_USER=pacs \
-           -e POSTGRES_PASSWORD=pacs \
-           -v /etc/localtime:/etc/localtime:ro \
-           -v /etc/timezone:/etc/timezone:ro \
-           -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:13.1-23
+           -d dcm4che/slapd-dcm4chee:2.4.50-23.0
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
 ```console
-$ docker-compose -p dcm4chee-arc up -d ldap db
+$ docker-compose -p dcm4chee-arc up -d ldap
 Creating network "dcm4cheearc_default" with the default driver
-Creating dcm4cheearc_db_1   ... done
 Creating dcm4cheearc_ldap_1 ... done
 ```
 
@@ -255,7 +244,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:12.5-23
+           -d dcm4che/postgres-dcm4chee:13.1-23
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
