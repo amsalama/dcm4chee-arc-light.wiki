@@ -36,7 +36,7 @@ and facilities.
 - Use `Clone this HL7 Applications part` against `*` from list of HL7 Applications.
 - Rename the `HL7 Application Name` to match with values corresponding to MSH-5 and MSH-6 fields of the HL7 messages 
 for eg. `DEPARTMENT-A|HOSPITAL-A`.
-- Optionally, the `Network COnnection Reference` may be changed to reference it to a different [HL7 Network Connection](#hl7-network-connection).
+- Optionally, the `Network Connection Reference` may be changed to reference it to a different [HL7 Network Connection](#hl7-network-connection).
 - `Save` the configuration. 
 
 #### HL7 Application associated AE
