@@ -53,6 +53,7 @@
 #### General
 - [[Export Studies on receive of HL7 messages]]
 - [[Forward received HL7 messages]]
+- [[HL7 Receivers feeding MWL SCPs]]
 - [[HL7 Triggered Expire Studies]]
 - [[Log received HL7 messages]]
 - [[Prefetch Studies on receive of HL7 messages]]
