@@ -42,7 +42,7 @@ for eg. `DEPARTMENT-A|HOSPITAL-A`.
 #### HL7 Application associated AE
 
 Each HL7 Application is associated with a local [Application Entity](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkAE.html). 
-This is done in order that when studies corresponding to the MWL orders are received by the archive they can be correctly 
+This is done in order that, when studies corresponding to the MWL orders are received by the archive, they can be correctly 
 associated with one another. By default, the local AE associated with HL7 applications is `DCM4CHEE`. As per one's 
 requirements, if required, one may choose to have different AEs associated with different HL7 Applications. For this, 
 - Go to `Configuration -> Devices -> dcm4chee-arc -> Child Objects -> Network AEs`.
