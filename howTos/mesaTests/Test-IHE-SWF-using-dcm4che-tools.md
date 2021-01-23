@@ -51,7 +51,7 @@ Start dcm4che-tools listening for
 
 Test [IHE Transaction RAD-4 Procedure Scheduled](http://ihe.net/uploadedFiles/Documents/Radiology/IHE_RAD_TF_Vol2.pdf#%5B%7B%22num%22%3A202%2C%22gen%22%3A0%7D%2C%7B%22name%22%3A%22XYZ%22%7D%2C88%2C703%2C0%5D)
 
-- Send sample HL7 ORM^O01 to the HL7 Receiver of the Archive
+- Send sample HL7 OMI^O23 to the HL7 Receiver of the Archive
  ```
  $ hl7snd -c dcm4chee:2575 ~/dcm4che/etc/testdata/hl7/OMI^O23.hl7 
 17:54:16,285 INFO  - Initiate connection from 0.0.0.0/0.0.0.0:0 to dcm4chee:2575
