@@ -171,7 +171,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server)
     by 
-    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=keycloak-gatekeeper` -
+    - `--log-driver gelf`, `--log-opt gelf-address=udp://<docker-host>:12201`, `--log-opt tag=slapd` -
       configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
     - `-e SYSLOG_HOST=logstash`, `-e SYSLOG_PORT=8514`, `-e SYSLOG_PROTOCOL=TLS` - specifies to emit logs from the
       LDAP server container and audit logs from the Keycloak and Archive application to the Logstash container,
