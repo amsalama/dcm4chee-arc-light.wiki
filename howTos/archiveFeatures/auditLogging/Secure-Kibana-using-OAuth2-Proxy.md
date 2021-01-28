@@ -35,7 +35,7 @@ configuration.
 version: "3"
 services:
   kibana-oauth:
-    image: quay.io/oauth2-proxy/oauth2-proxy:v6.1.1-amd64
+    image: dcm4che/oauth2-proxy:6.1.1
     ports:
       - "8743:8743"
     environment:
@@ -57,8 +57,7 @@ services:
       OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
       OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
       OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
-    volumes:
-      - /var/local/dcm4chee-arc/oauth2proxy/certs:/etc/certs
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /etc/templates
 ````
 
 #### Configuring proxy for http
@@ -67,7 +66,7 @@ services:
 version: "3"
 services:
   kibana-oauth:
-    image: quay.io/oauth2-proxy/oauth2-proxy:v6.1.1-amd64
+    image: dcm4che/oauth2-proxy:6.1.1
     ports:
       - "4180:4180"
     environment:
@@ -87,6 +86,7 @@ services:
       OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d
       OAUTH2_PROXY_EMAIL_DOMAINS: "*"
       OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /etc/templates
 ````
 
   - `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
@@ -118,6 +118,10 @@ trusted issuer; bind mount the PEM files with the certificate and corresponding 
   authentication attempts and requests (for debugging purposes).
   - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
   `Sign-on with Keycloak` and directly show the Keycloak login page.
+  - `OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized 
+  forbidden error page shown to unauthorized users on authentication. Note : OAuth2 proxy does not yet have a mechanism 
+  to only customize one of the templates (i.e. sign_in or error). Hence, if one wants to customize only one, both templates 
+  need to be still provided. 
 
 Note : Replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
   
