@@ -19,6 +19,10 @@ the study in database, which means any Application Entity can access the study.
 2. Next go to `Extensions` and `Edit extension` of `Network AE Extension`, then go to `Extensions` and `Edit Extension` 
 of `Archive Network AE`. As per one's application needs, enter values in field `Store Access Control ID` and `Save`.
 
+By default `DCM4CHEE` AE has a web application configured and associated to it, to enable querying for studies using 
+DICOM Web Services (QIDO). If a different AE has been created, ensure that [[Web Application(s)]] is also configured for the 
+same.
+
 ### Configuration Using LDAP
 
 One may either
