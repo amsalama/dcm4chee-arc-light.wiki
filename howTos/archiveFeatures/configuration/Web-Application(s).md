@@ -1,12 +1,16 @@
 ## Overview
 
-One may change the default Web Application(s) configured in the device 
+A Web Application is required to access [DICOM Web Services and / or proprietary REST service of DCM4CHEE Archive](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/). To access most of these services over UI, it is essential that the necessary web applications are configured. As most of the archive's REST services have an Application Entity Title in the path, it is essential that before configuring a web application a corresponding [application entity](https://github.com/dcm4che/dcm4chee-arc-light/wiki/AE-Title%28s%29-of-the-Archive) is configured as well. For some services where there is a HL7 Application name in the path, corresponding HL7 applications need to be created first.
+
+## Configuration 
+
+Archive is pre-configured with following web applications which can be accessed by going to `Devices -> dcm4chee-arc -> Device Extension -> Child Objects -> Web Application`
 
 `AS_RECEIVED`, `AS_RECEIVED-WADO`, `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, 
 `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, 
 `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO` and `dcm4chee-arc`.
 
-either by :
+One may change the default Web Application(s) configured in the device either by :
 
 Using Archive UI
 ----------------
