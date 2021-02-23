@@ -156,7 +156,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 6. ##### Register the Archive UI as OIDC client in Keycloak
 
-    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `keycloak-admin`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
@@ -178,13 +178,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.
 
     Sign out, before verifying that accessing the Archive UI at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
-    `https://<docker-host>:8443/dcm4chee-arc/ui2` will redirect you to the Log in page of Keycloak. You may
-    sign in with User/Password `admin`/`admin` or `user`/`user`.
+    `https://<docker-host>:8443/dcm4chee-arc/ui2` will redirect you to the Login page of Keycloak. You may
+    sign in with User/Password `admin`/`changeit` or `user`/`changeit`.
 
     Every user can change her password and other account settings via `Edit Account` in the `Sign-in Tools` in the
-    upper right corner of the Archive UI. Users with `admin` role - or the value specified by
-    [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
-    for the Archive container - find there also a link `Admin Realm` to the Realm Admin Console of Keycloak.
+    upper right corner of the Archive UI. Users with `realm-management -> view-realm` role mapped to them, also have 
+    a link `Admin Realm` to view the Keycloak Realm Admin Console.
+    
+    Only users with all roles specified by client `realm-management` are permitted to access the Keycloak Administration 
+    Console and perform administration changes.
 
 7. ##### Register the WildFly Administration Console as OIDC client in Keycloak
 
@@ -193,30 +195,44 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
     the Archive container - as `Client ID` and `https://<docker-host>:9993/console` as `Root URL`.
 
-    Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
+    Because requests to the http (`9990`) port of the Wildfly Administration Console are redirected to the https (`9993`)
     port, there is **no** need to add also `http://<docker-host>:9990/console` as `Valid Redirect URI` in the client
     `Settings` tab.
 
     Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
 
     Sign out, before verifying that accessing the WildFly Administration Console at `http://<docker-host>:9990` or
-    `https://<docker-host>:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
-    `admin`/`admin`.
+    `https://<docker-host>:9993` will redirect you to the Login page of Keycloak. You may sign in with User/Password
+    `admin`/`changeit` or `wildfly-admin`/`changeit`.
 
 8. ##### (Optional) Change preconfigured users and roles
 
-    There are two users configured by default:
+    There are four users configured by default:
     
-    Name | Password | Role(s)
-    --- | --- | ---
-    `admin` | `admin` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR`
-    `user` | `user`| `user` 
+    Name | Password | Role(s) 
+    --- | --- | --- 
+    `admin` | `changeit` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR` 
+    `user` | `changeit`| `user` 
+    `wildfly-admin` | `changeit`| `user`<br/> `ADMINISTRATOR` 
+    `keycloak-admin` | `changeit`| `user` 
 
-    The user `admin` has additionally assigned all roles specified by client `realm-management`:
+    By default, the user `keycloak-admin` and `admin` has additionally assigned all roles specified by client `realm-management`:
     
     [[/images/keycloak-realm-management-roles.png]]
 
-    to allow full access to the Realm Admin Console of Keycloak.
+    to allow full access to the Realm Admin Console of Keycloak. However, if one requires that the user `admin` should not 
+    have access to Keycloak Admin Console in order to decouple the management functions between the users, then login to 
+    Keycloak Admin Console at `https://<docker-host>:8443/dcm4chee-arc/ui2` with `keycloak-admin` user and remove the 
+    `realm-management` client role mappings from `admin` user.
+    
+    [[/images/keycloak-realm-management-roles-removed.png]]
+    
+    Similarly, as the user `admin` has `ADMINISTRATOR` role by default, if one requires that the user `admin` should not 
+    have access to Wildfly Administration Console in order to decouple the management functions between the users, then 
+    with `keycloak-admin` user logged in to Keycloak Admin Console at `https://<docker-host>:8443/dcm4chee-arc/ui2`, remove 
+    the `ADMINISTRATOR` role mapping from `admin` user.
+    
+    [[/images/keycloak-ADMINISTRATOR-role-removed.png]]
 
     You may [synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
     by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
