@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.23.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.23.1-secure
           env:
             - name: HTTP_PORT
               value: "8080"

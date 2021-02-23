@@ -40,7 +40,7 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.50-22.5
+   dcm4che/slapd-dcm4chee:2.4.50-23.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 1
@@ -71,7 +71,7 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.50-23.0
+   dcm4che/slapd-dcm4chee:2.4.56-23.1
 5efb2d9d @(#) $OpenLDAP: slapd 2.4.50 (May  7 2020 12:49:06) $
 	openldap
 5efb2d9d slapd starting
@@ -101,7 +101,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.50-23.0
+           -d dcm4che/slapd-dcm4chee:2.4.56-23.1
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -125,16 +125,17 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.22.2 to 5.23.0,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.22.3 to 5.23.1,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.22.3
 $ docker exec slapd-container-name update-data 5.22.4
 $ docker exec slapd-container-name update-data 5.22.5
+$ docker exec slapd-container-name update-data 5.22.6
+$ docker exec slapd-container-name update-data 5.23.0
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.23.0
+$ docker exec slapd-container-name update-data 5.23.1
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -255,7 +256,7 @@ Creating dcm4cheearc_db_1   ... done
 ```
 
 ## Update PostgreSQL
-Not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.22.5 to 5.22.6).
+Not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.23.0 to 5.23.1).
 
 Optionally backup database into a text file, by
 ```
@@ -332,7 +333,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.23.0
+           -d dcm4che/dcm4chee-arc-psql:5.23.1
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -344,23 +345,22 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.50-22.6 dcm4che/dcm4chee-arc-psql:5.22.6 dcm4che/postgres-dcm4chee:12.2-22
-Untagged: dcm4che/slapd-dcm4chee:2.4.50-22.6
-Untagged: dcm4che/slapd-dcm4chee@sha256:558b16afffe7f3769febdaa60e64c6d491ba92eb94aab8a32f202546f43a1d82
-Deleted: sha256:ff419179d19bd54d26be4a5bfa6d3f2069757e0c631377a0edc39637582ea27d
-Deleted: sha256:8337652e235fbaedece0ebcc4b30ffa9f202f01be900f3c340197914f0ee72bb
-Deleted: sha256:20f195889eb7042a189fea562e43d131867cc4fe137d701a6e8bc9f4950453e4
-Deleted: sha256:4168a569cdead53e65e82d117cdeaf7c3c971782e62b0b4b82949f2fb4cacb52
-Untagged: dcm4che/dcm4chee-arc-psql:5.22.6
-Untagged: dcm4che/dcm4chee-arc-psql@sha256:5ca18c4f1fb6c7cd1aa9e7a0a693ee6585da94cee7975189fe0d0daf425afded
-Deleted: sha256:8f8b8a3192662e4e21677cec51e79af12387344502fcde6e42dec99c18a9613e
-Deleted: sha256:d0dd79bc6755460897064232e656f5fbccdbefc56591de41e5a6e8b8448de732
-Deleted: sha256:d163714c3901b4b0544721c2698f20eea9468925f25d837b417fc1543898a6e2
-Deleted: sha256:bd155ec6ccda73fbfb1e8d4d56f1e1047cb849d9f7587ea5c3b1160947b6e0bd
-Untagged: dcm4che/postgres-dcm4chee:12.2-22
-Untagged: dcm4che/postgres-dcm4chee@sha256:2b34eda2f920180ef1ba21b72f3e1675f895bc1c3af72ccc0f4ee3199716d336
-Deleted: sha256:4d00cb7077fbbe31a05150881ba50a4fd6a96dd6f6b38eaf9306aed45bdf5d53
-Deleted: sha256:4d993d467850e3d64d0540c41a0cb59e5d5e47c49d403c55f3d8916c16f7d233
-Deleted: sha256:a806886b86fbd6184f49cedaa11f7a6ace624babf8a1a3a9364698d620175d6c
-:
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.50-23.0 dcm4che/dcm4chee-arc-psql:5.23.0
+Untagged: dcm4che/slapd-dcm4chee:2.4.50-23.0
+Untagged: dcm4che/slapd-dcm4chee@sha256:1555b407de11f9841c8a1c22167a802953d9aac7cf14d56b7aefef1b15bfb064
+Deleted: sha256:1d7f913cfa59add3c4023d557609df1639dd7d8f0b7c01d5752c77438ab5a394
+Deleted: sha256:3f7d16cba274087e9d533300069864069d1cbd71352922199c8d78bb38e8b6e1
+Deleted: sha256:e11eff0a8c15c80a5321d520c238274f02cb7b18adcad0abd7b025b2fbc64c22
+Deleted: sha256:2436286684702e9f552b6db03eaa1ec93eff1382dfd425ef95a43e3353e42bad
+Deleted: sha256:cfaa6acb35bea486456e678b21210b57d9ab68c8bbbd48c028716ffefd6e0f28
+Untagged: dcm4che/dcm4chee-arc-psql:5.23.0
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:c3d62795148aaef11357e58059e26be725e2ccf02eab17a66ab5110065d6f060
+Deleted: sha256:96c95eb1d80f770d765223d82f8605b85555f0d8635959483baed64bf37419a9
+Deleted: sha256:1bddbc770b21f205e305ccbd76423a6f6c1c181868924776bce2335a9239f740
+Deleted: sha256:4645cbc04b9664a779a0db5e1c3555d68bb82a7cb38ce17b9001d42a698c8bfd
+Deleted: sha256:2c8037e845277cd012767611c21acbc2322227e873f82ff0b892cce3f8d28a61
+Deleted: sha256:f4f6fe9cb4b60981f3c89be153b2cd890adc363b50e164139988c117df51f4c2
+Deleted: sha256:ad36865f8ca1df132245705c2d1f5c854726816827a558fd82c80f4366e3240c
+Deleted: sha256:4ec5cb88776e6b7f7ba24dbd35d63bd5334e7f51cb2b4112d785827910c64305
+Deleted: sha256:7eef95ae2c299aec8ebd5a04c1eb4906b7f702d87b92242fe4da46ed6db7e606
 ```

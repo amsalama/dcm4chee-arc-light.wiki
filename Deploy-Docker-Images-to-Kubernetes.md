@@ -125,7 +125,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: elasticsearch
-          image: elasticsearch:7.9.1
+          image: elasticsearch:7.10.1
           env:
             - name: ES_JAVA_OPTS
               value: -Xms1024m -Xmx1024m
@@ -247,7 +247,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:7.9.1-11
+          image: dcm4che/logstash-dcm4chee:7.10.1-11
           ports:
             - containerPort: 12201
               protocol: UDP
@@ -372,7 +372,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: kibana
-          image: kibana:7.9.1
+          image: kibana:7.10.1
           ports:
             - containerPort: 5601
           volumeMounts:
@@ -449,7 +449,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.4.50-23.0
+          image: dcm4che/slapd-dcm4chee:2.4.56-23.1
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -995,7 +995,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.23.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.23.1-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -1185,13 +1185,13 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     ```
     NAME                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS          IMAGES                                    SELECTOR
-    logstash            1/1     1            1           31m   logstash            dcm4che/logstash-dcm4chee:7.9.1-11        app=logstash
+    logstash            1/1     1            1           31m   logstash            dcm4che/logstash-dcm4chee:7.10.1-11        app=logstash
     keycloak            1/1     1            1           20m   keycloak            dcm4che/keycloak:11.0.3                   app=keycloak
-    elasticsearch       1/1     1            1           35m   elasticsearch       elasticsearch:7.9.1                       app=elasticsearch
+    elasticsearch       1/1     1            1           35m   elasticsearch       elasticsearch:7.10.1                       app=elasticsearch
     db                  1/1     1            1           24m   db                  dcm4che/postgres-dcm4chee:13.1-23         app=db
-    kibana              1/1     1            1           30m   kibana              kibana:7.9.1                              app=kibana
-    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.4.50-23.0        app=ldap
-    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.23.0-secure   app=arc
+    kibana              1/1     1            1           30m   kibana              kibana:7.10.1                              app=kibana
+    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.4.56-23.1        app=ldap
+    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.23.1-secure   app=arc
     mariadb             1/1     1            1           24m   mariadb             mariadb:10.4.17                           app=mariadb
     kibana-gatekeeper   1/1     1            1           4m    kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
     ```
