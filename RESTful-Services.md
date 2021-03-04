@@ -53,9 +53,9 @@
 [Response media types by service](https://cdn.rawgit.com/wiki/dcm4che/dcm4chee-arc-light/html/wado-rs-retrieve-mediatypes.html)
 
 #### WADO_URI
-| | Method | Service Path | Append URL | Service Name |
-| | --- | --- | --- | --- |
-| | GET | /dcm4chee-arc/aets/{aet}/wado | | Retrieve Instance by WADO-URI |
+| Method | Service Path | Append URL | Service Name |
+| --- | --- | --- | --- |
+| GET | /dcm4chee-arc/aets/{aet}/wado | | Retrieve Instance by WADO-URI |
 
 #### STOW_RS
 | Method | Service Path | Append URL | Service Name |
