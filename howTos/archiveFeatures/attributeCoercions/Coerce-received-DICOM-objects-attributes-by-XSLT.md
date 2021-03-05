@@ -29,7 +29,7 @@ select value for `DIMSE` and `DICOM Transfer Role` and add  one or more optional
 
 ### Using LDAP
 
-One may either create a LDIF file to add attributes either on : 
+As an example, to coerce attributes when objects are stored to archive, either create a LDIF file to add attributes either on : 
 - Archive Device level (e.g.):
 
 
@@ -39,7 +39,7 @@ One may either create a LDIF file to add attributes either on :
         objectClass: dcmArchiveAttributeCoercion
         cn: Default Attribute Coercion
         dcmDIMSE: C_STORE_RQ
-        dicomTransferRole: SCP
+        dicomTransferRole: SCU
         dcmURI: /path-to-custom-stylesheet.xsl
 
 OR
@@ -53,7 +53,7 @@ OR
         objectClass: dcmArchiveAttributeCoercion
         cn: Default Attribute Coercion
         dcmDIMSE: C_STORE_RQ
-        dicomTransferRole: SCP
+        dicomTransferRole: SCU
         dcmURI: /path-to-custom-stylesheet.xsl
 
 
@@ -64,6 +64,8 @@ OR
    OR directly use the _New Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
 to create corresponding _Attribute Coercion_ entries on Device Level (e.g.: `dicomDeviceName=dcm4chee-arc`) or on 
 Application Entity Level (e.g: `dicomAETitle=DCM4CHEE`) of the Archive Configuration. 
+
+wherein `path-to-custom-stylesheet.xsl` stylesheet contains the various coercions one may want to apply on one or more DICOM attributes of incoming received objects.
 
 One may refer to [Archive Attribute Coercion](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveAttributeCoercion.html#id1) to 
 understand the description of attributes.
