@@ -23,7 +23,7 @@ third party application. The configurations explained below are for this use cas
    in the explained configurations. 
    - Refer [Keycloak Client](Pre-fetch-of-WADO-objects#keycloak-client) and reference the Keycloak Client ID in the web 
      applications if secured archive WADO services are invoked. 
-   - Below configurations explain settings both for pre/post archive version 5.23.2
+   - Below configurations explain settings both for pre/post archive version 5.23.2 where one may want to prefetch bulkdata or metadata or both
         - [[Prefetch WADO Bulkdata]]
         - [[Prefetch WADO Metadata]]
         - [[Prefetch WADO Bulkdata and Metadata]]
