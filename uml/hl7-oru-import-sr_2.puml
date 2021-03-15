@@ -1,0 +1,15 @@
+@startuml
+start
+:Query External C-FIND SCP<
+if (is HL7 Import Report Missing \nStudy Instance UID C-FIND SCP configured?) then (YES)
+    :Query external C-FIND SCP for \nStudy Instance UIDs by Accession Number]
+    if (results found?) then (YES)
+        :Create DICOM SR or \nEncapsulated PDF for each \nreturned Study Instance UID]
+    else (NO)
+        :Adjust Study Instance UID]
+    endif
+else (NO)
+    :Adjust Study Instance UID]
+endif
+stop
+@enduml

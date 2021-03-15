@@ -1,0 +1,19 @@
+@startuml
+start
+:Receive HL7 ORU^R01<
+if (Has HL7 ORU^R01 Study Instance UID in \nOBX[field[3]/component='Study Instance UID']/field[5] \nor \nOBX[field[3]/component='DICOM Study']/field[5]?) then (YES)
+    :Use this Study Instance UID value]
+else (NO)
+    if (Has HL7 ORU^R01 \nAccession Number in OBR-18?) then (YES)
+        :Query own archive DB for \nStudy Instance UIDs by Accession Number]
+        if (results found?) then (YES)
+            :Create DICOM SR or \nEncapsulated PDF for each \nreturned Study Instance UID]
+        else (NO)
+            :Query External C-FIND SCP]
+        endif
+    else (NO)
+        :Query External C-FIND SCP]
+    endif
+endif
+stop
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+start
+:Adjust Study Instance UID<
+if (Has HL7 ORU^R01 Requested \nProcedure ID in OBR-19?) then (YES)
+    :Derived Study Instance UID from \nRequested Procedure ID and \nlog this message]
+else (NO)
+    :Apply HL7 Import Report Missing Study IUID Policy]
+    if (policy == REJECT)
+        :Reject this HL7 ORU message with\n"Missing OBX segment with \nStudy Instance UID text in OBX^3^1 \nand its value in OBX-5"]
+    elseif (policy == ACCESSION_BASED)
+        if (Has HL7 ORU^R01 \nAccession Number in OBR-18??) then (YES)
+            :Derived Study Instance UID from \nAccession Number and \nlog this message]
+        else (NO)
+            :Reject this HL7 ORU message with\n"Missing OBR-18"]
+        endif
+    elseif (policy == GENERATE)
+        :Create random UID]
+    endif
+endif
+stop
+@enduml
