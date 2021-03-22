@@ -1,0 +1,24 @@
+@startuml
+actor USER
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+control "Dicom STOWRS Exporter"
+database DB
+end box
+entity "Destination STOW-RS Server"
+"USER" -> "Archive UI": Export study to \nSTOW-RS server
+"Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/stowrs:{destWebapp}
+"Archive RS" -> "Archive RS" : validate(arcAET,destWebapp)
+"Archive RS" -> "Dicom STOWRS Exporter" : invoke export study
+"Dicom STOWRS Exporter" -> DB : calculate study matches
+"Dicom STOWRS Exporter" <-- DB : return study matches
+loop for each Object
+"Dicom STOWRS Exporter" -> "Dicom STOWRS Exporter": Create "multipart/related;\ntype=application/dicom" request
+"Dicom STOWRS Exporter" -> "Destination STOW-RS Server": POST -H "Content-type: \nmultipart/related;type=application/dicom" \nhttp[s]://{stowrs-server-host}:{stowrs-server-port}\n/{stowrs-server-url}/studies
+"Dicom STOWRS Exporter" <-- "Destination STOW-RS Server": HTTP STOW-RS Response
+end
+"Archive RS" <-- "Dicom STOWRS Exporter": COMPLETED, completed: ##
+"Archive UI" <-- "Archive RS": HTTP 200 (completed: ##)
+"USER" <-- "Archive UI": Show success message
+@enduml

@@ -1,120 +1,30 @@
 ## Overview
 
 This feature can be enabled to auto forward the DICOM objects as they are received in the DCM4CHEE archive. It is useful 
-when one wants to back up the studies on central archive for long term purposes.
+when one wants to either : 
+- Use [[External DICOM Archive for long term storage]]
+- Send copies of received studies to remote destinations or remote web servers
+   - [[Forward received instances to remote AE]]
+   - [[Forward received instances to remote STOW-RS server]]
 
-[[/uml/forward-series.svg]]
+Alternatively, choose [[UI triggered DICOM export]] to store studies to a destination using archive's user interface 
+instead of forwarding based on rules.
 
-Alternatively, [[UI triggered DICOM export]] is explained as well, if one chooses to export objects using Archive UI instead of based on rules .
+## Queued Export Triggered Additional Features :
 
-## Configuration
+With Queued Export one can also send out :
+- Instance Availability Notification : After study/series/objects are exported to a destination, send an
+  Instance Availability Notification to one or more system(s). Refer [Export Triggered IAN](Export-Triggered#ui-based-export-triggered-ian)
+- Storage Commitment request : After study/series/objects are exported to a destination, send a [[Storage Commitment]]
+  request to system. See [[Export Triggered Storage Commitment]]
 
-- Configure one or more [[Export Rule]] 
-- Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s).
-- Also add a [[DICOM Exporter]] for each destination.
+## Monitoring Export Tasks for Queued Export
 
-Also, one may modify `Export task polling interval`, either by :
-- Using Archive UI : Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the `dcm4chee-arc` device. 
-Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of 
-`Archive Device`. Here, the default value of the field `Export Task Polling Interval` may be modified as required.  
-- Using LDAP : 
-
-        version: 1
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmExportTaskPollingInterval
-        dcmExportTaskPollingInterval: PT1M
-
-## Testing
-
-### Required dcm4che Tools
-
-- [storescu](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescu/README.md)
-  simulating the external object source (e.g. modality) STORESCU, from which objects are being received.
-- [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
-  simulating the external object destination (e.g. central archive) STORESCP, to which received objects are forwarded.
-
-### Verification
-
-1. Start STORESCP tool. 
-          
-          storescp -b STORESCP:11115
-
-2. Store images in archive using STORESCU tool.                        
-
-          storescu -c DCM4CHEE@hostname:port /pathToStudy                            
-   
-   Below is a snippet of Request - Response log
-
-         15:15:25,283 INFO  - STORESCU->DCM4CHEE(1) << 1:C-STORE-RQ[pcid=5, prior=0
-           cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-           iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
-           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
-         15:15:25,300 DEBUG - Command:
-         (0000,0002) UI [1.2.840.10008.5.1.4.1.1.2] AffectedSOPClassUID
-         (0000,0100) US [1] CommandField
-         (0000,0110) US [1] MessageID
-         (0000,0700) US [0] Priority
-         (0000,0800) US [0] CommandDataSetType
-         (0000,1000) UI [1.3.12.2.1107.5.8.1.12345678.199508041416590861483] AffectedSO
-         
-         15:15:25,360 INFO  - STORESCU->DCM4CHEE(1) >> 1:C-STORE-RSP[pcid=5, status=0H
-           cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-           iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
-           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
-         15:15:25,360 DEBUG - Command:
-         (0000,0002) UI [1.2.840.10008.5.1.4.1.1.2] AffectedSOPClassUID
-         (0000,0100) US [32769] CommandField
-         (0000,0120) US [1] MessageIDBeingRespondedTo
-         (0000,0800) US [257] CommandDataSetType
-         (0000,0900) US [0] Status
-         (0000,1000) UI [1.3.12.2.1107.5.8.1.12345678.199508041416590861483] AffectedSO
-
-
-3. After the configured delay, the object is being received on STORESCP side.
-   Below is a snippet of the Request - Response log
-
-         15:20:23,237 INFO  - STORESCP<-DCM4CHEE(4) >> 1:C-STORE-RQ[pcid=1, prior=0
-           cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-           iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
-           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
-         15:20:23,237 DEBUG - Command:
-         (0000,0002) UI [1.2.840.10008.5.1.4.1.1.2] AffectedSOPClassUID
-         (0000,0100) US [1] CommandField
-         (0000,0110) US [1] MessageID
-         (0000,0700) US [0] Priority
-         (0000,0800) US [0] CommandDataSetType
-         (0000,1000) UI [1.3.12.2.1107.5.8.1.12345678.199508041416590861483] AffectedSO
-         
-         15:20:23,238 INFO  - STORESCP<-DCM4CHEE(4) << 1:C-STORE-RSP[pcid=1, status=0H
-           cuid=1.2.840.10008.5.1.4.1.1.2 - CT Image Storage
-           iuid=1.3.12.2.1107.5.8.1.12345678.199508041416590861483 - ?
-           tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian
-         15:20:23,238 DEBUG - Command:
-         (0000,0002) UI [1.2.840.10008.5.1.4.1.1.2] AffectedSOPClassUID
-         (0000,0100) US [32769] CommandField
-         (0000,0120) US [1] MessageIDBeingRespondedTo
-         (0000,0800) US [257] CommandDataSetType
-         (0000,0900) US [0] Status
-         (0000,1000) UI [1.3.12.2.1107.5.8.1.12345678.199508041416590861483] AffectedSO
-
-## Export Triggered Additional Features
-
-- Instance Availability Notification : After exporting study/series/objects, send an Instance Availability Notification 
-to one or more system(s). Refer [Export Triggered IAN](Export-Triggered#rule-based-export-triggered-ian)
-
-- Storage Commitment request : After exporting study/series/objects, send [[Storage Commitment]] request to system wherein [Archive is SCU](Export-Triggered-Storage-Commitment)
-
-
-## Monitoring Export Tasks
-
-Go to the `Menu->Monitoring` page and click on `Export` tab. 
-- Here you can select the filters and query for the Export tasks. You can also just get the `Count` of Export tasks or also
-`Download CSV` the results as per your set filters.
-- You also have the option to `reschedule/cancel/delete` a single Export Task (icons available against each task, hover for info) 
-or use bulk operations on Export tasks i.e `Reschedule all matching tasks/Cancel all matching tasks/Delete all matching tasks`.
-- For doing bulk reschedule, one of the following status `COMPLETED/WARNING/FAILED/CANCELED` must always be selected in 
-order to be able to see the option `Reschedule all matching tasks` in the `All actions` dropdown.
-- For doing bulk cancel, one of the following status `SCHEDULED/IN PROCESS` must always be selected in order to be able
-to see the option `Cancel all matching tasks` in the `All actions` dropdown.
-- For doing bulk delete, one can select `Delete all matching tasks` in the `All actions` dropdown.
+- Go to the `Monitoring` page -> `Export` tab.
+- Set the filters and query for the Export tasks. Export tasks count may be obtained as well or use `Download CSV` to
+  get the results in a csv file.
+- Optionally choose to `reschedule/cancel/delete` a single Export Task (icons available against each task, hover for info) .
+- From the `All actions` dropdown, optionally choose to :
+   - `Reschedule all matching tasks` by selecting a appropriate `Status`.
+   - `Cancel all matching tasks` by selecting either `SCHEDULED` or `IN PROCESS` as `Status`.
+   - `Delete all matching tasks`.

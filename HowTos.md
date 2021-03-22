@@ -117,13 +117,16 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Audit Record Repository]]
 - [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
+- [[Web Application(s)]]
 
 ### Archive Device (extension to `Device Extension`)
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
 - [[Attribute Update Policy]]
 - [[Audit Logger]]
-- [[DICOM Exporter]]
+- Exporter
+    - [[DICOM Exporter]]
+    - [[STOW-RS Exporter]]
 - [[Export Rule]]
 - [[Generic Storage]]
 - [[HL7 Study Retention Policy]]
@@ -134,7 +137,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[UPS on Store]]
 - [[UPS On UPS Completed]]
 - [[UPS Processing Rule]]
-- [[Web Application(s)]]
 - [[XDS Exporter]]
 
 ### UI Configuration (child of `Device Extension`)

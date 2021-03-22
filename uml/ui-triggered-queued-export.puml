@@ -1,23 +1,25 @@
 @startuml
+actor "USER"
 box "ARCHIVE"
 boundary "Archive UI"
 control "Archive RS"
 control "Archive Queue"
-control "Dicom Exporter"
+control "Dicom C-STORE Exporter"
 database DB
 entity "Archive AE"
 end box
 entity "Destination AE"
-
+"USER" -> "Archive UI": Queue study export to \nC-STORE destination
 "Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/{ExporterID}
-"Archive RS" -> "Archive RS" : queryLDAP(ExporterID)
+"Archive RS" -> "Archive RS" : validate(arcAET,destAET,\nExporterID)
 "Archive RS" -> "Archive Queue" : put message in queue
 "Archive Queue" -> "Archive RS" : success
 "Archive UI" <- "Archive RS": HTTP 202 (Accepted - \n"Command executed successfully")
-"Archive Queue" -> "Dicom Exporter" : export(studyUID)
-"Dicom Exporter" -> DB : query(arcAET,studyUID)
-"Dicom Exporter" <-- DB : matches
-"Dicom Exporter" -> "Archive AE": send(arcAET,matches,destAET)
+"USER" <-- "Archive UI": Show Accepted success message
+"Archive Queue" -> "Dicom C-STORE Exporter" : export(studyUID)
+"Dicom C-STORE Exporter" -> DB : calculate study matches
+"Dicom C-STORE Exporter" <-- DB : return study matches
+"Dicom C-STORE Exporter" -> "Archive AE": invoke C-STORE for study matches
 "Archive AE" -> "Destination AE": A-ASSOCIATE-RQ
 "Archive AE" <-- "Destination AE": A-ASSOCIATE-RSP
 loop for each Object
@@ -26,6 +28,12 @@ loop for each Object
 end
 "Archive AE" -> "Destination AE": A-RELEASE-RQ
 "Archive AE" <-- "Destination AE": A-RELEASE-RSP
-"Dicom Exporter" <-- "Archive AE": completed: ##
-"Archive Queue" <-- "Dicom Exporter": COMPLETED, completed: ##
+"Dicom C-STORE Exporter" <-- "Archive AE": completed: ##
+"Archive Queue" <-- "Dicom C-STORE Exporter": COMPLETED, completed: ##
+"USER" -> "Archive UI": (Optional) Monitor \nExport Queue
+"Archive UI" -> "Archive RS": HTTP GET \n/dcm4chee-arc/monitor/export
+"Archive RS" -> "Archive Queue": Fetch export task \nresults from queue
+"Archive Queue" -> "Archive RS": Return export task \nresults from queue
+"Archive RS" -> "Archive UI": Return export task \nresult list
+"Archive UI" -> "USER": Display export task \nresult list
 @enduml

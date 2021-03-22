@@ -1,7 +1,7 @@
 ## Overview
 
-One may trigger storage commitment of objects once they have been exported to the destination.
-This implies that archive here acts as a SCU whereas the destination where the objects have been exported is the SCP.
+Choose to trigger storage commitment of objects once they have been exported to the destination to ensure that the 
+destination explicitly takes the responsibility for the safekeeping of the data into account.
 
 ## Configuration
 
@@ -12,7 +12,6 @@ This implies that archive here acts as a SCU whereas the destination where the o
 Storage Commitment may be triggered by : 
 - [[Export Rule Triggered Storage Commitment]]
 - [[UI Export Triggered Storage Commitment]]
-- [[UI Triggered Storage Commitment Without Export]]
 
 ## Testing
 

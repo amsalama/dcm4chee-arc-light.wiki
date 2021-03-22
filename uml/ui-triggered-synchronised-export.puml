@@ -1,20 +1,20 @@
 @startuml
+actor "USER"
 box "ARCHIVE"
 boundary "Archive UI"
 control "Archive RS"
-control "Dicom Exporter"
+control "Dicom C-STORE Exporter"
 database DB
 entity "Archive AE"
 end box
 entity "Destination AE"
-
+"USER" -> "Archive UI": Export study to \nC-STORE destination
 "Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/dicom:{destAET}
-create "Dicom Exporter"
-"Archive RS" -> "Dicom Exporter" : create(arcAET,destAET)
-"Archive RS" -> "Dicom Exporter" : export(studyUID)
-"Dicom Exporter" -> DB : query(arcAET,studyUID)
-"Dicom Exporter" <-- DB : matches
-"Dicom Exporter" -> "Archive AE": send(arcAET,matches,destAET)
+"Archive RS" -> "Archive RS" : validate(arcAET,destAET)
+"Archive RS" -> "Dicom C-STORE Exporter" : invoke export study
+"Dicom C-STORE Exporter" -> DB : calculate study matches
+"Dicom C-STORE Exporter" <-- DB : return study matches
+"Dicom C-STORE Exporter" -> "Archive AE": invoke C-STORE for study matches
 "Archive AE" -> "Destination AE": A-ASSOCIATE-RQ
 "Archive AE" <-- "Destination AE": A-ASSOCIATE-RSP
 loop for each Object
@@ -23,9 +23,8 @@ loop for each Object
 end
 "Archive AE" -> "Destination AE": A-RELEASE-RQ
 "Archive AE" <-- "Destination AE": A-RELEASE-RSP
-"Dicom Exporter" <-- "Archive AE": completed: ##
-"Archive RS" <-- "Dicom Exporter": COMPLETED, completed: ##
-"Archive RS" -> "Dicom Exporter" : delete
-destroy "Dicom Exporter"
+"Dicom C-STORE Exporter" <-- "Archive AE": completed: ##
+"Archive RS" <-- "Dicom C-STORE Exporter": COMPLETED, completed: ##
 "Archive UI" <-- "Archive RS": HTTP 200 (completed: ##)
+"USER" <-- "Archive UI": Show success message
 @enduml

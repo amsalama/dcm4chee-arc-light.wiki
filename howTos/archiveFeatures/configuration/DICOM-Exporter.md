@@ -3,30 +3,34 @@
 An exporter is needed if one intends to `store` objects from archive to a remote destination using the `Export` queue. 
 An `export` of objects can be done in two ways : 
 - [Rule based](Forwarding-of-received-instances) 
-- [[UI triggered DICOM Export]]
+- [UI triggered DICOM Queued Export](queued-DICOM-objects-C-STORE-export)
 
 ## Configuration
 
-Ensure to create a [[Remote Application Entity]] for destination (i.e. in the below explained case it is `STORESCP`).
+- Configure a [[Remote Application Entity]] for each of the system(s) acting as destination(s). Archive is pre-configured
+  by default with a `storescp` device which can act as a remote destination emulating the [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
+  tool where DICOM objects can be stored.
 
 ### Using Archive UI
 
 There are two ways to Create an `Exporter` using the `Configuration` page of Archive UI.
 
-1. Create Exporter Wizard : Go to `Menu->Configuration`, then on `Devices` page click on `More Functions` and select 
-`Create Exporter`. Select the archive device to which Exporter needs to be connected to. Next, by clicking on `Exporter` 
-section, enter the values for `Exporter ID`, `URI` (eg. `dicom:STORESCP`. Note that `STORESCP` here is the Remote AE 
-acting as destination.) and `Queue Name` and `Application Entity (AE) title` and one or more optional values and click `Apply`. 
-If one wants to add more optional values to the `Exporter`, click on `Edit` of the `dcm4chee-arc` device. Go to `Extensions` 
-and `Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive Device`. Go to 
-its `Child objects` and select the `Exporter` you just created from the list of `Exporter Descriptor`. You may add values 
-as needed for the optional properties.
-
-2. Create Exporter via Configurator : Go to `Menu->Configuration`, then on `Devices` page click on `Edit` of the 
-`dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` and 
-`Edit extension` of `Archive Device`. Go to its `Child objects` and select `+ Add a new Exporter` against the field 
-`Exporter Descriptor`. Enter the values for `Exporter ID`, `URI` (eg. `dicom:STORESCP`. Note that `STORESCP` here is the 
-Remote AE acting as destination.), `Queue Name` and `Application Entity (AE) title` and one or more optional values and click `Save`.
+1. Using `Create Exporter` wizard : 
+   - Use `Configuration` page -> `Devices` tab. In `More Functions` select `Create Exporter`. Select the archive device 
+     to which Exporter needs to be connected to. On `Exporter` section, enter the values for `Exporter ID`, 
+     `URI` (eg. `dicom:STORESCP`. Note that `STORESCP` here is the Remote AE acting as destination), `Queue Name` and 
+     `Application Entity (AE) title`. Optionally choose to configure one or more optional configurations and `Apply`.
+   - If one wants to add more optional values to the `Exporter`, use `Configuration` page -> `Devices` tab. Select 
+     `dcm4chee-arc -> Extensions -> Edit extension -> Device Extension -> Extensions -> Edit extension -> Archive Device`. 
+     In its `Child objects` from the list of `Exporter Descriptor` select the `Exporter` created above. Choose to optionally 
+     configure one or more of the other configurations and `Save`.
+2. Create Exporter via Configurator :
+   - Use `Configuration` page -> `Devices` tab. Select `dcm4chee-arc -> Extensions -> Edit extension -> Device Extension 
+     -> Extensions -> Edit extension -> Archive Device`. 
+   - In its `Child objects` select `+ Add a new Exporter` against the field `Exporter Descriptor`. 
+   - Enter the values for `Exporter ID`, `URI` (eg. `dicom:STORESCP`. Note that `STORESCP` here is the Remote AE acting as destination), 
+     `Queue Name` and `Application Entity (AE) title`. Optionally choose to configure one or more optional configurations 
+     and `Save`.
 
 ### Using LDAP
 
@@ -60,7 +64,7 @@ Note that `STORESCP` mentioned in the `dcmURI` is acting as the destination of o
 Note that some of the attributes in the above example have been commented out; these only show the possible configurations 
 (one may choose to add them or set with different values based on one's application needs) related to schedules and properties.
 
-One may refer to [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) 
-to understand the description of attributes.
+Refer [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to 
+understand the description of attributes.
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.

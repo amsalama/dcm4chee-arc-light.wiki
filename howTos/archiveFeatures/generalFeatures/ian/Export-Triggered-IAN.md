@@ -1,6 +1,8 @@
 ## Overview
 
-Export triggered IAN is only beneficial if the destination (to which objects are exported from the archive) is not able to send out IAN itself to other systems. So in a way archive steps in, to send out IAN after objects have been exported to the destination.
+Export triggered IAN is only beneficial if the destination (to which objects are exported from the archive) is not able 
+to send out IAN itself to other systems. So in a way archive steps in, to send out IAN after objects have been exported 
+to the destination.
 
 This is explained in following two ways :
 

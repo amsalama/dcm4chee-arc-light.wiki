@@ -1,0 +1,33 @@
+@startuml
+actor "USER"
+box "ARCHIVE"
+boundary "Archive UI"
+control "Archive RS"
+control "Archive Queue"
+control "Dicom STOW-RS Exporter"
+database DB
+end box
+entity "Destination STOW-RS Server"
+"USER" -> "Archive UI": Queue study export to \nC-STORE destination
+"Archive UI" -> "Archive RS": HTTP POST /dcm4chee-arc/aets/{arcAET}\n/rs/studies/{studyUID}\n/export/{ExporterID}
+"Archive RS" -> "Archive RS" : validate(arcAET,destAET,\nExporterID)
+"Archive RS" -> "Archive Queue" : put message in queue
+"Archive Queue" -> "Archive RS" : success
+"Archive UI" <- "Archive RS": HTTP 202 (Accepted - \n"Command executed successfully")
+"USER" <-- "Archive UI": Show Accepted success message
+"Archive Queue" -> "Dicom STOW-RS Exporter" : export(studyUID)
+"Dicom STOW-RS Exporter" -> DB : calculate study matches
+"Dicom STOW-RS Exporter" <-- DB : return study matches
+loop for each Object
+"Dicom STOW-RS Exporter" -> "Dicom STOW-RS Exporter": Create "multipart/related;\ntype=application/dicom" request
+"Dicom STOW-RS Exporter" -> "Destination STOW-RS Server": POST -H "Content-type: \nmultipart/related;type=application/dicom" \nhttp[s]://{stowrs-server-host}:{stowrs-server-port}\n/{stowrs-server-url}/studies
+"Dicom STOW-RS Exporter" <-- "Destination STOW-RS Server": HTTP STOW-RS Response
+end
+"Archive Queue" <-- "Dicom STOW-RS Exporter": COMPLETED, completed: ##
+"USER" -> "Archive UI": (Optional) Monitor \nExport Queue
+"Archive UI" -> "Archive RS": HTTP GET \n/dcm4chee-arc/monitor/export
+"Archive RS" -> "Archive Queue": Fetch export task \nresults from queue
+"Archive Queue" -> "Archive RS": Return export task \nresults from queue
+"Archive RS" -> "Archive UI": Return export task \nresult list
+"Archive UI" -> "USER": Display export task \nresult list
+@enduml
