@@ -30,10 +30,8 @@ entity "Prefetch C-STORE SCP"
             "Prefetch Scheduler" -> "Local AE": if qualified patient identifier \nis found, prepare query keys \nand trigger C-FIND
             "Local AE" -> "Prefetch C-FIND SCP": A-ASSOCIATE-RQ
             "Local AE" <-- "Prefetch C-FIND SCP": A-ASSOCIATE-RSP
-            loop for each Object
-                "Local AE" -> "Prefetch C-FIND SCP": C-FIND-RQ(Object)
-                "Local AE" <-- "Prefetch C-FIND SCP": C-FIND-RSP(Status)
-            end
+            "Local AE" -> "Prefetch C-FIND SCP": C-FIND-RQ(Request)
+            "Local AE" <-- "Prefetch C-FIND SCP": C-FIND-RSP(Status)
             "Local AE" -> "Prefetch C-FIND SCP": A-RELEASE-RQ
             "Local AE" <-- "Prefetch C-FIND SCP": A-RELEASE-RSP
             loop for each match
@@ -50,7 +48,7 @@ loop for each retrieve task
     "Retrieve Manager" -> "Local AE" : Initiate C-MOVE with \ndetails from retrieve task
     "Local AE" -> "Prefetch C-MOVE SCP": A-ASSOCIATE-RQ
     "Local AE" <-- "Prefetch C-MOVE SCP": A-ASSOCIATE-RSP
-    "Local AE" -> "Prefetch C-MOVE SCP": C-MOVE-RQ(Object)
+    "Local AE" -> "Prefetch C-MOVE SCP": C-MOVE-RQ(Request)
     "Prefetch C-MOVE SCP" -> "Prefetch C-STORE SCP": A-ASSOCIATE-RQ
     "Prefetch C-MOVE SCP" <-- "Prefetch C-STORE SCP": A-ASSOCIATE-RSP
     loop for each Object
