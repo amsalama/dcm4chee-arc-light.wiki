@@ -28,7 +28,6 @@ entity "Prefetch C-STORE SCP"
         loop for each rule
             "Prefetch Scheduler" -> "Prefetch Scheduler": Check Prefetch for \nAssigning Authority \nof Patient ID logic
             "Prefetch Scheduler" -> "Local AE": if qualified patient identifier \nis found, prepare query keys \nand trigger C-FIND
-            "Local AE" -> "Prefetch C-FIND SCP": Check Prefetch for \nAssigning Authority \nof Patient ID logic
             "Local AE" -> "Prefetch C-FIND SCP": A-ASSOCIATE-RQ
             "Local AE" <-- "Prefetch C-FIND SCP": A-ASSOCIATE-RSP
             loop for each Object
