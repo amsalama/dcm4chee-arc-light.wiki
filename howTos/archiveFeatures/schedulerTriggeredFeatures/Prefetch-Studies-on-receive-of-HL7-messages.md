@@ -1,32 +1,34 @@
 ## Overview
 
 One can choose to prefetch some or all studies of a patient from an external archive on receive of HL7 messages for the 
-same patient.
+patient specified in PID-3 of received HL7 message.
+
+[[/uml/hl7-triggered-prefetch-studies.svg]]
+[[/uml/hl7-prefetch-for-assigning-authority-of-patient.svg]]
 
 ## Configuration
 
 Configure a [[Remote Application Entity]] for : 
 - C-FIND SCP which is queried for Studies matching the specified Entity Selector
 - C-MOVE SCP from which selected Studies are retrieved
-- C-STORE SCP to which selected Studies are retrieved
+- C-STORE SCP to which selected Studies are retrieved. (Note: This retrieve destination may be configured as own archive 
+  and/or external destination.
 
 ### Using Archive UI
 
 - Select the level on which the feature needs to be configured : 
-    - To configure on Archive device level, go to `Menu->Configuration`, then on `Devices` page, `Edit` the 
-    `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Again go to its `Extensions` 
-    and `Edit extension` of `Archive device`. 
-    - To configure on Archive HL7 application extension level, go to `Menu->Configuration`, then on `Devices` page and  
-    `Edit` the `dcm4chee-arc` device. Go to `Extensions` and `Edit extension` of `Device Extension`. Go to `Child Objects` 
-    and select the HL7 application for which this feature needs to be configured. Go to `Extensions` and `Edit extension` 
-    of `Archive HL7 Application`. 
-- In its `Child Objects` add `HL7 Prefetch Rule`. Specify `Name`, `Archive AE title`, `Prefetch C-Find SCP`, 
-`Prefetch C-Move SCP`, `Prefetch C-Store SCP`, `Suppress Duplicate Retrieve Interval` and `Save`.
+    - To configure on Archive device level, go to `Menu -> Configuration -> Devices -> dcm4chee-arc -> Extensions -> 
+      Device Extension (Edit)-> Archive device extension (Edit)`. 
+    - To configure on Archive HL7 application extension level, go to `Menu -> Configuration -> Devices -> dcm4chee-arc 
+      -> Extensions -> Device Extension (Edit) -> Child Objects`. Select the `HL7 application` for which this feature 
+      needs to be configured. Go to its `Extensions -> Archive HL7 Application extension (Edit)`. 
+- In its `Child Objects` add `HL7 Prefetch Rule`. Specify `Name`, `Queue Name`, `Prefetch Priority`, `Archive AE title`, 
+  `Prefetch C-Find SCP`, `Prefetch C-Move SCP`, `Prefetch C-Store SCP`, `Suppress Duplicate Retrieve Interval` and `Save`.
 
-Doing so will trigger prefetch of studies for patients whenever _**any processed**_ HL7 Message referencing this patient 
-is received by archive.  
+Doing so will trigger prefetch of studies for patients (referenced in PID-3) whenever _**any accepted and acknowledged**_ 
+HL7 Message is received by the archive.  
 
-#### Use Cases
+#### HL7 Prefetch Rule optional attributes use cases
 
 1. Trigger prefetch of studies only for specific HL7 message(s) conditions.
 - Add one or more `Conditions` and `Save`.
@@ -57,6 +59,9 @@ present in incoming HL7 message(s) and then for these patient(s) studies will be
 - Add one or more `Prefetch Schedule` and `Save`.
 
   This ensures that prefetch of studies from external archive shall only occur in the specified time schedules. 
+
+6. Configure `Prefetch for Assigning Authority of Patient ID` if your application receives PID-3 with list of qualified 
+   patient identifiers, and the desired qualified patient identifier is not necessarily present in PID:3.1 and PID:3.4
 
 ### Using LDAP 
 
@@ -117,7 +122,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
 - [hl7snd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-hl7snd/README.md)
   simulating the HL7 Sender (e.g. DSS/Order Filler), which sends the HL7 messages to archive.
 - [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md)
-  simulating the external object destination (e.g. central archive) STORESCP, to which received objects are forwarded.
+  simulating the external object destination STORESCP, to which received objects are forwarded.
 
 ### Verification
 

@@ -1,0 +1,18 @@
+@startuml
+start
+:Matching HL7 Prefetch rule \nfound triggered by received \nHL7 message<
+if (Is Prefetch for Assigning Authority \nof Patient ID configured?) then (YES)
+    :Split repeating qualified patient \nidentifiers from PID-3]
+    if (configured Prefetch for \nAssigning Authority of \nPatient ID (Issuer) matches with \nany qualified patient identifier) then (YES)
+        :Select this matching \nqualified patient identifier]
+        :Prefetch studies for this patient]
+    else (NO)
+        :LOG message in archive \nserver log that \nnone of the identifiers in PID-3 \nmatch with configured value]
+        :ABORT Prefetching studies]
+    endif
+else (NO)
+    :Use first qualified Patient \nIdentifier from PID-3]
+    :Prefetch studies for this patient]
+endif
+stop
+@enduml
