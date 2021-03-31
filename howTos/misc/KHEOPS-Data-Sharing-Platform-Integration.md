@@ -6,7 +6,7 @@
 
 ### KHEOPS Configuration / Basic Tests
 
-- [Install KHEOPS](https://docs.kheops.online/docs/installation) 
+- [Install KHEOPS](https://docs.kheops.online/docs/installation#a-simple-insecure-local-server) 
 - By default, KHEOPS uses following versions of containers used by DCM4CHEE archive 5.x internally : 
     - [Keycloak 9.0.3](https://www.keycloak.org//archive/downloads-9.0.3.html)
     - [dcm4che/slapd-dcm4chee/2.4.48-22.2](https://hub.docker.com/layers/dcm4che/slapd-dcm4chee/2.4.48-22.2/images/sha256-7418c1cb713758e024b6a81ef0e839a3fbd5087d36cbce95e17d15beac4ddf82?context=explore)
