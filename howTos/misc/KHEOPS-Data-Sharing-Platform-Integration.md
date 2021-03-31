@@ -45,29 +45,29 @@ and which is independent of the archive/PACS internally used by KHEOPS.
 - First time users need `Register` with an email ID / password and other details. For returning / existing users, login 
   to KHEOPS console.
 
-![login_screen.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/login_screen.png)
+![login_screen.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/login_screen.png)
 
 - Once logged in, for testing purpose or otherwise choose to `Import Files` (i.e. studies) into you `Inbox`. 
 
-![import_files.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/import_files.png)
+![import_files.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/import_files.png)
 
-![view_study_inbox.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/view_study_inbox.png)
+![view_study_inbox.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_study_inbox.png)
 
 - To integrate with STOW RS Exporter of DCM4CHEE Archive 5.x, create an album and a token for it.
   - Create an album
     
-    ![create_album.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/create_album.png)
+    ![create_album.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/create_album.png)
     
-    ![view_created_album.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/view_created_album.png)
+    ![view_created_album.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_created_album.png)
     
   - Go to the album `Settings` and create a token for this album which shall be later used in STOW RS Exporter configuration.
     
-    ![create_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/create_token.png)
+    ![create_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/create_token.png)
     
     *Note down the token secret as it is not available later*
-    ![token_secret.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/token_secret.png)
+    ![token_secret.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/token_secret.png)
     
-    ![view_created_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/view_created_token.png)
+    ![view_created_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_created_token.png)
     
 
 ### Archive Configuration
@@ -120,7 +120,7 @@ and which is independent of the archive/PACS internally used by KHEOPS.
 - `Export Study` using `Synchronised DICOM STOW-RS exporter` to `KHEOPS` web application configured in above steps acting 
   as a STOW-RS server.
     
-    ![export_study_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/export_study_kheops.png)
+    ![export_study_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/export_study_kheops.png)
 - View the exported study in KHEOPS album
     
-    ![view_exported_study_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/view_exported_study_kheops.png)
+    ![view_exported_study_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_exported_study_kheops.png)
