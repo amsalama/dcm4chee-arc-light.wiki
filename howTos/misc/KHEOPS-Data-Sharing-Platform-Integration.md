@@ -125,3 +125,31 @@ and which is independent of the archive/PACS internally used by KHEOPS.
 - View the exported study in KHEOPS album
     
     ![view_exported_study_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_exported_study_kheops.png)
+
+#### Anonymize exported studies 
+
+- Optionally, choose to anonymize studies when they are stored to KHEOPS. This requires an attribute coercion configuration 
+  in the archive (`Navigation -> Devices -> dcm4chee-arc -> Device extension -> Archive Device extension -> Child Objects 
+  -> Attribute Coercion`). Note : Replace `<your.domain.here>` with the host name or IP address where KHEOPS containers 
+  are running. 
+  
+  ````
+  version: 1
+
+  dn: cn=De-identify objects on outgoing STOW,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+  objectClass: dcmArchiveAttributeCoercion
+  cn: De-identify objects on outgoing STOW
+  dcmDIMSE: C_STORE_RQ
+  dicomTransferRole: SCP
+  dcmDeIdentification: BasicApplicationConfidentialityProfile
+  dcmProperty: ReceivingHostname=<your.domain.here>
+  ````
+- Export a study from archive and view it in KHEOPS album
+
+  ![deidentify_attribute_coercion.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/deidentify_attribute_coercion.png)
+  
+  ![export_study_anonymize_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/export_study_anonymize_kheops.png)
+  
+  ![export_study_anonymize_kheops_1.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/export_study_anonymize_kheops_1.png)
+  
+  ![anonymized_study.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/anonymized_study.png)
