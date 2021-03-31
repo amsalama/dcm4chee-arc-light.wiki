@@ -64,7 +64,8 @@ and which is independent of the archive/PACS internally used by KHEOPS.
     
     ![create_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/create_token.png)
     
-    *Note down the token secret as it is not available later*
+    **Note down the token secret as it is not available later**
+    
     ![token_secret.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/token_secret.png)
     
     ![view_created_token.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/view_created_token.png)
