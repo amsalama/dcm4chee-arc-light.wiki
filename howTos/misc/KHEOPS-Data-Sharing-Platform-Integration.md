@@ -151,5 +151,17 @@ and which is independent of the archive/PACS internally used by KHEOPS.
   ![export_study_anonymize_kheops.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/export_study_anonymize_kheops.png)
   
   ![export_study_anonymize_kheops_1.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/export_study_anonymize_kheops_1.png)
+
+  Verify in archive server.log that configured attribute coercion is applied
+  ````
+  2021-03-31 12:16:56,801 INFO  [org.dcm4chee.arc.export.rs.ExporterRS] (default task-17) Process POST 
+  /dcm4chee-arc/aets/DCM4CHEE/rs/studies/1.2.392.200036.9125.0.199302241758.16/export/stowrs:KHEOPS from null@192.168.2.180
+  2021-03-31 12:16:57,233 INFO  [org.dcm4chee.arc.retrieve.impl.RetrieveServiceImpl] (default task-17) Coerce Attributes 
+  from rule: ArchiveAttributeCoercion[cn=De-identify objects on outgoing STOW, priority=0, DIMSE=C_STORE_RQ, role=SCP, 
+  cuids=[], conditions={ReceivingHostname=vrinda-pc}, retrieveAsReceived=false, deIdentification=[BasicApplicationConfidentialityProfile], 
+  xslturi=null, noKeywords=false, leadingCFindSCP=null, mergeMWLMatchingKey=null, mergeMWLTemplateURI=null, attributeUpdatePolicy=MERGE, 
+  trimISO2022CharacterSet=false, useCallingAETitleAs=null, nullifyTags=[], nullifyTags=[], nullifyIssuerOfPatientID=null, 
+  issuerOfPatientIDs=[], issuerOfPatientIDFormat=null, supplementFromDeviceName=null]
+  ````
   
   ![anonymized_study.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/anonymized_study.png)
