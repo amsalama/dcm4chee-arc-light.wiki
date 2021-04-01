@@ -47,7 +47,7 @@ and which is independent of the archive/PACS internally used by KHEOPS.
 
 ![login_screen.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/login_screen.png)
 
-- Once logged in, for testing purpose or otherwise choose to `Import Files` (i.e. studies) into you `Inbox`. 
+- Once logged in, for testing purpose or otherwise choose to `Import Files` (i.e. studies) into your `Inbox`. 
 
 ![import_files.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kheops/import_files.png)
 
