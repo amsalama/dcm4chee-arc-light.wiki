@@ -101,7 +101,7 @@ and which is independent of the archive/PACS internally used by KHEOPS.
           as this is later used when configuring the `URI` in [[STOW RS Exporter]].
         - Select the network connection created / updated in above step for `Web Application Network Connection(s)`.
         - Specify an appropriate `Web Application Description` for eg. `KHEOPS STOW-RS server`
-        - Specify `Web Service Path` as `/api/studies`.
+        - Specify `Web Service Path` as `/api`.
         - Select `STOW_RS` as `Web Service Class`.
         - Add following `Property` 
           - `allow-any-hostname=true`
