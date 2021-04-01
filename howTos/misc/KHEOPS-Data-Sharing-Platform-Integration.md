@@ -88,13 +88,13 @@ and which is independent of the archive/PACS internally used by KHEOPS.
 - Once `kheops` device is 
     - Created : `Edit device` and go to its 
         - `Child Objects -> Network Connections -> Add new Network Connections` : Specify appropriate `Name`. Values for 
-          `Hostname` and `Port` shall match with docker host where KHEOPS containers are running and `8080` respectively. 
+          `Hostname` and `Port` shall match with docker host where KHEOPS containers are running and `80` respectively. 
           Next go to its `Extensions -> Network Connection Extension -> (Add +) dcm4che proprietary network connection attributes`; 
           select `Protocol` as `HTTP` and `Save`.
     or 
     - Cloned : `Edit device` and go to its 
         - `Child Objects -> Network Connections` : Select the network connection and specify change values for `Hostname` 
-          and `Port`. These shall match with docker host where KHEOPS containers are running and `8080` respectively.
+          and `Port`. These shall match with docker host where KHEOPS containers are running and `80` respectively.
     - Next go to its `Extensions -> Device extension (Edit) -> Child Objects -> Web Applications` and select `stowrsd_CLONE` 
       from the list. 
         - Rename the `Web Application name` for eg. to *KHEOPS*. Note : Ensure no spaces are used in the `Web Application name` 
