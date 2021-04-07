@@ -35,6 +35,7 @@ entity "Prefetch C-STORE SCP"
             "Local AE" -> "Prefetch C-FIND SCP": A-RELEASE-RQ
             "Local AE" <-- "Prefetch C-FIND SCP": A-RELEASE-RSP
             loop for each match
+                "Prefetch Scheduler" -> "Prefetch Scheduler": Compute Scheduled Time \nfor retrieve tasks
                 "Prefetch Scheduler" -> "Prefetch Scheduler": Create retrieve task \nwith TO SCHEDULE
             end
         end
