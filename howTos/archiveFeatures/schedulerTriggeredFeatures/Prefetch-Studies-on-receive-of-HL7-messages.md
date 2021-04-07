@@ -66,13 +66,15 @@ of Patient ID` and `Save`.
   This ensures that only the Matching or Non Matching Issuer of Patient ID(s) configured shall be matched with ones 
 present in incoming HL7 message(s) and then for these patient(s) studies will be prefetched from external archive.
 
-5. Prefetch Studies only in certain time schedules.
-- Add one or more `Prefetch Schedule` and `Save`.
+5. Scheduling prefetch of studies at certain scheduled times. See [Computing Scheduled Time for Retrieve Tasks](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Prefetch-Studies-on-receive-of-HL7-messages#computing-scheduled-time-for-retrieve-tasks)
+- Configure either of
+  - `Prefetch Date Time Field` : 
+  - `Prefetch Date Time Field` together with `Prefetch In Advance` :
+  - (optionally with) one or more `Prefetch Schedule` :  
+  and `Save`. 
 
-  This ensures that prefetch of studies from external archive shall only occur in the specified time schedules. 
-
-6. Configure `Prefetch for Assigning Authority of Patient ID` if your application receives PID-3 with list of qualified 
-   patient identifiers, and the desired qualified patient identifier is not necessarily present in PID:3.1 and PID:3.4
+6. Configure `Prefetch for Assigning Authority of Patient ID` if your application receives _PID-3_ with list of qualified 
+   patient identifiers, and the desired qualified patient identifier is not necessarily present in _PID:3.1_ and _PID:3.4_
 
 ### Using LDAP 
 
