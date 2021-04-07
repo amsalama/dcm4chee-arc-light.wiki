@@ -1,0 +1,32 @@
+@startuml
+start
+:Receive HL7 message<
+:Select matching HL7 Prefetch rule]
+if (Is Prefetch Date Time Field \nconfigured on HL7 Prefetch rule?) then (YES)
+    :Select value from \nthis field in HL7 msg]
+    if (value == null \nOR \nvalue.length() < 8?) then (YES)
+        :Log that value is \neither absent or \nimprecise]
+        :Prefetch DateTime = Current DateTime]
+        :Check Prefetch Schedules]
+    else (NO)
+        :Parse this value \nto valid DateTime]
+        if (parsed DateTime contains \nonly year OR \nyear and month?) then (YES)
+                :Log that DateTime \nis imprecise]
+                :Prefetch DateTime = Current DateTime]
+                :Check Prefetch Schedules]
+        else (NO)
+            if (Is Prefetch in Advance \nconfigured on HL7 Prefetch rule?) then (YES)
+                :Prefetch DateTime = \nparsed DateTime \n- Prefetch in Advance duration]
+                :Check Prefetch Schedules]
+            else (NO)
+                :Prefetch DateTime = parsed DateTime]
+                :Check Prefetch Schedules]
+            endif
+        endif
+    endif
+else (NO)
+    :Prefetch DateTime = Current DateTime]
+    :Check Prefetch Schedules]
+endif
+stop
+@enduml

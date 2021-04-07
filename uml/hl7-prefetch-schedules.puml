@@ -1,0 +1,11 @@
+@startuml
+start
+:Compute Prefetch DateTime<
+:Check Prefetch Schedules<
+if (Is Prefetch Schedules \nconfigured on HL7 Prefetch rule?) then (YES)
+    :Scheduled Time calculated \nbased on Prefetch Date Time \nand Prefetch Schedules]
+else (NO)
+    :Scheduled Time = Prefetch DateTime]
+endif
+stop
+@enduml
