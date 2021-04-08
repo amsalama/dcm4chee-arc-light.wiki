@@ -66,7 +66,9 @@ of Patient ID` and `Save`.
   This ensures that only the Matching or Non Matching Issuer of Patient ID(s) configured shall be matched with ones 
 present in incoming HL7 message(s) and then for these patient(s) studies will be prefetched from external archive.
 
-5. Scheduling prefetch of studies at certain scheduled times. See [Computing Scheduled Time for Retrieve Tasks](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Prefetch-Studies-on-receive-of-HL7-messages#computing-scheduled-time-for-retrieve-tasks)
+5. Prefetch Studies only at certain scheduled times. eg. pre-fetch in off business hours or at scheduled arrival/examination 
+   of patient or some duration in advance before the patient is scheduled for arrival/examination. 
+   See [Computing Scheduled Time for Retrieve Tasks](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Prefetch-Studies-on-receive-of-HL7-messages#computing-scheduled-time-for-retrieve-tasks)
 - Configure either of
   - `Prefetch Date Time Field` : 
   - `Prefetch Date Time Field` together with `Prefetch In Advance` :
