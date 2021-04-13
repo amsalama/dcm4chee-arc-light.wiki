@@ -211,7 +211,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     
     Name | Password | Role(s) 
     --- | --- | --- 
-    `admin` | `changeit` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR` 
+    `admin` | `changeit` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management` 
     `user` | `changeit`| `user` 
    
     Optionally, add separate users for Keycloak / Wildfly administration to decouple roles / responsibilities of archive 
@@ -219,8 +219,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
    
     Name | Password | Role(s)
     --- | --- | ---
-    `wildfly-admin` | `changeit`| - `user`<br/> - `ADMINISTRATOR`
-    `keycloak-admin` | `changeit`| - `user`<br/> - all roles specified by client `realm-management`
+    `wildfly-admin` | `changeit`| `user`<br/> `ADMINISTRATOR`
+    `keycloak-admin` | `changeit`| `user`<br/> all roles specified by client `realm-management`
     using scripts :
     - _add-keycloak-admin_
         ````
