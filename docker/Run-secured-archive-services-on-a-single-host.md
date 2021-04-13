@@ -221,6 +221,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     --- | --- | ---
     `wildfly-admin` | `changeit`| `user`<br/> `ADMINISTRATOR`
     `keycloak-admin` | `changeit`| `user`<br/> all roles specified by client `realm-management`
+
     using scripts :
     - _add-keycloak-admin_
         ````
