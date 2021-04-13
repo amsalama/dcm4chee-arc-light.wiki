@@ -156,7 +156,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 6. ##### Register the Archive UI as OIDC client in Keycloak
 
-    Sign in with User/Password `keycloak-admin`/`changeit` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `admin`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
@@ -203,38 +203,72 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Sign out, before verifying that accessing the WildFly Administration Console at `http://<docker-host>:9990` or
     `https://<docker-host>:9993` will redirect you to the Login page of Keycloak. You may sign in with User/Password
-    `admin`/`changeit` or `wildfly-admin`/`changeit`.
+    `admin`/`changeit`.
 
 8. ##### (Optional) Change preconfigured users and roles
 
-    There are four users configured by default:
+    There are two users configured by default:
     
     Name | Password | Role(s) 
     --- | --- | --- 
     `admin` | `changeit` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR` 
     `user` | `changeit`| `user` 
-    `wildfly-admin` | `changeit`| `user`<br/> `ADMINISTRATOR` 
-    `keycloak-admin` | `changeit`| `user` 
-
-    By default, the user `keycloak-admin` and `admin` has additionally assigned all roles specified by client `realm-management`:
+   
+    Optionally, add separate users for Keycloak / Wildfly administration to decouple roles / responsibilities of archive 
+    `admin` user :
+   
+    Name | Password | Role(s)
+    --- | --- | ---
+    `wildfly-admin` | `changeit`| - `user`<br/> - `ADMINISTRATOR`
+    `keycloak-admin` | `changeit`| - `user`<br/> - all roles specified by client `realm-management`
+    using scripts :
+    - _add-keycloak-admin_
+        ````
+        $ docker exec ldap add-keycloak-admin keycloak-admin secret
+        adding new entry "uid=keycloak-admin,ou=users,dc=dcm4che,dc=org"
+        modifying entry "cn=user,ou=users,dc=dcm4che,dc=org"
+        modifying entry "cn=create-client,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=impersonation,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-authorization,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-clients,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-events,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-identity-providers,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-realm,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=manage-users,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=realm-admin,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-authorization,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-clients,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-events,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-identity-providers,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-realm,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=view-users,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=query-users,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=query-groups,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=query-realms,ou=realm-management,dc=dcm4che,dc=org"
+        modifying entry "cn=query-clients,ou=realm-management,dc=dcm4che,dc=org"
+        ````
+    - _add-wildfly-admin_ 
+        ````
+        $ docker exec ldap add-wildfly-admin wildfly-admin secret
+        adding new entry "uid=wildfly-admin,ou=users,dc=dcm4che,dc=org"
+        modifying entry "cn=user,ou=users,dc=dcm4che,dc=org"
+        modifying entry "cn=ADMINISTRATOR,ou=users,dc=dcm4che,dc=org"
+        ````
+    
+    By default, `admin` user has `ADMINISTRATOR` as well as all roles specified by client `realm-management`:
     
     [[/images/keycloak-realm-management-roles.png]]
 
-    to allow full access to the Realm Admin Console of Keycloak. However, if one requires that the user `admin` should not 
-    have access to Keycloak Admin Console in order to decouple the management functions between the users, then login to 
-    Keycloak Admin Console at `https://<docker-host>:8443/dcm4chee-arc/ui2` with `keycloak-admin` user and remove the 
-    `realm-management` client role mappings from `admin` user.
+    to allow full access to the Realm Admin Console of Keycloak and Wildfly Administration Console. If decoupling of 
+    management functions is required by your application, log in to Keycloak Admin Console at 
+    `https://<docker-host>:8843/auth/admin/dcm4che/console` with `keycloak-admin` user and unassign `ADMINISTRATOR` and 
+    `realm-management` client role mappings from `admin` user. 
     
     [[/images/keycloak-realm-management-roles-removed.png]]
     
-    Similarly, as the user `admin` has `ADMINISTRATOR` role by default, if one requires that the user `admin` should not 
-    have access to Wildfly Administration Console in order to decouple the management functions between the users, then 
-    with `keycloak-admin` user logged in to Keycloak Admin Console at `https://<docker-host>:8443/dcm4chee-arc/ui2`, remove 
-    the `ADMINISTRATOR` role mapping from `admin` user.
-    
     [[/images/keycloak-ADMINISTRATOR-role-removed.png]]
 
-    You may [synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
+    [Synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
     by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
 
     [[/images/keycloak-user-federation-ldap.png]]
