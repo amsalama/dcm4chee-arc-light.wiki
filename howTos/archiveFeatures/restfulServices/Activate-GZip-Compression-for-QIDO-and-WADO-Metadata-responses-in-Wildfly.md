@@ -10,7 +10,7 @@ settings in Wildfly. This enables the client to accept responses compressed and 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] /subsystem=undertow/configuration=filter/gzip=gzipFilter/:add
-        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/host=default-host/filter-ref=gzipFilter/:add(predicate="regex(pattern='[metadata|instances|series|studies]$',value=%R) and regex(pattern='GET',value=%m)")
+        [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/host=default-host/filter-ref=gzipFilter/:add(predicate="method(GET) and path-suffix(studies,series,instances,metadata)")
         
 ## Test
 
