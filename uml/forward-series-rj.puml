@@ -1,0 +1,88 @@
+@startuml
+actor USER
+participant MODALITY
+box ARCHIVE
+boundary "ARCHIVE UI"
+entity DCM4CHEE
+entity CHANGE_REQUESTER
+database DB
+end box
+participant AGFA
+participant FUJI
+MODALITY -> DCM4CHEE: A-ASSOCIATE-RQ(MODALITY,DCM4CHEE)
+MODALITY <-- DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    MODALITY -> DCM4CHEE: C-STORE-RQ(object)
+    opt matching export rule
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Series\nafter configured delay
+    end
+    MODALITY <-- DCM4CHEE: C-STORE-RSP
+end
+MODALITY -> DCM4CHEE: A-RELEASE-RQ
+MODALITY <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for export tasks \nscheduled for now
+FUJI <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,FUJI)
+FUJI --> DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    FUJI <- DCM4CHEE: C-STORE-RQ(object)
+    FUJI --> DCM4CHEE: C-STORE-RSP
+end
+FUJI <- DCM4CHEE: A-RELEASE-RQ
+FUJI --> DCM4CHEE: A-RELEASE-RSP
+USER -> "ARCHIVE UI": Link Instances with MWL
+"ARCHIVE UI" -> DCM4CHEE: Process request
+    alt query external MWLSCP?
+        opt
+            AGFA <- DCM4CHEE: A-ASSOCIATE-RQ(DCM4CHEE,AGFA)
+            AGFA --> DCM4CHEE: A-ASSOCIATE-AC
+            AGFA <- DCM4CHEE: C-FIND-RQ(MWL)
+            AGFA --> DCM4CHEE: C-FIND-RSP
+            AGFA <- DCM4CHEE: A-RELEASE-RQ
+            AGFA --> DCM4CHEE: A-RELEASE-RSP
+        end
+        else query own DB
+        opt
+            DCM4CHEE -> DB: Query MWL
+            DCM4CHEE <- DB: Return MWL
+        end
+        end
+        alt study Instance UIDs match
+        opt
+            DCM4CHEE -> DCM4CHEE: update Study/Series attributes
+        end
+        else study Instance UIDs do not match
+        opt
+            loop for each referenced object
+                CHANGE_REQUESTER -> DCM4CHEE: store replacement object
+            end
+            loop for each referenced study
+                CHANGE_REQUESTER -> DCM4CHEE: reject study
+            end
+            opt matching export rule
+                CHANGE_REQUESTER -> CHANGE_REQUESTER: (re-)schedule export of replacement \nSeries after configured delay
+                CHANGE_REQUESTER -> CHANGE_REQUESTER: (re-)schedule export of rejection note \nafter configured delay
+            end
+        end
+    end
+"ARCHIVE UI" <- DCM4CHEE: Prepare Link Instance \nwith MWL response
+USER <- "ARCHIVE UI": Show successfully linked \nerror count response
+CHANGE_REQUESTER -> CHANGE_REQUESTER: check for export tasks \nscheduled for now
+FUJI <- CHANGE_REQUESTER: A-ASSOCIATE-RQ(CHANGE_REQUESTER,FUJI)
+FUJI --> CHANGE_REQUESTER: A-ASSOCIATE-AC
+loop for each replacement object
+    FUJI <- CHANGE_REQUESTER: C-STORE-RQ(object)
+    FUJI --> CHANGE_REQUESTER: C-STORE-RSP
+end
+FUJI <- CHANGE_REQUESTER: A-RELEASE-RQ
+FUJI --> CHANGE_REQUESTER: A-RELEASE-RSP
+
+FUJI <- CHANGE_REQUESTER: A-ASSOCIATE-RQ(CHANGE_REQUESTER,FUJI)
+FUJI --> CHANGE_REQUESTER: A-ASSOCIATE-AC
+alt rejection note
+    FUJI <- CHANGE_REQUESTER: C-STORE-RQ(KO)
+    FUJI --> CHANGE_REQUESTER: C-STORE-RSP
+end
+FUJI <- CHANGE_REQUESTER: A-RELEASE-RQ
+FUJI --> CHANGE_REQUESTER: A-RELEASE-RSP
+@enduml

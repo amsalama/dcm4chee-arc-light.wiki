@@ -1,6 +1,7 @@
 ## Overview
 
-Enabling this feature allows user to handle the scenarios/cases in emitted audit logs when there are unknown patient IDs and/or study instance UIDs in the archive. 
+Enabling this feature allows user to handle the scenarios/cases in emitted audit logs when there are unknown patient IDs 
+and/or study instance UIDs in the archive. 
 
 ## Configuration
 

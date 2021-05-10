@@ -1,0 +1,26 @@
+@startuml
+actor "USER"
+participant "MODALITY_AE"
+participant "ARCHIVE"
+entity "EXTERNAL_STOWRS_SERVER"
+MODALITY_AE -> ARCHIVE: A-ASSOCIATE-RQ(MODALITY_AE,ARCHIVE)
+MODALITY_AE <-- ARCHIVE: A-ASSOCIATE-AC
+loop for each object of Series
+    MODALITY_AE -> ARCHIVE: C-STORE-RQ(object)
+    opt matching export rule
+        ARCHIVE -> ARCHIVE: (re-)schedule export of Series\nafter configured delay
+    end
+    MODALITY_AE <-- ARCHIVE: C-STORE-RSP
+end
+MODALITY_AE -> ARCHIVE: A-RELEASE-RQ
+MODALITY_AE <-- ARCHIVE: A-RELEASE-RP
+...
+ARCHIVE -> ARCHIVE: check for export tasks scheduled for now
+loop for each object of Series
+    ARCHIVE <- ARCHIVE: Create "multipart/related;\ntype=application/dicom" request
+    ARCHIVE --> EXTERNAL_STOWRS_SERVER: POST -H "Content-type: \nmultipart/related;type=application/dicom" \nhttp[s]://{stowrs-server-host}:{stowrs-server-port}\n/{stowrs-server-url}/studies
+    EXTERNAL_STOWRS_SERVER --> ARCHIVE : HTTP STOW-RS Response
+end
+"USER" -> "ARCHIVE": (Optional) Monitor \nExport Queue
+"ARCHIVE" -> "USER": Display export task \nresult list
+@enduml

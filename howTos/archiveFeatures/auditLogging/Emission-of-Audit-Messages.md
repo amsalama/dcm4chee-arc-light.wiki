@@ -1,16 +1,75 @@
+Content
+- [Overview](#overview)
+- [Configuration](#configuration)
+  - [Using Archive UI](#using-archive-ui)
+  - [Using LDAP](#using-ldap)
+- [Tests and Verification](#tests-and-verification)
+
 ## Overview
 
-Enabling emission of audit messages for different DICOM and proprietary services enables the user to keep track of the 
-different events in which the archive is involved. Refer [[Supported Audit Messages and Events]] for a complete list of audit messages which are emitted by the archive.
+DCM4CHEE Archive 5.x supports [security auditing](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5)
+for described [Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles).
+
+> To help assure healthcare privacy and security in automated systems, usage data need to be collected. These data will
+be reviewed by administrative staff to verify that healthcare data is being used in accordance with the healthcare provider's
+data security requirements and to establish accountability for data use. This data collection and review process is called
+security auditing, and the data itself comprises the audit trail. Audit trails can be used for surveillance purposes to
+detect when interesting events might be happening that warrant further investigation.
+
+Audit messages can be sent to one or more audit record repositories.
+
+[[/uml/audit-logging.svg]]
 
 ## Configuration
 
-Note that default-config.ldif and sample-config.ldif already have the below configurations.
+Archive's [default](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-assembly/src/main/resources/ldap/default-config.ldif) 
+and [sample](https://github.com/dcm4che/dcm4chee-arc-light/blob/master/dcm4chee-arc-assembly/src/main/resources/ldap/sample-config.ldif) 
+configurations already contain the below configurations i.e. one Audit Logger and one Audit Record Repository. Repeat the 
+below configurations to send audit messages to multiple audit record repositories. 
 
-### Archive
+### Using Archive UI
 
-One may either
-- create a LDIF file (e.g.):
+Go to `Menu -> Configuration`
+
+#### Archive Configurations
+
+- Select `dcm4chee-arc` device.
+- Go to `Child Objects -> Network Connections`.
+   - (Optional) Change host of pre-configured `syslog` or `syslog-tls` connections.
+- Go to `Extensions -> Device Extension -> Child Objects -> Audit Logger -> Attributes`.
+   - (Optional) Verify `Network Connection Reference` reflects changed host. 
+- Go to `Extensions -> Device Extension -> Archive Device Extension -> Attributes`.
+   - Set values to the fields :
+      ````
+      Audit Polling Interval
+      Audit Aggregate Duration
+      Audit Spool Directory
+      ````
+
+#### Keycloak Configurations
+
+Required only for secured archive, i.e. either or both archive UI and REST services is secured.
+- Select `keycloak` device.
+- Go to `Child Objects -> Network Connections`.
+  - (Optional) Change host of pre-configured `syslog` or `syslog-tls` connections.
+- Go to `Extensions -> Device Extension -> Child Objects -> Audit Logger -> Attributes`.
+  - (Optional) Verify `Network Connection Reference` reflects changed host.
+
+#### Logstash Configurations
+
+- Select `logstash` device.
+- Go to `Child Objects -> Network Connections`.
+   - (Optional) Change host of pre-configured `syslog` or `syslog-tls` connections.
+- Go to `Extensions -> Device Extension -> Audit Record Repository Device Extension -> Attributes`.
+   - (Optional) Verify `Network Connection Reference` reflects changed host.
+
+### Using LDAP
+
+Once below configurations are complete, reload the configuration using archive UI `Menu -> Configuration -> Control`.
+
+#### Archive Configurations
+
+Either create an LDIF file e.g.,
 
         version: 1
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
@@ -36,6 +95,7 @@ One may either
         dcmAuditRecordRepositoryDeviceReference: dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmAuditLogger
         dicomNetworkConnectionReference: cn=syslog,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomNetworkConnectionReference: cn=syslog-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         cn: Audit Logger
         -
 
@@ -46,20 +106,81 @@ One may either
         dcmProtocol: SYSLOG_UDP
         dcmClientBindAddress: 0.0.0.0
         cn: syslog
+
+        dn: cn=syslog-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomInstalled: FALSE
+        dicomHostname: localhost
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dicomTLSCipherSuite: TLS_RSA_WITH_AES_128_CBC_SHA
+        dicomTLSCipherSuite: SSL_RSA_WITH_3DES_EDE_CBC_SHA
+        dcmProtocol: SYSLOG_TLS
+        dcmClientBindAddress: 0.0.0.0
+        cn: syslog-tls
         -
 		
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+  and import it to the LDAP Server by using the [ldapmodify](https://www.openldap.org/software/man.cgi?query=ldapmodify&apropos=0&sektion=0&manpath=OpenLDAP+2.0-Release&format=html) 
+  command line utility.
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
+or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
+to add attributes on Device level (e.g., `dicomDeviceName=dcm4chee-arc`). 
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1), [Audit Logger](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditLogger.html#id1) and [Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) to understand the description of attributes.
+Refer [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1), 
+[Audit Logger](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditLogger.html#id1) and 
+[Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) to 
+understand the description of attributes.
 
 Refer [ISO-8601 Duration format](https://en.wikipedia.org/wiki/ISO_8601#Durations) for more know-how on Durations.
 
-### Logstash
+#### Keycloak Configurations
 
-One may 
- - create a LDIF file (e.g.):
+Required only for secured archive, i.e. either or both archive UI and REST services is secured.
+Either create an LDIF file e.g.,
+
+        version: 1
+
+        dn: cn=Audit Logger,dicomDeviceName=keycloak,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dcmAuditSourceTypeCode: 4
+        dcmAuditRecordRepositoryDeviceReference: dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmAuditLogger
+        dicomNetworkConnectionReference: cn=syslog,dicomDeviceName=keycloak,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomNetworkConnectionReference: cn=syslog-tls,dicomDeviceName=keycloak,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        cn: Audit Logger
+        -
+
+        dn: cn=syslog,dicomDeviceName=keycloak,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomHostname: localhost
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dcmProtocol: SYSLOG_UDP
+        dcmClientBindAddress: 0.0.0.0
+        cn: syslog
+
+        dn: cn=syslog-tls,dicomDeviceName=keycloak,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomInstalled: FALSE
+        dicomHostname: localhost
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dicomTLSCipherSuite: TLS_RSA_WITH_AES_128_CBC_SHA
+        dicomTLSCipherSuite: SSL_RSA_WITH_3DES_EDE_CBC_SHA
+        dcmProtocol: SYSLOG_TLS
+        dcmClientBindAddress: 0.0.0.0
+        cn: syslog-tls
+        -
+
+and import it to the LDAP Server by using the [ldapmodify](https://www.openldap.org/software/man.cgi?query=ldapmodify&apropos=0&sektion=0&manpath=OpenLDAP+2.0-Release&format=html)
+command line utility.
+
+or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/)
+to add attributes on Device level (e.g., `dicomDeviceName=dcm4chee-arc`).
+
+Refer [Audit Logger](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/auditLogger.html#id1) and
+[Network Connection](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/networkConnection.html#id1) to
+understand the description of attributes.
+
+#### Logstash Configurations
+
+Either create an LDIF file e.g.,
 
         version: 1
 
@@ -78,27 +199,35 @@ One may
         dcmProtocol: SYSLOG_UDP
         dicomPort: 514
 
+        dn: cn=syslog-tls,dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomInstalled: FALSE
+        dicomHostname: localhost
+        dicomPort: 6514
+        objectClass: dicomNetworkConnection
+        objectClass: dcmNetworkConnection
+        dicomTLSCipherSuite: TLS_RSA_WITH_AES_128_CBC_SHA
+        dicomTLSCipherSuite: SSL_RSA_WITH_3DES_EDE_CBC_SHA
+        dcmProtocol: SYSLOG_TLS
+        cn: syslog-tls
+
         dn: cn=Audit Record Repository,dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmAuditRecordRepository
         cn: Audit Record Repository
         dicomNetworkConnectionReference: cn=syslog,dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dicomNetworkConnectionReference: cn=syslog-tls,dicomDeviceName=logstash,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         -
 
- - and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+  and import it to the LDAP Server by using the [ldapmodify](https://www.openldap.org/software/man.cgi?query=ldapmodify&apropos=0&sektion=0&manpath=OpenLDAP+2.0-Release&format=html)
+command line utility.
 
-One may refer to [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#id1) to understand the description of attributes.
+or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/)
+to add attributes on Device level (e.g., `dicomDeviceName=logstash`).
 
-Go to the Control tab on Configuration page in archive UI and reload the configuration.
+Refer [Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/device.html#id1) to understand the description 
+of attributes.
 
-## Testing 
+## Tests and Verification 
 
-Test audit message for one of the events. 
-
-1. Query studies from archive UI. In `$WILDFLY_HOME/standalone/data/audit-spool/Audit_Logger` location, the corresponding spool file is ready for audit.
-
-2. Start the syslogd tool 
-
-        syslogd --udp -b 514
-
-3. After the audit polling interval is reached, the corresponding audit message sent out in an xml format in the location from where the syslogd tool was started. 
-Sample [audit message](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/data/syslog6034198682365500431.xml) for query studies.
+- Start [syslogd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-syslogd/README.md) tool.
+- Test one of the [Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles).
+- Once the configured `Audit Polling Interval` is reached, verify the audit message sent in XML format to syslogd tool.

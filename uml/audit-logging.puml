@@ -1,0 +1,60 @@
+@startuml
+node "Archive" {
+[ArchiveDICOMSCP]
+[ArchiveDICOMSCU]
+[RESTServices]
+[HL7Receiver]
+[HL7Sender]
+[Schedulers]
+[AuditLoggers]
+[Keycloak]
+[OAUTH2Proxy]
+}
+
+node "ElasticStack" {
+[Elasticsearch]
+[Logstash]
+[Kibana]
+}
+
+node "AuditRecordRepository1" {
+[Logstash1]
+}
+
+node "AuditRecordRepository2" {
+[Logstash2]
+}
+
+node "AuditRecordRepositoryN" {
+[LogstashN]
+}
+
+() "HTTP(s)" as HTTP1
+() "HTTP(s)" as HTTP2
+() "HTTP(s)" as HTTP3
+() "DICOM-SCU" as DICOMSCU
+() "DICOM-SCP" as DICOMSCP
+
+HL7SenderClient --> HL7Receiver
+HL7Sender --> HL7ReceiverClient
+DICOMSCU --> ArchiveDICOMSCP
+ArchiveDICOMSCU --> DICOMSCP
+HTTP1 -- RESTServices
+HTTP2 -- Keycloak
+HTTP3 -- OAUTH2Proxy
+ArchiveDICOMSCP --> AuditLoggers
+ArchiveDICOMSCU --> AuditLoggers
+RESTServices --> AuditLoggers
+HL7Receiver --> AuditLoggers
+HL7Sender --> AuditLoggers
+Schedulers --> AuditLoggers
+Keycloak --> AuditLoggers
+AuditLoggers --> Logstash
+AuditLoggers --> Logstash1
+AuditLoggers --> Logstash2
+AuditLoggers --> LogstashN
+Keycloak <--> OAUTH2Proxy
+OAUTH2Proxy --> Kibana
+Logstash --> Elasticsearch
+Kibana --> Elasticsearch
+@enduml

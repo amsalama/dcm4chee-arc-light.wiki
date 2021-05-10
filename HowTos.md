@@ -1,12 +1,12 @@
-## Archive Features
-### Audit Logging
+## Audit Records
 - [[Emission of Audit Messages]]
-- [[Handle Unknown UIDs in audit logs]]
-- [[Secure Kibana using OAuth2 Proxy]]
-- [[Send Audit messages to Multiple Audit Loggers]]
-- [[Supported Audit Messages and Events]]
-- [[View Audit Messages in Kibana]]
+  - [Supported Audit Trail Profiles](https://dcm4chee-arc-cs.readthedocs.io/en/latest/security/profiles.html#audit-trail-profiles)
+  - [[View Audit Messages in Kibana]]
+    - [[Secure Kibana using OAuth2 Proxy]]
+- [[Unknown Patient IDs and Study Instance UIDs in Audit messages]]
+- [[Suppress Audit Messages]]
 
+## Archive Features
 ### Attribute Coercions
 - [[Anonymize objects on Retrieve]]
 - [[Coerce attributes as per Leading Archive]]
@@ -171,9 +171,11 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Connecting to the Google Cloud Healthcare API]]
 - [[Different languages for Archive UI]]
-- [[KHEOPS Data Sharing Platform Integration]]
 - [[Master-to-Master Replication between two MariaDB Servers]]
 - [[Predict the size of database growth]]
 - [[Running ApacheDS on Docker]]
 - [[Use Custom Keystore with Archive]]
+
+### Integration with 3rd Party Products
+- [[KHEOPS Data Sharing Platform Integration]]
 - [[Weasis Viewer Integration]]
