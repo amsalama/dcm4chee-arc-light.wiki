@@ -1,4 +1,4 @@
-One may refer to [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1)
+Refer [Storage Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/storage.html#id1)
 to understand the description of attributes.
 
 Refer [[Generic Storage]] for general information on storage configuration.

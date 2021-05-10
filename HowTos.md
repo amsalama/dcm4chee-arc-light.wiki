@@ -133,6 +133,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Nearline Storage]]
 - [[PDQ Service]]
 - [[S3 Storage]]
+  - [[Amazon S3 Storage]]
 - [[Study Retention Policy]]
 - [[UPS on Store]]
 - [[UPS On UPS Completed]]
