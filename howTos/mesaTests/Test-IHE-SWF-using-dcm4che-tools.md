@@ -93,7 +93,7 @@ Test [IHE Transaction RAD-5 Query Modality Worklist](http://ihe.net/uploadedFile
    callingAET: MODALITY
    applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
    implClassUID: 1.2.40.0.13.1.3
-   implVersionName: dcm4che-5.23.1
+   implVersionName: dcm4che-5.23.3
    maxPDULength: 16378
    maxOpsInvoked/maxOpsPerformed: 0/0
    PresentationContext[id: 1
@@ -110,7 +110,7 @@ Test [IHE Transaction RAD-5 Query Modality Worklist](http://ihe.net/uploadedFile
    callingAET: MODALITY
    applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
    implClassUID: 1.2.40.0.13.1.3
-   implVersionName: dcm4che-5.23.1
+   implVersionName: dcm4che-5.23.3
    maxPDULength: 16378
    maxOpsInvoked/maxOpsPerformed: 0/0
    PresentationContext[id: 1

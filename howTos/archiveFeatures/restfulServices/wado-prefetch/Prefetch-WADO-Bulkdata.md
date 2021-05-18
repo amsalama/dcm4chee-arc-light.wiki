@@ -11,7 +11,7 @@ Configure an [Exporter](#exporter) as described below. Add an exporter descripto
 -> Exporter Descriptor (Add)`
 - Configure following fields for the Export Descriptor
 
-   - Upto archive version 5.23.1
+   - Upto archive version 5.23.3
    ````       
         Exporter ID : WADO-JPEG
         Queue Name : Export2
@@ -38,7 +38,7 @@ Configure an [Exporter](#exporter) as described below. Add an exporter descripto
         
 Create a LDIF file (e.g.)
 
-   - Upto archive version 5.23.1
+   - Upto archive version 5.23.3
    ````
         dn: dcmExporterID=WADO-JPEG,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmExporter
@@ -73,7 +73,7 @@ to understand the description of attributes.
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
 Note : In the above configurations : 
-- Upto archive version 5.23.1
+- Upto archive version 5.23.3
     - Properties `KeycloakClientID=wado-export` is OPTIONAL. Refer [Keycloak Client](Pre-fetch-of-WADO-objects#keycloak-client) 
     if the additional functionality provided by this property is required by your application.
     - One may choose to add additional optional properties `TLSAllowAnyHostname` and `TLSDisableTrustManager` with values as 
