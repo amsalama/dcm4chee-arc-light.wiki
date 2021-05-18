@@ -519,11 +519,19 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
   to use that port number instead of `8880` as shown above. Also replace `localhost` by the hostname where your Keycloak,
   `5.x.x` with the version of archive that you have and `truststore` path pointing to your truststore location.
-- Restart your archive and deploy the secure-ui ear using JBoss CLI
+- Restart your archive and deploy 
+  - Upto version 5.23.2 : secure-ui ear (only archive UI secured) using JBoss CLI
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
     > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
     [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql-secure-ui.ear
+    ````
+  - Version 5.23.3 onwards (Archive Backend and UI are separated) : secured archive UI and unsecured archive backend using JBoss CLI 
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql.ear
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.x-secure-ui.war
     ````
   Replace `5.x.x` with the version of archive that you have.
 
@@ -542,10 +550,18 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 other than the DCM4CHEE Archive UI (for eg. Viewers), are using the secured RESTful services, then these applications 
 shall send `Authorization` Request Header with the `Bearer <token>`. Refer [[Getting OIDC Access Token using curl]]. 
 The Archive UI (as a Client) handles this case already.
-- Restart your archive and deploy the secure ear using JBoss CLI
+- Restart your archive and deploy 
+  - Upto version 5.23.2 : secure ear using JBoss CLI
     ````
     > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
     > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
     [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql-secure.ear
     ````
+  - Version 5.23.3 onwards (Archive Backend and UI are separated) : secure archive backend and UI using JBoss CLI 
+    ````
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql-secure.ear
+    [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.x-psql-secure.war
+    ````    
   Replace `5.x.x` with the version of archive that you have.

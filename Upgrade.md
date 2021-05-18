@@ -348,17 +348,31 @@ and `Export10`by default to enable greater configurability for processing tasks 
         [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve12 --entries=java:/jms/queue/Retrieve12
         [standalone@localhost:9990 /] jms-queue add --queue-address=Retrieve13 --entries=java:/jms/queue/Retrieve13
 
-14. Undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
+14. Upto version 5.23.2, undeploy old DCM4CHEE Archive 5.x.x (replace 5.x.x with version number to be undeployed) using JBoss CLI, e.g.:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.x-psql.ear
 
-15. Deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
+15. Version 5.23.3 onwards, old DCM4CHEE Archive Backend and UI 5.x.x shall be undeployed separately. (replace 5.x.x with 
+    version number to be undeployed) using JBoss CLI, e.g.:
+
+        > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
+        > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x.old-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.x.old.war
+
+16. Upto version 5.23.2, deploy new DCM4CHEE Archive 5.x.x (replace 5.x.x by the version number you are deploying) using JBoss CLI, e.g.:
 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
 
-16. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
+17. Version 5.23.3 onwards, deploy new DCM4CHEE Archive Backend and UI 5.x.x separately (replace 5.x.x by the version 
+    number you are deploying) using JBoss CLI, e.g.:
+
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.new.war
+
+18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
 
 
 Refer [Secured Archive Upgrade](Upgrade-Secured), for : 
