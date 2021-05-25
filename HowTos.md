@@ -77,6 +77,7 @@
 - [[Imaging Object Change Management]]
 - [[Import Instances on Storage]]
 - [[Link Instances to MWL]]
+- [[Prefetch QIDO responses]]
 - [[Pre fetch of WADO objects]]
 - [[Redirect WADO URI Requests]]
 - [[Rescheduling Tasks within Cluster]]

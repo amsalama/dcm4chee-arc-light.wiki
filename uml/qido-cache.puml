@@ -1,0 +1,51 @@
+@startuml
+STORESCU -> DCM4CHEE: A-ASSOCIATE-RQ(STORESCU,DCM4CHEE)
+STORESCU <-- DCM4CHEE: A-ASSOCIATE-AC
+loop for each object of Series
+    STORESCU -> DCM4CHEE: C-STORE-RQ(object)
+    opt matching export rule \nInstancesOfSeries
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Series\nafter configured delay
+    end
+    opt matching export rule \nSeriesOrInstancesOfStudy
+        DCM4CHEE -> DCM4CHEE: (re-)schedule export of Study\nafter configured delay
+    end
+    STORESCU <-- DCM4CHEE: C-STORE-RSP
+end
+STORESCU -> DCM4CHEE: A-RELEASE-RQ
+STORESCU <-- DCM4CHEE: A-RELEASE-RP
+...
+DCM4CHEE -> DCM4CHEE: check for export tasks scheduled for now
+loop for each Series
+    DCM4CHEE -> "Proxy Server" as CACHE: GET qido-url-for-instancesOfSeries
+    DCM4CHEE <- CACHE: GET qido-url-for-instancesOfSeries
+    DCM4CHEE -> DCM4CHEE: Query DB and \nPrepare QIDO response for \ninstances of series
+    DCM4CHEE --> CACHE: QIDO response for \ninstances of series
+    CACHE -> CACHE: store QIDO response for \ninstances of series
+end
+...
+"Web Client" -> CACHE: GET instances-of-series
+CACHE -> CACHE: load instances-of-series
+"Web Client" <-- CACHE: instances-of-series response
+DCM4CHEE -> DCM4CHEE: check for export tasks scheduled for now
+loop for each Study
+    DCM4CHEE -> "Proxy Server" as CACHE: GET qido-url-for-seriesOfStudy
+    DCM4CHEE <- CACHE: GET qido-url-for-seriesOfStudy
+    DCM4CHEE -> DCM4CHEE: Query DB and \nPrepare QIDO response for \nseries of study
+    DCM4CHEE --> CACHE: QIDO response for \nseries of study
+    CACHE -> CACHE: store QIDO response for \nseries of study
+    ...
+    DCM4CHEE -> "Proxy Server" as CACHE: GET qido-url-for-instancesOfStudy
+    DCM4CHEE <- CACHE: GET qido-url-for-instancesOfStudy
+    DCM4CHEE -> DCM4CHEE: Query DB and \nPrepare QIDO response for \ninstances of study
+    DCM4CHEE --> CACHE: QIDO response for \ninstances of study
+    CACHE -> CACHE: store QIDO response for \ninstances of study
+end
+...
+"Web Client" -> CACHE: GET series-of-study
+CACHE -> CACHE: load series-of-study
+"Web Client" <-- CACHE: series-of-study response
+...
+"Web Client" -> CACHE: GET instances-of-study
+CACHE -> CACHE: load instances-of-study
+"Web Client" <-- CACHE: instances-of-study response
+@enduml
