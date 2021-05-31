@@ -147,7 +147,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ### Keycloak Configuration (child of `Archive Device`)
 - [[Keycloak Realm Management]]
-- [[Customize Keycloak Login Page]]
 
 ## Secured Archive
 - [[Enabling SSL HTTPS for the Keycloak Server]]
@@ -170,6 +169,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[TLS Handshake Tests]]
 
 ## Misc
+- [[Customize Keycloak Login Page]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Connecting to the Google Cloud Healthcare API]]
