@@ -147,6 +147,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ### Keycloak Configuration (child of `Archive Device`)
 - [[Keycloak Realm Management]]
+- [[Customize Keycloak Login Page]]
 
 ## Secured Archive
 - [[Enabling SSL HTTPS for the Keycloak Server]]
