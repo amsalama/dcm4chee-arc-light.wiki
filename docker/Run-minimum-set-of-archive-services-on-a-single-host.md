@@ -33,14 +33,14 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 1. ##### Create an user-defined bridge network
 
     ```
-    $ docker network create dcm4chee_default
+    $ docker network create dcm4chee_network
     ```
 
 2. ##### Start OpenLDAP Server
 
     Launch a container providing the LDAP server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name ldap \
+    $ docker run --network=dcm4chee_network --name ldap \
                -p 389:389 \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
@@ -84,7 +84,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Launch a container providing the database server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name db \
+    $ docker run --network=dcm4chee_network --name db \
                -p 5432:5432 \
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
@@ -123,7 +123,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name arc \
+    $ docker run --network=dcm4chee_network --name arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -234,7 +234,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
 
     ```console
-    $ docker run --rm --network=dcm4chee_default dcm4che/dcm4che-tools storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
+    $ docker run --rm --network=dcm4chee_network dcm4che/dcm4che-tools storescu -cDCM4CHEE@arc:11112 /opt/dcm4che/etc/testdata/dicom
     Scanning files to send
     ................
     Scanned 16 files in 0.053s (=3ms/file)
@@ -272,7 +272,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     You may delete the created bridge network by
     ```
-    $ docker network rm dcm4chee_default
+    $ docker network rm dcm4chee_network
     ```
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
@@ -352,7 +352,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 4. ##### Create and start the 3 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    Creating network "dcm4chee_default" with the default driver
+    Creating network "dcm4chee_network" with the default driver
     Creating dcm4chee_ldap_1 ... 
     Creating dcm4chee_db_1 ... 
     Creating dcm4chee_ldap_1
@@ -389,5 +389,5 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     Removing dcm4chee_arc_1  ... done
     Removing dcm4chee_db_1   ... done
     Removing dcm4chee_ldap_1 ... done
-    Removing network dcm4chee_default
+    Removing network dcm4chee_network
     ```
