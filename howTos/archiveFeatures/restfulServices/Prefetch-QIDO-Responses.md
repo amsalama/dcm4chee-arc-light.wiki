@@ -24,15 +24,19 @@ For pre-fetching QIDO responses of above 3 services, we shall create
 
 ### Using Archive UI
 
-Go upto Child objects of archive device (`Menu -> Configuration -> Devices -> dcm4chee-arc -> Device Extension -> 
+- Go upto Child objects of archive device (`Menu -> Configuration -> Devices -> dcm4chee-arc -> Device Extension -> 
 Archive Device Extension -> Child Objects`) and add `Export Rule`, `Export Descriptor` and `Storage Descriptor` with 
-values as shown in below ldif configuration.  
+values as shown in below ldif configuration.
+- On archive device level (`Menu -> Configuration -> Devices -> dcm4chee-arc -> Device Extension -> 
+Archive Device Extension -> Attributes`), configure _Qido ETag_ as _true_
 
 ### Using LDAP
 
 Create a LDIF file (e.g.)
 
-    ````
+    dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+    dcmQidoETag: TRUE
+
     dn: cn=Forward to QIDO-JSON-InstancesOfSeries,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
     dcmExporterID: QIDO-JSON-InstancesOfSeries
     dcmDuration: PT1M
@@ -103,7 +107,7 @@ Create a LDIF file (e.g.)
     objectClass: dcmStorage
     dcmStorageID: qido-json-instancesOfStudy
     dcmURI: ${jboss.server.data.url}/qido-instancesOfStudy/
-    ````
+
 
 and import it to the LDAP Server by using the _ldapmodify_ command line utility.
 
