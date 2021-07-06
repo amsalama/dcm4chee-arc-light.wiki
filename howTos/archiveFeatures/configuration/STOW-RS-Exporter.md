@@ -53,13 +53,13 @@ One may either
         # The Exporter object, specifies the type and destination of the export,
         # which local AE shall perform the forward, and which JMS Queue shall be used to queue Export
         # Tasks ready to be performed, and optionally to defer the export to specified times
-        dn: dcmExporterID=STORESCP,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        dn: dcmExporterID=StowExporter,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
         objectClass: dcmExporter
-        dcmExporterID: STORESCP
-        dcmURI: dicom:STORESCP
-        dicomAETitle: DCM4CHEE
+        dcmExporterID: StowExporter
+        dcmURI: stow:DCM4CHEE
+        dicomAETitle: DCM4CHEE1
         dcmQueueName: Export1
-        dicomDescription: Generic DICOM Exporter (Unrejected Instances & Rejection Notes except Retention Expired)
+        dicomDescription: Export objects using STOW-RS service
         # defer export after business hours (between 6 pm and 6 am, or at any time on Saturday and Sunday)
         #dcmSchedule: hour=18-6 dayOfWeek=*
         #dcmSchedule: hour=* dayOfWeek=0,6
@@ -70,9 +70,10 @@ and import it to the LDAP Server by using the _ldapadd_ command line utility or 
 
 - or directly use the _New Entry..._ function to create corresponding _Exporter_ entries.
 
-Note that `STORESCP` mentioned in the `dcmURI` is acting as the destination of objects exported from the archive.
+`DCM4CHEE` mentioned in the `dcmURI` is acting as the STOW server destination of objects exported from 
+intermediary archive (`DCM4CHEE1`).
 
-Note that some of the attributes in the above example have been commented out; these only show the possible configurations
+Some attributes in the above example have been commented out. They only show possible configurations
 (one may choose to add them or set with different values based on one's application needs) related to schedules and properties.
 
 Refer [Exporter Descriptor](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/exporter.html#id1) to
