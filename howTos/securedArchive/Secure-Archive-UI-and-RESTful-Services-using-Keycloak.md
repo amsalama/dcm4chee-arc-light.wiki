@@ -51,8 +51,8 @@ Archive and Keycloak Standalone Server on different hosts, then this step can be
 - Copy configuration folders [keycloak](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration/keycloak) 
 and [keystores](https://github.com/dcm4che-dockerfiles/keycloak/tree/master/configuration/keystores) into the Keycloak 
 installation in location `$KEYCLOAK_HOME/standalone/configuration`
-   - *Note*: Beside LDAP Connection configuration `keycloak/ldap.properties`, the private key `keystores/key.jks`
-     and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+   - *Note*: Beside LDAP Connection configuration `keycloak/ldap.properties`, the private key `keystores/key.p12`
+     and the trusted CA certificate `keystores/cacerts.p12` used in TLS connections are not stored in LDAP.
    -  _**Ensure that one's [LDAP specific values](Installation#setup-ldap-server) 
      are present in the file `dcm4chee-arc/ldap.properties`.**_
 - Start your Keycloak Standalone Server. 
@@ -83,11 +83,11 @@ in Keycloak admin console.
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:add(enabled=true)
     [standalone@localhost:9980 /] /subsystem=keycloak-server/spi=eventsListener/provider=dcm4che-audit:map-put(name=properties,key=include-events,value=[LOGIN,LOGIN_ERROR,LOGOUT,LOGOUT_ERROR,UPDATE_PASSWORD,UPDATE_PASSWORD_ERROR])    
     ````
-- Add CA certificate present in Keycloak configuration at `$KEYCLOAK_HOME/standalone/configuration/keystores/cacerts.jks` 
+- Add CA certificate present in Keycloak configuration at `$KEYCLOAK_HOME/standalone/configuration/keystores/cacerts.p12` 
 to JDK truststore
     ````
     sudo -i
-    keytool -importkeystore -srckeystore /work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.jks -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
+    keytool -importkeystore -srckeystore /work/secure/keycloak-10.0.0/standalone/configuration/keystores/cacerts.p12 -srcstorepass secret -destkeystore /usr/lib/jvm/java-13-oracle/lib/security/cacerts -deststorepass changeit
     exit
     ````
 - To be able to connect to LDAP over TLS, add following system property in Keycloak configuration
@@ -96,7 +96,7 @@ to JDK truststore
     ````  
 - For logins to work with https as well, add the following
     ````
-    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=JKS,path=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/key.jks)
+    [standalone@localhost:9980 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/keycloak-10.0.0/standalone/configuration/keystores/key.p12)
     [standalone@localhost:9980 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
     [standalone@localhost:9980 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
     [standalone@localhost:9980 /] /subsystem=undertow/server=default-server/https-listener=https:remove()    
@@ -248,8 +248,8 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
         > xcopy %DCM4CHEE_ARC%\configuration %WILDFLY_HOME%\standalone\configuration [Windows]
           (Select D = directory)
 
-    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.jks`
-     and the trusted CA certificate `keystores/cacerts.jks` used in TLS connections are not stored in LDAP.
+    *Note*: Beside LDAP Connection configuration `dcm4chee-arc/ldap.properties`, the private key `keystores/key.p12`
+     and the trusted CA certificate `keystores/cacerts.p12` used in TLS connections are not stored in LDAP.
 
      _**Ensure that one's [LDAP specific values](Installation#setup-ldap-server) 
      are present in the file `dcm4chee-arc/ldap.properties`.**_
@@ -475,7 +475,7 @@ bit and Mac OS X caused by missing native components for these platforms):
   Standalone Server is running.
 - To enable archive UI login with `https` as well, configure the following : 
     ````
-    [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=JKS,path=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/key.jks)
+    [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/key.p12)
     [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
     [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
     [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
@@ -513,7 +513,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 
@@ -539,8 +539,8 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.jks,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   Note that if you used a different port while doing the changes in the `$KEYCLOAK_HOME/standalone/configuration/standalone.xml`
   as explained in [Keycloak Standalone Server Configuration](#Keycloak-Standalone-Server-Configuration), then you need 

@@ -21,7 +21,7 @@ instead of the default keystore provided by the archive.
     - In `docker-compose.env` file, specify your keystore (Replace `custom-keystore` and `custom-keystore-password` with 
     your keystore values)
       ````
-      KEYSTORE=/opt/wildfly/custom-dir/custom-keystore.jks
+      KEYSTORE=/opt/wildfly/custom-dir/custom-keystore.p12
       KEYSTORE_PASSWORD=custom-keystore-password
       ````
     - In the same `docker-compose.env` file, if your private key in keystore is protected by a password, then specify
@@ -29,9 +29,9 @@ instead of the default keystore provided by the archive.
       ````
       KEY_PASSWORD=custom-keystore-private-key-password
       ````
-    - By default, the `KEYSTORE_TYPE` is `JKS`. If you used a PKCS12 type of keystore, you need to specify this env variable
+    - By default, the `KEYSTORE_TYPE` is `PKCS12`. If you used a `JKS` type of keystore, you need to specify this env variable
       ````
-      KEYSTORE_TYPE=PKCS12
+      KEYSTORE_TYPE=JKS
       ```` 
     - Provide read permission to all users to this folder
       ````
@@ -43,5 +43,5 @@ add the CA certificate
   ````
   cd /var/local/dcm4chee-arc/wildfly/configuration/keystores
   
-  keytool -import -alias customCA -file <custom-CA-certificate.pem> -storetype JKS -keystore cacerts.jks
+  keytool -import -alias customCA -file <custom-CA-certificate.pem> -storetype JKS -keystore cacerts.p12
   ````

@@ -1,11 +1,11 @@
 ### Overview
 This page explains how one can configure Keystore, LDAP and Wildfly in order to do the TLS Handshake tests.
 
-### Creation of Server side Keystore.jks
+### Creation of Server side Keystore.p12
 
-The below tool is used to generate a new keystore.jks file with the key algorithm as RSA
+The below tool is used to generate a new keystore.p12 file with the key algorithm as RSA
 ````
-keytool -genkeypair -keyalg RSA -keystore keystore.jks
+keytool -genkeypair -keyalg RSA -keystore keystore.p12
 ````
 Once the above command is typed, it will prompt for details to be entered by user as shown below
 ````
@@ -43,9 +43,9 @@ Create server side truststore (required in Wildfly configuration)
 
 ### LDAP Configuration for TLS Handshake tests
 
-1. Place this newly created keystore.jks file in wildfly location : $WILDFLY_HOME/standalone/configuration/dcm4chee-arc/keystore.jks   
+1. Place this newly created keystore.p12 file in wildfly location : $WILDFLY_HOME/standalone/configuration/dcm4chee-arc/keystore.p12   
 2. On dcm4chee-arc device level, add the attribute dcmKeystoreURL and its value should point the above location.
-3. On dcm4chee-arc device level, add another attribute dcmKeystorePin. The value should be the password used while generating the keystore.jks as shown above in __Creation of keystore.jks__
+3. On dcm4chee-arc device level, add another attribute dcmKeystorePin. The value should be the password used while generating the keystore.p12 as shown above in __Creation of keystore.p12__
 4. On dcm4chee-arc device level, modify the value of __*userCertificate;binary*__ to point to server side certificate.
 5. To add client side certificate in LDAP configuration one may add following attributes in a new device or update an existing device which is not being used
 
@@ -74,7 +74,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
         <security-realm name="UndertowRealm">
                 <server-identities>
                     <ssl>
-                        <keystore path="keystore.jks" relative-to="jboss.server.config.dir" keystore-password="myPass" alias="myAlias" key-password="myPass"/>
+                        <keystore path="keystore.p12" relative-to="jboss.server.config.dir" keystore-password="myPass" alias="myAlias" key-password="myPass"/>
                     </ssl>
                 </server-identities>
                 <authentication>
@@ -97,7 +97,7 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
                             <module-option name="rolesProperties" value="file:${jboss.server.config.dir}/application-roles.properties"/>
                         </login-module>
                     </authentication>
-                    <jsse keystore-password="myPass" keystore-url="file:${jboss.server.config.dir}/keystore.jks" truststore-password="myPass" truststore-url="file:${jboss.server.config.dir}/server.truststore" cipher-suites="TLS_RSA_WITH_AES_128_CBC_SHA" client-auth="true" protocols="SSLv3, TLSv1"/>
+                    <jsse keystore-password="myPass" keystore-url="file:${jboss.server.config.dir}/keystore.p12" truststore-password="myPass" truststore-url="file:${jboss.server.config.dir}/server.truststore" cipher-suites="TLS_RSA_WITH_AES_128_CBC_SHA" client-auth="true" protocols="SSLv3, TLSv1"/>
                 </security-domain>
 ....
 ....

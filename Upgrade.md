@@ -225,11 +225,13 @@ of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Upda
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.23.2
+Latest version of DCM4CHEE Archive available is 5.23.3
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
 accommodate the [configuration changes](https://github.com/dcm4che/dcm4chee-arc-light/issues/2494).
+  Version 5.22.5 onwards, replace the `key.jks` and `cacerts.jks` in `$WILDFLY_HOME/standalone/configuration/keystores` 
+  with `key.p12` and `cacerts.p12` files. 
 
 - Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
 and unzip it inside `WILDFLY_HOME`.
