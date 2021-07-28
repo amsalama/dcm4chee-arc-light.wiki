@@ -235,6 +235,12 @@ shall be kept unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 val
 - Create a role `ADMINISTRATOR` and a new user and map this role to the new created user. Alternatively, one may reuse 
 the above created `admin` user and map this `ADMINISTRATOR` role to it.
 
+- Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
+    ````
+    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    ````
+
 Sign out, before verifying that accessing the WildFly Administration Console at `http://localhost:9990` or
 `https://localhost:9993` will redirect you to the login page of Keycloak. Sign in with the newly created User/Password or
 `admin`/`admin`.
