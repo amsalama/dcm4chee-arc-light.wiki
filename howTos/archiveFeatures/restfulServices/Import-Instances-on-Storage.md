@@ -8,11 +8,22 @@ storage system and creates database records for them.
 ## Configuration
 
 - Configure the storage system containing the objects, as explained in [[Generic Storage]]
+- Sample storage configuration in DCM4CHEE archive v5.x referencing old storage directory
+
+   ````
+   dn: dcmStorageID=migrate-old-storage,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+   dcmProperty: pathFormat={now,date,yyyy/MM/dd}/{0020000D,hash}/{0020000E,hash}/{00080018,hash}
+   dcmProperty: checkMountFile=NO_MOUNT
+   dcmDigestAlgorithm: MD5
+   objectClass: dcmStorage
+   dcmStorageID: migrate-old-storage
+   dcmURI: path/to/old/storage/directory
+   ````
 
 ## Test Steps
 
 Assuming the objects present in `path/to/old/storage/directory/2010` folder are to be imported and the [[Generic Storage]] 
-which refers this storage directory path `path/to/old/storage/directory` is configured as `migrated-data`, the 
+which refers this storage directory `path/to/old/storage/directory` is configured as `migrated-data`, the 
 [Import Instances](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/IMPORT-RS/ImportInstances)
 RESTful service can be invoked as follows :
 
