@@ -165,6 +165,7 @@ and `Add Selected`.
 
 ### LDAP Configuration and Keycloak User Federation
 
+- Import `$DCM4CHEE_ARC/ldap/default-ui-config.ldif` file into LDAP. This file consists required default UI configuration and permissions. (Note : Replace `local-admin` with `admin` in this file due to an [open unsolved issue](https://github.com/dcm4che/dcm4chee-arc-light/issues/3245))
 - Stop your Keycloak Standalone Server.
 - Import `$DCM4CHEE_ARC/ldap/default-users.ldif` file into LDAP. This file consists of default _**roles**_, _**users names**_ and 
 _**passwords**_. It also consists of various _**realm-management**_ roles assigned to one of the default users _**admin**_.
