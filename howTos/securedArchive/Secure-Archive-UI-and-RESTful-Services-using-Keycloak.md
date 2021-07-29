@@ -13,6 +13,7 @@ Content
   - [Wildfly Configuration](#wildfly-configuration)
     - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
     - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
+    - [Secure Wildfly Management Console](#secure-wildfly-management-console)
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
 is no longer supported.**_
@@ -234,16 +235,6 @@ shall be kept unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 val
 
 - Create a role `ADMINISTRATOR` and a new user and map this role to the new created user. Alternatively, one may reuse 
 the above created `admin` user and map this `ADMINISTRATOR` role to it.
-
-- Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
-    ````
-    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
-    ````
-
-Sign out, before verifying that accessing the WildFly Administration Console at `http://localhost:9990` or
-`https://localhost:9993` will redirect you to the login page of Keycloak. Sign in with the newly created User/Password or
-`admin`/`admin`.
 
 ### Wildfly Configuration
 
@@ -509,6 +500,7 @@ as shown below
         [standalone@localhost:9990 /] :reload
 - You may now choose to either use [Secured UI and Unsecured RESTful services](#Secured-UI-and-Unsecured-RESTful-services) 
 or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-services)
+- Optionally, choose to secure [Wildfly's Management Console](#Secure-Wildfly-Management-Console)
 - Login to DCM4CHEE Archive UI at 
     ````
     http://localhost:8080/dcm4chee-arc/ui2
@@ -571,3 +563,15 @@ The Archive UI (as a Client) handles this case already.
     [standalone@localhost:9999 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.x-psql-secure.war
     ````    
   Replace `5.x.x` with the version of archive that you have.
+
+#### Secure Wildfly Management Console
+
+- Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
+    ````
+    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://localhost:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://localhost:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-19.1.0.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    ````
+
+Sign out, before verifying that accessing the WildFly Administration Console at `http://localhost:9990` or
+`https://localhost:9993` will redirect you to the login page of Keycloak. Sign in with the newly created User/Password or
+`admin`/`admin`.
