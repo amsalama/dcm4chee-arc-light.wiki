@@ -10,6 +10,7 @@ Content
 - [Configurations](#configurations)
   - [Keycloak Standalone Server Configuration](#keycloak-standalone-server-configuration)
   - [LDAP Configuration and Keycloak User Federation](#ldap-configuration-and-keycloak-user-federation)
+  - [Register WildFly Administration Console as OIDC client in Keycloak](#register-wildfly-administration-console-as-oidc-client-in-keycloak)
   - [Wildfly Configuration](#wildfly-configuration)
     - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
     - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
@@ -217,7 +218,7 @@ for following fields as shown below, rest shall be kept unchanged.
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
 
-### Register the WildFly Administration Console as OIDC client in Keycloak
+### Register WildFly Administration Console as OIDC client in Keycloak
 
 One may also protect access to the [Wildfly Adminstration Console with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
@@ -236,6 +237,8 @@ shall be kept unchanged. `Valid Redirect URI` and `Web Origins` shall have 2 val
 
 - Create a role `ADMINISTRATOR` and a new user and map this role to the new created user. Alternatively, one may reuse 
 the above created `admin` user and map this `ADMINISTRATOR` role to it.
+
+- On completing archive's Wildfly configuration, [secure Wildfly Management Console](#secure-wildfly-management-console)
 
 ### Wildfly Configuration
 
