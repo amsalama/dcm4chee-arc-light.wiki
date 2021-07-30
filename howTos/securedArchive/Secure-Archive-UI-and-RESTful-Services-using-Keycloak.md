@@ -10,11 +10,11 @@ Content
 - [Configurations](#configurations)
   - [Keycloak Standalone Server Configuration](#keycloak-standalone-server-configuration)
     - [LDAP Configuration and Keycloak User Federation](#ldap-configuration-and-keycloak-user-federation)
-    - [Register WildFly Administration Console as OIDC client in Keycloak](#(optional)-register-wildfly-administration-console-as-oidc-client-in-keycloak)
+    - [(Optional) Register WildFly Administration Console as OIDC client in Keycloak](#(optional)-register-wildfly-administration-console-as-oidc-client-in-keycloak)
   - [Wildfly Configuration](#wildfly-configuration)
     - [Secured UI and Unsecured RESTful services](#secured-ui-and-unsecured-restful-services)
     - [Secured UI and Secured RESTful services](#secured-ui-and-secured-restful-services)
-    - [Secure Wildfly Management Console](#secure-wildfly-management-console)
+    - [(Optional) Secure Wildfly Management Console](#secure-wildfly-management-console)
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. QueryDSL JBoss module 
 is no longer supported.**_
