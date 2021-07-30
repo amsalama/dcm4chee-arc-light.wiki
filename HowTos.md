@@ -71,6 +71,10 @@
 - [[Import Report as DICOM]]
 
 ### RESTful Services
+
+  Note : Any external clients which want to access secured RESTful services of archive, shall always pass an access token 
+  retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
+
 - [[Accessing External Archive]]
 - [[Activate GZip Compression for QIDO and WADO Metadata responses in Wildfly]]
 - [[Forward RESTful services to other archive]]
