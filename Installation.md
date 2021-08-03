@@ -399,23 +399,21 @@ Import default configuration into LDAP Server
 6.  On dcm4chee-arc device level, one may add new attribute _dicomVendorData_ using the New Attribute function (or
     Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) 
     and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
-    `$DCM4CHEE_ARC/ldap/dcm4chee-arc-conf-data-<version>.zip`. This zip file contains
-    XSLT stylesheets specifing attribute coercion in incoming or outgoing DICOM messages
-    and mapping of HL7 fields in incoming HL7 messages. 
+    `$DCM4CHEE_ARC/ldap/vendor-data.zip`. This zip file contains XSLT stylesheets specifying attribute coercion in incoming 
+    or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages. 
 
-7.  One may [change the default AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
+7. As required by one's application setup needs,
+   - Change the default [AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
     `AS_RECEIVED`, `DCM4CHEE`, `IOCM_REGULAR_USE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` and `IOCM_WRONG_MWL`.
-  
-8.  One may [change the default Storage Directory](Generic-Storage):
-    `/var/local/dcm4chee-arc/fs1`.
-
-9.  One may [configure AE Title(s) of external DICOM Applications](Remote-Application-Entity)
-    to which the Archive shall be able to connect.
-
-10. One may [change the default Web Application(s)](Web-Application(s)):
-    `AS_RECEIVED`, `AS_RECEIVED-WADO`, `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, 
-    `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, 
-    `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO` and `dcm4chee-arc`.
+   - If one or more of the above default application entities are changed, ensure to also update the associated `AE Title` 
+    and AET value in `Web Service Path` in the corresponding [[Web Applications(s)]] i.e. `AS_RECEIVED`, `AS_RECEIVED-WADO`, 
+     `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, 
+     `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO`.
+   - Change the default [Storage Directory](Generic-Storage)
+   - Configure [AE Title(s) of external DICOM Applications](Remote-Application-Entity) to which the Archive shall be able 
+    to connect when acting as a [Service Class User](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#glossentry_ServiceClassUser).
+   - Configure [external HL7 receivers](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) to which archive 
+     shall send HL7 messages.
 
 Setup WildFly
 ------------
@@ -662,7 +660,7 @@ as shown below
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 23) WFLYUT0021: Registered web context: /dcm4chee-arc/ui2
         11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
 
-    Verify that the Web UI is accessible at [http://localhost:8080/dcm4chee-arc/ui2](http://localhost:8080/dcm4chee-arc/ui2).
+    Verify that the Web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`
 
     One may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
@@ -680,8 +678,8 @@ as shown below
 18. Version 5.23.3 onwards, archive UI and archive backend are independent of each other and shall be deployed separately. 
     Deploy DCM4CHEE Archive Backend 5.x and DCM4CHEE Archive UI 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.x.war
 
     Verify that DCM4CHEE Archive Backend and UI was deployed and started successfully, e.g.:
 
@@ -702,7 +700,7 @@ as shown below
         11:00:34,043 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 211) WFLYUT0021: Registered web context: '/dcm4chee-arc/ui2' for server 'default-server'
         11:00:34,062 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.x-SNAPSHOT.war" (runtime-name : "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
 
-    Verify that the Web UI is accessible at [http://localhost:8080/dcm4chee-arc/ui2](http://localhost:8080/dcm4chee-arc/ui2).
+    Verify that the Web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`.
 
     One may undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
 
