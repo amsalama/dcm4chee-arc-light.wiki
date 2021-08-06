@@ -21,27 +21,33 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.22.x to 5.23.y). So one does not need to update the database schema
+of the version number (e.g. from 5.23.x to 5.24.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
 (e.g. from 5.23.2 to 5.23.3). For upgrading from an older version which second component of the version
-number in not the previous number, one has to first update the data base schema to the previous
+number in not the previous number, one has to first update the database schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
-update script for the current version.
+update script for the current version. 
+
+Note : Archive version 5.24.0 onwards, JMS messaging subsystem of Wildfly is no longer used for queue messages and tasks processing. 
+While upgrading from an older archive version (i.e. any version upto 5.23.0) to archive versions 5.24.0 or higher, ensure 
+that any existing queue messages and / or export tasks and / or retrieve tasks are fully processed before the following 
+DB scripts are executed as the `queue_msg` and individual task tables (i.e. `export_task`, `retrieve_task`, `stgver_task` and
+`diff_task` / `diff_task_attrs` tables) are deleted as part of the 5.24.0 database scripts.
 
 ### H2
 One has to start Wildfly before updating the tables using the H2 console. Access the console at
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.23-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.24-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.23-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.24-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.23-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.24-mysql.sql
 
 ### Firebird
 
@@ -49,7 +55,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.23-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.24-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -57,13 +63,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.23-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.24-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.23-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.24-oracle.sql
 
 ### MS SQL Server
 
@@ -130,29 +136,53 @@ using OpenLDAP CL utility ldapmodify:
 Update LDAP Data
 ----------------
 
-- If upgrading upto version 5.22.6 :
-    - If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
-Archive devices - to the provided default configuration, one has to adjust the provided `update-config-VERSION.ldif` files
-in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
-Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP. To update from an older
-version than the most-recent previous version, e.g. from 5.22.5 to 5.23.3, one has to apply the update scripts for
-the previous versions, e.g.:
+- If one made structural changes - e.g. by adding/removing Network Application Entities or by configuring multiple
+    Archive devices - to the provided default configuration, one has to adjust the provided `update-config-VERSION.ldif` files
+    in `$DCM4CHEE_ARC/ldap` according to one's changes, before applying them, using the LDIF import function of
+    Apache Directory Studio LDAP Browser or using LDAP CLI utility `ldapmodify` of OpenLDAP.
+  - If upgrading upto version 5.22.6 : To update from an older version than the most-recent previous version, e.g. from 
+    5.22.1 to 5.22.6, one has to apply the update scripts for the previous versions, e.g.:
         ```
         > $ cd $DCM4CHEE_ARC/ldap
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.6.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.23.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.23.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.23.2.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.2.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.3.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.4.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.5.ldif
         ```
         before one can update the LDAP configuration for the current version by:
         ```
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.23.3.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.22.6.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
         ```
-- If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
-device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865).
+  - If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
+device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). To update from an older 
+    version than the most-recent previous version, e.g. from 5.23.0 to 5.23.3, one has to apply the update scripts for 
+    the previous versions, e.g.:
+        ```
+        > $ cd $DCM4CHEE_ARC/ldap
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.23.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.23.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.23.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.2.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-stowrsd-5.23.2.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.3.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.23.3.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.23.3.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.23.3.ldif
+        ```
+        before one can update the LDAP configuration for the current version by:
+        ```
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-config-5.24.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.0.ldif
+        Enter LDAP Password:
+        modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
+        :
+        ```
 
 - Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
 caused by the insert of an universal Audit Suppress Criteria to existing Audit Loggers of the Archive Device.
@@ -220,12 +250,14 @@ the Web Applications uses `http` and `https` connection references which are con
 If one is accessing the archive UI from a browser which is not on the same host as that of archive, then one needs to change 
 the hostname of these connections from `localhost` to actual hostname or IP address where the archive is running.  
 
-- Version 5.21.0 onwards, a new stylesheet has been added to handle [creation of workitems in unified worklist on receive 
-of HL7 message](https://github.com/dcm4che/dcm4chee-arc-light/issues/2395). Update the [[Vendor Data]] for this feature to work.
+- For any existing vendore data present in archive, download it (present in `Configuration -> Devices -> dcm4chee-arc`) and 
+  compare the contents with `vendor-data.zip` from release package. If there are differences in the [stylesheets provided 
+  by archive](https://github.com/dcm4che/dcm4chee-arc-light/tree/master/dcm4chee-arc-conf-data/src/main/resources), then 
+  update [[Vendor Data]]
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.23.3
+Latest version of DCM4CHEE Archive available is 5.24.0
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
@@ -271,50 +303,50 @@ If upgrading from a version older than 5.16.1, it requires [complete new setup o
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
 
-4. If upgrading from version 5.5.x or older, create JMS Queue `HL7Send` using JBoss CLI:
+4. If upgrading from version 5.5.x or older and only upto archive version 5.23.3, create JMS Queue `HL7Send` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=HL7Send --entries=java:/jms/queue/HL7Send
 
-5. If upgrading from version 5.6.x or older, create JMS Queue `StgCmtSCU` using JBoss CLI:
+5. If upgrading from version 5.6.x or older and only upto archive version 5.23.3, create JMS Queue `StgCmtSCU` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
 
-6. If upgrading from version 5.7.2 or older, create JMS Queue `RSClient` using JBoss CLI:
+6. If upgrading from version 5.7.2 or older and only upto archive version 5.23.3, create JMS Queue `RSClient` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=RSClient--entries=java:/jms/queue/RSClient
 
-7. If upgrading from version 5.10.4 or older, create JMS queue `CMoveSCU` using JBoss CLI:
+7. If upgrading from version 5.10.4 or older and only upto archive version 5.23.3, create JMS queue `CMoveSCU` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=CMoveSCU --entries=java:/jms/queue/CMoveSCU
 
-8. If upgrading from version 5.12.0 or older, create JMS queue `DiffTasks` using JBoss CLI:
+8. If upgrading from version 5.12.0 or older and only upto archive version 5.23.3, create JMS queue `DiffTasks` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=DiffTasks --entries=java:/jms/queue/DiffTasks
 
-9. If upgrading from version 5.13.0 or older, create JMS queue `Export4` and `Export5` using JBoss CLI:
+9. If upgrading from version 5.13.0 or older and only upto archive version 5.23.3, create JMS queue `Export4` and `Export5` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export4 --entries=java:/jms/queue/Export4
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export5 --entries=java:/jms/queue/Export5
 
-10. If upgrading to version 5.14.1 or newer, create JMS Queue `StgVerTasks` using JBoss CLI:
+10. If upgrading to version 5.14.1 or newer and only upto archive version 5.23.3, create JMS Queue `StgVerTasks` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgVerTasks --entries=java:/jms/queue/StgVerTasks
 
-11. If upgrading from version 5.14.1 or older, create additional JMS queues `Export6`, `Export7`, `Export8`, `Export9` 
+11. If upgrading from version 5.14.1 or older and only upto archive version 5.23.3, create additional JMS queues `Export6`, `Export7`, `Export8`, `Export9` 
 and `Export10`by default to enable greater configurability for processing tasks from various exporters using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
@@ -325,13 +357,13 @@ and `Export10`by default to enable greater configurability for processing tasks 
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export9 --entries=java:/jms/queue/Export9
         [standalone@localhost:9990 /] jms-queue add --queue-address=Export10 --entries=java:/jms/queue/Export10
         
-12. If upgrading from version 5.15.1 or older, create JMS Queue `Rejection` using JBoss CLI:
+12. If upgrading from version 5.15.1 or older and only upto archive version 5.23.3, create JMS Queue `Rejection` using JBoss CLI:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
         [standalone@localhost:9990 /] jms-queue add --queue-address=Rejection --entries=java:/jms/queue/Rejection
 
-13. If upgrading to 5.16.2 or newer, remove the `CMoveSCU` queue and create new JMS queues for `Retrieve` 
+13. If upgrading to 5.16.2 or newer and only upto archive version 5.23.3, remove the `CMoveSCU` queue and create new JMS queues for `Retrieve` 
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c [UNIX]
         > %WILDFLY_HOME%\bin\jboss-cli.bat -c [Windows]
@@ -374,8 +406,45 @@ and `Export10`by default to enable greater configurability for processing tasks 
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.new-psql.ear
         [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.new.war
 
-18. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
+18. Optionally, as there are no longer `queue_msg`, and task specific tables (i.e. `export_task`, `retrieve_task`,
+    `stgver_task` and `diff_task` / `diff_task_attrs`) in the database, choose to remove the corresponding JMS queues
+    from archive's Wildfly configuration.
 
+    ````
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=DiffTasks
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export1
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export2
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export3
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export4
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export5
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export6
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export7
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export8
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Export9
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=HL7Send
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=IANSCU
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=MPPSSCU
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Rejection
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve1
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve2
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve3
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve4
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve5
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve6
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve7
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve8
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve9
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve10
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve11
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve12
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=Retrieve13
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=RSClient
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=StgCmtSCU
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=StgCmtSCP
+    [standalone@localhost:9990 /] jms-queue remove --queue-address=StgVerTasks
+    ````
+
+19. If upgrading secured version of archive, then also refer [Secured Archive Wildfly Upgrade](Upgrade-Secured#wildfly-configuration)
 
 Refer [Secured Archive Upgrade](Upgrade-Secured), for : 
 - Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 

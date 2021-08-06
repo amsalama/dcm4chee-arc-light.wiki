@@ -24,7 +24,7 @@ Requirements
 ------------
 - Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
   and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 18.0.1](http://wildfly.org/downloads) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
+- [Wildfly 24.0.1](https://download.jboss.org/wildfly/24.0.1.Final/wildfly-24.0.1.Final.zip) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
   - [PostgreSQL 10.4](http://www.postgresql.org/download)
@@ -52,7 +52,7 @@ For PostgreSQL, MySQL and Oracle, there are also versions provided, with [[Secur
 Initialize Database
 -------------------
 *Note*: DCM4CHEE Archive 5.x does not provide SQL scripts and utilities to
-migrate DCM4CHEE Archive 2.x data base schema to DCM4CHEE Archive 5.x.
+migrate DCM4CHEE Archive 2.x database schema to DCM4CHEE Archive 5.x.
 
 ### H2
 
@@ -163,8 +163,6 @@ to [create tables and indexes using H2 Console](#h2-create-tables) before deploy
 
 _Not yet tested_
 
-
-
 Setup LDAP Server
 -----------------
 ### OpenLDAP
@@ -202,7 +200,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         rootdn          "cn=admin,dc=nodomain"
         rootpw          secret
 
-    and may be modfied to
+    and may be modified to
 
         suffix          "dc=dcm4che,dc=org"
         rootdn          "cn=admin,dc=dcm4che,dc=org"
@@ -382,12 +380,12 @@ Import default configuration into LDAP Server
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-ui-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
-3.  If there is not already a base entry in the directory data base, import
+3.  If there is not already a base entry in the directory database, import
     `$DCM4CHEE_ARC/ldap/init-baseDN.ldif` using the LDIF import function of
     Apache Directory Studio LDAP Browser.
 
 4.  If there are not already DICOM configuration root entries in the directory
-    data base, import `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import
+    database, import `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import
     function of Apache Directory Studio LDAP Browser.  
 
 5.  Import
@@ -396,17 +394,22 @@ Import default configuration into LDAP Server
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
-6.  On dcm4chee-arc device level, one may add new attribute _dicomVendorData_ using the New Attribute function (or
-    Ctrl+Shift++) of [Apache Directory Studio](https://directory.apache.org/studio/) 
-    and in its value one can load the data -  `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` which imports
-    `$DCM4CHEE_ARC/ldap/vendor-data.zip`. This zip file contains XSLT stylesheets specifying attribute coercion in incoming 
-    or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages. 
+6.  a. Using [Apache Directory Studio](https://directory.apache.org/studio/) : On dcm4chee-arc device level, one may add
+       new attribute _dicomVendorData_ using the New Attribute function (or Ctrl+Shift++) and in its value one can load the 
+       data by selecting `$DCM4CHEE_ARC/ldap/vendor-data.zip` file which contains XSLT stylesheets specifying attribute coercion   
+       in incoming or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages.
+    b. Using command line : Import vendor data, directly using `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` script. 
+       ````
+       > cd $DCM4CHEE_ARC/ldap
+       > ldapadd -xwsecret -Dcn=admin,dc=dcm4che,dc=org -f add-vendor-data.ldif 
+       modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
+       ````
 
 7. As required by one's application setup needs,
    - Change the default [AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
     `AS_RECEIVED`, `DCM4CHEE`, `IOCM_REGULAR_USE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` and `IOCM_WRONG_MWL`.
    - If one or more of the above default application entities are changed, ensure to also update the associated `AE Title` 
-    and AET value in `Web Service Path` in the corresponding [[Web Applications(s)]] i.e. `AS_RECEIVED`, `AS_RECEIVED-WADO`, 
+    and AET value in `Web Service Path` in the corresponding [[Web Application(s)]] i.e. `AS_RECEIVED`, `AS_RECEIVED-WADO`, 
      `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, 
      `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO`.
    - Change the default [Storage Directory](Generic-Storage)
@@ -416,12 +419,12 @@ Import default configuration into LDAP Server
      shall send HL7 messages.
 
 Setup WildFly
-------------
+-------------
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
 
-1.  Copy configuration files into the WildFly installation:
+1. Copy configuration files into the WildFly installation:
 
         > cp -r $DCM4CHEE_ARC/configuration $WILDFLY_HOME/standalone [UNIX]
         > xcopy %DCM4CHEE_ARC%\configuration %WILDFLY_HOME%\standalone\configuration [Windows]
@@ -432,41 +435,46 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 
      _**Ensure that one's LDAP specific values are present in the file `dcm4chee-arc/ldap.properties`.**_
 
-2.  The Jakarta Full Platform certified configuration can be used as base configuration. To preserve the original
-    WildFly configuration one may copy the original configuration file for Jakarta Full Platform Profile:
-    
+2. a. Upto archive version 5.23.3, the Jakarta Full Platform Profile certified configuration can be used as base configuration.
+    To preserve the original WildFly configuration one may copy the original configuration file for Jakarta Full Platform Profile:
+
         > cd $WILDFLY_HOME/standalone/configuration/
         > cp standalone-full.xml dcm4chee-arc.xml
-    
-3.  Install DCM4CHE libraries as JBoss modules. This also contains the Keycloak Admin Client (Version 5.22.4 onwards, this module is required)
+    b. Archive Version 5.24.0 onwards, the Jakarta EE Web Profile certified configuration can be used as base configuration.
+    To preserve the original WildFly configuration one may copy the original configuration file for Jakarta EE Web Profile:
+
+        > cd $WILDFLY_HOME/standalone/configuration/
+        > cp standalone.xml dcm4chee-arc.xml
+
+3. Install JBoss module containing DCM4CHE libraries, Keycloak admin client and Apache commons. 
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/dcm4che-jboss-modules-5.x.x.zip
 
-4.  Install JAI Image IO 1.2 libraries as JBoss module
+4. Install JAI Image IO 1.2 libraries as JBoss module
     (needed for compression/decompression, does not work on Windows 64 bit
     and Mac OS X caused by missing native components for these platforms):
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jai_imageio-jboss-modules-1.2-pre-dr-b04.zip
 
-5.  Install jclouds 2.2.1 libraries as JBoss modules:
+5. Install jclouds 2.2.1 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/jclouds-jboss-modules-2.2.1-noguava.zip
 
-6.  Install ecs-object-client 3.0.0 libraries as JBoss modules:
+6. Install ecs-object-client 3.0.0 libraries as JBoss modules:
 
         > cd  $WILDFLY_HOME
         > unzip $DCM4CHEE_ARC/jboss-modules/ecs-object-client-jboss-modules-3.0.0.zip
 
-7. Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://www.keycloak.org/downloads.html) 
+7. Version 5.22.4 onwards, download [Client Adapter for Wildfly from Keycloak](https://github.com/keycloak/keycloak/releases/download/15.0.0/keycloak-oidc-wildfly-adapter-15.0.0.zip) 
    and unzip it inside `WILDFLY_HOME`.
 
         > cd  $WILDFLY_HOME
-        > unzip $Downloads/keycloak-wildfly-adapter-dist-11.0.1.zip
+        > unzip $Downloads/keycloak-wildfly-adapter-dist-15.0.0.zip
 
-8.  Except for H2, one has to install the JDBC Driver for the database.
+8. Except for H2, one has to install the JDBC Driver for the database.
 
     The JDBC driver can be installed either as a deployment or as a core module.
 
@@ -486,7 +494,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
     -   [Oracle](https://www.oracle.com/database/technologies/jdbc-ucp-122-downloads.html)
     -   [Microsoft SQL Server](http://msdn.microsoft.com/data/jdbc/)
 
-9.  Start WildFly in standalone mode with the correct configuration file:
+9. Start WildFly in standalone mode with the correct configuration file:
         
         > $WILDFLY_HOME/bin/standalone.sh -c dcm4chee-arc.xml [UNIX]
         > %WILDFLY_HOME%\bin\standalone.bat -c dcm4chee-arc.xml [Windows]
@@ -494,23 +502,26 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
     Verify, that JBoss started successfully, e.g.:
 
         =========================================================================
-        
-          JBoss Bootstrap Environment
-        
-          JBOSS_HOME: /home/work/wildfly-19.1.0.Final
-        
-          JAVA: java
-        
-          JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=jdk.unsupported/sun.misc=ALL-UNNAMED --add-exports=jdk.unsupported/sun.reflect=ALL-UNNAMED
-        
+
+        JBoss Bootstrap Environment
+
+        JBOSS_HOME: /home/vrinda/work/Dcm4chee-Archive/unsecure/wildfly-24.0.1.Final
+
+        JAVA: /usr/lib/jvm/java-13-oracle/bin/java
+
+        JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED
+
         =========================================================================
-        
-        08:30:44,540 INFO  [org.jboss.modules] (main) JBoss Modules version 1.10.0.Final
-        08:30:44,766 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.11.Final
-        08:30:44,774 INFO  [org.jboss.threads] (main) JBoss Threads version 2.3.3.Final
+
+        Listening for transport dt_socket at address: 8787
+        17:48:40,092 INFO  [org.jboss.modules] (main) JBoss Modules version 1.11.0.Final
+        17:48:40,693 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.12.Final
+        17:48:40,702 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+        17:48:40,803 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) starting
+        17:48:41,665 INFO  [org.wildfly.security] (ServerService Thread Pool -- 20) ELY00001: WildFly Elytron version 1.16.1.Final
         :
-        08:30:47,562 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 19.1.0.Final (WildFly Core 11.1.1.Final) started in 3313ms - Started 4022 of 4266 services (566 services are lazy, passive or on-demand)
-                
+        17:48:47,423 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 24.0.1.Final (WildFly Core 16.0.1.Final) started in 7746ms - Started 452 of 652 services (350 services are lazy, passive or on-demand)
+
     Running JBoss in domain mode should work, but was not yet tested.
 
 10. If you installed the JDBC Driver as a core module in step 8, you have to add it into the server configuration
@@ -563,7 +574,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 
             RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/create-h2.sql'
 
-13. Create JMS Queues using JBoss CLI:
+13. Only upto archive version 5.23.3, create JMS Queues using JBoss CLI:
 
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCP --entries=java:/jms/queue/StgCmtSCP
         [standalone@localhost:9990 /] jms-queue add --queue-address=StgCmtSCU --entries=java:/jms/queue/StgCmtSCU
@@ -602,6 +613,8 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
     may just execute:
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
+
+    Note : Archive version 5.24.0 onwards, addition of JMS queues is **not** required. 
 
 14. Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
     of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the

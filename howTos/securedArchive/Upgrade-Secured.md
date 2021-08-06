@@ -15,7 +15,7 @@ of Wildfly is required. QueryDSL JBoss module is no longer supported.**_
 
 Update LDAP Data
 ----------------
-- In v5.19.1, following configurations for the Invoke Image Display URLs have changed.
+- In v5.19.1, following configurations for Invoke Image Display URLs have changed.
 Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
 _**Invoke Image Display Study URL**_ (`dcmInvokeImageDisplayStudyURL`) used either on Archive Device or Archive Network AE 
 level have been now removed and no longer supported. This has been now moved on Web Application level, where it can be set 
