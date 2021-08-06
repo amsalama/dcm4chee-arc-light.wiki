@@ -398,6 +398,7 @@ Import default configuration into LDAP Server
        new attribute _dicomVendorData_ using the New Attribute function (or Ctrl+Shift++) and in its value one can load the 
        data by selecting `$DCM4CHEE_ARC/ldap/vendor-data.zip` file which contains XSLT stylesheets specifying attribute coercion   
        in incoming or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages.
+    
     b. Using command line : Import vendor data, directly using `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` script. 
        ````
        > cd $DCM4CHEE_ARC/ldap
