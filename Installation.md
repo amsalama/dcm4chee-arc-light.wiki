@@ -217,6 +217,10 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     The conversion of line separators from `\r\n` to `\n` for importing `$DCM4CHEE/ldap/slapd/dcm4chee-archive.ldif`
     workarounds a [flaw in ldapadd distributed by Ubuntu](https://github.com/dcm4che/dcm4chee-arc-light/issues/2568) concerning large content records.
+ 
+    For use against docker images, use basic authentication and the password (secret by default), e.g.:
+
+         > ldapadd -xw secret -H ldap://localhost -D "cn=admin,dc=dcm4che,dc=org" -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
 
 2.  Directory Base DN and Root User DN can be modified by changing the values of
     attributes
