@@ -64,7 +64,7 @@
 
    [[/images/visualvm-login.png]].
 
-   After `Reload` of the `jboss-modules.jar`, you can start monitoring the Java VM of the archive application:
+   After `Reload` of the `jboss-modules.jar` tab, you can start monitoring the Java VM of the archive application:
 
    [[/images/visualvm-monitor.png]].
    
