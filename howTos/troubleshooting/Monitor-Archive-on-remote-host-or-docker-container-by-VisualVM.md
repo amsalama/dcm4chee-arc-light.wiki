@@ -61,8 +61,10 @@
    ```
    
    You will get prompted for name and password of previous configured user for accessing the Wildfly Administration Console:
+
    [[/images/visualvm-login.png]].
 
    After `Reload` of the `jboss-modules.jar`, you can start monitoring the Java VM of the archive application:
+
    [[/images/visualvm-monitor.png]].
    
