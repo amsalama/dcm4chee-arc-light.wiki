@@ -172,6 +172,9 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Test IHE SWF using dcm4che-tools]]
 - [[TLS Handshake Tests]]
 
+## Troubleshooting
+- [[Monitor Archive on remote host or docker container by VisualVM]]
+
 ## Misc
 - [[Customize Keycloak Login Page]]
 - [[Cluster Keycloak with MariaDB and LDAP using Docker]]
@@ -183,6 +186,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Running ApacheDS on Docker]]
 - [[Use Custom Keystore with Archive]]
 
-### Integration with 3rd Party Products
+## Integration with 3rd Party Products
 - [[KHEOPS Data Sharing Platform Integration]]
 - [[Weasis Viewer Integration]]
