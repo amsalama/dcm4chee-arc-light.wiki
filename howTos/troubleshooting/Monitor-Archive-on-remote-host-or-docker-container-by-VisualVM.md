@@ -51,7 +51,7 @@
 5. Get `$WILDFLY_HOME/bin/client/jboss-cli-client.jar` from the same Wildfly version as the archive. You may extract
    it from the archive docker image by:
    ```
-   $ docker run --rm -v $(pwd):/dest test-ng.lan.j4care.com/dcm4chee-arc-psql:VERSION \
+   $ docker run --rm -v $(pwd):/dest dcm4che/dcm4chee-arc-psql:VERSION \
      cp /opt/wildfly/bin/client/jboss-cli-client.jar /dest
    ```
 6. Launch VisualVM, appending its classpath with `jboss-cli-client.jar` and specify the JMX connection to Wildfly's
