@@ -11,8 +11,8 @@
     <tr>
         <td>dcm4che.org</td>
         <td>dcm4chee-arc-light</td>
-        <td>V5.24.0</td>
-        <td>Aug 2021</td>
+        <td>V5.24.1</td>
+        <td>Sep 2021</td>
     </tr>
     <tr>
         <th>Integration Profiles Implemented</th>
