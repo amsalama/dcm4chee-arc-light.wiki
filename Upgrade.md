@@ -188,6 +188,14 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
         ```
+- Note : There are no update ldif scripts for 5.24.2. However, if UI configuration has been previously imported in archive's 
+  installation
+  ````
+  $DCM4CHEE_ARC/ldap/default-ui-config.ldif
+  ````
+  and archive is being upgraded from any version older than or equal to 5.23.3 to a newer version, then delete the UI 
+  configuration and import it again. It is a [workaround for missing / incomplete update scripts concerning UI related 
+  config](https://github.com/dcm4che/dcm4chee-arc-light/issues/3399)  
 
 - Before v5.10.4, [any configuration change of the archive using the UI prevents further emission of Audit messages](https://github.com/dcm4che/dcm4chee-arc-light/issues/783)
 caused by the insert of an universal Audit Suppress Criteria to existing Audit Loggers of the Archive Device.
@@ -262,7 +270,7 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.24.1
+Latest version of DCM4CHEE Archive available is 5.24.2
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
