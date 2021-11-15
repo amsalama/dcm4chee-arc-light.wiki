@@ -110,4 +110,8 @@ Alternatively, choose to manually export the studies to nearline storage
 
 Once [Task Polling Interval](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmtaskpollinginterval) 
 is reached, export tasks are processed and the objects of studies shall be written out to configured nearline storage at 
-specified _scheduledTime_.
+specified _scheduledTime_. When exporting studies to nearline storage is succcessful, verify _Storage IDs of Study_ on 
+each of the studies is updated and reflects storage ID of the configured nearline storage.
+````
+Storage IDs of Study	(7777,1028)	LO	fs1,nearline
+````
