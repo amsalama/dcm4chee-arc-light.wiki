@@ -78,6 +78,7 @@ drop table metadata;
 drop table mpps;
 drop table mwl_item;
 drop table patient;
+drop table patient_demographics;
 drop table patient_id;
 drop table person_name;
 drop table rejected_instance;

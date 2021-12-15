@@ -5,6 +5,7 @@
 - [SQL Scripts for SQL Server](#sql-scripts-for-sql-server)
 
 ## Database Schema for PostgreSQL
+- [Version 5.25.x](https://ghcdn.rawgit.org/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.25/index.html)
 - [Version 5.24.x](https://ghcdn.rawgit.org/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.24/index.html)
 - [Version 5.23.x](https://ghcdn.rawgit.org/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.23/index.html)
 - [Version 5.22.x](https://ghcdn.rawgit.org/wiki/dcm4che/dcm4chee-arc-light/dbschema-5.22/index.html)
@@ -31,6 +32,7 @@
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/create-case-insensitive-index.sql)
 - [drop-psql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/psql/drop-psql.sql)
+- [update-5.25-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.25-psql.sql)
 - [update-5.24-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.24-psql.sql)
 - [update-5.23-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.23-psql.sql)
 - [update-5.22-psql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.22-psql.sql)
@@ -59,6 +61,7 @@
 ## SQL Scripts for MySQL
 - [create-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/create-mysql.sql)
 - [drop-mysql.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/mysql/drop-mysql.sql)
+- [update-5.25-mysql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.25-mysql.sql)
 - [update-5.24-mysql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.24-mysql.sql)
 - [update-5.23-mysql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.23-mysql.sql)
 - [update-5.22-mysql.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.22-mysql.sql)
@@ -89,6 +92,7 @@
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-fk-index.sql)
 - [create-case-insensitive-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/create-case-insensitive-index.sql)
 - [drop-oracle.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/oracle/drop-oracle.sql)
+- [update-5.25-oracle.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.25-oracle.sql)
 - [update-5.24-oracle.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.24-oracle.sql)
 - [update-5.23-oracle.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.23-oracle.sql)
 - [update-5.22-oracle.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.22-oracle.sql)
@@ -118,6 +122,7 @@
 - [create-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-sqlserver.sql)
 - [create-fk-index.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/create-fk-index.sql)
 - [drop-sqlserver.sql](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/sqlserver/drop-sqlserver.sql)
+- [update-5.25-sqlserver.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.25-sqlserver.sql)
 - [update-5.24-sqlserver.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.24-sqlserver.sql)
 - [update-5.23-sqlserver.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.23-sqlserver.sql)
 - [update-5.22-sqlserver.sql](https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-entity/src/main/resources/sql/update-5.22-sqlserver.sql)

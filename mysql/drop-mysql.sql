@@ -78,6 +78,7 @@ drop table if exists metadata;
 drop table if exists mpps;
 drop table if exists mwl_item;
 drop table if exists patient;
+drop table if exists patient_demographics;
 drop table if exists patient_id;
 drop table if exists person_name;
 drop table if exists rejected_instance;

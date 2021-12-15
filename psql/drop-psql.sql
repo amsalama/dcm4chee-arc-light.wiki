@@ -78,6 +78,7 @@ drop table metadata cascade;
 drop table mpps cascade;
 drop table mwl_item cascade;
 drop table patient cascade;
+drop table patient_demographics cascade;
 drop table patient_id cascade;
 drop table person_name cascade;
 drop table rejected_instance cascade;

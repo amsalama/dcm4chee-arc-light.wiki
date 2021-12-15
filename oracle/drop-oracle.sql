@@ -12,6 +12,7 @@ drop table metadata cascade constraints;
 drop table mpps cascade constraints;
 drop table mwl_item cascade constraints;
 drop table patient cascade constraints;
+drop table patient_demographics cascade constraints;
 drop table patient_id cascade constraints;
 drop table person_name cascade constraints;
 drop table rejected_instance cascade constraints;
