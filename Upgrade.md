@@ -21,9 +21,9 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.23.x to 5.24.y). So one does not need to update the database schema
+of the version number (e.g. from 5.24.x to 5.25.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.23.2 to 5.23.3). For upgrading from an older version which second component of the version
+(e.g. from 5.24.0 to 5.24.2). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the database schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version. 
@@ -39,15 +39,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.24-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.25-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.24-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.25-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.24-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.25-mysql.sql
 
 ### Firebird
 
@@ -55,7 +55,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.24-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.25-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -63,13 +63,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.24-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.25-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.24-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.25-oracle.sql
 
 ### MS SQL Server
 
@@ -158,7 +158,7 @@ Update LDAP Data
         ```
   - If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
 device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). To update from an older 
-    version than the most-recent previous version, e.g. from 5.23.0 to 5.24.1, one has to apply the update scripts for 
+    version than the most-recent previous version, e.g. from 5.23.0 to 5.25.0, one has to apply the update scripts for 
     the previous versions, e.g.:
         ```
         > $ cd $DCM4CHEE_ARC/ldap
@@ -176,14 +176,15 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.0.ldif
-        ```
-        before one can update the LDAP configuration for the current version by:
-        ```
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-IOCM_REGULAR_USE-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.1.ldif
+        ```
+        before one can update the LDAP configuration for the current version by:
+        ```
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.25.0.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
@@ -263,14 +264,14 @@ the Web Applications uses `http` and `https` connection references which are con
 If one is accessing the archive UI from a browser which is not on the same host as that of archive, then one needs to change 
 the hostname of these connections from `localhost` to actual hostname or IP address where the archive is running.  
 
-- For any existing vendore data present in archive, download it (present in `Configuration -> Devices -> dcm4chee-arc`) and 
+- For any existing vendor data present in archive, download it (present in `Configuration -> Devices -> dcm4chee-arc`) and 
   compare the contents with `vendor-data.zip` from release package. If there are differences in the [stylesheets provided 
   by archive](https://github.com/dcm4che/dcm4chee-arc-light/tree/master/dcm4chee-arc-conf-data/src/main/resources), then 
   update [[Vendor Data]]
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.24.2
+Latest version of DCM4CHEE Archive available is 5.25.0
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
