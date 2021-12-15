@@ -50,24 +50,24 @@ Go to the Control tab on Configuration page in archive UI and reload the configu
     - `SUBMIT` : To see list of studies on external archive.
     - `COUNT` : To see count of studies on external archive.
     - On any of the Study from the list :
-        - `Export Study` : To retrieve study from external archive to a [remote destination](Remote-Application-Entity) 
-        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
-           - `Synchronised DICOM exporter`
-           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
+        - `Retrieve Study` : To retrieve study from external archive to a [remote destination](Remote-Application-Entity) 
+        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility)
+            - Synchronously : Retrieve study is performed immediately from external archive
+            - Asynchronously : Retrieve study from external archive is queued. To perform asynchronous retrieve, select a queue name.
         - `Show Series` : To see series of study in external archive.
         - `Reject Study` : To reject a study from an external archive.
     - On any of the Series of the Study from the list :
-        - `Export Series` : To retrieve series from external archive to a [remote destination](Remote-Application-Entity) 
-        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
-           - `Synchronised DICOM exporter`
-           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
+        - `Retrieve Series` : To retrieve series from external archive to a [remote destination](Remote-Application-Entity) 
+        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility)
+            - Synchronously : Retrieve series is performed immediately from external archive
+            - Asynchronously : Retrieve series from external archive is queued. To perform asynchronous retrieve, select a queue name.
         - `Show Instances` : To see instances of series in external archive.
         - `Reject Series` : To reject a series of the study from an external archive.
     - On any of the Instances of Series from the list :
-        - `Export Instance` : To retrieve instance from external archive to a [remote destination](Remote-Application-Entity) 
-        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility) using  
-           - `Synchronised DICOM exporter`
-           - `Queued exporter` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2335)
-        - `Reject Instance` : To reject a instance of the series from an external archive.        
+        - `Retrieve Instance` : To retrieve instance from external archive to a [remote destination](Remote-Application-Entity) 
+        (eg. [storescp](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-storescp/README.md) utility)
+            - Synchronously : Retrieve instance is performed immediately from external archive
+            - Asynchronously : Retrieve instance from external archive is queued. To perform asynchronous retrieve, select a queue name.
+        - `Reject Instance` : To reject an instance of the series from an external archive.        
     - From `More functions` dropdown :
-        - `Retrieve Matching Studies` : [Currently unavailable](https://github.com/dcm4che/dcm4chee-arc-light/issues/2336)        
+        - `Retrieve Matching Studies` : To retrieve all matching studies from an external archive based on filters selected in `Navigation` page - `Studies` tab       
