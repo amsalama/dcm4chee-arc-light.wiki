@@ -44,7 +44,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:15.0.1
+               -d dcm4che/keycloak:15.1.0
     ```
 
     ```
@@ -137,15 +137,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.24.2-secure
+               -d dcm4che/dcm4chee-arc-psql:5.25.0-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
     - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.24.2-secure` - to select the Docker image for the Archive with secured UI and
+    - `-d dcm4che/dcm4chee-arc-psql:5.25.0-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.24.2-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.25.0-secure-ui` instead.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -156,7 +156,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 6. ##### Register the Archive UI as OIDC client in Keycloak
 
-    Sign in with User/Password `admin`/`changeit` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
@@ -173,13 +173,13 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
     [[UI Permission Configuration]]
-    particular UI features are restricted to additional user roles. Users with role `admin` - or the value 
+    particular UI features are restricted to additional user roles. Users with role `root` - or the value 
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.
 
     Sign out, before verifying that accessing the Archive UI at `http://<docker-host>:8080/dcm4chee-arc/ui2` or
     `https://<docker-host>:8443/dcm4chee-arc/ui2` will redirect you to the Login page of Keycloak. You may
-    sign in with User/Password `admin`/`changeit` or `user`/`changeit`.
+    sign in with User/Password `root`/`changeit`, `admin`/`changeit` or `user`/`changeit`.
 
     Every user can change her password and other account settings via `Edit Account` in the `Sign-in Tools` in the
     upper right corner of the Archive UI. Users with `realm-management -> view-realm` role mapped to them, also have 
@@ -203,19 +203,20 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Sign out, before verifying that accessing the WildFly Administration Console at `http://<docker-host>:9990` or
     `https://<docker-host>:9993` will redirect you to the Login page of Keycloak. You may sign in with User/Password
-    `admin`/`changeit`.
+    `root`/`changeit`.
 
 8. ##### (Optional) Change preconfigured users and roles
 
-    There are two users configured by default:
+    There are 3 users configured by default:
     
     Name | Password | Role(s) 
     --- | --- | --- 
-    `admin` | `changeit` | `user`<br/> `admin`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management` 
+    `root` | `changeit` | `user`<br/> `root`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management` 
+    `admin` | `changeit` | `user`<br/> `admin`
     `user` | `changeit`| `user` 
    
     Optionally, add separate users for Keycloak / Wildfly administration to decouple roles / responsibilities of archive 
-    `admin` user :
+    `root` user :
    
     Name | Password | Role(s)
     --- | --- | ---
@@ -256,14 +257,14 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
         modifying entry "cn=ADMINISTRATOR,ou=users,dc=dcm4che,dc=org"
         ````
     
-    By default, `admin` user has `ADMINISTRATOR` as well as all roles specified by client `realm-management`:
+    By default, `root` user has `ADMINISTRATOR` as well as all roles specified by client `realm-management`:
     
     [[/images/keycloak-realm-management-roles.png]]
 
     to allow full access to the Realm Admin Console of Keycloak and Wildfly Administration Console. If decoupling of 
     management functions is required by your application, log in to Keycloak Admin Console at 
     `https://<docker-host>:8843/auth/admin/dcm4che/console` with `keycloak-admin` user and unassign `ADMINISTRATOR` and 
-    `realm-management` client role mappings from `admin` user. 
+    `realm-management` client role mappings from `root` user. 
     
     [[/images/keycloak-realm-management-roles-removed.png]]
     
@@ -281,7 +282,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     You may add additional [Realm Roles](https://www.keycloak.org/docs/latest/server_admin/index.html#roles) associated
     with particular [[UI Permission Configuration]]
-    and assign them to users to grant them the associated UI Permissions. (Users with role `admin` - or the value
+    and assign them to users to grant them the associated UI Permissions. (Users with role `root` - or the value
     specified by environment variable [SUPER_USER_ROLE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#super_user_role)
     for the Archive container - have access to all UI features, independent of their other roles and configured UI Permissions.)
 
@@ -318,7 +319,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.4.57-24.2
+        image: dcm4che/slapd-dcm4chee:2.6.0-25.0
         logging:
           driver: json-file
           options:
@@ -331,7 +332,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:15.0.1
+        image: dcm4che/keycloak:15.1.0
         logging:
           driver: json-file
           options:
@@ -355,7 +356,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
       db:
-        image: dcm4che/postgres-dcm4chee:13.3-24
+        image: dcm4che/postgres-dcm4chee:14.1-25
         logging:
           driver: json-file
           options:
@@ -368,7 +369,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.24.2-secure
+        image: dcm4che/dcm4chee-arc-psql:5.25.0-secure
         ports:
           - "8080:8080"
           - "8443:8443"

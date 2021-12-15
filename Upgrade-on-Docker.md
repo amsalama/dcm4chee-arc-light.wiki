@@ -40,7 +40,7 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.57-24.1
+   dcm4che/slapd-dcm4chee:2.6.0-25.0
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 1
@@ -71,10 +71,10 @@ $ docker run --rm \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.4.57-24.2
-60a38652 @(#) $OpenLDAP: slapd 2.4.57 (Feb 24 2021 06:14:32) $
+   dcm4che/slapd-dcm4chee:2.6.0-25.0
+61b9e137.284bc0fe 0x7f727804cb48 @(#) $OpenLDAP: slapd 2.6.0 (Nov  2 2021 23:35:51) $
 	openldap
-60a38652 slapd starting
+61b9e137.2a6efdf5 0x7f727804cb48 slapd starting
 adding new entry "cn=dicom,cn=schema,cn=config"
 adding new entry "cn=dcm4che,cn=schema,cn=config"
 adding new entry "cn=dcm4chee-archive,cn=schema,cn=config"
@@ -101,7 +101,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.4.57-24.2
+           -d dcm4che/slapd-dcm4chee:2.6.0-25.0
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -125,16 +125,16 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.23.2 to 5.24.2,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.23.3 to 5.25.0,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.23.3
 $ docker exec slapd-container-name update-data 5.24.0
 $ docker exec slapd-container-name update-data 5.24.1
+$ docker exec slapd-container-name update-data 5.24.2
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.24.2
+$ docker exec slapd-container-name update-data 5.25.0
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -241,8 +241,23 @@ adding new entry "manage-consent,ou=account,dc=dcm4che,dc=org"
 ```
 whereas you may adjust the `admin` and `user`, if you modified the user names from initial setup.
 
+In v5.25.0, the [default value of SUPER_USER_ROLE user role was changed from `admin` to `root`](https://github.com/dcm4che/dcm4chee-arc-light/issues/3475)
+and beside previous default users `user` and `admin` a third user `root` associated `SUPER_USER_ROLE` is created by default.
+Because user `admin` is associated with `ADMIN_USER_ROLE` (default: `admin`), and no longer with the `SUPER_USER_ROLE`,
+the pre-configured user permissions for `ADMIN_USER_ROLE` get actually applied.
+
+When upgrading from before v5.25.0, you may create such `root` user by
+```console
+$ docker exec slapd-container-name add-root-user <user-name> <password>
+```
+and you may reset pre-configured user permissions by
+```console
+$ docker exec slapd-container-name del-ui-config
+$ docker exec slapd-container-name init-ui-config
+```
+
 ## Upgrading PostgreSQL major version
-Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `12.2-22` to `12.5-23`.
+Not needed for upgrading from a PostgreSQL version with equal major version, e.g. from `13.3-24` to `13.5-25`.
 s. [PostgreSQL Documentation, Upgrading a PostgreSQL Cluster](https://www.postgresql.org/docs/13/upgrading.html)
 
 ## Run new version of PostgreSQL Server
@@ -257,7 +272,7 @@ $ docker run --network=dcm4chee_default --name db \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/db:/var/lib/postgresql/data \
-           -d dcm4che/postgres-dcm4chee:13.3-24
+           -d dcm4che/postgres-dcm4chee:14.1-25
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the PostgreSQL Server by
@@ -274,15 +289,15 @@ Optionally backup database into a text file, by
 ```
 $ docker exec postgres-container-name dump > db_backup.sql
 ```
-To update from an older version than the most-recent previous version, e.g. from 5.21.x to 5.24.x, one has to
+To update from an older version than the most-recent previous version, e.g. from 5.22.x to 5.25.x, one has to
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec postgres-container-name update-schema 5.22
 $ docker exec postgres-container-name update-schema 5.23
+$ docker exec postgres-container-name update-schema 5.24
 ```
 before one can update PostgreSQL to the current version by:
 ```
-$ docker exec postgres-container-name update-schema 5.24
+$ docker exec postgres-container-name update-schema 5.25
 ALTER TABLE
 :
 ```
@@ -291,18 +306,18 @@ You can minimize the downtime of the archive for the DB update, by performing th
 
 The first:
 ```
-$ docker exec postgres-container-name update-schema 5.24-1
+$ docker exec postgres-container-name update-schema 5.25-1
 ```
 can be already be applied on the running previous archive version.
 
 You have to stop the archive, before applying the second step:
 ```
-$ docker exec postgres-container-name update-schema 5.24-2
+$ docker exec postgres-container-name update-schema 5.25-2
 ```
 
 You can already start the new version of the archive, before applying the third step:
 ```
-$ docker exec postgres-container-name update-schema 5.24-3
+$ docker exec postgres-container-name update-schema 5.25-3
 ```
 As long you did not applied the third step, you may fallback to the previous version of the archive,
 without reverting the update of the DB schema by the first and second step.
@@ -345,7 +360,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.24.2
+           -d dcm4che/dcm4chee-arc-psql:5.25.0
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -357,12 +372,20 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.4.57-24.1 dcm4che/dcm4chee-arc-psql:5.24.1
-Untagged: dcm4che/slapd-dcm4chee:2.4.57-24.1
-Untagged: dcm4che/slapd-dcm4chee@sha256:069db95d11a11611389b3cf24b806d0ef7474b7a078f6f8011650a801a95d442
-Deleted: sha256:4ad39e1af866e1b3d006e229ecdaf936cc0a69bf1a3312ca0c157e330ee4df6d
-Untagged: dcm4che/dcm4chee-arc-psql:5.24.1
-Deleted: sha256:662aa8ac54cf714ed18798156ea3db871b1134550df9d7ccbbc67a40063cf199
-Deleted: sha256:df2052166f7d90655e1c25adf17db3ec7438f950e109446e0423cecfd7a98e8a
+$ docker rmi dcm4che/slapd-dcm4chee:2.4.57-24.2 dcm4che/postgres-dcm4chee:13.3-24 dcm4che/dcm4chee-arc-psql:5.24.2
+Untagged: dcm4che/slapd-dcm4chee:2.4.57-24.2
+Untagged: dcm4che/slapd-dcm4chee@sha256:304daceaa1e69d6d49c970139486aa6d0f1aea9e3d341e2ca2187bdf151687dd
+Deleted: sha256:e4160af7ffc10c6ee9240834cdd417e01687933ed1d7984e0f00c434e298c1b5
+Deleted: sha256:f9b7c9bd88084188dca6f1318e321f94dc3122315fe66c470699dcbf146b402d
+...
+Untagged: dcm4che/postgres-dcm4chee:13.3-24
+Untagged: dcm4che/postgres-dcm4chee@sha256:62083ed8e9b97e217f429571361cc5561aadc967f5687bdc5ff1d0f704661a46
+Deleted: sha256:147a8751664b9118f1b77088bec41c04b84d389d653be880af018b2332f81f8a
+Deleted: sha256:3d9b94904537c70d3a3d595b1aa5fa7ee0c5dced867b799b0bc9966c81c483a7
+...
+Untagged: dcm4che/dcm4chee-arc-psql:5.24.2
+Untagged: dcm4che/dcm4chee-arc-psql@sha256:b125642c73cb16a88a2959de7071918946a7dcbfd1c5d3b0845a613820aae46b
+Deleted: sha256:c3c29e5bd43c06b811571ecce2fed84247955626f8234f2c04d972f3226b7d0c
+Deleted: sha256:8ff9e4c822ba144c8eab32920eb1997855fb942a3f7d1a71a6d5e0845556d89a
 ...
 ```

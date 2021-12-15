@@ -1,13 +1,13 @@
 ## Docker images
 Repository | Tag(s) | Description
 --- | --- | ---
-[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.4.57-24.2` | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
-[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4.26-24`, `9.6.22-24`, `10.17-24`, `11.12-24`, `12.7-24`, `13.3-24` | PostgreSQL 9.4/9.6/10/11/12/13 for dcm4che Archive 5
-[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.24.2`, `5.24.2-secure`, `5.24.2-secure-ui` | Wildfly 24.2.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
-[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `15.0.1` | Keycloak 15.0.1
+[dcm4che/slapd-dcm4chee](https://hub.docker.com/r/dcm4che/slapd-dcm4chee) | `2.6.0-25.0` | OpenLDAP server (slapd) with schemas and default configuration for dcm4che Archive 5
+[dcm4che/postgres-dcm4chee](https://hub.docker.com/r/dcm4che/postgres-dcm4chee) | `9.4.26-25`, `9.6.24-25`, `10.19-25`, `11.14-25`, `12.9-25`, `13.5-25`, `14.1-25` | PostgreSQL 9.4/9.6/10/11/12/13/14 for dcm4che Archive 5
+[dcm4che/dcm4chee-arc-psql](https://hub.docker.com/r/dcm4che/dcm4chee-arc-psql) | `5.25.0`, `5.25.0-secure`, `5.25.0-secure-ui` | Wildfly 25.0.1 with deployed dcm4che Archive 5 for use with PostgreSQL as DB
+[dcm4che/keycloak](https://hub.docker.com/r/dcm4che/keycloak) | `15.1.0` | Keycloak 15.1.0
 [dcm4che/keycloak-gatekeeper](https://hub.docker.com/r/dcm4che/keycloak-gatekeeper) | `10.0.1` | Keycloak gatekeeper 10.0.1 for securing access to System and Audit Logs via [Kibana](https://www.elastic.co/products/kibana)
-[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `7.12.1-14` | Logstash 7.12.1 for dcm4che Archive 5.x
-[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.24.2` | dcm4che Library and Tools 
+[dcm4che/logstash-dcm4chee](https://hub.docker.com/r/dcm4che/logstash-dcm4chee) | `7.16.1-14` | Logstash 7.16.1 for dcm4che Archive 5.x
+[dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools) | `5.25.0` | dcm4che Library and Tools 
 
 
 ##### Notes:
@@ -35,11 +35,12 @@ you have to install Docker on each of the hosts.
 ## Web Service URLs
 - Archive UI: `http://<docker-host>:8080/dcm4chee-arc/ui2` - if secured, login with
 
-    Username | Password | Role(s)
-    --- | --- | ---
-    `user` | `user` | `user`
-    `admin` | `admin` | `user`, `admin`, `auditlog`, `ADMINISTRATOR`
-- Wildfly Administration Console: `http://<docker-host>:9990`, login with Username: `admin`, Password: `admin`.
+  Name | Password | Role(s)
+  --- | --- | --- 
+  `root` | `changeit` | `user`<br/> `root`<br/> `auditlog`<br/> `ADMINISTRATOR`<br/> all roles specified by client `realm-management`
+  `admin` | `changeit` | `user`<br/> `admin`
+  `user` | `changeit`| `user`
+- Wildfly Administration Console: `http://<docker-host>:9990`, login with Username: `root`, Password: `changeit`.
 - DICOM QIDO-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
 - DICOM STOW-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
 - DICOM WADO-RS Base URL: `http://<docker-host>:8080/dcm4chee-arc/aets/DCM4CHEE/rs`
