@@ -33,9 +33,17 @@ stowrsd -b 8080 --ignore
 ````
 
 1) Parallel STOW-RS invocations with each request containing 5 files
+- No. of Parallel TCP Connections vs Time in sec
 
-    ![ParallelSTOWInvocations-eachWith5Files.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith5Files.jpg)
+    ![ParallelSTOWInvocations-eachWith5Files-NoConnsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith5Files-NoConnsVsTime.jpg)
+- No. of Parallel TCP Connections vs MB/s
 
-2) Parallel STOW-RS invocations with each request containing 500MB
+  ![ParallelSTOWInvocations-eachWith5Files-NoConnsVsMBPerSec.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith5Files-NoConnsVsMBPerSec.jpg)
 
-    ![ParallelSTOWInvocations-eachWith500MB.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith500MB.jpg)
+2) Parallel STOW-RS invocations with each request containing 500MB 
+- No. of Parallel TCP Connections vs Time in sec
+
+    ![ParallelSTOWInvocations-eachWith500MB-NoConnsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith500MB-NoConnsVsTime.jpg)
+- No. of Parallel TCP Connections vs MB/s
+
+  ![ParallelSTOWInvocations-eachWith500MB-NoConnsVsMBPerSec.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith500MB-NoConnsVsMBPerSec.jpg)
