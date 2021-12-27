@@ -51,8 +51,8 @@ The guide shall cover tests pertaining to following :
   | 750MB | Limit each HTTP multipart request containing 750MB DICOM data thereby invoking 2 HTTP multipart requests in one TCP connection |
   | 1GB | Limit each HTTP multipart request containing 1GB DICOM data thereby invoking 1 HTTP multipart request in one TCP connection |
 
-- Modality wise data for various sets of no. of files or various sets of data size split and sent using several HTTP 
-  multipart requests in one TCP connection
+- Modality wise data used in tests for various sets of no. of files or various sets of data size split and sent using 
+  several HTTP multipart requests in one TCP connection
 
   | Modality Type | Size per object |
   | --- | --- |
@@ -61,7 +61,7 @@ The guide shall cover tests pertaining to following :
   | CR | 5.9MB |
   | DX | 11MB |
 - Number of parallel TCP connections : Concurrent invocations of STOW RS service wherein each TCP connection shall contain 
-  one HTTP multipart request. For the tests, each parallel invoked STOW RS service shall contain either specific
+  one HTTP multipart request. For the tests, each parallel invoked STOW RS service contains either specific
   number of files (eg. 5 files) or specific data size (eg. 500MB).
 
   | Parallel TCP Connections | Description |
@@ -71,7 +71,7 @@ The guide shall cover tests pertaining to following :
   | 6 | Store 30 objects or 3000MB data using 6 parallel connections |
   | 8 | Store 40 objects or 4000MB data using 8 parallel connections |
 
-- [[STOW-RS Upload performance measurements No. of objects per request]]
+- [[STOW-RS Upload performance measurements No of objects per request]]
 - [[STOW-RS Upload performance measurements Data Size per request]]
 - [[STOW-RS Upload performance measurements Parallel TCP Connections]]
 
