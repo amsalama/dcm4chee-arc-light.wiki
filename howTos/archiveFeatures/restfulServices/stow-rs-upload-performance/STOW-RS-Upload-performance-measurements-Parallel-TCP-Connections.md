@@ -34,8 +34,8 @@ stowrsd -b 8080 --ignore
 
 1) Parallel STOW-RS invocations with each request containing 5 files
 
-![ParallelSTOWInvocations-eachWith5Files.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith5Files.jpg)
+    ![ParallelSTOWInvocations-eachWith5Files.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith5Files.jpg)
 
 2) Parallel STOW-RS invocations with each request containing 500MB
 
-![ParallelSTOWInvocations-eachWith500MB.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith500MB.jpg)
+    ![ParallelSTOWInvocations-eachWith500MB.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/parallelTCPConns/ParallelSTOWInvocations-eachWith500MB.jpg)

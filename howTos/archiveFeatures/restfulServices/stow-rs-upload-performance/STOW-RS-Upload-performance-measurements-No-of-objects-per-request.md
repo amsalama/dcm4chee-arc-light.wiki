@@ -27,73 +27,70 @@ using different limits for different types of modality objects.
 
 ### Number of files upload performance measurements
 
-- Start [stowrsd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrsd/README.md) tool acting
+Start [stowrsd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrsd/README.md) tool acting
 as STOW-RS server
 
-````
-stowrsd -b 8080 --ignore
-````
+    stowrsd -b 8080 --ignore
 
 1) No Limit specified
 
-Invoke STOW RS service as 
-````
-stowrs --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
-````
+    Invoke STOW RS service as 
+    ````
+    stowrs --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
+    ````
 
-![NoLimit-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/NoLimit-NoOfObjsVsTime.jpg)
+    ![NoLimit-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/NoLimit-NoOfObjsVsTime.jpg)
 
 2) Limit 5
 
-Invoke STOW RS service specifying a limit as
-````
-stowrs --limit 5 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
-````
+    Invoke STOW RS service specifying a limit as
+    ````
+    stowrs --limit 5 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
+    ````
 
-![Limit5-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit5-NoOfObjsVsTime.jpg)
+    ![Limit5-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit5-NoOfObjsVsTime.jpg)
 
 3) Limit 10
 
-Invoke STOW RS service specifying a limit as
-````
-stowrs --limit 10 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
-````
+    Invoke STOW RS service specifying a limit as
+    ````
+    stowrs --limit 10 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
+    ````
 
-![Limit10-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit10-NoOfObjsVsTime.jpg)
+    ![Limit10-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit10-NoOfObjsVsTime.jpg)
 
 4) Limit 50
 
-Invoke STOW RS service specifying a limit as
-````
-stowrs --limit 50 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
-````
+    Invoke STOW RS service specifying a limit as
+    ````
+    stowrs --limit 50 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
+    ````
 
-![Limit50-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit50-NoOfObjsVsTime.jpg)
+    ![Limit50-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit50-NoOfObjsVsTime.jpg)
 
 5) Limit 100
 
-Invoke STOW RS service specifying a limit as
-````
-stowrs --limit 100 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
-````
+    Invoke STOW RS service specifying a limit as
+    ````
+    stowrs --limit 100 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
+    ````
 
-![Limit100-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit100-NoOfObjsVsTime.jpg)
-
+    ![Limit100-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit100-NoOfObjsVsTime.jpg)
 
 ### Number of files upload performance measurements : Modality wise data
 
 1) MR modality objects : Per object size 513.3 KB
 
-![MR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/MR-NoOfObjsVsTime.jpg)
+    ![MR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/MR-NoOfObjsVsTime.jpg)
 
 2) CT modality objects : Per object size 1.9 MB
 
-![CT-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CT-NoOfObjsVsTime.jpg)
+    ![CT-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CT-NoOfObjsVsTime.jpg)
 
 3) CR modality objects : Per object size 5.9 MB
 
-![CR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CR-NoOfObjsVsTime.jpg)
+    ![CR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CR-NoOfObjsVsTime.jpg)
 
 4) DX modality objects : Per object size 11 MB
 
-![DX-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/DX-NoOfObjsVsTime.jpg)
+    ![DX-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/DX-NoOfObjsVsTime.jpg)
