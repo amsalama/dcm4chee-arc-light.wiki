@@ -84,16 +84,16 @@ stowrs --limit 100 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/stu
 
 1) MR modality objects : Per object size 513.3 KB
 
-![MR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/MR-NoOfObjsVsTime.jpg)
+![MR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/MR-NoOfObjsVsTime.jpg)
 
 2) CT modality objects : Per object size 1.9 MB
 
-![CT-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/CT-NoOfObjsVsTime.jpg)
+![CT-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CT-NoOfObjsVsTime.jpg)
 
 3) CR modality objects : Per object size 5.9 MB
 
-![CR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/CR-NoOfObjsVsTime.jpg)
+![CR-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/CR-NoOfObjsVsTime.jpg)
 
 4) DX modality objects : Per object size 11 MB
 
-![DX-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/DX-NoOfObjsVsTime.jpg)
+![DX-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/DX-NoOfObjsVsTime.jpg)

@@ -44,7 +44,7 @@ Invoke STOW RS service as
 stowrs --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DICOM-files
 ````
 
-![NoLimit-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/NoLimit-DataSizeVsTime.jpg)
+![NoLimit-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/NoLimit-DataSizeVsTime.jpg)
 
 2) Limit 250MB
 
@@ -53,35 +53,35 @@ eg. Invoke STOW RS service to store DX files as
 stowrs --limit 22 --url http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies /path-to-DX-DICOM-files
 ````
 
-![Limit250MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit250MB-DataSizeVsTime.jpg)
+![Limit250MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/Limit250MB-DataSizeVsTime.jpg)
 
 3) Limit 500MB
 
-![Limit500MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit500MB-DataSizeVsTime.jpg)
+![Limit500MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/Limit500MB-DataSizeVsTime.jpg)
 
 4) Limit 750MB
 
-![Limit750MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit750MB-DataSizeVsTime.jpg)
+![Limit750MB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/Limit750MB-DataSizeVsTime.jpg)
 
 5) Limit 1GB
 
-![Limit1GB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/Limit1GB-DataSizeVsTime.jpg)
+![Limit1GB-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/Limit1GB-DataSizeVsTime.jpg)
 
 
 ### Data size upload performance measurements : Modality wise data
 
 1) MR modality objects : Per object size 513.3 KB
 
-![MR-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/MR-DataSizeVsTime.jpg)
+![MR-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/modalitywise/MR-DataSizeVsTime.jpg)
 
 2) CT modality objects : Per object size 1.9 MB
 
-![CT-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/CT-DataSizeVsTime.jpg)
+![CT-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/modalitywise/CT-DataSizeVsTime.jpg)
 
 3) CR modality objects : Per object size 5.9 MB
 
-![CR-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/CR-DataSizeVsTime.jpg)
+![CR-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/modalitywise/CR-DataSizeVsTime.jpg)
 
 4) DX modality objects : Per object size 11 MB
 
-![DX-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/DX-DataSizeVsTime.jpg)
+![DX-DataSizeVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/dataSize/modalitywise/DX-DataSizeVsTime.jpg)
