@@ -14,7 +14,7 @@ connection contains only one HTTP multipart request in it.
 | 6 | Store 30 objects or 3000MB data using 6 parallel connections |
 | 8 | Store 40 objects or 4000MB data using 8 parallel connections |
 
-- Modality objects data used in tests
+Modality objects data used in tests
 
 | Modality Type | Size per object |
 | --- | --- |

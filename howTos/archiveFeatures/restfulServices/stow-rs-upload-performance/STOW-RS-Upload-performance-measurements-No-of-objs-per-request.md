@@ -8,22 +8,22 @@ using different limits for different types of modality objects.
 
 - Limits used for the tests 
 
-| Limit | Description |
-| --- | --- |
-| - | No Limit specified : Send all files in one HTTP multipart request |
-| 5 | Limit 5 DICOM files per HTTP multipart request in one TCP connection | 
-| 10 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
-| 50 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
-| 100 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
+    | Limit | Description |
+    | --- | --- |
+    | - | No Limit specified : Send all files in one HTTP multipart request |
+    | 5 | Limit 5 DICOM files per HTTP multipart request in one TCP connection | 
+    | 10 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
+    | 50 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
+    | 100 | Limit 5 DICOM files per HTTP multipart request in one TCP connection |
 
 - Modality objects data used in tests
 
-| Modality Type | Size per object |
-| --- | --- |
-| MR | 513.3KB |
-| CT | 1.9MB |
-| CR | 5.9MB |
-| DX | 11MB |
+    | Modality Type | Size per object |
+    | --- | --- |
+    | MR | 513.3KB |
+    | CT | 1.9MB |
+    | CR | 5.9MB |
+    | DX | 11MB |
 
 ### Number of files upload performance measurements
 

@@ -1,7 +1,7 @@
 ## Overview
 
 This page briefly guides measuring upload performance of [stowrs](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrs/README.md) 
-tool used to upload different types of DICOM objects to STOW-RS server using STOW-RS services. STOW-RS server is simulated   
+tool used to upload different types of DICOM objects to STOW-RS server using STOW-RS services. STOW-RS server is simulated 
 by usage of [stowrsd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrsd/README.md) tool.
 
 Normally, each time a STOW-RS client (archive UI or stow-rs tool) uploads DICOM objects to STOW-RS server (archive) it 
@@ -27,54 +27,49 @@ STOW-RS service to archive.
 This may help in improving the _Upload DICOM objects_ function in archive UI which also acts as STOW-RS client. 
 
 The guide shall cover tests pertaining to following :
-- No. of files split and sent using several http requests in one TCP connection
-  - Modality wise data for various sets of no. of files split and sent using several http requests in one TCP connection
-- Data Size split and sent using several http requests in one TCP connection
-  - Modality wise data for various sets of data size split and sent using several http requests in one TCP connection
-- Number of parallel TCP connections : Each TCP connection containing 1 http request.
+- No. of files split and sent using several http requests in one TCP connection : Eg. Total no. of files to be sent to 
+  archive is 2153
 
-Following types of DICOM objects have been considered for the tests :
+  | Limit | Description |
+  | --- | --- |
+  | - | No Limit specified : Send all files in one HTTP multipart request in one TCP connection |
+  | 5 | Limit 5 DICOM files per HTTP multipart request thereby invoking 431 HTTP multipart requests in one TCP connection | 
+  | 10 | Limit 10 DICOM files per HTTP multipart request thereby invoking 216 HTTP multipart requests in one TCP connection |
+  | 50 | Limit 50 DICOM files per HTTP multipart request thereby invoking 44 HTTP multipart requests in one TCP connection |
+  | 100 | Limit 100 DICOM files per HTTP multipart request thereby invoking 22 HTTP multipart requests in one TCP connection |
 
-1) Modality objects data 
+- Data Size split and sent using several http requests in one TCP connection - Eg. Total size of DICOM data to be sent 
+  to archive is 1GB.
+  Note : Limit can be specified only as number of files, therefore to limit HTTP request based on data size, one has to use
+  the corresponding number of files equalling that data size.
 
-| Modality Type | Size per object |
-| --- | --- |
-| MR | 513.3KB |
-| CT | 1.9MB |
-| CR | 5.9MB |
-| DX | 11MB |
+  | Limit | Description |
+  | --- | --- |
+  | - | No Limit specified : Send all data in one HTTP multipart request in one TCP connection. |
+  | 250MB | Limit each HTTP multipart request containing 250MB DICOM data thereby invoking 4 HTTP multipart requests in one TCP connection | 
+  | 500MB | Limit each HTTP multipart request containing 500MB DICOM data thereby invoking 2 HTTP multipart requests in one TCP connection |
+  | 750MB | Limit each HTTP multipart request containing 750MB DICOM data thereby invoking 2 HTTP multipart requests in one TCP connection |
+  | 1GB | Limit each HTTP multipart request containing 1GB DICOM data thereby invoking 1 HTTP multipart request in one TCP connection |
 
-2) No. of Files per HTTP multipart request : Eg. Total no. of files to be sent to archive is 2153
+- Modality wise data for various sets of no. of files or various sets of data size split and sent using several HTTP 
+  multipart requests in one TCP connection
 
-| Limit | Description |
-| --- | --- |
-| - | No Limit specified : Send all files in one HTTP multipart request |
-| 5 | Limit 5 DICOM files per HTTP multipart request thereby invoking 431 HTTP multipart requests in one TCP connection | 
-| 10 | Limit 10 DICOM files per HTTP multipart request thereby invoking 216 HTTP multipart requests in one TCP connection |
-| 50 | Limit 50 DICOM files per HTTP multipart request thereby invoking 44 HTTP multipart requests in one TCP connection |
-| 100 | Limit 100 DICOM files per HTTP multipart request thereby invoking 22 HTTP multipart requests in one TCP connection |
+  | Modality Type | Size per object |
+  | --- | --- |
+  | MR | 513.3KB |
+  | CT | 1.9MB |
+  | CR | 5.9MB |
+  | DX | 11MB |
+- Number of parallel TCP connections : Concurrent invocations of STOW RS service wherein each TCP connection shall contain 
+  one HTTP multipart request. For the tests, each parallel invoked STOW RS service shall contain either specific
+  number of files (eg. 5 files) or specific data size (eg. 500MB).
 
-3) Data Size per HTTP multipart request : Eg. Total size of DICOM data to be sent to archive is 1GB. 
-Note : Limit can be specified only as number of files, therefore to limit HTTP request based on data size, one has to use 
-the corresponding number of files equalling that data size. 
-
-| Limit | Description |
-| --- | --- |
-| - | No Limit specified : Send all data in one HTTP multipart request. |
-| 250MB | Limit each HTTP multipart request containing 250MB DICOM data | 
-| 500MB | Limit each HTTP multipart request containing 500MB DICOM data |
-| 750MB | Limit each HTTP multipart request containing 750MB DICOM data |
-| 1GB | Limit each HTTP multipart request containing 1GB DICOM data |
-
-4) Number of parallel TCP connections : For the tests, each parallel invoked STOW RS service shall contain either specific 
-number of files (eg. 5 files) or specific data size (eg. 500MB).   
-
-| Parallel TCP Connections | Description |
-| --- | --- |
-| 2 | Store 10 objects or 1000MB data using 2 parallel connections |
-| 4 | Store 20 objects or 2000MB data using 4 parallel connections |
-| 6 | Store 30 objects or 3000MB data using 6 parallel connections |
-| 8 | Store 40 objects or 4000MB data using 8 parallel connections |
+  | Parallel TCP Connections | Description |
+  | --- | --- |
+  | 2 | Store 10 objects or 1000MB data using 2 parallel connections |
+  | 4 | Store 20 objects or 2000MB data using 4 parallel connections |
+  | 6 | Store 30 objects or 3000MB data using 6 parallel connections |
+  | 8 | Store 40 objects or 4000MB data using 8 parallel connections |
 
 - [[STOW-RS Upload performance measurements No. of objects per request]]
 - [[STOW-RS Upload performance measurements Data Size per request]]
