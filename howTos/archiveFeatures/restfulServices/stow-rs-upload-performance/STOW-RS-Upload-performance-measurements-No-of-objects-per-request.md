@@ -25,6 +25,10 @@ using different limits for different types of modality objects.
     | CR | 5.9MB |
     | DX | 11MB |
 
+- [Number of files upload performance measurements](#number-of-files-upload-performance-measurements)
+- [Number of files upload performance measurements : Modality wise data](#number-of-files-upload-performance-measurements--modality-wise-data)
+- [Number of files upload performance measurements : Data sent to server - Limits vs MB/s](#number-of-files-upload-performance-measurements--modality-wise-data)
+
 ### Number of files upload performance measurements
 
 Start [stowrsd](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-stowrsd/README.md) tool acting
@@ -94,3 +98,20 @@ as STOW-RS server
 4) DX modality objects : Per object size 11 MB
 
     ![DX-NoOfObjsVsTime.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/modalitywise/DX-NoOfObjsVsTime.jpg)
+
+### Number of files upload performance measurements : Data sent to server - Limits vs MB/s
+
+Following graphs give brief overview of number of files limited in each STOW HTTP request vs MB/s for 3 sets of total data 
+of various modality types sent to server : 
+- 1000 MB total data sent to server
+
+  ![1000MBDataToServer.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/limitsVsMBPerSec/1000MBDataToServer.jpg)
+
+- 1500 MB total data sent to server
+
+  ![1500MBDataToServer.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/limitsVsMBPerSec/1500MBDataToServer.jpg)
+
+- 2000 MB total data sent to server
+
+  ![2000MBDataToServer.jpg](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stowRSUploadPerformance/noOfObjs/limitsVsMBPerSec/2000MBDataToServer.jpg)
+
