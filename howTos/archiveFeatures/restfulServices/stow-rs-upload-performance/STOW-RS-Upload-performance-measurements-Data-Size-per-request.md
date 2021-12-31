@@ -27,7 +27,7 @@ using different limits for different types of modality objects.
 
 - [Data size upload performance measurements](#data-size-upload-performance-measurements)
 - [Data size upload performance measurements : Modality wise data](#data-size-upload-performance-measurements--modality-wise-data)
-- [Data size upload performance measurements : Data sent to server - Limits vs MB/s](#data-size-upload-performance-measurements--modality-wise-data)
+- [Data size upload performance measurements : Data sent to server - Limits vs MB/s](#data-size-upload-performance-measurements--data-sent-to-server---limits-vs-mbs)
 
 Note : Limit can be specified only as number of files, therefore to limit HTTP request based on data size, one has to use
 the corresponding number of files equalling that data size.

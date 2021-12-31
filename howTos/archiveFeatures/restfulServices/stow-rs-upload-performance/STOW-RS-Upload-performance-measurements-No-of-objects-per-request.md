@@ -27,7 +27,7 @@ using different limits for different types of modality objects.
 
 - [Number of files upload performance measurements](#number-of-files-upload-performance-measurements)
 - [Number of files upload performance measurements : Modality wise data](#number-of-files-upload-performance-measurements--modality-wise-data)
-- [Number of files upload performance measurements : Data sent to server - Limits vs MB/s](#number-of-files-upload-performance-measurements--modality-wise-data)
+- [Number of files upload performance measurements : Data sent to server - Limits vs MB/s](#number-of-files-upload-performance-measurements--data-sent-to-server---limits-vs-mbs)
 
 ### Number of files upload performance measurements
 
