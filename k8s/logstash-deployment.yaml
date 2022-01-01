@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: logstash
-          image: dcm4che/logstash-dcm4chee:7.12.1-14
+          image: dcm4che/logstash-dcm4chee:7.16.1-14
           ports:
             - containerPort: 12201
               protocol: UDP

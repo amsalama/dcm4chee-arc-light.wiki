@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: db
-          image: dcm4che/postgres-dcm4chee:13.1-23
+          image: dcm4che/postgres-dcm4chee:14.1-25
           envFrom:
             - secretRef:
                 name: postgres-secret

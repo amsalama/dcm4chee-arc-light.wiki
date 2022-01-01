@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:11.0.3
+          image: dcm4che/keycloak:15.1.0
           env:
             - name: HTTP_PORT
               value: "8880"

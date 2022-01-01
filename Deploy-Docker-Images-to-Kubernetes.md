@@ -8,7 +8,7 @@ So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 2
 
 1. Install Snap package
    ```
-   sudo snap install microk8s --classic --channel=1.20
+   sudo snap install microk8s --classic --channel=1.21
    ```
 2. Join the group
    ```
@@ -23,15 +23,15 @@ So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 2
    ```
    microk8s status --wait-ready
    ```
-4. Enable `dns` and `storage` add-ons
+4. Enable `dns` add-ons with IP of DNS server
    ```
-   microk8s enable dns storage
+   microk8s enable dns:192.168.2.10
    ```
-5. Change DNS servers for resolving addresses from default Google’s 8.8.8.8 and 8.8.4.4 by running the command:
+   (for multiple DNS addresses, a comma-separated list should be used)
+5. Enable `storage` add-ons
    ```
-   microk8s kubectl -n kube-system edit configmap/coredns
+   microk8s enable storage
    ```
-   This will invoke the `vim` editor so that you can alter the configuration.
 6. Verify if the host name of the node is resolve-able by coreDNS [deploying gcr.io/kubernetes-e2e-test-images/dnsutils:1.3](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
    ```
    microk8s kubectl apply -f https://k8s.io/examples/admin/dns/dnsutils.yaml
