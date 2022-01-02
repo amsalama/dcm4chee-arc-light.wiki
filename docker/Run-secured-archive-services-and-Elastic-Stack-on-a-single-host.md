@@ -274,7 +274,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
-    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in

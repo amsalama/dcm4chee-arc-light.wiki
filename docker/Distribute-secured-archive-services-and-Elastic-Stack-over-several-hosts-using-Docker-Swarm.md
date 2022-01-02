@@ -527,7 +527,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
 9. ##### Register the Archive UI as OIDC client in Keycloak
 
-    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<arc-node>_ by the hostname of
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
@@ -558,12 +558,12 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Sign out, before verifying that accessing the WildFly Administration Console at `http://<arc-host>:9990` or
     `https://<arc-node>:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
-    `admin`/`admin`.
+    `root`/`changeit`.
 
 
 11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
-    Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+    Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in

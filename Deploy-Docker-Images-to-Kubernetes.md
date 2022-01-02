@@ -835,7 +835,7 @@ microk8s kubectl apply -f keycloak-service.yaml
 
 ### Register Keyclock Gatekeeper as OIDC client in Keycloak
 
-Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
 the node exposing Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
@@ -1142,7 +1142,7 @@ microk8s kubectl apply -f arc-service.yaml
 
 ### Register the Archive UI as OIDC client in Keycloak
 
-Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloak at
+Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
 the node exposing the Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
@@ -1175,7 +1175,7 @@ Only users with role `ADMINISTRATOR` are permitted to access the WildFly Adminis
 
 Sign out, before verifying that accessing the WildFly Administration Console at `http://test-ng:9990` or
 `https://test-ng:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
-`admin`/`admin`.
+`root`/`changeit`.
 
 ### Verify status of deployments and services
 
