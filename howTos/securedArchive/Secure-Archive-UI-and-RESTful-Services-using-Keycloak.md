@@ -217,6 +217,7 @@ which can be changed if required.
     LDAP Roles DN            : ou=users,dc=dcm4che,dc=org
     ````
     and `Save`. Use `Sync LDAP Roles to Keycloak`.
+    Note : If you configured different value `Users DN` during LDAP installation, change the above value accordingly.
   - To enable assignment of `realm-management` roles, create a `role-ldap-mapper` using the `Mappers` tab
     ````
     Name                     : realm-management
@@ -225,8 +226,7 @@ which can be changed if required.
     LDAP Roles DN            : ou=realm-management,dc=dcm4che,dc=org
     Use Realm Roles Mapping  : OFF
     ````
-    and `Save`. Use `Sync LDAP Roles to Keycloak`. 
-    Note : If you configured different value `Users DN` during LDAP installation, change the above value accordingly
+    and `Save`. Use `Sync LDAP Roles to Keycloak`.
 - Verify import of users `admin`, `user`, and `root` in left-hand menu `Users` page.
 - Verify import of roles `admin`, `auditlog`, `ADMINISTRATOR`, `root` and `user` in left-hand menu `Roles` page.
 - To verify roles assigned to a particular user, for each of the users in `Users` page go to its `Role Mappings` tab and  
