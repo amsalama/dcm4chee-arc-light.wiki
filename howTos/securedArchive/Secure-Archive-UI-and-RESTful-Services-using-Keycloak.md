@@ -169,17 +169,22 @@ points or use [LDAP Configuration add Keycloak User Federation](#LDAP-Configurat
 to maintain your users/roles etc and sync the LDAP user changes to Keycloak. The advantage of the latter is that you have 
 the freedom with respect to your users, their passwords and role mappings independent of Keycloak upgrade changes. 
 - Below points shall be followed _**only**_ if you want to manually add roles, users and their respective role mappings.
-  - Go to `Roles` from the left hand menu and add 4 new roles as `admin`, `auditlog`, `ADMINISTRATOR` and `user`.
-  - Next go to `Users` from the left hand menu and create 2 new users as `admin` and `user`. You may choose to set 
+  - Go to `Roles` from the left-hand menu and add new roles as `admin`, `auditlog`, `ADMINISTRATOR`, `root` and `user`.
+  - Next go to `Users` from the left-hand menu and create new users as `admin`, `root` and `user`. You may choose to set 
     Password for these new users by going to `Credentials` tab. You also have an option to keep this as temporary password 
     or not by selecting the required setting for the field `Temporary`.
   - Next to assign roles to the users, their `Role Mappings` tab. By default `offline_access` and `uma_authorization` are 
-    shown as `Assigned Roles`. Select both and `Remove Selected`. This should be done for both users `admin` and `user`.
-  - For the `admin` user, select `admin`, `auditlog` and `user` in `Available Roles` and `Add Selected`. If you want that 
+    shown as `Assigned Roles`. Select both and `Remove Selected`. This should be done for all users i.e. `admin`, `root` 
+    and `user`.
+  - For the `admin` user, select `admin` and `user` in `Realm Roles` and `Add Selected`. If you want that 
     this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the Keycloak 
     Admin console, then select `realm-management` in `Client Roles` dropdown. Select all roles mentioned in `Available Roles` 
     and `Add Selected`.
-  - For the `user` user, select `user` in `Available Roles` and `Add Selected`.
+  - For the `root` user, select `root`, `auditlog`, `ADMINISTRATOR` and `user` in `Realm Roles` and `Add Selected`.
+    Additionally `root` user shall also have possibility to perform Keycloak administration functions, therefore
+    select `realm-management` in `Client Roles` dropdown and select all roles mentioned in `Available Roles`
+    and `Add Selected`.
+  - For the `user` user, select `user` in `Realm Roles` and `Add Selected`.
 
 ### LDAP Configuration and Keycloak User Federation
 
@@ -204,34 +209,29 @@ which can be changed if required.
     ````
   - Use `Test Connection` and `Test Authentication` to test if the connections to LDAP and its authentication are working 
     correctly. 
-- `Save` this user federation settings and then `Synchronize all users`.
-- Now if you go to `Users` from the left hand menu and verify, you see that 4 users `admin`, `user`, and 
-  `root` which are present in your LDAP have been imported to Keycloak. 
-- Next to also see the `Roles` and the `Role Mappings` of the respective users, select the `ldap` provider you created 
-from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `role`. Select 
-`Mapper Type` as `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
+  - `Save` the settings and use `Sync LDAP Roles to Keycloak`.
+  - To enable assignment of roles, create a `role-ldap-mapper` using the `Mappers` tab
     ````
-    LDAP Roles DN : ou=users,dc=dcm4che,dc=org
+    Name                     : role
+    Mapper Type              : role-ldap-mapper
+    LDAP Roles DN            : ou=users,dc=dcm4che,dc=org
     ````
-  - If you configured different value `Users DN` during LDAP installation, change the above value accordingly
-  
-  and `Save`. Next `Sync LDAP Roles to Keycloak`.
-- Go to `Roles` in the left hand menu and verify that 4 new roles `admin`, `auditlog`, `ADMINISTRATOR` and `user` have been 
-imported. 
-- Go to `Users` in the left hand menu and verify `Assigned Roles` to the users in the `Role Mappings` tab of a particular 
-  user. Eg. `admin` user has all 4 roles mapped to it, whereas `user` user has only one role mapped to it i.e `user`.
-- If this `admin` user shall also be considered as a Keycloak Admin User which can perform various actions in the 
-Keycloak Admin console, Select the `ldap` provider you created from the `User Federation`. Go to `Mappers` tab and select 
-`Create`. Enter an appropriate `Name` eg. `realm-management`. Select `Mapper Type` as `role-ldap-mapper` and enter values 
-for following fields as shown below, rest shall be kept unchanged.
+    and `Save`. Use `Sync LDAP Roles to Keycloak`.
+  - To enable assignment of `realm-management` roles, create a `role-ldap-mapper` using the `Mappers` tab
     ````
-    LDAP Roles DN           : ou=realm-management,dc=dcm4che,dc=org
-    Use Realm Roles Mapping : OFF
-    Client ID               : realm-management
+    Name                     : realm-management
+    Mapper Type              : role-ldap-mapper
+    Client ID                : realm-management
+    LDAP Roles DN            : ou=realm-management,dc=dcm4che,dc=org
+    Use Realm Roles Mapping  : OFF
     ````
-     and `Save`. Next `Sync LDAP Roles to Keycloak`. You may go to `Users` from the left hand menu and select `admin` user. 
-    In its `Role Mappings` tab, select `realm-management` in `Client Roles` dropdown, you will see that all the 19 
-    realm-management roles have been assigned to this user.
+    and `Save`. Use `Sync LDAP Roles to Keycloak`. 
+    Note : If you configured different value `Users DN` during LDAP installation, change the above value accordingly
+- Verify import of users `admin`, `user`, and `root` in left-hand menu `Users` page.
+- Verify import of roles `admin`, `auditlog`, `ADMINISTRATOR`, `root` and `user` in left-hand menu `Roles` page.
+- To verify roles assigned to a particular user, for each of the users in `Users` page go to its `Role Mappings` tab and  
+  view the list of roles assigned in `Realm Roles` user. Additionally, select `realm-management` in `Client Roles` to view
+  if any keycloak administration realm management roles are assigned to a particular user. 
 
 For logins with an Identity Provider refer [[Forward Authorization Requests]]
 
