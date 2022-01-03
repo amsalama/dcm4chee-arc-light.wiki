@@ -100,7 +100,7 @@ installation in location `$KEYCLOAK_HOME/standalone/configuration`
   - [User Authentication Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.12) : For 
     user logins / logouts  
   - [Security Alert Audit](http://dicom.nema.org/medical/dicom/current/output/html/part15.html#sect_A.5.3.11) : For user's 
-    password updates or for super user logins / logouts or if a user with `keycloak-admin` role makes any changes in Keycloak's admin console.
+    password updates or for super user logins / logouts role makes any changes in Keycloak's admin console.
 
     ````
     [standalone@localhost:9980 /] /subsystem=keycloak-server/:list-add(name=providers,index=1,value=module:org.dcm4che.audit-keycloak)
@@ -205,8 +205,8 @@ which can be changed if required.
   - Use `Test Connection` and `Test Authentication` to test if the connections to LDAP and its authentication are working 
     correctly. 
 - `Save` this user federation settings and then `Synchronize all users`.
-- Now if you go to `Users` from the left hand menu and verify, you see that 4 users `admin`, `user`, `keycloak-admin` and 
-  `wildfly-admin` which are present in your LDAP have been imported to Keycloak. 
+- Now if you go to `Users` from the left hand menu and verify, you see that 4 users `admin`, `user`, and 
+  `root` which are present in your LDAP have been imported to Keycloak. 
 - Next to also see the `Roles` and the `Role Mappings` of the respective users, select the `ldap` provider you created 
 from the `User Federation`. Go to `Mappers` tab and select `Create`. Enter an appropriate `Name` eg. `role`. Select 
 `Mapper Type` as `role-ldap-mapper` and enter values for following fields as shown below, rest shall be kept unchanged.
