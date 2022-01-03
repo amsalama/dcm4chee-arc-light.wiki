@@ -32,7 +32,7 @@ The guide shall cover tests pertaining to following :
    several HTTP multipart requests in one TCP connection
 
    | Modality Type | Size per object |
-       | --- | --- |
+   | --- | --- |
    | MR | 513.3KB |
    | CT | 1.9MB |
    | CR | 5.9MB |
