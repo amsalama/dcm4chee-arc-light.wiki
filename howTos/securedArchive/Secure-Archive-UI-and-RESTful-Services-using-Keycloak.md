@@ -368,8 +368,8 @@ bit and Mac OS X caused by missing native components for these platforms):
 
 - Install the Keycloak Wildfly Adapter
     ````
-    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-install.cli [UNIX]
-    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-install.cli [Windows]
+    > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=adapter-elytron-install.cli [UNIX]
+    > %WILDFLY_HOME%\bin\jboss-cli.bat -c --file=adapter-elytron-install.cli [Windows]
     ````
 
 - Add JDBC Driver into the server configuration using JBoss CLI in a new console window:
