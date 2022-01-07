@@ -490,26 +490,17 @@ bit and Mac OS X caused by missing native components for these platforms):
     [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
     [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=https://<keycloak-host>:8843/auth)
     ````
-- To enable archive UI login with `https` as well, configure the following : 
-    ````
-    [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/key.p12)
-    [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
-    [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
-    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
-    [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
-    [standalone@localhost:9990 /] /core-service=management/security-realm=ApplicationRealm/server-identity=ssl:remove()
-    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
-    [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)
-    
-    [standalone@localhost:9990 /] /subsystem=elytron/constant-realm-mapper=keycloak-oidc-realm-mapper:add(realm-name=KeycloakOIDCRealm)
-    [standalone@localhost:9990 /] /subsystem=elytron/custom-realm=KeycloakOIDCRealm:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter,class-name=org.keycloak.adapters.elytron.KeycloakSecurityRealm)
-    [standalone@localhost:9990 /] /subsystem=elytron/security-domain=KeycloakDomain:add(default-realm=KeycloakOIDCRealm,permission-mapper=default-permission-mapper,security-event-listener=local-audit,realms=[{realm=KeycloakOIDCRealm}])
-    [standalone@localhost:9990 /] /subsystem=elytron/service-loader-http-server-mechanism-factory=keycloak-oidc-http-server-mechanism-factory:add(module=org.keycloak.keycloak-wildfly-elytron-oidc-adapter)
-    [standalone@localhost:9990 /] /subsystem=elytron/aggregate-http-server-mechanism-factory=keycloak-http-server-mechanism-factory:add(http-server-mechanism-factories=[global,keycloak-oidc-http-server-mechanism-factory])
-    [standalone@localhost:9990 /] /subsystem=elytron/http-authentication-factory=keycloak-http-authentication:add(security-domain=KeycloakDomain,http-server-mechanism-factory=keycloak-http-server-mechanism-factory,mechanism-configurations=[{mechanism-name=KEYCLOAK,mechanism-realm-configurations=[{realm-name=KeycloakOIDCRealm,realm-mapper=keycloak-oidc-realm-mapper}]}])
-    [standalone@localhost:9990 /] /subsystem=undertow/application-security-domain=other:add(http-authentication-factory=keycloak-http-authentication)
-    ````
-  - Note : Replace `path` pointing to your keystore location.
+  - To enable archive UI login with `https` as well, configure the following : 
+      ````
+      [standalone@localhost:9990 /] /subsystem=elytron/key-store=httpsKS:add(credential-reference={clear-text=secret},type=PKCS12,path=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/key.p12)
+      [standalone@localhost:9990 /] /subsystem=elytron/key-manager=httpsKM:add(algorithm=SunX509,key-store=httpsKS,credential-reference={clear-text=secret})
+      [standalone@localhost:9990 /] /subsystem=elytron/server-ssl-context=httpsSSC:add(protocols=[TLSv1.2],key-manager=httpsKM)
+      [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=ssl-context,value=httpsSSC)
+      [standalone@localhost:9990 /] /core-service=management/management-interface=http-interface:write-attribute(name=secure-socket-binding,value=management-https)
+      [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:remove()
+      [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:add(socket-binding=https,ssl-context=httpsSSC,enable-http2=true)
+      ````
+    - Note : Replace `path` pointing to your keystore location.
 - At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
 as shown below
 
