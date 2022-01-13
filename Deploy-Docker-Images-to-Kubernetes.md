@@ -633,10 +633,13 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: mariadb
-          image: mariadb:10.4.17
+          image: mariadb:10.7.1
           envFrom:
             - secretRef:
                 name: mariadb-secret
+          args:
+            - "--character-set-server=latin1"
+            - "--collation-server=latin1_swedish_ci"
           ports:
             - containerPort: 3306
           volumeMounts:
@@ -1192,7 +1195,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     kibana              1/1     1            1           30m   kibana              kibana:7.16.1                             app=kibana
     ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.6.0-25.1         app=ldap
     arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.25.1-secure   app=arc
-    mariadb             1/1     1            1           24m   mariadb             mariadb:10.4.17                           app=mariadb
+    mariadb             1/1     1            1           24m   mariadb             mariadb:10.7.1                            app=mariadb
     kibana-gatekeeper   1/1     1            1           4m    kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
     ```
 

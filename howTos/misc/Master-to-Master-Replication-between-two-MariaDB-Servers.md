@@ -17,7 +17,7 @@ s.o.:
     version: "3"
     services:
       mariadb:
-        image: mariadb:10.4
+        image: mariadb:10.7.1
         ports:
           - "3306:3306"
         environment:
@@ -26,6 +26,8 @@ s.o.:
           MYSQL_USER: keycloak
           MYSQL_PASSWORD: keycloak
         command:
+          - "--character-set-server=latin1"
+          - "--collation-server=latin1_swedish_ci"
           - "--log-bin"
           - "--log-basename=node1"
           - "--server-id=1"
@@ -74,7 +76,7 @@ s.o.:
     version: "3"
     services:
       mariadb:
-        image: mariadb:10.4
+        image: mariadb:10.7.1
         ports:
           - "3306:3306"
         environment:
@@ -83,6 +85,8 @@ s.o.:
           MYSQL_USER: keycloak
           MYSQL_PASSWORD: keycloak
         command:
+          - "--character-set-server=latin1"
+          - "--collation-server=latin1_swedish_ci"
           - "--log-bin"
           - "--log-basename=node2"
           - "--server-id=2"

@@ -20,10 +20,13 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: mariadb
-          image: mariadb:10.4.17
+          image: mariadb:10.7.1
           envFrom:
             - secretRef:
                 name: mariadb-secret
+          args:
+            - "--character-set-server=latin1"
+            - "--collation-server=latin1_swedish_ci"
           ports:
             - containerPort: 3306
           volumeMounts:
