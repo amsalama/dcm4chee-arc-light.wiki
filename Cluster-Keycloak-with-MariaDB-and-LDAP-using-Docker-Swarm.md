@@ -1,0 +1,9 @@
+###### Cluster [Keycloak](http://www.keycloak.org/)  with [MariaDB](https://mariadb.com) and LDAP using Docker Swarm
+
+[[/uml/cluster-keycloak-with-mariadb-and-ldap.svg]]
+
+s.o.:
+- [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
+- [Keycloak - Blog - Keycloak Cluster Setup](https://www.keycloak.org/2019/04/keycloak-cluster-setup.html)
+- [[Master to Master Replication between two MariaDB Servers]]
+
