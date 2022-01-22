@@ -251,7 +251,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `Secret` to for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as
     described [above](#start-keycloak-gatekeeper-securing-kibana).
     
-    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
+    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/12.0/securing_apps/index.html#known-issues)
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
     and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
@@ -272,8 +272,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 8643:8643 \
                -e PROXY_LISTEN=:8643
                -e PROXY_REDIRECTION_URL=https://<arc-node>:8643
-               -e PROXY_UPSTREAM_URL=http://kibana:5601
-               -e PROXY_DISCOVERY_URL=https://keycloak:8843/auth/realms/dcm4che
+               -e PROXY_UPSTREAM_URL=http://<elk-node>:5601
+               -e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che
                -e PROXY_CLIENT_ID=kibana
                -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
                -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
@@ -287,10 +287,10 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     ```
     which differs from [Run secured archive services and Elastic Stack on a single host](Run-secured-archive-services-and-Elastic-Stack-on-a-single-host#start-start-keycloak-gatekeeper-securing-kibana)
     by 
-    - `--log-opt gelf-address=udp://<elk-node>:12201`, `-e PROXY_REDIRECTION_URL=https://<elk-node>:8643` - you have to
+    - `--log-opt gelf-address=udp://<elk-node>:12201`, `-e PROXY_UPSTREAM_URL=http://<elk-node>:5601` - you have to
       replace _\<elk-node>_ by the hostname of the Elastic Stack Node.
-    - `-e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che` - you have to replace _\<arc-node>_ by the
-      hostname of the Archive Node.
+    - `-e PROXY_REDIRECTION_URL=https://<arc-node>:8643`, `-e PROXY_DISCOVERY_URL=https://<arc-node>:8843/auth/realms/dcm4che`
+      you have to replace _\<arc-node>_ by the hostname of the Archive Node.
 
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
@@ -488,8 +488,8 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         environment:
           PROXY_LISTEN: :8643
           PROXY_REDIRECTION_URL: https://<arc-node>:8643
-          PROXY_UPSTREAM_URL: http://kibana:5601
-          PROXY_DISCOVERY_URL: https://keycloak:8843/auth/realms/dcm4che
+          PROXY_UPSTREAM_URL: http://<elk-node>:5601
+          PROXY_DISCOVERY_URL: https://<arc-node>:8843/auth/realms/dcm4che
           PROXY_CLIENT_ID: kibana
           PROXY_CLIENT_SECRET: 968956a3-582b-4f8c-9d09-249fc9f74c35
           PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
@@ -503,7 +503,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         depends_on:
           - keycloak
     ```
-    You have to replace _\<db-node>_ and _\<elk-node>_  by the hostnames of the Database and Elastic Stack node.
+    You have to replace _\<arc-node>_, _\<db-node>_ and _\<elk-node>_  by the hostnames of the Archive, Database and Elastic Stack node.
 
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env`, e.g:

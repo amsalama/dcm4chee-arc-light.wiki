@@ -1,10 +1,10 @@
 1. Download [VisualVM](https://visualvm.github.io/) and unzip the downloaded archive.
 2. Ensure that the Wildfly Administration Console is **not** [protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
    If running a secured version of the archive docker image, specify [Environment Variable](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
-   `WILDFLY_ADMIN_OIDC=false`. If specified in `docker-compose.yaml`, you have to quote the value. E.g.:
+   `WILDFLY_ADMIN_OIDC=false`. If specified in `docker-compose.yml`, you have to quote the value. E.g.:
    ```yaml
    arc:
-    image: dcm4che/dcm4chee-arc-psql:5.24.0-secure
+    image: dcm4che/dcm4chee-arc-psql:5.25.1-secure
     environment:
       WILDFLY_CHOWN: /opt/wildfly/standalone /storage
       WILDFLY_WAIT_FOR: ldap:389 db:5432

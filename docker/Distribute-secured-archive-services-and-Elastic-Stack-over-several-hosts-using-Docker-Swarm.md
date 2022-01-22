@@ -596,7 +596,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     the URL.
 
     [Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
-    `kibana` as `Client ID` and `https://<elk-node>:8643` as `Root URL` and change the `Access Type` to
+    `kibana` as `Client ID` and `https://<arc-node>:8643` as `Root URL` and change the `Access Type` to
     `confidential` in the client `Settings` tab:
 
     [[/images/keycloak-client-kibana.png]].
@@ -605,7 +605,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as described
     [below](#deploy-keycloak-gatekeeper-securing-kibana-to-the-swarm).
     
-    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
+    As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/12.0/securing_apps/index.html#known-issues)
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
     and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
@@ -618,7 +618,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     $ docker run service create \
                --network dcm4chee_default \
                --name keycloak-gatekeeper \
-               --constraint 'node.hostname == <elk-node>' \
+               --constraint 'node.hostname == <arc-node>' \
                --log-driver gelf \
                --log-opt gelf-address=udp://<elk-node>:12201 \
                --log-opt tag=keycloak-gatekeaper \
@@ -756,9 +756,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 Alternatively to [Docker Service](#use-docker-service) one may use
 [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/) to deploy all 8 services:
 
-1. ##### Specify the services in a configuration file `docker-compose.yml` (e.g.):
+1. ##### Specify the services in a configuration file [`docker-compose.yml`]() (e.g.):
     ```yaml
-    version: "3.2"
+    version: "3.5"
     services:
       elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch:7.16.1
@@ -807,6 +807,10 @@ Alternatively to [Docker Service](#use-docker-service) one may use
             constraints: [node.hostname == <elk-node>]
       logstash:
         image: dcm4che/logstash-dcm4chee:7.16.1-14
+        logging:
+          driver: json-file
+          options:
+            max-size: "10m"
         ports:
           - target: 12201
             published: 12201
@@ -831,9 +835,10 @@ Alternatively to [Docker Service](#use-docker-service) one may use
       ldap:
         image: dcm4che/slapd-dcm4chee:2.6.0-25.1
         logging:
-          driver: json-file
+          driver: gelf
           options:
-            max-size: "10m"
+            gelf-address: "udp://<elk-node>:12201"
+            tag: ldap
         ports:
           - target: 389
             published: 389
@@ -917,7 +922,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
         deploy:
           endpoint_mode: dnsrr
           placement:
-            constraints: [node.hostname == <elk-node>]
+            constraints: [node.hostname == <arc-node>]
       db:
         image: dcm4che/postgres-dcm4chee:14.1-25
         logging:
