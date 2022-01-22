@@ -756,7 +756,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 Alternatively to [Docker Service](#use-docker-service) one may use
 [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/) to deploy all 8 services:
 
-1. ##### Specify the services in a configuration file [`docker-compose.yml`]() (e.g.):
+1. ##### Specify the services in a configuration file [`docker-compose.yml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.yml) (e.g.):
     ```yaml
     version: "3.5"
     services:
@@ -1004,7 +1004,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     and Elastic Stack node.
 
 
-2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
+2. ##### Specify the environment variables in the referenced file [`docker-compose.env`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.env) (e.g.):
     ```INI
     LOGSTASH_HOST=logstash
     SYSLOG_HOST=logstash
