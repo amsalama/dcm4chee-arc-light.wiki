@@ -751,7 +751,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     Node left the swarm.
     ```
 
-## Use [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/)
+### Use [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/)
 
 Alternatively to [Docker Service](#use-docker-service) one may use
 [Docker Stack](https://docs.docker.com/engine/reference/commandline/stack/) to deploy all 8 services:
@@ -1100,3 +1100,13 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ```
 
 10. ##### You may delete the swarm as described [above](#you-may-delete-the-swarm-by).
+
+### Use [Docker swarm UI: Swarmpit](https://raghavendar-d.medium.com/docker-swarm-ui-swarmpit-d53bb21e528)
+
+Installation:
+```
+$ curl -o swarmpit.yaml https://raw.githubusercontent.com/swarmpit/swarmpit/master/docker-compose.yml
+$ docker stack deploy -c swarmpit.yaml swarmpit
+```
+swarmpit runs on port 888, so open your browser http://<IP>:888.
+[[/images/swarmpit.png]]
