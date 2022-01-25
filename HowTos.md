@@ -178,7 +178,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 
 ## Misc
 - [[Customize Keycloak Login Page]]
-- [[Cluster Keycloak with MariaDB and LDAP using Docker]]
+- [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
 - [[Compare Studies in Archive with CSV Entries]]
 - [[Connecting to the Google Cloud Healthcare API]]
 - [[Different languages for Archive UI]]
