@@ -1108,5 +1108,5 @@ Installation:
 $ curl -o swarmpit.yaml https://raw.githubusercontent.com/swarmpit/swarmpit/master/docker-compose.yml
 $ docker stack deploy -c swarmpit.yaml swarmpit
 ```
-swarmpit runs on port 888, so open your browser http://<IP>:888.
+swarmpit runs on port 888, so open your browser `http://<IP>:888`:
 [[/images/swarmpit.png]]
