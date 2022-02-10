@@ -160,7 +160,7 @@ s.o.:
       MASTER_HOST='<host/IP of node2>',
       MASTER_USER='replication_user',
       MASTER_PASSWORD='bigs3cret',
-      MASTER_LOG_FILE='node2-bin.000004',
+      MASTER_LOG_FILE='node2-bin.000003',
       MASTER_LOG_POS=694;
     ```
     
