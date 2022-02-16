@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: kibana
-          image: kibana:7.16.1
+          image: kibana:7.17.0
           ports:
             - containerPort: 5601
           volumeMounts:

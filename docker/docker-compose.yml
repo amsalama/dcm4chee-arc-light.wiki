@@ -1,7 +1,7 @@
 version: "3.5"
 services:
   elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:7.16.1
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
     logging:
       driver: json-file
       options:
@@ -28,7 +28,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   kibana:
-    image: docker.elastic.co/kibana/kibana:7.16.1
+    image: docker.elastic.co/kibana/kibana:7.17.0
     logging:
       driver: json-file
       options:
@@ -46,7 +46,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   logstash:
-    image: dcm4che/logstash-dcm4chee:7.16.1-14
+    image: dcm4che/logstash-dcm4chee:7.17.0-14
     logging:
       driver: json-file
       options:
@@ -73,7 +73,7 @@ services:
       placement:
         constraints: [node.hostname == elk-node]
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.0-25.1
+    image: dcm4che/slapd-dcm4chee:2.6.0-25.2
     logging:
       driver: gelf
       options:
@@ -93,7 +93,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   keycloak:
-    image: dcm4che/keycloak:15.1.0
+    image: dcm4che/keycloak:16.1.1
     logging:
       driver: gelf
       options:
@@ -185,7 +185,7 @@ services:
       placement:
         constraints: [node.hostname == db-node]
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.25.1-secure
+    image: dcm4che/dcm4chee-arc-psql:5.25.2-secure
     logging:
       driver: gelf
       options:

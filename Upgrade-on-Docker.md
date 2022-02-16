@@ -23,11 +23,14 @@ Removing dcm4cheearc_ldap_1 ... done
 Removing network dcm4cheearc_default
 ```
 
-## Remove previous Wildfly configuration and deployment
-Remove or rename the directory, which was mapped to `/opt/wildfly/standalone`, e.g.:
+## Optionally remove previous Wildfly configuration and deployment 
+Optionally remove or rename the directory, which was mapped to `/opt/wildfly/standalone`, e.g.:
 ```
 $ sudo mv /var/local/dcm4chee-arc/wildfly /tmp
 ```
+Since 5.25.2, the archive docker container will overwrite previous deployments and configuration files on first
+startup. Manually deletion of configuration files may be still necessary, if the timestamp of the new configuration
+files provided in the new docker image is older than the mapped out previous configuration file. 
 
 ## Update LDAP schema and configuration data
 
@@ -40,10 +43,11 @@ $ docker run --name prev-ldap --rm -d \
    -e LDAP_CONFIGPASS=secret \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/ldap \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/ldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.0-25.1
+   dcm4che/slapd-dcm4chee:2.6.0-25.2
 $ docker exec prev-ldap export-data > /tmp/backup/data.ldif
 $ docker exec prev-ldap export-users > /tmp/backup/users.ldif
 $ docker exec prev-ldap export-realm-management > /tmp/backup/realm-management.ldif # Note 1
+$ docker exec prev-ldap export-account > /tmp/backup/account.ldif
 $ docker stop prev-ldap
 ```
 _Note 1:_
@@ -67,11 +71,11 @@ $ docker run --rm \
    -e LDAP_ROOTPASS=secret \
    -e LDAP_CONFIGPASS=secret \
    -e SKIP_INIT_CONFIG=true \
-   -e IMPORT_LDIF="/backup/data.ldif /backup/users.ldif /backup/realm-management.ldif" \
+   -e IMPORT_LDIF="/backup/data.ldif /backup/users.ldif /backup/realm-management.ldif /backup/account.ldif" \
    -v /tmp/backup:/backup \
    -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
    -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-   dcm4che/slapd-dcm4chee:2.6.0-25.1
+   dcm4che/slapd-dcm4chee:2.6.0-25.2
 61b9e137.284bc0fe 0x7f727804cb48 @(#) $OpenLDAP: slapd 2.6.0 (Nov  2 2021 23:35:51) $
 	openldap
 61b9e137.2a6efdf5 0x7f727804cb48 slapd starting
@@ -101,7 +105,7 @@ $ docker run --network=dcm4chee_default --name ldap \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
            -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-           -d dcm4che/slapd-dcm4chee:2.6.0-25.1
+           -d dcm4che/slapd-dcm4chee:2.6.0-25.2
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images
 in `docker-compose.yaml` accordingly, before starting the OpenLDAP Server and PostgreSQL Server by
@@ -115,7 +119,6 @@ Creating dcm4cheearc_ldap_1 ... done
 ```console
 $ docker exec slapd-container-name update-schema
 modifying entry "cn={4}dicom,cn=schema,cn=config"
-modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 modifying entry "cn={5}dcm4che,cn=schema,cn=config"
 modifying entry "cn={6}dcm4chee-archive,cn=schema,cn=config"
 modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
@@ -125,16 +128,16 @@ modifying entry "cn={7}dcm4chee-archive-ui,cn=schema,cn=config"
 
 If one did not make structural changes to the provided default configuration - e.g. by adding/removing
 Network Application Entities or by configuring multiple Archive devices - then applying the provided update scripts
-should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.24.0 to 5.25.1,
+should be sufficient. To update from an older version than the most-recent previous version, e.g. from 5.24.1 to 5.25.2,
 apply the update scripts for the previous versions, e.g.:
 ```
-$ docker exec slapd-container-name update-data 5.24.1
 $ docker exec slapd-container-name update-data 5.24.2
 $ docker exec slapd-container-name update-data 5.25.0
+$ docker exec slapd-container-name update-data 5.25.1
 ```
 before one can update the LDAP configuration the current version by:
 ```console
-$ docker exec slapd-container-name update-data 5.25.1
+$ docker exec slapd-container-name update-data 5.25.2
 adding entry "cn=dicom-tls,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
 :
 ```
@@ -283,7 +286,7 @@ Creating dcm4cheearc_db_1   ... done
 ```
 
 ## Update PostgreSQL
-Not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.25.0 to 5.25.1).
+Not needed for upgrading from a version which differs only in the third component of the version number (e.g. from 5.25.1 to 5.25.2).
 
 Optionally backup database into a text file, by
 ```
@@ -360,7 +363,7 @@ $ docker run --network=dcm4chee_default --name arc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-           -d dcm4che/dcm4chee-arc-psql:5.25.1
+           -d dcm4che/dcm4chee-arc-psql:5.25.2
 ```
 or using [Docker Composite](https://docs.docker.com/compose/):
 ```console
@@ -372,9 +375,9 @@ Creating dcm4cheearc_arc_1  ... done
 
 ## (Optional) purge docker images of previous version
 ```console
-$ docker rmi dcm4che/slapd-dcm4chee:2.6.0-25.0 dcm4che/dcm4chee-arc-psql:5.24.2
-Untagged: dcm4che/slapd-dcm4chee:2.6.0-25.0
-Untagged: dcm4che/dcm4chee-arc-psql:5.24.2
+$ docker rmi dcm4che/slapd-dcm4chee:2.6.0-25.1 dcm4che/dcm4chee-arc-psql:5.25.1
+Untagged: dcm4che/slapd-dcm4chee:2.6.0-25.1
+Untagged: dcm4che/dcm4chee-arc-psql:5.25.1
 Untagged: dcm4che/dcm4chee-arc-psql@sha256:b125642c73cb16a88a2959de7071918946a7dcbfd1c5d3b0845a613820aae46b
 Deleted: sha256:c3c29e5bd43c06b811571ecce2fed84247955626f8234f2c04d972f3226b7d0c
 Deleted: sha256:8d6069caa3f18c7ea92a2a5a74e6542f643947f6afdb3fff6f4ac90ddda4d45e
