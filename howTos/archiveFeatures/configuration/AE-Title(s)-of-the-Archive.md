@@ -11,7 +11,7 @@ Above AEs may be
 - cloned : easy to create new AEs porting over configurations of an existing AE 
 - updated : rename existing AEs if for eg. DCM4CHEE by default is not to be used OR change any existing settings of AE
 
-or completely new AEs may be 
+Alternatively, completely new AEs may be 
 - added : create new AE and add only minimalistic configuration changes to it depending upon application requirements
 
 ### Configuration using Archive UI
