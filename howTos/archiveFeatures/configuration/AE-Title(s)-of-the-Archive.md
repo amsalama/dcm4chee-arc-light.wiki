@@ -12,7 +12,7 @@ Above AEs may be
 - updated : rename existing AEs if for eg. DCM4CHEE by default is not to be used OR change any existing settings of AE
 
 Alternatively, completely new AEs may be 
-- added : create new AE and add only minimalistic configuration changes to it depending upon application requirements
+- added : create new AE and add only minimalistic configuration changes to it, depending upon application requirements
 
 ### Configuration using Archive UI
 
