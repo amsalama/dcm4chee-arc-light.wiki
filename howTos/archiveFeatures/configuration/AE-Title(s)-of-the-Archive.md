@@ -1,54 +1,49 @@
 ## Overview
 
-One may change the default AE Title(s) of the Archive 
+Archive consists of following AE Titles by default : 
 
-Upto version 5.13.2 : `DCM4CHEE`, `DCM4CHEE_ADMIN`, `DCM4CHEE_TRASH` 
+|**Archive Version**|**Archive AE titles**|
+|---|---|
+| version 5.13.2 and lower | DCM4CHEE <br>DCM4CHEE_ADMIN <br>DCM4CHEE_TRASH | 
+| version 5.13.3 and higher | AS_RECEIVED <br>DCM4CHEE <br>IOCM_REGULAR_USE <br>IOCM_EXPIRED <br>IOCM_QUALITY <br>IOCM_PAT_SAFETY <br>IOCM_WRONG_MWL |
 
-Version 5.13.3 onwards : `AS_RECEIVED`, `DCM4CHEE`, `IOCM_REGULAR_USE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` 
-and `IOCM_WRONG_MWL`
+Above AEs may be 
+- cloned : easy to create new AEs porting over configurations of an existing AE 
+- updated : rename existing AEs if for eg. DCM4CHEE by default is not to be used OR change any existing settings of AE
+OR
+Completely new AEs may be 
+- added : create new AE and add only minimalistic configuration changes to it depending upon application requirements
 
-either by :
+### Configuration using Archive UI
 
-Using Archive UI
-----------------
+#### To clone an existing AE
+
 1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit device` of `dcm4chee-arc` device.
-2. Go to `Child Objects` and select the application entity whose AE Title is to be changed. 
-3. Change the value in the `AE Title` field and `Save`.
+2. Go to `Child Objects -> Network AEs` to view the list of available application entities of archive
+3. Once the desired AE to be cloned is known, select `Clone this Network AEs part`
+4. Rename the `AE Title` and `Save`
+ 
+#### To update an existing AE
 
-Using LDAP
-----------
-One may 
-- create a LDIF file (e.g.):
+1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit device` of `dcm4chee-arc` device.
+2. Go to `Child Objects -> Network AEs`  to view the list of available application entities of archive 
+3. Once the desired existing AE to be updated is known, select it and expand `Attributes`
+4. Rename the `AE Title` and `Save`.
+5. Optionally, any other configuration settings may be changed to suit application needs 
 
-        version: 1
-        # LDIF for modifying the AE Title of the Archive
-        # Adjust Base DN (dc=dc=dcm4che,dc=org), Device name (dcm4chee-arc), previous AE Title (DCM4CHEE),
-        # new AE Title (MY_AE) before import it into the LDAP server
-        dn: dicomAETitle=DCM4CHEE,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modrdn
-        newrdn: dicomAETitle=MY_AE
-        deleteoldrdn: 1
-        newsuperior: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+#### To create a new AE
 
-    and import it to the LDAP Server by using the _ldapmodify_ command line utility.
-
-- or use the _Rename Entry..._ function of [Apache Directory Studio](https://directory.apache.org/studio/).
-
-One should also rename the corresponding entry in the Unique AE Titles Registry (e.g.):
-
-        dn: dicomAETitle=DCM4CHEE,cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modrdn
-        newrdn: dicomAETitle=MY_AE
-        deleteoldrdn: 1
-        newsuperior: cn=Unique AE Titles Registry,cn=DICOM Configuration,dc=dcm4che,dc=org
-
-Go to the Control tab on Configuration page in archive UI and reload the configuration.
-
-If you don't see the changed AE Title in other pages, try reloading the page (by pressing F5 in the most browsers).
+1. Go to `Menu -> Configuration`, then on `Devices` page, use `Edit device` of `dcm4chee-arc` device.
+2. Go to `Child Objects -> Network AEs` and select `+ (Add new Network AEs)`
+3. Provide `AE Title` and select a `Network Connection Reference` and `Save`
+4. In `Child Objects`, add `Transfer Capabilities` as required by application needs
+5. In `Extensions`, add `Network AE Extension` and `Save`
+6. Further, in `Extensions` of the `Network AE Extension`, select `+ (DICOM Archive Network AE related information)`
+7. If this AE shall be used for storage, select `Object Storage ID` and/or `Metadata Storage ID` as required
+8. Select a `Query Retrieve View ID` of an appropriate [[Query Retrieve View]] and `Save`
 
 ## AE for Web Services
 
-If the changed / cloned Application Entity shall be used also for accessing RESTful services, configure / clone new 
-[[Web Application(s)]] using existing pre-configured 
-web applications and associate this new Application Entity Title in the `Web Service Path` and `AE Title` fields of the 
-newly configured / cloned Web Application..
+If the changed / cloned / new Application Entity shall be used also for accessing RESTful services, configure / clone new 
+[[Web Application(s)]] using existing pre-configured web applications and associate this new Application Entity Title in 
+the `Web Service Path` and `AE Title` fields of the newly configured / cloned Web Application.
