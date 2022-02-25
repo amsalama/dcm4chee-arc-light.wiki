@@ -189,7 +189,9 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
         ```
-- Note : There are no update ldif scripts for 5.24.2. However, if UI configuration has been previously imported in archive's 
+- Note : 
+  - There are no update ldif scripts for archive versions 5.25.1 and 5.25.2.
+  - There are no update ldif scripts for 5.24.2. However, if UI configuration has been previously imported in archive's 
   installation
   ````
   $DCM4CHEE_ARC/ldap/default-ui-config.ldif
@@ -271,7 +273,7 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.25.1
+Latest version of DCM4CHEE Archive available is 5.25.2
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
