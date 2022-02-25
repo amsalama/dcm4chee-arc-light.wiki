@@ -138,6 +138,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[HL7 Study Retention Policy]]
 - [[Nearline Storage]]
 - [[PDQ Service]]
+- [[Query Retrieve View]]
 - [[S3 Storage]]
   - [[Amazon S3 Storage]]
 - [[Study Retention Policy]]
