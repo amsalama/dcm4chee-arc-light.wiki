@@ -8,7 +8,7 @@ Archive consists of following AE Titles by default :
 | version 5.13.3 and higher | AS_RECEIVED <br>DCM4CHEE <br>IOCM_REGULAR_USE <br>IOCM_EXPIRED <br>IOCM_QUALITY <br>IOCM_PAT_SAFETY <br>IOCM_WRONG_MWL |
 
 Above AEs may be 
-- cloned : easy to create new AEs porting over configurations of an existing AE 
+- cloned : easy to create new AEs with required default settings, porting over configurations of an existing AE 
 - updated : rename existing AEs if for eg. DCM4CHEE by default is not to be used OR change any existing settings of AE
 
 Alternatively, completely new AEs may be 
