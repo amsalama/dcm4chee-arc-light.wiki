@@ -22,7 +22,7 @@ is no longer supported.**_
 Configurations
 --------------
 
-- Get the latest Java 8, [Wildfly-24.0.1.Final](https://download.jboss.org/wildfly/24.0.1.Final/wildfly-preview-24.0.1.Final.zip), 
+- Get the latest Java 11, [Wildfly-24.0.1.Final](https://download.jboss.org/wildfly/24.0.1.Final/wildfly-24.0.1.Final.zip), 
 version 15.0.2 of [Keycloak Standalone Server](https://github.com/keycloak/keycloak/releases/download/15.0.2/keycloak-15.0.2.zip) 
 and [Client Adapter for Wildfly](https://github.com/keycloak/keycloak/releases/download/15.0.2/keycloak-oidc-wildfly-adapter-15.0.2.zip)
 - Note the following have been used in the below Configuration steps : 
