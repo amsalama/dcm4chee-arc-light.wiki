@@ -158,7 +158,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Enabling SSL HTTPS for the Keycloak Server]]
 - [[Forward Authorization Requests]]
 - [[Getting OIDC Access Token using curl]]
-- [[Secure Archive Roles]]
+- [[Secure Archive Users and Roles]]
 - [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Upgrade Secured]]
 
