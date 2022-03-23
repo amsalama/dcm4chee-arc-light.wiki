@@ -21,9 +21,9 @@ Update Database Schema
 -----------------------
 SQL scripts for updating the database schema from previous versions can be found in directory
 `$DCM4CHEE_ARC/sql`. A change in the DB schema is reflected by an incremented second component
-of the version number (e.g. from 5.24.x to 5.25.y). So one does not need to update the database schema
+of the version number (e.g. from 5.25.x to 5.26.y). So one does not need to update the database schema
 for upgrading from a version which only differs in the third component of the version number
-(e.g. from 5.24.0 to 5.24.2). For upgrading from an older version which second component of the version
+(e.g. from 5.25.0 to 5.25.2). For upgrading from an older version which second component of the version
 number in not the previous number, one has to first update the database schema to the previous
 version - by applying update scripts for previous versions in the right order - before applying the
 update script for the current version. 
@@ -39,15 +39,15 @@ One has to start Wildfly before updating the tables using the H2 console. Access
 [http://localhost:8080/h2console](http://localhost:8080/h2console), login and update the database
 scheme by:
 
-        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.25-h2.sql'
+        RUNSCRIPT  FROM '$DCM4CHEE_ARC/sql/update-5.26-h2.sql'
 
 ### PostgreSQL
 
-        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.25-psql.sql
+        > psql -h localhost <database-name> <user-name> < $DCM4CHEE_ARC/sql/update-5.26-psql.sql
 
 ### MySQL and MariaDB
 
-        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.25-mysql.sql
+        > mysql -u <user-name> -p<user-password> <database-name> < $DCM4CHEE_ARC/sql/update-5.26-mysql.sql
 
 ### Firebird
 
@@ -55,7 +55,7 @@ scheme by:
         Use CONNECT or CREATE DATABASE to specify a database
         SQL> connect 'localhost:<database-name>'
         CON> user '<user-name>' password '<user-password>';
-        SQL> in DCM4CHEE_ARC/sql/update-5.25-firebird.sql;
+        SQL> in DCM4CHEE_ARC/sql/update-5.26-firebird.sql;
         SQL> exit;
 
 ### DB2
@@ -63,13 +63,13 @@ scheme by:
         > su <user-name>
         Password: <user-password>
         > db2 connect to <database-name>
-        > db2 -t < $DCM4CHEE_ARC/sql/update-5.25-db2.sql
+        > db2 -t < $DCM4CHEE_ARC/sql/update-5.26-db2.sql
         > db2 terminate
 
 ### Oracle
 
         $ sqlplus <user-name>/<user-password>
-        SQL> @$DCM4CHEE_ARC/sql/update-5.25-oracle.sql
+        SQL> @$DCM4CHEE_ARC/sql/update-5.26-oracle.sql
 
 ### MS SQL Server
 
@@ -158,33 +158,24 @@ Update LDAP Data
         ```
   - If upgrading to version 5.23.0 and above : Version 5.23.0 onwards, [individual ldif files are provided for an update of 
 device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-light/issues/2865). To update from an older 
-    version than the most-recent previous version, e.g. from 5.23.0 to 5.25.0, one has to apply the update scripts for 
+    version than the most-recent previous version, e.g. from 5.24.0 to 5.26.0, one has to apply the update scripts for 
     the previous versions, e.g.:
         ```
         > $ cd $DCM4CHEE_ARC/ldap
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.23.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.23.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.23.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.2.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-stowrsd-5.23.2.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.23.3.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.23.3.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.23.3.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.23.3.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.24.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.0.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-IOCM_REGULAR_USE-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.1.ldif
         > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.25.0.ldif
         ```
         before one can update the LDAP configuration for the current version by:
         ```
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.25.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.26.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.26.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-IOCM_REGULAR_USE-5.26.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.26.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.26.0.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :
@@ -236,7 +227,7 @@ can now be specified using _**Conditions**_ (`dcmProperty`) field dependent on t
   Restriction | SCU | SCP
   --- | --- | ---
   AE Title | `SendingApplicationEntityTitle={ae-title}` | `ReceivingApplicationEntityTitle={ae-title}` 
-  Hostname |  `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
+  Hostname | `SendingHostname={hostname}` |  `ReceivingHostname={hostname}`
       
 - In v5.19.1, following configurations for Invoke Image Display URLs have changed. 
 Invoke Image Display URLs : The LDAP attribute which referenced the _**Invoke Image Display Patient URL**_ (`dcmInvokeImageDisplayPatientURL`) and 
@@ -273,7 +264,7 @@ the hostname of these connections from `localhost` to actual hostname or IP addr
 
 Update WildFly Deployment
 -------------------------
-Latest version of DCM4CHEE Archive available is 5.25.2
+Latest version of DCM4CHEE Archive available is 5.26.0
 
 - Version 5.22.0 onwards, the private key `key.jks` and the trusted CA certificate `cacerts.jks` files shall be moved 
 from `$WILDFLY_HOME/standalone/configuration/dcm4chee-arc` to `$WILDFLY_HOME/standalone/configuration/keystores` to 
