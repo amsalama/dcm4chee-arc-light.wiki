@@ -18,7 +18,7 @@ detect when interesting events might be happening that warrant further investiga
 
 Audit messages can be sent to one or more audit record repositories.
 
-[[/uml/audit-logging.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/audit-logging.svg)
 
 ## Configuration
 
