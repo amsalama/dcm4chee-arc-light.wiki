@@ -1,6 +1,6 @@
 ###### Secured archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server and storing System and Audit Logs to [Elastic Stack](https://www.elastic.co/products) distributed over 3 nodes
 
-[[/uml/distribute-archive-services.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/distribute-archive-services.svg)
 
 ##### Ensure that there is a hostname entry in your DNS server for all 3 Nodes.
 
