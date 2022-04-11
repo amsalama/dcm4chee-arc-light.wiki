@@ -1,6 +1,6 @@
 Forward the C-MOVE requests to external archive (for no Study found with Study Instance UID on DCM4CHEE)
 
-[[/uml/retrieve-cache.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.svg)
 
 ## Configuration
 
