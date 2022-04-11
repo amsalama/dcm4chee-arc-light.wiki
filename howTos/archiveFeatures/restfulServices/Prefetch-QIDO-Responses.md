@@ -8,7 +8,7 @@ responses of the following QIDO services
 
 may be cached to allow faster searching of series or instances of a study by viewer systems.
 
-[[/uml/qido-cache.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/qido-cache.svg)
 
 ## Configuration
 
