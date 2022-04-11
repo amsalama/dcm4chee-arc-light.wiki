@@ -1,6 +1,6 @@
 ###### Minimum Set of Archive services
 
-[[/uml/min-archive-services.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/min-archive-services.svg)
 
 ##### (Optional) Create system groups and users with particular group and user IDs used by the archive services on the host
 
@@ -251,7 +251,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     The received images should show up in the UI of the Archive at http://localhost:8080/dcm4chee-arc/ui2 or
     https://localhost:8443/dcm4chee-arc/ui2:
-    [[/images/received_ct_images.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/received_ct_images.png)
 
 6. ##### You may stop all 3 containers by:
 
