@@ -1,6 +1,6 @@
 Storage commitment of objects can be triggered based on [[Forwarding of received instances]] which is triggered by an Export Rule. 
 
-[[/uml/rule-based-export-triggered-stgcmt.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/rule-based-export-triggered-stgcmt.svg)
 
 ### Configuration
 
