@@ -1,6 +1,6 @@
 ## Overview
 
-[[/uml/forward-series.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/forward-series.svg)
 
 ## Configuration
 
