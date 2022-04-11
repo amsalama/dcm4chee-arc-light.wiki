@@ -11,7 +11,7 @@
 Choose this option to export DICOM objects from archive to a remote destination which can accept [C-STORE](http://dicom.nema.org/medical/dicom/current/output/html/part07.html#sect_9.1.1) 
 associations.
 
-[[/uml/ui-triggered-synchronised-export.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-synchronised-export.svg)
 
 #### Configuration
 
@@ -36,7 +36,7 @@ respectively. (Icons are available when clicked on the 3 vertical dots against a
 Choose this option to export DICOM objects from archive to a remote destination which can accept 
 [Store Transactions over Web](http://dicom.nema.org/medical/dicom/current/output/html/part18.html#sect_10.5).
 
-[[/uml/ui-triggered-synchronised-stowrs-export.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-synchronised-stowrs-export.svg)
 
 #### Configuration
 
