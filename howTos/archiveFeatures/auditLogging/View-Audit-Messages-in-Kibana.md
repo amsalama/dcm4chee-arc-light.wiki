@@ -8,7 +8,7 @@ Content
 Audit messages emitted by archive or Keycloak to logstash are stored in elasticsearch. To access and view these messages,
 use Kibana user interface.
 
-[[/uml/audit-logging.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/audit-logging.svg)
 
 ## Configuration
 
