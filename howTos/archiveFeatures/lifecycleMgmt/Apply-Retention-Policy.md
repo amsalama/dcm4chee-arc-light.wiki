@@ -7,7 +7,7 @@ RESTful service to expire studies/series, _**only**_ one of the following 3 code
 - [[Freeze Expiration Date Individual Studies]]
 - Expire Studies and/or Individual Series 
 
-[[/uml/apply-retention-policy.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/apply-retention-policy.svg)
 
 ## Configuration
 
