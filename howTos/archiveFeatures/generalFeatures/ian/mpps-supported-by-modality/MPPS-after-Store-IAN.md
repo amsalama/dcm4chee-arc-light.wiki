@@ -8,7 +8,7 @@ Optionally if an IAN Timeout has been additionally configured to wait and check 
 in MPPS and all instances referenced in MPPS have been received, then this timer shall be stopped and Instance 
 Availability Notification is sent out. 
 
-[[/uml/ian-mpps-after-store.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ian-mpps-after-store.svg)
 
 ## Configuration
 
