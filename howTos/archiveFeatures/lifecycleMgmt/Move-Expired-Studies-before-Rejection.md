@@ -4,7 +4,7 @@ One may choose to directly [[Reject Expired Studies]] or first move/export them 
 them. By doing this, objects of study will _**not**_ be directly rejected at first, but will be rather moved/exported to a 
 destination and only once the export has been successful, will they be rejected.
 
-[[/uml/move-expired-studies.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/move-expired-studies.svg)
 
 ## Configuration
 
