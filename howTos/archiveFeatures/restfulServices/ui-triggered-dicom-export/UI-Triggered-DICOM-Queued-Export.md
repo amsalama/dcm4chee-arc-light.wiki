@@ -4,7 +4,7 @@
 
 ### Queued DICOM Objects C-STORE Export
 
-[[/uml/ui-triggered-queued-export.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-queued-export.svg)
 
 #### Configuration
 
@@ -28,7 +28,7 @@
 
 ### Queued DICOM Objects STOW-RS Export
 
-[[/uml/ui-triggered-queued-stowrs-export.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-triggered-queued-stowrs-export.svg)
 
 #### Configuration
 
