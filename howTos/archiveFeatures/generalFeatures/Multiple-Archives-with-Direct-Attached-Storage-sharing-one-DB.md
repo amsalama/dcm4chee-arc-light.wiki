@@ -1,4 +1,4 @@
-[[/uml/shared-db-direct-attached-storage.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/shared-db-direct-attached-storage.svg)
 
 ## Configuration
 
@@ -53,7 +53,7 @@ _**Note**_ : The `dcmAltCMoveSCP` attribute can be added also on device level, b
 
 ### Procedure
 
-- Remote application entity STORESCP needs to be configured because it acts as a destination for MOVESCU requests. Refer [[Remote Application Entities]]
+- Remote application entity STORESCP needs to be configured because it acts as a destination for MOVESCU requests. Refer [[Remote Application Entity]]
 
 Note : STORESCU is respective to the node, but MOVESCU is not. This implies that since the archives are sharing one DB, the images can be retrieved from any of the nodes irrespective of where it was stored.
 
