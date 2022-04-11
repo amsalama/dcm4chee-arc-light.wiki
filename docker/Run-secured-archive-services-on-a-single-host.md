@@ -1,6 +1,6 @@
 ###### Secured Archive services using [Keycloak](http://www.keycloak.org/) as Authentication Server
 
-[[/uml/secured-archive-services.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/secured-archive-services.svg)
 
 ##### Ensure that there is a hostname entry in your DNS server for the docker host.
 
