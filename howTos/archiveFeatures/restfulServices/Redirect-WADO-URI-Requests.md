@@ -2,7 +2,7 @@
 
 Enable redirection of WADO URI requests for unavailable objects in archive to an external archive.
 
-[[/uml/redirect_wado_uri.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/redirect_wado_uri.svg)
 
 ## Configuration
 
@@ -182,4 +182,4 @@ curl -v -L 'http://localhost:8080/dcm4chee-arc/aets/DCM4CHEE/wado?requestType=WA
 
 For redirection of WADO-URI requests using secured archives, ensure that either the two archives are connected to the 
 same Keycloak or if they are connected to different Keycloaks then they shall be synchronized. 
-Refer [[Cluster Keycloak with MariaDB and LDAP using Docker]]
+Refer [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
