@@ -4,7 +4,7 @@ If no external service has been configured to authorize objects, archive checks 
 service response. Objects are only stored if the configured store permission service response matches with regular expression 
 configured for store permission service response pattern.
 
-[[/uml/emulate-store-permission-service-response.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/emulate-store-permission-service-response.svg)
 
 ### Configuration
 
