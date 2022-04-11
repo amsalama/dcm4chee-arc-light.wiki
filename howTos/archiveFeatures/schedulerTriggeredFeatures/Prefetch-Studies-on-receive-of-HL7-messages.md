@@ -5,17 +5,17 @@ patient specified in PID-3 of received HL7 message.
 
 ### Flow Diagram 
 
-[[/uml/hl7-triggered-prefetch-studies.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-triggered-prefetch-studies.svg)
 
 ### Prefetch for Assigning Authority of Patient ID logic
 
-[[/uml/hl7-prefetch-for-assigning-authority-of-patient.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-prefetch-for-assigning-authority-of-patient.svg)
 
 ### Computing Scheduled Time for Retrieve Tasks
 
-[[/uml/hl7-prefetch-scheduled-time.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-prefetch-scheduled-time.svg)
 
-[[/uml/hl7-prefetch-schedules.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-prefetch-schedules.svg)
 
 ## Configuration
 
