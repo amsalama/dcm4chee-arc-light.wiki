@@ -5,7 +5,7 @@ shall authorize if objects being stored to the archive are valid or not. Objects
 back from the Store Permission Provider matches with the regular expression configured for store permission service 
 response pattern.
 
-[[/uml/authorize-storage.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/authorize-storage.svg)
 
 ### Configuration
 
