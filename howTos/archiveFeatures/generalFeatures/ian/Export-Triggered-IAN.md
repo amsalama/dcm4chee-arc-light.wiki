@@ -8,11 +8,11 @@ This is explained in following two ways :
 
 - [Rule based export](Forwarding-of-received-instances) : Export objects to the destination and then send out IAN notification.
 
-[[/uml/ian-export-rule-triggered.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-rule-triggered.svg)
 
 - [[UI triggered DICOM export]] : Without export of objects to the destination, send out IAN notification.
 
-[[/uml/ian-export-ui-triggered.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ian-export-ui-triggered.svg)
 
 
 ## Configuration
