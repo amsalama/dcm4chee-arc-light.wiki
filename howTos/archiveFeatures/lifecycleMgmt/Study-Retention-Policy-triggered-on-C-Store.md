@@ -7,7 +7,7 @@ On receive of first object of a Series, _**only**_ one of the following 4 code f
 - [[Freeze Expiration Date Individual Studies]]
 - Expire Studies and/or Individual Series 
 
-[[/uml/study-retention-policy.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/study-retention-policy.svg)
 
 ## Configuration
 
