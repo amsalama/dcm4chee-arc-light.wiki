@@ -9,7 +9,7 @@ on a single type of UPS record assigned to each one of them. When both of them c
 records, a new UPS record is created based on the configured rule (optionally with certain attributes derived from previous 
 UPS record) 
 
-[[/uml/double-reading-UPS.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/double-reading-UPS.svg)
 
 ## Configuration
 
