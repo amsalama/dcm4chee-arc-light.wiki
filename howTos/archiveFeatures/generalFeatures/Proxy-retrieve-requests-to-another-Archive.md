@@ -1,6 +1,9 @@
-## Proxy Retrieve
+- [Proxy Retrieve](#proxy-retrieve)
+- [Cache Retrieve](#cache-retrieve)
+ 
+### Proxy Retrieve
 
-[[/uml/retrieve-proxy.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-proxy.svg)
 
 ### Configuration
 
@@ -33,9 +36,9 @@ One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/lates
 
 Go to the Control tab on Configuration page in archive UI and reload the configuration.
 
-## Cache Retrieve
+### Cache Retrieve
 
-[[/uml/retrieve-cache.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/retrieve-cache.svg)
 
 ### Configuration
 
@@ -91,7 +94,7 @@ an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service C
 
 ### Procedure
 
-Remote application entities STORESCP and DCM4CHEE needs to be configured. STORESCP and DCM4CHEE  acts a destination for MOVESCU requests. Refer [[Remote Application Entities]]
+Remote application entities STORESCP and DCM4CHEE needs to be configured. STORESCP and DCM4CHEE  acts a destination for MOVESCU requests. Refer [[Remote Application Entity]]
 
 1. Modify the $(DCM4CHEE_HOME)/etc/dcmqrscp/ae.properties file to add below entries                                 
    STORESCP=hostname:port                                             
