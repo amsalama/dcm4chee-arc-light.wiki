@@ -1,6 +1,6 @@
 Export objects to the destination and send Storage Commitment request.
 
-[[/uml/ui-export-triggered-stgcmt.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/ui-export-triggered-stgcmt.svg)
 
 ### Verification Logs
 
