@@ -5,7 +5,7 @@ This is an alternative to [[Forwarding of received instances]] which makes use o
 [Unified Procedure Step Service Class](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#chapter_CC) to 
 process export of DICOM instances as a workitem. 
 
-[[/uml/forward_series_ups.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/forward_series_ups.svg)
 
 ## Configuration
 
