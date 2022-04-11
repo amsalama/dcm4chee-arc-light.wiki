@@ -2,7 +2,7 @@
 
 Storage commitment can be triggered by the modality once it stores the objects to the archive as shown below :
 
-[[/uml/stgcmt.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/stgcmt.svg)
 
 ## Configuration
 
