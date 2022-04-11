@@ -4,9 +4,9 @@ The Report Manager transmits verified Structured Reports or Encapsulated PDFs as
 archive. This feature can be enabled to store the text reports or encapsulated documents in incoming HL7 ORU^R01 messages 
 as DICOM SRs or Encapsulated PDF DOCs in the archive.
 
-[[/uml/hl7-oru-import-sr_1.svg]]
-[[/uml/hl7-oru-import-sr_2.svg]]
-[[/uml/hl7-oru-import-sr_3.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-oru-import-sr_1.svg)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-oru-import-sr_2.svg)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/hl7-oru-import-sr_3.svg)
 
 ## Configuration
 
