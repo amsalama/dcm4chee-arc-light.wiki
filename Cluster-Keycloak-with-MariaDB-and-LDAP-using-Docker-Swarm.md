@@ -1,6 +1,6 @@
 ###### Cluster [Keycloak](http://www.keycloak.org/)  with [MariaDB](https://mariadb.com) and LDAP using Docker Swarm
 
-[[/uml/cluster-keycloak-with-mariadb-and-ldap.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/cluster-keycloak-with-mariadb-and-ldap.svg)
 
 s.o.:
 - [[Cluster Keycloak with MariaDB and LDAP using Docker Standalone]]
