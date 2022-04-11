@@ -1,4 +1,4 @@
-[[/uml/leading-archive.svg]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/uml/leading-archive.svg)
 
 ### Brief Description
 
