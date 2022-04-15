@@ -207,7 +207,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `-v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone`.
 
     By default the https services will use the certificate
-    [[/images/cert.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
     for handling TLS connections. To avoid the security warning of Web Browsers accessing the Archive UI or the WildFly
     Administration Console, you have to provide a certificate which _Common Name_ and/or _Subject Alt Name_ matches
     the host name and which is signed by a trusted issuer in a keystore file in [PKCS #12](https://en.wikipedia.org/wiki/PKCS_12)

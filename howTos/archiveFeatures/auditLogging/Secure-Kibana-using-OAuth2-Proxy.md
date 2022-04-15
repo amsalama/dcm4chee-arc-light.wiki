@@ -19,17 +19,17 @@ is currently being used to secure access to Kibana).
 - Create a `Confidential` client in Keycloak and note down its `Secret` which shall be used below in OAuth2 Proxy docker 
 configuration.
 
-  [[/images/oauth2proxy-kibana-client.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/oauth2proxy-kibana-client.png)
   
-  [[/images/confidential-client-secret.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/confidential-client-secret.png)
 
   Also, create a `User Realm Role` mapper for it as shown below.
   
-  [[/images/userRealmRoleMapper.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/userRealmRoleMapper.png)
 
 - Go to the desired user in `Users` which shall be allowed access to Kibana. Add an (dummy) email to the user. 
 
-  [[/images/add-email-to-user.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/add-email-to-user.png)
 
 
 ### OAuth2 Proxy
@@ -98,7 +98,7 @@ services:
 [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to use for TLS support. 
 To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Proxy, replace the certificate provided in 
 `/etc/certs/cert.pem` of the docker image:
-  [[/images/cert.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
 
    by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
 trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
@@ -137,4 +137,4 @@ redirect to Keycloak login page. Alternatively, if OAuth2 Proxy is configured to
 - Login with the desired user credentials.
 - On successful authentication the Kibana home page is displayed.
 
-  [[/images/kibanaHome.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kibanaHome.png)

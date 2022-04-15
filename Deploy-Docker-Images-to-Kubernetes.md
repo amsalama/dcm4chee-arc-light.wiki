@@ -849,7 +849,7 @@ the URL.
 hostname of the/a node exposing the Keycloak Gatekeeper endpoint. You may change the `Access Type` to
 `confidential` in the client `Settings` tab:
 
-[[/images/keycloak-client-kibana.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
 
 and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the
 `Secret` to for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as
@@ -859,7 +859,7 @@ As workaround for a [known issue in current Authentication Server](https://www.k
 you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
 and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
-[[/images/keycloak-client-kibana-mapper.png]].
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
 
 ### Deploy Keycloak Gatekeeper securing Kibana
 
@@ -1159,7 +1159,7 @@ If you want to be able to access the Archive UI also at `http://test-ng:8080/dcm
 add `http://test-ng:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://test-ng:8080` as
 `Web Origin` in the client `Settings` tab:
 
-[[/images/keycloak-client-dcm4chee-arc-ui.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
 
 ### Register the WildFly Administration Console as OIDC client in Keycloak
@@ -1248,4 +1248,4 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     and access the Dashboard URL with any Web browser:
 
-    [[/images/kubernetes-dashboard.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/kubernetes-dashboard.png)

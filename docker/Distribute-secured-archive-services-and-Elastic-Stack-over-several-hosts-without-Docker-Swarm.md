@@ -213,7 +213,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     add `http://<arc-node>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://<arc-node>:8080` as
     `Web Origin` in the client `Settings` tab:
 
-    [[/images/keycloak-client-dcm4chee-arc-ui.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
 
 5. ##### Register the WildFly Administration Console as OIDC client in Keycloak
@@ -245,7 +245,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `kibana` as `Client ID` and `https://<elk-node>:8643` as `Root URL`. You may change the `Access Type` to
     `confidential` in the client `Settings` tab:
 
-    [[/images/keycloak-client-kibana.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
 
     and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the
     `Secret` to for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as
@@ -255,7 +255,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
     and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
-    [[/images/keycloak-client-kibana-mapper.png]].
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png).
 
 7. ##### Start Keycloak Gatekeeper securing Kibana
 

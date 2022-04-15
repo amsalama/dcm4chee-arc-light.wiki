@@ -11,7 +11,7 @@
       WILDFLY_ADMIN_OIDC: "false"
    ```
 3. Ensure that an user for accessing the Wildfly Administration Console is [created](https://docs.wildfly.org/24/Getting_Started_Guide.html#authentication).
-   If running an archive docker image, you may specify an user name and password by [Environment Variables](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
+   If running an archive docker image, you may specify a username and password by [Environment Variables](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#environment-variables)
    `WILDFLY_ADMIN_USER(_FILE)` and `WILDFLY_ADMIN_PASSWORD(_FILE)` and ensure to purge mapped out `/opt/wildfly/standalone`
    directory - at least the sub-directories `configuration` and `deployments` - initalized on previous container starts.
    Or you may manually invoke `add-user.sh` in the running container, e.g.:
@@ -47,7 +47,7 @@
    You may disable the SSL on the HTTP Management Interface in the Wildfly Administration Console, navigating to the
    HTTP Management Interface and clicking on the `Disable SSL` button:
 
-   [[/images/hal-http-management-interface.png]]
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/hal-http-management-interface.png)
 5. Get `$WILDFLY_HOME/bin/client/jboss-cli-client.jar` from the same Wildfly version as the archive. You may extract
    it from the archive docker image by:
    ```
@@ -62,9 +62,9 @@
    
    You will get prompted for name and password of previous configured user for accessing the Wildfly Administration Console:
 
-   [[/images/visualvm-login.png]].
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/visualvm-login.png)
 
    After `Reload` of the `jboss-modules.jar` tab, you can start monitoring the Java VM of the archive application:
 
-   [[/images/visualvm-monitor.png]].
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/visualvm-monitor.png)
    

@@ -566,7 +566,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     add `http://<arc-node>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://<arc-node>:8080` as
     `Web Origin` in the client `Settings` tab:
 
-    [[/images/keycloak-client-dcm4chee-arc-ui.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
 
 10. ##### Register the WildFly Administration Console as OIDC client in Keycloak
@@ -599,7 +599,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     `kibana` as `Client ID` and `https://<arc-node>:8643` as `Root URL` and change the `Access Type` to
     `confidential` in the client `Settings` tab:
 
-    [[/images/keycloak-client-kibana.png]].
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png).
 
     After saving by clicking the `Save` button, switch to the turning up `Credentials` tab and copy the `Secret` to
     for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as described
@@ -609,7 +609,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
     and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
-    [[/images/keycloak-client-kibana-mapper.png]].
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png).
 
 12. ##### Deploy Keycloak Gatekeeper securing Kibana to the swarm
 
@@ -673,7 +673,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
       Authentication Server (which may takes significantly longer to startup than the Keycloak Gatekeeper),
     - `--tls-cert=/etc/certs/cert.pem`, `--tls-private-key=/etc/certs/key.pem` - specifies path to TLS certificate
       and private key to use for TLS support - you may replace the included sample certificate/key:  
-      [[/images/cert.png]]
+      ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
       by a (mapped in) certificate/key which Common Name and/or Subject Alt Name matches the host name and which is
       signed by a trusted issuer to avoid the security warning of Web Browsers connecting to Keycloak Gatekeeper.
     - `--skip-openid-provider-tls-verify=true` - to skip the verification of the TLS communication with the Keycloak

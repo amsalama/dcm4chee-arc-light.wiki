@@ -75,7 +75,7 @@ MSA|AA|100112|
  ```
  
 - Verify in the Archive UI that a Modality Worklist Entry was created:
- [[/images/created-mwlitem.png]]
+ ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/created-mwlitem.png)
 
 ### Query Modality Worklist
 
@@ -1135,7 +1135,7 @@ Test [IHE Transaction RAD-8 Modality Images Stored](http://ihe.net/uploadedFiles
  ```
   
 - Verify in the Archive UI that the images were stored:
-  [[/images/stored-images.png]]
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/stored-images.png)
 
 ### Instance Availability Notification
 
@@ -1998,7 +1998,7 @@ Test [IHE Transaction RAD-12 Patient Update](http://ihe.net/uploadedFiles/Docume
  ```
 
 - Verify in the Archive UI that the Patient name for the Study changed:
- [[/images/updated-patient.png]]
+ ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/updated-patient.png)
 
 ### Query Images
 

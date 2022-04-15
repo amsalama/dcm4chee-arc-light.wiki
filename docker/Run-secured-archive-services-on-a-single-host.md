@@ -88,7 +88,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     of the Keycloak Server container.
 
     By default the https service will use the certificate
-    [[/images/cert.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
     for handling TLS connections. To avoid the security warning of Web Browsers accessing the Keycloak UI or the WildFly
     Administration Console, you have to provide a certificate which _Common Name_ and/or _Subject Alt Name_ matches
     the host name and which is signed by a trusted issuer in a keystore file in [PKCS #12](https://en.wikipedia.org/wiki/PKCS_12)
@@ -169,7 +169,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     add `http://<docker-host>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://<docker-host>:8080` as
     `Web Origin` in the client `Settings` tab:
  
-    [[/images/keycloak-client-dcm4chee-arc-ui.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
     Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
     [[UI Permission Configuration]]
@@ -259,26 +259,26 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     
     By default, `root` user has `ADMINISTRATOR` as well as all roles specified by client `realm-management`:
     
-    [[/images/keycloak-realm-management-roles.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-realm-management-roles.png)
 
     to allow full access to the Realm Admin Console of Keycloak and Wildfly Administration Console. If decoupling of 
     management functions is required by your application, log in to Keycloak Admin Console at 
     `https://<docker-host>:8843/auth/admin/dcm4che/console` with `keycloak-admin` user and unassign `ADMINISTRATOR` and 
     `realm-management` client role mappings from `root` user. 
     
-    [[/images/keycloak-realm-management-roles-removed.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-realm-management-roles-removed.png)
     
-    [[/images/keycloak-ADMINISTRATOR-role-removed.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-ADMINISTRATOR-role-removed.png)
 
     [Synchronize users from LDAP](https://www.keycloak.org/docs/latest/server_admin/index.html#sync-of-ldap-users-to-keycloak)
     by navigating to `User Federation >> Ldap` and clicking the `Synchronize all users` button in the Ldap `Settings` tab:
 
-    [[/images/keycloak-user-federation-ldap.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-user-federation-ldap.png)
 
     and [edit, delete or add new users](https://www.keycloak.org/docs/latest/server_admin/index.html#user-management) by
     navigating to `Users`:
 
-    [[/images/keycloak-users.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-users.png)
 
     You may add additional [Realm Roles](https://www.keycloak.org/docs/latest/server_admin/index.html#roles) associated
     with particular [[UI Permission Configuration]]

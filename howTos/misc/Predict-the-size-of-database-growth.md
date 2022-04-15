@@ -93,18 +93,18 @@ after purging of database records for individual DICOM objects.
 5. Create metadata objects for individual series
 
     Clone _Archive Device_ child _Storage Descriptor_ `fs1`:
-   
-    [[/images/clone-f1-storage.png]]
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/clone-f1-storage.png)
     
     Change _Storage ID_ and _Storage URI_ of cloned  _Storage Descriptor_ to `series-metadata` and
     `file:///storage/series-metadata/`:
-   
-    [[/images/series-metadata-storage.png]]
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/series-metadata-storage.png)
     
     Set _Archive Device_ attributes _Series Metadata Storage ID_ to `series-metadata` and
     _Update Series Metadata Polling Interval_ to 1 minute:
-   
-    [[/images/series-metadata.png]]
+
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/series-metadata.png)
     
     Trigger creation of Series Metadata by
     ```console
@@ -131,7 +131,7 @@ after purging of database records for individual DICOM objects.
 
     Set _Archive Device_ attribute _Purge Instance Records Polling Interval_ to 1 minute:
 
-    [[/images/purge-instance-records-polling-interval.png]]
+   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/purge-instance-records-polling-interval.png)
     
     Trigger purging of instance records by
     ```console

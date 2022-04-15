@@ -3,8 +3,8 @@ Users with sufficient _realm-management roles_ have access to the
 at `http(s)://HOST:PORT/auth/admin/dcm4che/console`. There is also a link `Admin Realm` from the _Sign-in Tools_ in the
 upper-right corner of the Archive UI:
 
-[[/images/sign-in-tools.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/sign-in-tools.png)
 
 A user with _realm-management role_ `manage-users` can assign _realm-management roles_ to other users:
 
-[[/images/realm-management.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/realm-management.png)

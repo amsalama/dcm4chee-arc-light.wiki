@@ -284,7 +284,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `kibana` as `Client ID` and `https://<docker-host>:8643` as `Root URL`.  You may change the `Access Type` to
     `confidential` in the client `Settings` tab:
 
-    [[/images/keycloak-client-kibana.png]]
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
 
     and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the `Secret` to
     for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
@@ -293,7 +293,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
     and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
 
-    [[/images/keycloak-client-kibana-mapper.png]].
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png).
 
 12. ##### Start Keycloak Gatekeeper securing Kibana
 
@@ -344,7 +344,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       and private key in [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to
       use for TLS support. To avoid the security warning of Web Browsers connecting to Kibana via Keycloak Gatekeeper,
       you have to replace the certificate provided in `/etc/certs/cert.pem` of the docker image:
-      [[/images/cert.png]]
+      ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
       by a certificate which _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
       trusted issuer: bind mount the PEM files with the certificate and corresponding private key and adjust
       `--tls-cert` and `--tls-private-key` to refer their paths inside of the container.

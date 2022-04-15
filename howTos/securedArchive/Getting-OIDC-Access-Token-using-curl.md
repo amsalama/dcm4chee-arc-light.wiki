@@ -6,15 +6,15 @@ the https port of the keycloak server and `<realm>` by the realm name.
 
 [Create an OIDC client](https://www.keycloak.org/docs/3.4/server_admin/index.html#oidc-clients) with `curl` as `Client ID` and change the default values for `Access Type`, `Standard Flow Enabled` and `Service Accounts Enabled` in the client `Settings` tab:
  
-[[/images/keycloak-client-curl.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-curl.png)
 
 You have to `Save` the changes before adding the Role `user` in the `Service Account Roles` tab:
 
-[[/images/keycloak-client-curl-role.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-curl-role.png)
 
 and store the `Secret` from the `Credentials` tab: 
 
-[[/images/keycloak-client-curl-secret.png]]
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-curl-secret.png)
 
 for later use.
 
