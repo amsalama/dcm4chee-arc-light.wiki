@@ -33,7 +33,7 @@ Requirements
   - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5)
   - [Oracle 11g](http://www.oracle.com/technetwork/products/express-edition/downloads)
   - [DB2 10.5](http://www-01.ibm.com/software/data/db2/express/download.html)
-  - [MS SQL Server](http://www.microsoft.com/en-us/download/details.aspx?id=29062)
+  - [MS SQL Server](https://go.microsoft.com/fwlink/?linkid=866662)
     (not yet tested!)
 - Supported LDAP Servers:
   - [OpenLDAP 2.4.45](http://www.openldap.org/software/download)
@@ -47,7 +47,7 @@ DCM4CHEE Archive 5.x binary distributions for different databases can be obtaine
 from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5).
 Extract (unzip) one's chosen download to the directory of one's choice.
 
-For PostgreSQL, MySQL and Oracle, there are also versions provided, with [[Secure Archive UI and RESTful Services using Keycloak]].
+Secured versions are provided for PostgreSQL, MySQL, SQLServer and Oracle.
 
 Initialize Database
 -------------------

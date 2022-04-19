@@ -272,7 +272,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 10. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak)
 
-11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
+11. ##### Register Keycloak Gatekeeper as OIDC client in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -584,13 +584,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described in [Run secured archive services on a single host](Run-secured-archive-services-on-a-single-host#register-the-wildfly-administration-console-as-oidc-client-in-keycloak).
 
-6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as described [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+6. ##### Register Keycloak Gatekeeper as OIDC client in Keycloak as described [above](#register-Keycloak-gatekeeper-as-oidc-client-in-keycloak)
 
-7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
-    If you configured the client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the value
+7. ##### (Conditional) Recreate and start the container running Keycloak Gatekeeper with adjusted Client Secret
+    If you configured the client for Keycloak Gatekeeper with `Access Type: confidential`, you have to adjust the value
     for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in `docker-compose.yml` to
     match with the actual value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak
-    and recreate and restart the Keyclock Gatekeeper container by invoking
+    and recreate and restart the Keycloak Gatekeeper container by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     dcm4chee_elasticsearch_1 is up-to-date

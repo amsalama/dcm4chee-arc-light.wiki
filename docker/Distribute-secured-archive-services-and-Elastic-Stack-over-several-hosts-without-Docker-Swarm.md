@@ -233,7 +233,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     `https://<arc-node>:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
     `root`/`changeit`.
 
-6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
+6. ##### Register Keycloak Gatekeeper as OIDC client in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -259,7 +259,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
 7. ##### Start Keycloak Gatekeeper securing Kibana
 
-    If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
+    If you configured the OCID client for Keycloak Gatekeeper with `Access Type: confidential`, you have to adjust the
     value of environment variable `PROXY_CLIENT_SECRET` to match the actual value from the `Credentials` tab for the
     OIDC client in the Realm Admin Console of Keycloak.
  
@@ -534,13 +534,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
 
 5. ##### Register the WildFly Administration Console as OIDC client in Keycloak as described [above](#register-the-wildfly-adminstration-console-as-oidc-client-in-keycloak).
 
-6. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak as described [above](#register-the-keyclock-gatekeeper-as-oidc-client-in-keycloak)
+6. ##### Register Keycloak Gatekeeper as OIDC client in Keycloak as described [above](#register-the-Keycloak-gatekeeper-as-oidc-client-in-keycloak)
 
-7. ##### (Conditional) Recreate and start the container running Keyclock Gatekeeper with adjusted Client Secret
-    If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
+7. ##### (Conditional) Recreate and start the container running Keycloak Gatekeeper with adjusted Client Secret
+    If you configured the OCID client for Keycloak Gatekeeper with `Access Type: confidential`, you have to adjust the
     value for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in
     `docker-compose.yml` to match with the actual value from the `Credentials` tab for the OIDC client in the Realm
-    Admin Console of Keycloak and recreate and restart the Keyclock Gatekeeper container by invoking
+    Admin Console of Keycloak and recreate and restart the Keycloak Gatekeeper container by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
     dcm4chee_keycloak_1 is up-to-date

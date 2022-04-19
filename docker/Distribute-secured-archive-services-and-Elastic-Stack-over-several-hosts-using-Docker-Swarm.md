@@ -587,7 +587,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     `root`/`changeit`.
 
 
-11. ##### Register Keyclock Gatekeeper as OIDC client in Keycloak
+11. ##### Register Keycloak Gatekeeper as OIDC client in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
     `https://<arc-node>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
@@ -1063,13 +1063,13 @@ Alternatively to [Docker Service](#use-docker-service) one may use
 
 5. ##### Register the Archive UI as OIDC client in Keycloak as described in [above](#register-the-archive-ui-as-oidc-client-in-keycloak).
 
-6. ##### Register the Keyclock Proxy as OIDC client in Keycloak as described [above](#register-the-keyclock-proxy-as-oidc-client-in-keycloak).
+6. ##### Register the Keycloak Proxy as OIDC client in Keycloak as described [above](#register-the-Keycloak-proxy-as-oidc-client-in-keycloak).
 
-7. ##### (Conditional) Update Keyclock Gatekeeper service with adjusted Client Secret
-    If you configured the OCID client for Keyclock Gatekeeper with `Access Type: confidential`, you have to adjust the
+7. ##### (Conditional) Update Keycloak Gatekeeper service with adjusted Client Secret
+    If you configured the OCID client for Keycloak Gatekeeper with `Access Type: confidential`, you have to adjust the
     value for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in
     `docker-compose.yml` to match with the actual value from the `Credentials` tab for the OIDC client in the Realm
-    Admin Console of Keycloak and update the Keyclock Gatekeeper service by invoking
+    Admin Console of Keycloak and update the Keycloak Gatekeeper service by invoking
     ```console
     $ docker stack deploy -c docker-compose.yml dcm4chee
     Updating service dcm4chee_archive (id: nuudyr5klhsnddgelzswi8v9n)

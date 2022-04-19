@@ -836,7 +836,7 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply -f keycloak-service.yaml
 ```
 
-### Register Keyclock Gatekeeper as OIDC client in Keycloak
+### Register Keycloak Gatekeeper as OIDC client in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
@@ -939,7 +939,7 @@ Adjust
             - name: PROXY_CLIENT_SECRET
               value: 8f1de049-7876-43aa-b558-583c763598ec
 ```
-to the value copied from `Credentials` tab of the OIDC client for Keyclock Gatekeeper in Keycloak as described [above](#register-keyclock-gatekeeper-as-oidc-client-in-keycloak).
+to the value copied from `Credentials` tab of the OIDC client for Keycloak Gatekeeper in Keycloak as described [above](#register-Keycloak-gatekeeper-as-oidc-client-in-keycloak).
 
 Invoke:
 ```
