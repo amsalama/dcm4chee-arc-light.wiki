@@ -4,6 +4,8 @@ For use cases or scenarios where the DICOM objects may contain non unique patien
 uniqueness of such Patient IDs in archive by supplementing Issuer of Patient ID derived from other attributes of the 
 patient.
 
+Note : This coercion is provided as an example for cases where there is no system in the hospital workflow specifying assigning authorities, as well as for setups involving DICOM and HL7 workflows. Normally, an issuer or assigning authority is specific and unique to a hospital. To uniquely identify patient records for migration or any other incoming data to archive per hospital, use [Supplement DICOM object with attributes](https://github.com/dcm4che/dcm4chee-arc-light/wiki/Supplement-received-MPPS-and-DICOM-Objects-with-Attributes) coercion instead.
+
 ## Configuration
 
 Let's take an example that uniqueness is ensured by setting hash of Patient Name and Birth Date as Issuer of Patient ID.
