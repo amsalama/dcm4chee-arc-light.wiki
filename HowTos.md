@@ -26,8 +26,8 @@
 - [[Metrics]]
 - [[Multiple Archives with Direct Attached Storage sharing one DB]]
 - [[Patient Information in System and Audit log]]
-- [[Proxy retrieve requests to another Archive]] 
-- [[Proxy query requests to another Archive]] 
+- [[Proxy retrieve requests to another Archive]]
+- [[Proxy query requests to another Archive]]
 - [[Reject Instances of Study]]
 - [[Restrict C-MOVE destinations]]
 - [[Restrict AE Titles opening associations with Archive]]
@@ -72,8 +72,8 @@
 
 ### RESTful Services
 
-  Note : Any external clients which want to access secured RESTful services of archive, shall always pass an access token 
-  retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
+Note : Any external clients which want to access secured RESTful services of archive, shall always pass an access token
+retrieved from Keycloak in HTTP _Authorization_ header as _Bearer {Token}_. See [[Getting OIDC Access Token using curl]]
 
 - [[Accessing External Archive]]
 - [[Activate GZip Compression for QIDO and WADO Metadata responses in Wildfly]]
@@ -130,9 +130,6 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Attribute Coercion]]
 - [[Attribute Update Policy]]
 - [[Audit Logger]]
-- Exporter
-    - [[DICOM Exporter]]
-    - [[STOW-RS Exporter]]
 - [[Export Rule]]
 - [[Generic Storage]]
 - [[HL7 Study Retention Policy]]
@@ -145,7 +142,16 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[UPS on Store]]
 - [[UPS On UPS Completed]]
 - [[UPS Processing Rule]]
+
+#### Exporter
+- [[DICOM Exporter]]
+- [[STOW-RS Exporter]]
 - [[XDS Exporter]]
+
+#### Storages
+- [[Generic Storage]]
+- [[S3 Storage]]
+  - [[Amazon S3 Storage]]
 
 ### UI Configuration (child of `Device Extension`)
 - [[UI Permission Configuration]]
