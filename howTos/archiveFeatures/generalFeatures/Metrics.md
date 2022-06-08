@@ -34,7 +34,7 @@ Below 3 examples are shown simulating metrics replications for
 
 ### Clone _Send data-rate to **STORESCP** remote destination_ to have similar metrics for Siemens Workstation
 
-- Ensure Siemens workstation is configured as [[Remote Application Entity]]
+- Ensure Siemens workstation is configured as [[Remote Application Entity]] 
 - Clone _Send data-rate to **STORESCP** remote destination_ and replace the AET with Siemens workstation AET (eg. WS_SIEMENS01)
 
 ![send-data-rate_clone.png](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/metrics/send-data-rate_clone.png)
