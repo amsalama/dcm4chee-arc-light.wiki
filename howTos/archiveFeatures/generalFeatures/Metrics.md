@@ -1,7 +1,7 @@
 ## Overview
 
-Archive is pre-configured with certain metrics which may be beneficial for debugging or performance estimations. 
-Currently, these are for measuring the following : 
+Archive is pre-configured with following [Metrics](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/metrics.html) 
+beneficial for debugging or performance estimations. 
 - Write data-rate to _fs1_ storage
 - Read data-rate from _fs1_ storage
 - Object delete time on _fs1_ storage
