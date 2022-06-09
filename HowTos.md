@@ -120,6 +120,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Vendor Data]]
 
 ### Device Extension
+- [[Audit Logger]]
 - [[Audit Record Repository]]
 - [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
@@ -129,16 +130,9 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[AE Title(s) of the Archive]]
 - [[Attribute Coercion]]
 - [[Attribute Update Policy]]
-- [[Audit Logger]]
 - [[Export Rule]]
-- [[Generic Storage]]
-- [[HL7 Study Retention Policy]]
-- [[Nearline Storage]]
 - [[PDQ Service]]
 - [[Query Retrieve View]]
-- [[S3 Storage]]
-  - [[Amazon S3 Storage]]
-- [[Study Retention Policy]]
 - [[UPS on Store]]
 - [[UPS On UPS Completed]]
 - [[UPS Processing Rule]]
@@ -148,8 +142,14 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[STOW-RS Exporter]]
 - [[XDS Exporter]]
 
+### Study Retention Policies
+
+- [[HL7 Study Retention Policy]]
+- [[Study Retention Policy]]
+
 #### Storages
 - [[Generic Storage]]
+- [[Nearline Storage]]
 - [[S3 Storage]]
   - [[Amazon S3 Storage]]
 
