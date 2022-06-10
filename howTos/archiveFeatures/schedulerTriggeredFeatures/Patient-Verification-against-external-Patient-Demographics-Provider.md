@@ -1,133 +1,105 @@
 ## Overview
 
 This feature allows scheduler triggered or user triggered patient(s) verification against external Patient Demographics 
-Provider(s). It also provides an option to verify the patient(s) once or keep verifying it periodically.
+Provider(s). It also provides an option to verify the patient(s) once or to periodically verify it .
 
-The [user triggered services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS) may also be used to trigger patient verification.
+[Patient Demographics Query REST services](http://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS)
 
 ## Configuration
 
-Configure one or more [[PDQ Service]]
+- Configure one or more [[PDQ Service]] for DICOM / HL7 or FHIR HL7 based patient demographics supplier(s) 
+- Configure fields specific to patient verification in archive device (Some fields are optional / specific only for scheduler triggered verifications)
+  - Accessible from archive UI _Configuration_ page - _Devices_ tab - _Edit_ <your-archive-device> eg. _dcm4chee-arc_ - _Device Extension (Edit)_ - _Archive Device Extension (Edit)_ - _Attributes_ 
+  - [Patient Verification PDQ Service ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationpdqserviceid) 
+  - [Patient Verification Polling Interval](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationpollinginterval) 
+  - [Patient Verification Fetch Size](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationfetchsize) 
+  - [Patient Verification Adjust Issuer of Patient ID](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationadjustissuerofpatientid)
+    - If above field is configured, add `00100021` (Issuer of Patient ID) as one of the [Patient Attributes](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/pdqService.html#dcmtag) in [[PDQ Service]]
+    - Only applicable for DICOM based external PDQ services i.e. [PDQ Service URI](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/pdqService.html#dcmuri) as `pdq-dicom:<your-external-archive-aet>`
+  - [Patient Verification Period](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationperiod) 
+  - [Patient Verification Period Not Found](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationperiodonnotfound) 
+  - [Patient Verification Retry Interval](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationretryinterval) 
+  - [Patient Verification Maximum Number of Retries](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationmaxretries) 
+  - [Patient Verification Maximum Staleness](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#dcmpatientverificationmaxstaleness) 
 
-### Using Archive UI
+Alternatively, same steps indicated above can be directly imported into LDAP using following ldif
 
-1. Go to `Menu->Configuration`, then on `Devices` page, `Edit` the `dcm4chee-arc` device. Go to `Extensions` and 
-`Edit extension` of `Device Extension`. Again go to its `Extensions` and `Edit extension` of `Archive device`.
-2. Add values for fields `Patient Verification PDQ Service ID` (this value shall be same as the PDQ Service ID used while 
-configuring the PDQ Service above) and `Patient Verification Polling Interval` and `Save`.
+        version: 1 
+        dn: dcmPDQServiceID=testHAPI,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmPDQService
+        dcmPDQServiceID: testHAPI
+        dcmURI: pdq-fhir:HAPI
+        dicomDescription: Test PDQ with FHIR HL7 External Patient Demographics Supplier - HAPI Server
+        dcmProperty: XSLStylesheetURI=${jboss.server.temp.url}/dcm4chee-arc/fhir-pat2dcm.xsl
+        dcmProperty: search._format=xml
+        dcmProperty: search.identifier.system=https://github.com/synthetichealth/synthea
 
-Doing so, will trigger patient verification of patient(s) _**only once**_.
+        dn: dcmPDQServiceID=Test HL7 PDQ,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmPDQService
+        dcmPDQServiceID: Test HL7 PDQ
+        dcmURI: pdq-hl7:HL7SND/DCM4CHEE:HL7RCV/DCM4CHEE
+        dicomDescription: Test PDQ with External HL7 Patient Demographics Supplier
+        dcmProperty: XSLStylesheetURI=${jboss.server.temp.url}/dcm4chee-arc/hl7-adt2dcm.xsl
 
-### Use Cases
-
-1. Patient Verification in Regular Periods.
-- Add `Patient Verification Period` and `Save`. 
-
-  This ensures that patient(s) will be verified based on the period that is set. For eg. if you set period 
-to `1 day (P1D)`, patient verification will take place every day for the patient(s).
-
-2. Patient Verification Period for patient(s) that were not found.
-- Add `Patient Verification Period Not Found` and `Save`. 
-
-  This ensures that Patient Demographic query/update will be retried for Patients which were not found by the configured 
-PDQ Service on last attempt.
-
-3. Patient Verification Retry
-- Add `Patient Verification Retry Interval` and `Patient Verification Maximum Number of Retries` and `Save`.
-
-  This ensures that failed attempts to verify Patient Demographics query/update against the PDQ Service configured by 
-Patient Verification PDQ Service ID will be retried until the maximal number of retries specified by Patient Verification 
-Max Retries is reached.
-
-4. Patient Verification Maximum Staleness
-- Add `Patient Verification Maximum Staleness` and `Save`.
-
-  This indicates to renew the verification of Patient Demographics on receive of objects for a patient, if previous 
-verification is longer ago as the specified Interval.
-
-5. Adjust Issuer of Patient ID
-- Set `Patient Verification Adjust Issuer of Patient ID` to true and `Save`.
-- Add `00100021` (Issuer of Patient ID) as one of the `Patient Attributes` in [[PDQ Service]]
-
-This indicates if the Issuer Of Patient ID shall be adjusted to the value returned by the PDQ Service. 
-
-### Additional Optional Configurations
-
-`Patient Verification Fetch Size` by default is set to `100`, it can be changed/added based on one's requirements.
-
-### Using LDAP
-
-One may either
-- create a LDIF file (e.g.):
-
-        version: 1        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationPDQServiceID
-        dcmPatientVerificationPDQServiceID: Test PDQ
-        -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationPollingInterval
-        dcmPatientVerificationPollingInterval: PT2M
-        -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationPeriod
-        dcmPatientVerificationPeriod: P1D
-        -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationFetchSize
-        dcmPatientVerificationFetchSize: 200
-        -
+        dn: dcmPDQServiceID=Test PDQ,dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
+        objectClass: dcmPDQService
+        dcmPDQServiceID: Test PDQ
+        dcmURI: pdq-dicom:EXTERNAL_ARCHIVE_AET
+        dicomDescription: Test PDQ with External Archive
+        dcmTag: 00100010
+        dcmTag: 00100021
+        dcmTag: 00100040
+        dcmTag: 00100040
+        dcmProperty: LocalAET=DCM4CHEE 
 
         dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationPeriodOnNotFound
-        dcmPatientVerificationPeriodOnNotFound: P1W
-        -
-
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationRetryInterval
-        dcmPatientVerificationRetryInterval: PT1H
-        -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationMaxRetries
-        dcmPatientVerificationMaxRetries: 10
-        -        
-
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationMaxStaleness
-        dcmPatientVerificationMaxStaleness: PT2H
-        -
-        
-        dn: dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org
-        changetype: modify
-        add: dcmPatientVerificationAdjustIssuerOfPatientID
+        objectClass: dicomDevice
+        objectClass: dcmDevice
+        objectClass: dcmArchiveDevice
+        dcmPDQServiceID: Test PDQ
+        dcmPatientVerificationPollingInterval: PT1M
+        dcmPatientVerificationFetchSize: 150
         dcmPatientVerificationAdjustIssuerOfPatientID: TRUE
-        -
-		
-   and import it to the LDAP Server by using the _ldapmodify_ command line utility.
+        dcmPatientVerificationPeriod: P1D
+        dcmPatientVerificationPeriodOnNotFound: P1W
+        dcmPatientVerificationRetryInterval: PT1H
+        dcmPatientVerificationMaxRetries: 10
+        dcmPatientVerificationMaxStaleness: PT2H
+        
+with help of [Apache Directory Studio](https://directory.apache.org/studio/) or [LDAP Command Line Tools](https://ldap.com/ldap-tools/)
 
-- or use the _Add Attribute..._ and _Add Value..._ function of [Apache Directory Studio](https://directory.apache.org/studio/) 
-to add attributes on Device level (e.g.: `dicomDeviceName=dcm4chee-arc`) in the Archive Configuration. 
+For the configuration to be effective - if configured using ldif snippet - use archive UI to reload the configuration.
+- Accessible from _Configuration_ page - _Control_ tab
 
-One may refer to [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html#id1) 
-to understand the description of attributes.
+## References
 
-Go to the Control tab on Configuration page in archive UI and reload the configuration.
+### DICOM Conformance Statement
+
+- [Archive Device](http://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/archiveDevice.html)
+- [PDQ Service](https://dcm4chee-arc-cs.readthedocs.io/en/latest/networking/config/pdqService.html)
+
+### HL7 based PDQ
+
+#### IHE (Integrating the Health Enterprise) - ITI (IT Infrastructure) framework
+- [Patient Demographics Query ITI-21](https://profiles.ihe.net/ITI/TF/Volume2/ITI-21.html)
+
+#### HL7
+- [HL7 v2.5.1 - CH_05 - Query QBP_Q22 - Find Candidates Query](https://hl7-definition.caristix.com/v2/HL7v2.5.1/TriggerEvents/QBP_Q22)
+
+### FHIR based PDQ
+
+#### IHE (Integrating the Health Enterprise) - ITI (IT Infrastructure) framework
+- [Mobile Patient Demographics Query ITI-78](https://profiles.ihe.net/ITI/PDQm/ITI-78.html)
+
+#### HL7 FHIR
+- [REST API](http://hl7.org/fhir/http.html)
+
+#### Open Source FHIR Patient Demographics Supplier
+- [HAPI FHIR Server](https://github.com/smart-on-fhir/hapi)
 
 ## Testing
 
-### DICOM PDQ Service
+### DICOM PDQ Service - Scheduler triggered patient verification
 
 Verify patient verification in Wildfly logs, after the configured `Patient Verification Polling Interval` is lapsed 
 
@@ -147,7 +119,7 @@ Patient verification is not done if the patient in local archive is not present 
 not found at PDQService{id=testPDQ, uri=pdq-dicom:TEST} - no verification
 ````
 
-### HL7 PDQ Service
+### HL7 PDQ Service - Scheduler triggered patient verification
 
 Start [hl7rcv tool](https://github.com/dcm4che/dcm4che/blob/master/dcm4che-tool/dcm4che-tool-hl7rcv/README.md) with `-x` 
 option (specifying stylesheet) to generate response by applying specified stylesheet.
@@ -185,3 +157,68 @@ PID|||PDQ-4711^^^DCM4CHE-TEST&1.2.40.0.13.1.1.999&ISO||DOE^JOHN||19471111|M|||ST
 
 10:43:48,006 INFO  - Close connection Socket[addr=/127.0.0.1,port=38415,localport=2576]
 ````
+
+### FHIR HL7 PDQ Service - User triggered patient verification
+
+- Start [HAPI server](https://github.com/smart-on-fhir/hapi) using [Docker](https://docs.docker.com/get-docker/)
+  ````
+  $ docker run -it -p 8780:8080 -d smartonfhir/hapi-5:r4-synthea
+  ````
+- HAPI server UI can be accessed at
+  ````
+  http://localhost:8780/hapi-fhir-jpaserver
+  ````
+- For querying demographics of a patient, user should know the patient identifier and issuer of patient present in external 
+  patient demographics supplier. In order get above information, query HAPI server directly using [curl](https://curl.se/)
+  ````
+  $ curl http://localhost:8780/hapi-fhir-jpaserver/fhir/Patient?_format=xml | grep -B2 '</identifier>' | head
+  ````
+  resulting in response as
+  ````
+                 <system value="https://github.com/synthetichealth/synthea"/>
+               <value value="e925b0f3-8006-43f6-aa31-94bd215e55e7"/>
+            </identifier>
+  --
+  <system value="http://hospital.smarthealthit.org"/>
+  <value value="e925b0f3-8006-43f6-aa31-94bd215e55e7"/>
+  </identifier>
+  --
+  <system value="http://hl7.org/fhir/sid/us-ssn"/>
+  <value value="999-22-1962"/>
+  ````
+- Use the returned patient identifier and system value as issuer of patient identifier in archive's [Query Patient Demographics](https://petstore.swagger.io/index.html?url=https://raw.githubusercontent.com/dcm4che/dcm4chee-arc-light/master/dcm4chee-arc-ui2/src/swagger/openapi.json#/PDQ-RS/queryPatientDemographics) 
+  service using [curl](https://curl.se/).
+  ````
+  curl -v -X GET 'http://localhost:8880/dcm4chee-arc/pdq/testHAPI/patients/e925b0f3%2D8006%2D43f6%2Daa31%2D94bd215e55e7%5E%5E%5Ehttps%3A%2F%2Fgithub%2Ecom%2Fsynthetichealth%2Fsynthea'
+  Note: Unnecessary use of -X or --request, GET is already inferred.
+  *   Trying 127.0.0.1:8880...
+  * Connected to localhost (127.0.0.1) port 8880 (#0)
+  > GET /dcm4chee-arc/pdq/testHAPI/patients/e925b0f3%2D8006%2D43f6%2Daa31%2D94bd215e55e7%5E%5E%5Ehttps%3A%2F%2Fgithub%2Ecom%2Fsynthetichealth%2Fsynthea HTTP/1.1
+  > Host: localhost:8880
+  > User-Agent: curl/7.81.0
+  > Accept: */*
+  >
+  * Mark bundle as not supporting multiuse
+  < HTTP/1.1 200 OK
+  < Cache-Control: no-cache
+  < Access-Control-Allow-Headers: origin, content-type, accept, authorization
+  < Access-Control-Expose-Headers: content-type, warning
+  < Date: Fri, 10 Jun 2022 20:37:50 GMT
+  < Connection: keep-alive
+  < Access-Control-Allow-Origin: *
+  < Access-Control-Allow-Credentials: true
+  < Transfer-Encoding: chunked
+  < Content-Type: application/dicom+json
+  < Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS, HEAD
+  <
+  {"00100010":{"vr":"PN","Value":[{"Alphabetic":"Koepp^Abdul^^Mr."}]},"00100020":{"vr":"LO","Value":["e925b0f3-8006-43f6-aa31-94bd215e55e7"]},
+  "00100021":{"vr":"LO","Value":["https://github.com/synthetichealth/synthea"]},"00100030":{"vr":"DA","Value":["19541002"]},
+  "00100040":{"vr":"CS","Value":["M"]},"00101002":{"vr":"SQ","Value":[{"00100020":{"vr":"LO","Value":["e925b0f3-8006-43f6-aa31-94bd215e55e7"]},
+  "00100021":{"vr":"LO","Value":["http://hospital.smarthealthit.org"]},"00100024":{"vr":"SQ","Value":[{"00400035":{"vr":"CS","Value":["MR"]}}]}},
+  {"00100020":{"vr":"LO","Value":["999-22-1962"]},"00100021":{"vr":"LO","Value":["http://hl7.org/fhir/sid/us-ssn"]},
+  "00100024":{"vr":"SQ","Value":[{"00400035":{"vr":"CS","Value":["SS"]}}]}},{"00100020":{"vr":"LO","Value":["S99942380"]},
+  "00100021":{"vr":"LO","Value":["urn:oid:2.16.840.1.113883.4.3.25"]},"00100024":{"vr":"SQ","Value":[{"00400035":{"vr":"CS","Value":["DL"]}}]}},
+  {"00100020":{"vr":"LO","Value":["X45815551X"]},"00100021":{"vr":"LO","Value":["http://standardhealthrecord.org/fhir/StructureDefinition/passportNumber"]},
+  "00100024":{"vr":"SQ","Value":[{"00400035":{"vr":"CS","Value":["PPN"]}}]}}]},"00101040":{"vr":"LO","Value":["313 Lockman Row Suite 4^^Peabody^Massachusetts^01940^US^"]},
+  "00101060":{"vr":"PN","Value":[{"Alphabetic":"Aiko Jacobs"}]}}
+  ````

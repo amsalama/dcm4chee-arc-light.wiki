@@ -124,7 +124,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Audit Record Repository]]
 - [[Default Scheduled Station for HL7 Order Messages]]
 - [[HL7 Receiver]]
-- [[Web Application(s)]]
+- [[Web Application]]
 
 ### Archive Device (extension to `Device Extension`)
 - [[AE Title(s) of the Archive]]

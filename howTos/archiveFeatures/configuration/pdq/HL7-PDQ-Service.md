@@ -1,10 +1,10 @@
-A HL7 PDQ Service searches for patient demographics for patient(s) available on an external patient demographics suppliers 
+A HL7 PDQ Service searches for patient demographics for patient(s) available on an external patient demographics supplier 
 capable of receiving HL7 Patient Demographics Query messages.
 
 ## Configuration
 
 - Ensure to create a [[HL7 Receiver]] for external patient demographics supplier.
-- Configure a specific HL7 application in archive acting as Sending Application and Facility. (Avaailable at
+- Configure a specific HL7 application in archive acting as Sending Application and Facility. (Available at
   `Menu -> Configuration -> Devices -> dcm4chee-arc -> Extensions -> Edit extension -> Device Extension -> Child Objects 
   -> HL7 Applications`)
 
