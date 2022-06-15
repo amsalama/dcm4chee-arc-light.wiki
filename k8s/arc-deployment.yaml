@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.26.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -32,7 +32,7 @@ spec:
             - name: LDAP_URL
               value: ldap://ldap:389
             - name: AUTH_SERVER_URL
-              value: https://test-ng:8843/auth
+              value: https://test-ng:8843
             - name: WILDFLY_CHOWN
               value: /opt/wildfly/standalone /storage
             - name: WILDFLY_WAIT_FOR

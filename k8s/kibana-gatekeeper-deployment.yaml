@@ -28,7 +28,7 @@ spec:
             - name: PROXY_UPSTREAM_URL
               value: http://kibana:5601
             - name: PROXY_DISCOVERY_URL
-              value: https://test-ng:8843/auth/realms/dcm4che
+              value: https://test-ng:8843/realms/dcm4che
             - name: PROXY_CLIENT_ID
               value: kibana
             - name: PROXY_CLIENT_SECRET

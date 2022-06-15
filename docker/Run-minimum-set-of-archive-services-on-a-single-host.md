@@ -44,7 +44,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -p 389:389 \
                -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
                -v /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d \
-               -d dcm4che/slapd-dcm4chee:2.6.0-26.0
+               -d dcm4che/slapd-dcm4chee:2.6.2-26.1
     ```
     
     Publishing ldap port `389` from the container to the host by `-p 389:389` enables to access the LDAP server also by
@@ -139,7 +139,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.26.0
+               -d dcm4che/dcm4chee-arc-psql:5.26.1
     ```
 
     ```
@@ -220,15 +220,17 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Check the Wildfly server log if the Archive started successfully:
     ```console
-    $ tail -f /var/local/dcm4chee-arc/wildfly/log/server.log 
-    2019-12-20 17:18:47,070 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
-    2019-12-20 17:18:47,080 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
-    2019-12-20 17:18:47,081 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
-    2019-12-20 17:18:47,650 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.26.0-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.26.0-psql.ear")
-    2019-12-20 17:18:47,967 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
-    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://0.0.0.0:9990/management and https://0.0.0.0:9993/management
-    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://0.0.0.0:9990 and https://0.0.0.0:9993
-    2019-12-20 17:18:48,138 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 18.0.1.Final (WildFly Core 10.0.3.Final) started in 21657ms - Started 3968 of 4211 services (552 services are lazy, passive or on-demand)
+   $ tail -f /var/local/dcm4chee-arc/wildfly/log/server.log
+    2022-06-09 14:03:58,946 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
+    2022-06-09 14:03:58,946 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2575
+    2022-06-09 14:03:59,048 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
+    2022-06-09 14:03:59,048 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
+    2022-06-09 14:03:59,211 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 46) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.26.1-secure.war" (runtime-name : "dcm4chee-arc-ui2-5.26.1-secure.war")
+    2022-06-09 14:03:59,211 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 46) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.26.1-psql-secure.ear" (runtime-name : "dcm4chee-arc-ear-5.26.1-psql-secure.ear")
+    2022-06-09 14:03:59,238 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+    2022-06-09 14:03:59,246 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) started in 10685ms - Started 2819 of 3031 services (446 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc-oidc.xml
+    2022-06-09 14:03:59,248 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0062: Http management interface listening on http://0.0.0.0:9990/management and https://0.0.0.0:9993/management
+    2022-06-09 14:03:59,248 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0053: Admin console listening on http://0.0.0.0:9990 and https://0.0.0.0:9993
     ```  
 
 5. ##### (Optional) Send CT images to the Archive using [dcm4che/dcm4che-tools](https://github.com/dcm4che-dockerfiles/dcm4che-tools)
@@ -288,7 +290,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.0-26.0
+        image: dcm4che/slapd-dcm4chee:2.6.2-26.1
         logging:
           driver: json-file
           options:
@@ -313,7 +315,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.26.0
+        image: dcm4che/dcm4chee-arc-psql:5.26.1
         logging:
           driver: json-file
           options:

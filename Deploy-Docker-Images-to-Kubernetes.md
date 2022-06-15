@@ -449,7 +449,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.0-26.0
+          image: dcm4che/slapd-dcm4chee:2.6.2-26.1
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
@@ -839,7 +839,7 @@ microk8s kubectl apply -f keycloak-service.yaml
 ### Register Keycloak Gatekeeper as OIDC client in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-`https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
+`https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
 the node exposing Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
 the URL.
@@ -895,7 +895,7 @@ spec:
             - name: PROXY_UPSTREAM_URL
               value: http://kibana:5601
             - name: PROXY_DISCOVERY_URL
-              value: https://test-ng:8843/auth/realms/dcm4che
+              value: https://test-ng:8843/realms/dcm4che
             - name: PROXY_CLIENT_ID
               value: kibana
             - name: PROXY_CLIENT_SECRET
@@ -930,7 +930,7 @@ to the hostname of the node running Keycloak Gatekeeper.
 Adjust
 ```yaml
             - name: PROXY_DISCOVERY_URL
-              value: https://test-ng:8843/auth/realms/dcm4che
+              value: https://test-ng:8843/realms/dcm4che
 ```
 to the hostname of the node running Keycloak.
 
@@ -998,7 +998,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: arc
-          image: dcm4che/dcm4chee-arc-psql:5.26.0-secure
+          image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
           env:
             - name: HTTP_PORT
               value: "8080"
@@ -1011,7 +1011,7 @@ spec:
             - name: LDAP_URL
               value: ldap://ldap:389
             - name: AUTH_SERVER_URL
-              value: https://test-ng:8843/auth
+              value: https://test-ng:8843
             - name: WILDFLY_CHOWN
               value: /opt/wildfly/standalone /storage
             - name: WILDFLY_WAIT_FOR
@@ -1076,7 +1076,7 @@ to the hostname of the node running the archive.
 Adjust
 ```yaml
             - name: AUTH_SERVER_URL
-              value: https://test-ng:8843/auth
+              value: https://test-ng:8843
 ```
 to the hostname of the node running Keycloak.
 
@@ -1146,7 +1146,7 @@ microk8s kubectl apply -f arc-service.yaml
 ### Register the Archive UI as OIDC client in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-`https://test-ng:8843/auth/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
+`https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
 the node exposing the Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
@@ -1193,8 +1193,8 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     elasticsearch       1/1     1            1           35m   elasticsearch       elasticsearch:7.17.0                      app=elasticsearch
     db                  1/1     1            1           24m   db                  dcm4che/postgres-dcm4chee:14.2-26         app=db
     kibana              1/1     1            1           30m   kibana              kibana:7.17.0                             app=kibana
-    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.6.0-26.0         app=ldap
-    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.26.0-secure   app=arc
+    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.6.2-26.1         app=ldap
+    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.26.1-secure   app=arc
     mariadb             1/1     1            1           24m   mariadb             mariadb:10.7.1                            app=mariadb
     kibana-gatekeeper   1/1     1            1           4m    kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
     ```

@@ -162,21 +162,21 @@ device and AE specific configuration](https://github.com/dcm4che/dcm4chee-arc-li
     the previous versions, e.g.:
         ```
         > $ cd $DCM4CHEE_ARC/ldap
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.24.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.24.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-IOCM_REGULAR_USE-5.24.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.24.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.24.1.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.25.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-AS_RECEIVED-5.26.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-DCM4CHEE-5.26.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-IOCM_REGULAR_USE-5.26.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.26.0.ldif
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-storescp-5.26.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.24.1/update-dev-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.24.1/update-AS_RECEIVED-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.24.1/update-IOCM_REGULAR_USE-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.24.1/update-DCM4CHEE-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.24.1/update-storescp-5.24.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.25.0/update-dev-5.25.0.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-AS_RECEIVED-5.26.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-DCM4CHEE-5.26.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-IOCM_REGULAR_USE-5.26.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-dev-5.26.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-storescp-5.26.1.ldif
         ```
         before one can update the LDAP configuration for the current version by:
         ```
-        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f update-dev-5.26.1.ldif
+        > $ ldapmodify -xW -Dcn=admin,dc=dcm4che,dc=org -f 5.26.1/update-dev-5.26.1.ldif
         Enter LDAP Password:
         modifying entry "dicomDeviceName=dcm4chee-arc,cn=Devices,cn=DICOM Configuration,dc=dcm4che,dc=org"
         :

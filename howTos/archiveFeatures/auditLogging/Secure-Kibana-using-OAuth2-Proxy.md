@@ -51,9 +51,9 @@ services:
       OAUTH2_PROXY_AUTH_LOGGING: "true"
       OAUTH2_PROXY_SCOPE: openid
       OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-      OAUTH2_PROXY_LOGIN_URL: "https://<docker-host>:8843/auth/realms/dcm4che/protocol/openid-connect/auth"
-      OAUTH2_PROXY_REDEEM_URL: "https://<docker-host>:8843/auth/realms/dcm4che/protocol/openid-connect/token"
-      OAUTH2_PROXY_VALIDATE_URL: "https://<docker-host>:8843/auth/realms/dcm4che/protocol/openid-connect/userinfo"
+      OAUTH2_PROXY_LOGIN_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/auth"
+      OAUTH2_PROXY_REDEEM_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/token"
+      OAUTH2_PROXY_VALIDATE_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/userinfo"
       OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8743/oauth2/callback"
       OAUTH2_PROXY_CLIENT_ID: oauth2proxy-kibana
       OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d

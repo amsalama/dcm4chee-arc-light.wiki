@@ -139,7 +139,7 @@ to JDK truststore
   - Replace the paths for `keystore` and `truststore` with your keystore (in Keycloak configuration) and truststore (of JDK) locations respectively. 
 - Login to Keycloak admin console at and create a Keycloak admin user eg. `admin\admin`
     ````
-    https://<keycloak-host>:8843/auth/
+    https://<keycloak-host>:8843/
     ````
 - Go to the `Administration console` and login with the user you created above. 
 - Add a new realm and name it as `dcm4che`.
@@ -488,7 +488,7 @@ bit and Mac OS X caused by missing native components for these platforms):
     ````
     [standalone@localhost:9990 /] /system-property=super-user-role:add(value=admin)
     [standalone@localhost:9990 /] /system-property=realm-name:add(value=dcm4che)
-    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=https://<keycloak-host>:8843/auth)
+    [standalone@localhost:9990 /] /system-property=auth-server-url:add(value=https://<keycloak-host>:8843)
     ````
   - To enable archive UI login with `https` as well, configure the following : 
       ````
@@ -523,7 +523,7 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Restart your archive and deploy 
@@ -545,8 +545,8 @@ or [Secured UI and Secured RESTful services](#Secured-UI-and-Secured-RESTful-ser
 
 - Add Keycloak Standalone Server specific settings to your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-ui2-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-ui,auth-server-url=https://<keycloak-host>:8843,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=dcm4chee-arc-war-5.x.x-secure.war/:add(realm=dcm4che,resource=dcm4chee-arc-rs,auth-server-url=https://<keycloak-host>:8843,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 - Also note in the above step, for `dcm4chee-arc-rs` we have `bearer-only` as `true`. This means that if any application, 
@@ -572,8 +572,8 @@ The Archive UI (as a Client) handles this case already.
 
 - Add `wildfly-console` and `wildfly-management` to Keycloak Standalone Server subsystem in your DCM4CHEE Archive's Wildfly as shown below
     ````
-    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
-    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843/auth,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
+    /subsystem=keycloak/secure-deployment=wildfly-console/:add(realm=dcm4che,resource=wildfly-console,auth-server-url=https://<keycloak-host>:8843,ssl-required=external,public-client=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true)
+    /subsystem=keycloak/secure-deployment=wildfly-management/:add(realm=dcm4che,resource=wildfly-management,auth-server-url=https://<keycloak-host>:8843,ssl-required=external,bearer-only=true,truststore=/home/vrinda/work/secure/wildfly-24.0.1.Final/standalone/configuration/keystores/cacerts.p12,truststore-password=secret,allow-any-hostname=true) 
     ````
   - Replace `truststore` path pointing to your truststore location in archive's wildfly.
 Sign out, before verifying that accessing the WildFly Administration Console at `http://<archive-host>:9990` or

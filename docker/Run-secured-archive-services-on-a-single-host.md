@@ -22,7 +22,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 1. ##### Create an user-defined bridge network
 
     ```
-    $ docker network create dcm4chee_default
+    $ docker network create dcm4chee_network
     ```
 
 2. ##### Start OpenLDAP Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-openldap-server).
@@ -31,58 +31,87 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Launch a container providing preconfigured Keycloak Authentication Server into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name keycloak \
-               -p 8880:8880 \
+    $ docker run --network=dcm4chee_network --name keycloak \
                -p 8843:8843 \
-               -p 8990:8990 \
-               -p 8993:8993 \
-               -e HTTP_PORT=8880 \
-               -e HTTPS_PORT=8843 \
-               -e MANAGEMENT_HTTP_PORT=8990 \
-               -e MANAGEMENT_HTTPS_PORT=8993 \
+               -e KC_HTTPS_PORT=8843 \
+               -e KC_HOSTNAME=<docker-host> \
+               -e KEYCLOAK_ADMIN=admin \
+               -e KEYCLOAK_ADMIN_PASSWORD=changeit \
+               -e KC_LOG=file \
+               -e KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI=true \
+               -e ARCHIVE_HOST=<docker-host> \
                -e KEYCLOAK_WAIT_FOR=ldap:389 \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
-               -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone \
-               -d dcm4che/keycloak:16.1.1
+               -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
+               -d dcm4che/keycloak:18.0.0
     ```
 
     ```
-    -p 8880:8880 \
     -p 8843:8843 \
-    -p 8990:8990 \
-    -p 8993:8993 \
     ```
-    publishes the http (`8880`) and https (`8843`) port of Keycloak and the http (`8990`) and https (`8843`) port of the
-    WildFly Administration Console from the container to the host to enable connections from external http(s) clients
-    to WildFly.
+    publishes the https (`8843`) port of Keycloak from the container to the host to enable connections from
+    external https clients to Keycloak.
 
-    That port numbers are set by:
+    The port number is set by:
     ```
-    -e HTTP_PORT=8880 \
-    -e HTTPS_PORT=8843 \
-    -e MANAGEMENT_HTTP_PORT=8990 \
-    -e MANAGEMENT_HTTPS_PORT=8993 \
-     ```
-    to avoid collisions with the http(s) ports used by Wildfly with the deployed dcm4che Archive 5 application by default.
+    -e KC_HTTPS_PORT=8843 \
+    ```
+    to avoid collisions with the https port used by Wildfly with the deployed dcm4che Archive 5 application by default.
 
-    If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for theLDAP server container, you have to set
+    ```
+    -e KC_HOSTNAME=<docker-host> \
+    ```
+    specifies the public host name of the Keycloak server.
+
+    ```
+    -e KC_HTTP_RELATIVE_PATH=/auth \
+    ```
+    specifies the path to '/auth' for serving resources, matching the context path of previous Wildfly based Keycloak Server.
+
+    ```
+    -e KEYCLOAK_ADMIN=admin \
+    -e KEYCLOAK_ADMIN_PASSWORD=changeit \
+    ```
+    is required to create an admin account to be able to login to the admin console of the Keycloak master
+    realm at `https://${KC_HOSTNAME}:${KC_HTTPS_PORT}[/${KC_HTTP_RELATIVE_PATH}]`. Once the first user with
+    administrative rights exists, you may use the UI to change the password or create additional admin users
+    and/or delete that initial admin user.
+
+    ```
+    KC_LOG=file
+    ```
+    enables logging to file `/opt/keycloak/data/keycloak.log`, instead of logging to the standard output.
+
+    ```
+    KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI=true
+    ```
+    enables legacy `redirect_uri` query parameter for logout - required for logout by UI of current archive version (5.26.1).
+
+    If you set the environment variables `LDAP_BASE_DN`, `LDAP_ROOTPASS` for the LDAP server container, you have to set
     that environment variables also for the Keycloak container. Otherwise Keycloak will fail to connect to the LDAP
-    Server. 
+    Server.
+
+    ```
+    -e ARCHIVE_HOST=<docker-host> \
+    ```
+    specify the public hostname of the archive device referred by OIDC Keycloak clients for securing the UI
+    and the Wildfly Administration Console of the archive initialized on first startup. You have to replace
+    _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
     `-e KEYCLOAK_WAIT_FOR=ldap:389` delays the start of Keycloak until OpenLDAP is listening on the specified port,
     which prevents error on restart of all containers caused by failures to connect LDAP by Keycloak, before
     OpenLDAP slapd is ready to accept connections.
 
     For further available environment variables of the Keycloak container see
-    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
+    https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables.
 
     Bind mount `-v /etc/localtime:/etc/localtime:ro` and `-v /etc/timezone:/etc/timezone:ro` duplicates your
     host timezone inside the container. Otherwise the container timezone is UTC. **Attention:** If there is no
     `/etc/timezone` on your host, you have to create one (e.g.: `$ echo "Europe/Vienna" > /etc/timezone`) before
     launching the container, otherwise the container will not start.
     
-    Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone` takes care to store the Keycloak server
+    Bind mount `-v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data` takes care to store the Keycloak server
     configuration in the specified host directory. It is initialized on first container start-up if it is not already
     present in the specified host directory. That ensures that the data does not get lost on deletion and re-creation
     of the Keycloak Server container.
@@ -94,24 +123,21 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     the host name and which is signed by a trusted issuer in a keystore file in [PKCS #12](https://en.wikipedia.org/wiki/PKCS_12)
     or [Java KeyStore (JKS)](https://www.pixelstech.net/article/1409966488-Different-types-of-keystore-in-Java----JKS)
     format, bind mount the file or its containing directory into the container, and refer it by environment variable
-    [KEYSTORE](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#keystore).
-
-    For further available environment variables of the Keycloak container see
-    https://github.com/dcm4che-dockerfiles/keycloak#environment-variables.
+    [KC_HTTPS_KEY_STORE_FILE](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_https_key_store_file).
 
     Check the Keycloak server log if Keycloak started successfully:
     ```console
-    $ tail -f /var/local/dcm4chee-arc/keycloak/log/server.log 
-    2017-09-05 12:04:10,812 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002210: Adding provider singleton org.keycloak.services.util.ObjectMapperResolver from Application class org.keycloak.services.resources.KeycloakApplication
-    2017-09-05 12:04:10,812 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.WelcomeResource from Application class org.keycloak.services.resources.KeycloakApplication
-    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.RealmsResource from Application class org.keycloak.services.resources.KeycloakApplication
-    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.ServerVersionResource from Application class org.keycloak.services.resources.KeycloakApplication
-    2017-09-05 12:04:10,813 INFO  [org.jboss.resteasy.resteasy_jaxrs.i18n] (ServerService Thread Pool -- 57) RESTEASY002220: Adding singleton resource org.keycloak.services.resources.admin.AdminRoot from Application class org.keycloak.services.resources.KeycloakApplication
-    2017-09-05 12:04:10,892 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 57) WFLYUT0021: Registered web context: /auth
-    2017-09-05 12:04:10,914 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 47) WFLYSRV0010: Deployed "keycloak-server.war" (runtime-name : "keycloak-server.war")
-    2017-09-05 12:04:10,979 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://0.0.0.0:8990/management
-    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://0.0.0.0:8990
-    2017-09-05 12:04:10,980 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: Keycloak 3.4.0.Final (WildFly Core 2.0.10.Final) started in 11406ms - Started 450 of 825 services (562 services are lazy, passive or on-demand)
+    $ tail -f /var/local/dcm4chee-arc/keycloak/log/keycloak.log 
+    2022-06-09 16:06:19,360 INFO  [org.jgroups.protocols.pbcast.GMS] (keycloak-cache-init) 875d7be6d885-1337: no members discovered after 2002 ms: creating cluster as coordinator
+    2022-06-09 16:06:19,369 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000094: Received new cluster view for channel ISPN: [875d7be6d885-1337|0] (1) [875d7be6d885-1337]
+    2022-06-09 16:06:19,373 INFO  [org.infinispan.CLUSTER] (keycloak-cache-init) ISPN000079: Channel `ISPN` local address is `875d7be6d885-1337`, physical addresses are `[172.21.0.3:44392]`
+    2022-06-09 16:06:19,873 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: 875d7be6d885-1337, Site name: null
+    2022-06-09 16:06:19,935 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+    2022-06-09 16:06:22,169 INFO  [org.keycloak.services] (main) KC-SERVICES0004: Imported realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.
+    2022-06-09 16:06:22,405 INFO  [org.keycloak.services] (main) KC-SERVICES0009: Added user 'admin' to realm 'master'
+    2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Keycloak 18.0.0 on JVM (powered by Quarkus 2.7.5.Final) started in 8.238s. Listening on: https://0.0.0.0:8843
+    2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Profile prod activated. 
+    2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, smallrye-metrics, vault, vertx]
     ```  
 
 4. ##### Start PostgreSQL Server as described in [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-postgresql-server).
@@ -120,7 +146,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Launch a container providing Wildfly with deployed dcm4che Archive 5 application into the created network, e.g:
     ```
-    $ docker run --network=dcm4chee_default --name arc \
+    $ docker run --network=dcm4chee_network --name arc \
                -p 8080:8080 \
                -p 8443:8443 \
                -p 9990:9990 \
@@ -132,20 +158,20 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e POSTGRES_DB=pacsdb \
                -e POSTGRES_USER=pacs \
                -e POSTGRES_PASSWORD=pacs \
+               -e AUTH_SERVER_URL=https://<docker-host>:8843 \
                -e WILDFLY_WAIT_FOR="ldap:389 db:5432" \
-               -e AUTH_SERVER_URL=https://<docker-host>:8843/auth \
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone \
-               -d dcm4che/dcm4chee-arc-psql:5.26.0-secure
+               -d dcm4che/dcm4chee-arc-psql:5.26.1-secure
     ```
     which differs from [Run minimum set of archive services on a single host](Run-minimum-set-of-archive-services-on-a-single-host#start-wildfly-with-deployed-dcm4che-archive-5-application)
     only by
-    - `-e AUTH_SERVER_URL=https://<docker-host>:8843/auth` - you have to replace _\<docker-host>_ by the hostname of
+    - `-e AUTH_SERVER_URL=https://<docker-host>:8843` - you have to replace _\<docker-host>_ by the hostname of
       the docker host, which must be resolvable by your DNS server - and
-    - `-d dcm4che/dcm4chee-arc-psql:5.26.0-secure` - to select the Docker image for the Archive with secured UI and
+    - `-d dcm4che/dcm4chee-arc-psql:5.26.1-secure` - to select the Docker image for the Archive with secured UI and
       secured RESTful services. If you want to secure the Archive UI without securing the RESTful services use
-      `-d dcm4che/dcm4chee-arc-psql:5.26.0-secure-ui` instead.
+      `-d dcm4che/dcm4chee-arc-psql:5.26.1-secure-ui` instead.
 
     If you set the environment variables `REALM_NAME` or `SSL_REQUIRED` for the Keycloak server container, you have to
     set that environment variables also for the Archive container. Otherwise the background out of band REST invocation
@@ -154,21 +180,20 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     If you want to run more than one Archive container, you have to specify different values for environment variable
     `UI_CLIENT_ID` (default: `dcm4chee-arc-ui`), and register each of the Archive UIs in Keycloak.
 
-6. ##### Register the Archive UI as OIDC client in Keycloak
+6. ##### Verify OIDC client for Archive UI in Keycloak
 
     Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-    `https://<docker-host>:8843/auth/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
+    `https://<docker-host>:8843/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    [Create an OIDC client](https://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with 
-    `dcm4chee-arc-ui` - or the value specified by environment variable `UI_CLIENT_ID` for the Archive container -
-    as `Client ID` and `https://<docker-host>:8443/dcm4chee-arc/ui2` as `Root URL`.
+    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for the Archive UI on first
+    startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+    [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
+    [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
+    [`ARCHIVE_HTTP_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_http_port) and
+    [`ARCHIVE_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_https_port):
 
-    If you want to be able to access the Archive UI also at `http://<docker-host>:8080/dcm4chee-arc/ui2`, you have to
-    add `http://<docker-host>:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://<docker-host>:8080` as
-    `Web Origin` in the client `Settings` tab:
- 
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
     Only users with role `user` are permitted to access the Archive UI and RESTful services. Depending on the
@@ -188,16 +213,17 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     Only users with all roles specified by client `realm-management` are permitted to access the Keycloak Administration 
     Console and perform administration changes.
 
-7. ##### Register the WildFly Administration Console as OIDC client in Keycloak
+7. ##### Verify OIDC client for Wildfly Administration Console in Keycloak
 
-    Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
+    Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-    You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
-    the Archive container - as `Client ID` and `https://<docker-host>:9993/console` as `Root URL`.
+    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates also another OIDC client for the Wildfly Administration
+    Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+    [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
+    [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
+    [`ARCHIVE_MANAGEMENT_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_management_https_port):
 
-    Because requests to the http (`9990`) port of the Wildfly Administration Console are redirected to the https (`9993`)
-    port, there is **no** need to add also `http://<docker-host>:9990/console` as `Valid Redirect URI` in the client
-    `Settings` tab.
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-wildfly-console.png)
 
     Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
 
@@ -263,7 +289,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     to allow full access to the Realm Admin Console of Keycloak and Wildfly Administration Console. If decoupling of 
     management functions is required by your application, log in to Keycloak Admin Console at 
-    `https://<docker-host>:8843/auth/admin/dcm4che/console` with `keycloak-admin` user and unassign `ADMINISTRATOR` and 
+    `https://<docker-host>:8843/admin/dcm4che/console` with `keycloak-admin` user and unassign `ADMINISTRATOR` and 
     `realm-management` client role mappings from `root` user. 
     
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-realm-management-roles-removed.png)
@@ -306,7 +332,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     You may delete the created bridge network by
     ```
-    $ docker network rm dcm4chee_default
+    $ docker network rm dcm4chee_network
     ```
 
 ## Use [Docker Compose](https://docs.docker.com/compose)
@@ -319,7 +345,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     version: "3"
     services:
       ldap:
-        image: dcm4che/slapd-dcm4chee:2.6.0-26.0
+        image: dcm4che/slapd-dcm4chee:2.6.2-26.1
         logging:
           driver: json-file
           options:
@@ -332,29 +358,28 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:16.1.1
+        image: dcm4che/keycloak:18.0.0
         logging:
           driver: json-file
           options:
             max-size: "10m"
         ports:
-          - "8880:8880"
           - "8843:8843"
-          - "8990:8990"
-          - "8993:8993"
         env_file: docker-compose.env
         environment:
-          HTTP_PORT: 8880
-          HTTPS_PORT: 8843
-          MANAGEMENT_HTTP_PORT: 8990
-          MANAGEMENT_HTTPS_PORT: 8993
+          KC_HTTPS_PORT: 8843
+          KC_HOSTNAME: <docker-host>
+          KEYCLOAK_ADMIN: admin
+          KEYCLOAK_ADMIN_PASSWORD: changeit
+          KC_LOG: file
+          KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI: "true"
           KEYCLOAK_WAIT_FOR: ldap:389
         depends_on:
           - ldap
         volumes:
           - /etc/localtime:/etc/localtime:ro
           - /etc/timezone:/etc/timezone:ro
-          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/standalone
+          - /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data
       db:
         image: dcm4che/postgres-dcm4chee:14.2-26
         logging:
@@ -369,7 +394,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /etc/timezone:/etc/timezone:ro
           - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
       arc:
-        image: dcm4che/dcm4chee-arc-psql:5.26.0-secure
+        image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
         ports:
           - "8080:8080"
           - "8443:8443"
@@ -393,6 +418,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
           - /var/local/dcm4chee-arc/storage:/storage
     ```
+   you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI
@@ -401,14 +427,14 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     POSTGRES_DB=pacsdb
     POSTGRES_USER=pacs
     POSTGRES_PASSWORD=pacs
-    AUTH_SERVER_URL=https://<docker-host>:8843/auth
+    AUTH_SERVER_URL=https://<docker-host>:8843
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
 
 3. ##### Create and start the 4 containers by invoking
     ```console
     $ docker-compose -p dcm4chee up -d
-    Creating network "dcm4chee_default" with the default driver
+    Creating network "dcm4chee_network" with the default driver
     Creating dcm4chee_db_1 ... 
     Creating dcm4chee_ldap_1 ... 
     Creating dcm4chee_db_1
@@ -453,5 +479,5 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
     Removing dcm4chee_keycloak_1 ... done
     Removing dcm4chee_ldap_1     ... done
     Removing dcm4chee_db_1       ... done
-    Removing network dcm4chee_default
+    Removing network dcm4chee_network
     ```

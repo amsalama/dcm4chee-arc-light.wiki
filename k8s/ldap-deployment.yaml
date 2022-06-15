@@ -20,7 +20,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: ldap
-          image: dcm4che/slapd-dcm4chee:2.6.0-26.0
+          image: dcm4che/slapd-dcm4chee:2.6.2-26.1
           env:
             - name: LDAP_URLS
               value: ldap:/// ldaps:///
