@@ -10,11 +10,5 @@ spec:
   externalIPs:
     - 192.168.2.145
   ports:
-    - name: http
-      port: 8880
     - name: https
       port: 8843
-    - name: management-http
-      port: 8990
-    - name: management-https
-      port: 8993

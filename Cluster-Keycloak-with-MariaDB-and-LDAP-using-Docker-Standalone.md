@@ -42,7 +42,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /var/local/dcm4chee-arc/ldap1:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd1.d:/etc/openldap/slapd.d
       mariadb:
-        image: mariadb:10.7.1
+        image: mariadb:10.7.3
         ports:
           - "3306:3306"
         environment:
@@ -51,8 +51,6 @@ shall be used by archive containers for its configurations and by the Keycloak c
           MYSQL_USER: keycloak
           MYSQL_PASSWORD: keycloak
         command:
-          - "--character-set-server=latin1"
-          - "--collation-server=latin1_swedish_ci"
           - "--log-bin"
           - "--log-basename=host1"
           - "--server-id=1"
@@ -162,7 +160,7 @@ shall be used by archive containers for its configurations and by the Keycloak c
           - /var/local/dcm4chee-arc2/ldap2:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc2/slapd2.d:/etc/openldap/slapd.d
       mariadb:
-        image: mariadb:10.4
+        image: mariadb:10.7.3
         ports:
           - "3306:3306"
         environment:

@@ -19,7 +19,7 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:15.1.0
+          image: dcm4che/keycloak:18.0.0
           env:
             - name: HTTP_PORT
               value: "8880"
@@ -53,10 +53,7 @@ spec:
             - secretRef:
                 name: ldap-secret
           ports:
-            - containerPort: 8880
             - containerPort: 8843
-            - containerPort: 8990
-            - containerPort: 8993
           volumeMounts:
             - name: localtime
               mountPath: /etc/localtime
@@ -65,7 +62,7 @@ spec:
               mountPath: /etc/timezone
               readOnly: true
             - name: keycloak
-              mountPath: /opt/keycloak/standalone
+              mountPath: /opt/keycloak/data
       volumes:
         - name: localtime
           hostPath:
