@@ -32,7 +32,7 @@ spec:
             - name: PROXY_CLIENT_ID
               value: kibana
             - name: PROXY_CLIENT_SECRET
-              value: 8f1de049-7876-43aa-b558-583c763598ec
+              value: oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
             - name: PROXY_ENCRYPTION_KEY
               value: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
           args:

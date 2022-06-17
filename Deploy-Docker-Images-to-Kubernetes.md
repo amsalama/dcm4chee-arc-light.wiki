@@ -4,11 +4,11 @@ Following steps describes how to deploy to a local Kubernetes Cluster provided b
 
 ### Install MicroK8s
 
-So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 20.04 LTS was tested:
+So far only [installation as Snap package](https://microk8s.io/docs) on Ubuntu 20.04.4 LTS was tested:
 
 1. Install Snap package
    ```
-   sudo snap install microk8s --classic --channel=1.21
+   sudo snap install microk8s --classic --channel=1.24/stable
    ```
 2. Join the group
    ```
@@ -82,6 +82,12 @@ microk8s join 192.168.2.145:25000/e27a206f7347358adb9719b1588694b8
     --from-literal=MYSQL_USER=keycloak \
     --from-literal=MYSQL_PASSWORD=keycloak \
     --from-literal=MYSQL_ROOT_PASSWORD=secret
+  ```
+- Keycloak, e.g.:
+  ```
+  microk8s kubectl create secret generic keycloak-secret \
+    --from-literal=KEYCLOAK_ADMIN=admin \
+    --from-literal=KEYCLOAK_ADMIN_PASSWORD=changeit
   ```
 
 ### Deploy Elasticsearch
@@ -633,13 +639,10 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: mariadb
-          image: mariadb:10.7.1
+          image: mariadb:10.7.3
           envFrom:
             - secretRef:
                 name: mariadb-secret
-          args:
-            - "--character-set-server=latin1"
-            - "--collation-server=latin1_swedish_ci"
           ports:
             - containerPort: 3306
           volumeMounts:
@@ -720,44 +723,54 @@ spec:
         kubernetes.io/hostname: test-ng
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:15.1.0
+          image: dcm4che/keycloak:18.0.0
           env:
-            - name: HTTP_PORT
-              value: "8880"
-            - name: HTTPS_PORT
-              value: "8843"
-            - name: MANAGEMENT_HTTP_PORT
-              value: "8990"
-            - name: MANAGEMENT_HTTPS_PORT
-              value: "8993"
             - name: LDAP_URL
-              value: ldap://ldap:389
-            - name: DB_VENDOR
-              value: mysql
-            - name: KEYCLOAK_DB_CONNECTION_URL
-              value: jdbc:mysql://mariadb:3306/keycloak
-            - name: KEYCLOAK_DB_USER
+              value: "ldap://ldap:389"
+            - name: ARCHIVE_HOST
+              value: "test-ng"
+            - name: KC_HOSTNAME
+              value: "test-ng"
+            - name: KC_HTTPS_PORT
+              value: "8843"
+            - name: KC_DB
+              value: mariadb
+            - name: KC_DB_URL_HOST
+              value: mariadb
+            - name: KC_DB_URL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-secret
+                  key: MYSQL_DATABASE
+            - name: KC_DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: mariadb-secret
                   key: MYSQL_USER
-            - name: KEYCLOAK_DB_PASSWORD
+            - name: KC_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mariadb-secret
                   key: MYSQL_PASSWORD
+            - name: KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI
+              value: "true"
+            - name: KC_LOG
+              value: file
+            - name: GELF_ENABLED
+              value: "true"
             - name: LOGSTASH_HOST
               value: logstash
+            - name: KIBANA_ROOT_URL
+              value: "https://test-ng:8643"
             - name: KEYCLOAK_WAIT_FOR
               value: ldap:636 mariadb:3306 logstash:8514
           envFrom:
             - secretRef:
                 name: ldap-secret
+            - secretRef:
+                name: keycloak-secret
           ports:
-            - containerPort: 8880
             - containerPort: 8843
-            - containerPort: 8990
-            - containerPort: 8993
           volumeMounts:
             - name: localtime
               mountPath: /etc/localtime
@@ -766,7 +779,7 @@ spec:
               mountPath: /etc/timezone
               readOnly: true
             - name: keycloak
-              mountPath: /opt/keycloak/standalone
+              mountPath: /opt/keycloak/data
       volumes:
         - name: localtime
           hostPath:
@@ -786,7 +799,24 @@ Adjust
       nodeSelector:
         kubernetes.io/hostname: test-ng
 ```
-to the hostname of the node running Keycloak.
+and
+```yaml
+      env:
+        - name: KC_HOSTNAME
+          value: "test-ng"
+```
+to the hostname of the node running Keycloak,
+```yaml
+      env:
+        - name: ARCHIVE_HOST
+          value: "test-ng"
+```
+to the hostname of the node running the archive and
+```yaml
+        - name: KIBANA_ROOT_URL
+          value: "https://test-ng:8643"
+```
+to the hostname of the node running Keycloak Gatekeeper for securing Kibana.
 
 To connect to the LDAP server via TLS, replace
 ```yaml
@@ -803,7 +833,7 @@ before invoking:
 microk8s kubectl apply -f keycloak-deployment.yaml
 ```
 
-To expose the Keycloak endpoints to external Web Browsers and other deployed applications - particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
+To expose the Keycloak endpoint to external Web Browsers and other deployed applications - particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
 ```yaml
 apiVersion: v1
 kind: Service
@@ -817,14 +847,8 @@ spec:
   externalIPs:
     - 192.168.2.145
   ports:
-    - name: http
-      port: 8880
     - name: https
       port: 8843
-    - name: management-http
-      port: 8990
-    - name: management-https
-      port: 8993
 ```
 Adjust
 ```yaml
@@ -836,7 +860,7 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply -f keycloak-service.yaml
 ```
 
-### Register Keycloak Gatekeeper as OIDC client in Keycloak
+##### Verify OIDC client for Keycloak Gatekeeper in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
@@ -844,22 +868,24 @@ the node exposing Keycloak endpoint(s). If you changed the default realm name: `
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
 the URL.
 
-[Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with (e.g.)
-`kibana` as `Client ID` and `https://test.ng:8643` as `Root URL`  - you have to replace `test-ng` by the
-hostname of the/a node exposing the Keycloak Gatekeeper endpoint. You may change the `Access Type` to
-`confidential` in the client `Settings` tab:
+Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for Keycloak Gatekeeper for
+securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+[`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
+[`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_client_secret) and
+[`KIBANA_ROOT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_root_url):
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
 
-and -  after saving by clicking the `Save` button - switch to the turning up `Credentials` tab and copy the
-`Secret` to for passing it as environment variable `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container as
-described [below](#deploy-keycloak-gatekeeper-securing-kibana).
+with Audience Token Mapper `audience`:
 
-As workaround for a [known issue in current Authentication Server](https://www.keycloak.org/docs/latest/securing_apps/index.html#known-issues)
-you also have to switch to the `Mappers` tab to create a `Protocol Mapper` with `Audience` as `Mapper Type`
-and the used `Client ID` (e.g.: `kibana`) as `Included Client Audience` with any (e.g.: `audience`) `Name`:
+[](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
+and Client Credential `changeit`:
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-secret.png)
+
+which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
+`PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
 
 ### Deploy Keycloak Gatekeeper securing Kibana
 
@@ -899,7 +925,7 @@ spec:
             - name: PROXY_CLIENT_ID
               value: kibana
             - name: PROXY_CLIENT_SECRET
-              value: 8f1de049-7876-43aa-b558-583c763598ec
+              value: oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
             - name: PROXY_ENCRYPTION_KEY
               value: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
           args:
@@ -937,9 +963,9 @@ to the hostname of the node running Keycloak.
 Adjust
 ```yaml
             - name: PROXY_CLIENT_SECRET
-              value: 8f1de049-7876-43aa-b558-583c763598ec
+              value: oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
 ```
-to the value copied from `Credentials` tab of the OIDC client for Keycloak Gatekeeper in Keycloak as described [above](#register-Keycloak-gatekeeper-as-oidc-client-in-keycloak).
+to the value copied from `Credentials` tab of the OIDC client for Keycloak Gatekeeper in Keycloak as described [above](#verify-oidc-client-for-keycloak-gatekeeper-in-keycloak).
 
 Invoke:
 ```
@@ -1143,36 +1169,34 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply -f arc-service.yaml
 ```
 
-### Register the Archive UI as OIDC client in Keycloak
+### Verify OIDC client for Archive UI in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
 the node exposing the Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-[Create an OIDC client](http://www.keycloak.org/docs/latest/server_admin/index.html#oidc-clients) with
-`dcm4chee-arc-ui` - or the value you specified as `UI_CLIENT_ID` for the Archive container - as `Client ID`
-and `https://test-ng:8443/dcm4chee-arc/ui2` as `Root URL` - replacing `test-ng` by the hostname of
-the/a node exposing the Archive endpoint(s).
-
-If you want to be able to access the Archive UI also at `http://test-ng:8080/dcm4chee-arc/ui2`, you have to
-add `http://test-ng:8080/dcm4chee-arc/ui2/*` as `Valid Redirect URI` and `http://test-ng:8080` as
-`Web Origin` in the client `Settings` tab:
+Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for the Archive UI on first
+startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+[`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
+[`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
+[`ARCHIVE_HTTP_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_http_port) and
+[`ARCHIVE_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_https_port):
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-dcm4chee-arc-ui.png)
 
 
-### Register the WildFly Administration Console as OIDC client in Keycloak
+### Verify OIDC client for Wildfly Administration Console in Keycloak
 
-Access to the [Wildfly Adminstration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting+Wildfly+Adminstration+Console+With+Keycloak).
+Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-You have to create another OIDC client with `wildfly-console` - or the value you specified as `WILDFLY_CONSOLE` for
-the Archive container - as `Client ID` and `https://test-ng:9993/console` as `Root URL` - replacing `test-ng` by the
-hostname of the/a node exposing the Archive endpoint(s).
+Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates also another OIDC client for the Wildfly Administration
+Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+[`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
+[`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
+[`ARCHIVE_MANAGEMENT_HTTPS_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_management_https_port):
 
-Because requests to the http (`9990`) port of the Wildfly Adminstration Console are redirected to the https (`9993`)
-port, there is **no** need to add also `http://test-ng:9993/console` as `Valid Redirect URI` in the client
-`Settings` tab.
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-wildfly-console.png)
 
 Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
 
@@ -1187,16 +1211,16 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     microk8s kubectl get deployments -o wide
     ```
     ```
-    NAME                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS          IMAGES                                    SELECTOR
-    logstash            1/1     1            1           31m   logstash            dcm4che/logstash-dcm4chee:7.17.0-14       app=logstash
-    keycloak            1/1     1            1           20m   keycloak            dcm4che/keycloak:15.1.0                   app=keycloak
-    elasticsearch       1/1     1            1           35m   elasticsearch       elasticsearch:7.17.0                      app=elasticsearch
-    db                  1/1     1            1           24m   db                  dcm4che/postgres-dcm4chee:14.2-26         app=db
-    kibana              1/1     1            1           30m   kibana              kibana:7.17.0                             app=kibana
-    ldap                1/1     1            1           27m   ldap                dcm4che/slapd-dcm4chee:2.6.2-26.1         app=ldap
-    arc                 1/1     1            1           19m   arc                 dcm4che/dcm4chee-arc-psql:5.26.1-secure   app=arc
-    mariadb             1/1     1            1           24m   mariadb             mariadb:10.7.1                            app=mariadb
-    kibana-gatekeeper   1/1     1            1           4m    kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
+    NAME                READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS          IMAGES                                    SELECTOR
+    elasticsearch       1/1     1            1           133m    elasticsearch       elasticsearch:7.17.0                      app=elasticsearch
+    logstash            1/1     1            1           130m    logstash            dcm4che/logstash-dcm4chee:7.17.0-14       app=logstash
+    kibana              1/1     1            1           129m    kibana              kibana:7.17.0                             app=kibana
+    ldap                1/1     1            1           127m    ldap                dcm4che/slapd-dcm4chee:2.6.2-26.1         app=ldap
+    db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.2-26         app=db
+    keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:18.0.0                   app=keycloak
+    mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
+    kibana-gatekeeper   1/1     1            1           9m56s   kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
+    arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.26.1-secure   app=arc
     ```
 
 - List all deployed Pods
@@ -1204,16 +1228,16 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     microk8s kubectl get pods -o wide
     ```
     ```
-    NAME                                 READY   STATUS    RESTARTS   AGE     IP            NODE      NOMINATED NODE   READINESS GATES
-    logstash-5b9bcb846-27hvt             1/1     Running   1          31m     10.1.136.17   test-ng   <none>           <none>
-    keycloak-86749b8464-l729m            1/1     Running   1          19m     10.1.136.15   test-ng   <none>           <none>
-    elasticsearch-9f6b78fb8-kc2gv        1/1     Running   1          34m     10.1.136.18   test-ng   <none>           <none>
-    db-59b5bd547d-69nsl                  1/1     Running   1          23m     10.1.136.19   test-ng   <none>           <none>
-    kibana-7cb796555f-hqxpt              1/1     Running   1          30m     10.1.136.21   test-ng   <none>           <none>
-    ldap-6cf9fdb69f-nlvng                1/1     Running   1          27m     10.1.136.23   test-ng   <none>           <none>
-    arc-774cb547d6-5bdb5                 1/1     Running   1          19m     10.1.136.24   test-ng   <none>           <none>
-    mariadb-686547dd68-lz9db             1/1     Running   1          23m     10.1.136.25   test-ng   <none>           <none>
-    kibana-gatekeeper-6b4db9d64d-qhv2r   1/1     Running   0          3m31s   10.1.136.26   test-ng   <none>           <none>
+    NAME                               READY   STATUS    RESTARTS      AGE     IP             NODE      NOMINATED NODE   READINESS GATES
+    mariadb-79cf85cf4b-jxr44           1/1     Running   0             56m     10.1.180.203   test-ng   <none>           <none>
+    keycloak-dbc99f676-pdhfz           1/1     Running   0             73m     10.1.180.202   test-ng   <none>           <none>
+    db-77c9898c5c-7vwrn                1/1     Running   0             128m    10.1.180.201   test-ng   <none>           <none>
+    elasticsearch-864965cf6d-4g9w2     1/1     Running   0             135m    10.1.180.197   test-ng   <none>           <none>
+    kibana-7ffbb4d769-hqb9w            1/1     Running   0             131m    10.1.180.199   test-ng   <none>           <none>
+    logstash-6bdc9b5c9c-znqm4          1/1     Running   0             132m    10.1.180.198   test-ng   <none>           <none>
+    ldap-55444979cb-cmrl9              1/1     Running   0             129m    10.1.180.200   test-ng   <none>           <none>
+    kibana-gatekeeper-77546fbb-gh9ds   1/1     Running   0             12m     10.1.180.204   test-ng   <none>           <none>
+    arc-845fdc847-b28qk                1/1     Running   0             8m34s   10.1.180.205   test-ng   <none>           <none>
     ```
 
 - List all Services
@@ -1222,16 +1246,16 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     ```
     ```
     NAME                TYPE        CLUSTER-IP       EXTERNAL-IP     PORT(S)                                                                     AGE     SELECTOR
-    kubernetes          ClusterIP   10.152.183.1     <none>          443/TCP                                                                     22h     <none>
-    elasticsearch       ClusterIP   None             <none>          9200/TCP,9300/TCP                                                           34m     app=elasticsearch
-    logstash            ClusterIP   None             <none>          12201/UDP,8514/UDP,8514/TCP,6514/TCP                                        31m     app=logstash
-    kibana              ClusterIP   None             <none>          3100/TCP                                                                    30m     app=kibana
-    ldap                ClusterIP   None             <none>          389/TCP,636/TCP                                                             27m     app=ldap
-    db                  ClusterIP   None             <none>          5432/TCP                                                                    24m     app=db
-    mariadb             ClusterIP   None             <none>          3306/TCP                                                                    24m     app=mariadb
-    keycloak            ClusterIP   10.152.183.163   192.168.2.145   8880/TCP,8843/TCP,8990/TCP,8993/TCP                                         17m     app=keycloak
-    kibana-gatekeeper   ClusterIP   10.152.183.103   192.168.2.145   8643/TCP                                                                    3m57s   app=kibana-gatekeeper
-    arc                 ClusterIP   10.152.183.36    192.168.2.145   8080/TCP,8443/TCP,9990/TCP,9993/TCP,11112/TCP,2762/TCP,2575/TCP,12575/TCP   3m48s   app=arc
+    kubernetes          ClusterIP   10.152.183.1     <none>          443/TCP                                                                     158m    <none>
+    elasticsearch       ClusterIP   None             <none>          9200/TCP,9300/TCP                                                           137m    app=elasticsearch
+    kibana              ClusterIP   None             <none>          3100/TCP                                                                    133m    app=kibana
+    ldap                ClusterIP   None             <none>          389/TCP,636/TCP                                                             131m    app=ldap
+    db                  ClusterIP   None             <none>          5432/TCP                                                                    130m    app=db
+    mariadb             ClusterIP   None             <none>          3306/TCP                                                                    128m    app=mariadb
+    logstash            ClusterIP   None             <none>          12201/UDP,8514/UDP,8514/TCP,6514/TCP                                        57m     app=logstash
+    keycloak            ClusterIP   10.152.183.115   192.168.2.145   8843/TCP                                                                    45m     app=keycloak
+    kibana-gatekeeper   ClusterIP   10.152.183.5     192.168.2.145   8643/TCP                                                                    13m     app=kibana-gatekeeper
+    arc                 ClusterIP   10.152.183.238   192.168.2.145   8080/TCP,8443/TCP,9990/TCP,9993/TCP,11112/TCP,2762/TCP,2575/TCP,12575/TCP   9m48s   app=arc
     ```
 
 - Alternatively deploy Kubernetes Dashbord

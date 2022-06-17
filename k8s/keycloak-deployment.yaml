@@ -21,37 +21,50 @@ spec:
         - name: keycloak
           image: dcm4che/keycloak:18.0.0
           env:
-            - name: HTTP_PORT
-              value: "8880"
-            - name: HTTPS_PORT
-              value: "8843"
-            - name: MANAGEMENT_HTTP_PORT
-              value: "8990"
-            - name: MANAGEMENT_HTTPS_PORT
-              value: "8993"
+            - name: ARCHIVE_HOST
+              value: "test-ng"
             - name: LDAP_URL
-              value: ldap://ldap:389
-            - name: DB_VENDOR
-              value: mysql
-            - name: KEYCLOAK_DB_CONNECTION_URL
-              value: jdbc:mysql://mariadb:3306/keycloak
-            - name: KEYCLOAK_DB_USER
+              value: "ldap://ldap:389"
+            - name: KC_HTTPS_PORT
+              value: "8843"
+            - name: KC_HOSTNAME
+              value: "test-ng"
+            - name: KC_DB
+              value: mariadb
+            - name: KC_DB_URL_HOST
+              value: mariadb
+            - name: KC_DB_URL_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: mariadb-secret
+                  key: MYSQL_DATABASE
+            - name: KC_DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: mariadb-secret
                   key: MYSQL_USER
-            - name: KEYCLOAK_DB_PASSWORD
+            - name: KC_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mariadb-secret
                   key: MYSQL_PASSWORD
+            - name: KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI
+              value: "true"
+            - name: KC_LOG
+              value: file
+            - name: GELF_ENABLED
+              value: "true"
             - name: LOGSTASH_HOST
               value: logstash
+            - name: KIBANA_ROOT_URL
+              value: "https://test-ng:8643"
             - name: KEYCLOAK_WAIT_FOR
               value: ldap:636 mariadb:3306 logstash:8514
           envFrom:
             - secretRef:
                 name: ldap-secret
+            - secretRef:
+                name: keycloak-secret
           ports:
             - containerPort: 8843
           volumeMounts:
