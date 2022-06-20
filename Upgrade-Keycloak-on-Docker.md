@@ -177,6 +177,11 @@ Creating keycloak_1 ... done
 
 **Note**: Replace _vrinda-pc_ with hostnames of your archive / keycloak.
 
+- [Upgrading from LDAP 2.4.57-23.3 (or lower)](#upgrading-from-ldap-2457-233-or-lower)
+- [Upgrading from LDAP 2.4.57-24.0 (or higher)](#upgrading-from-ldap-2457-240-or-higher)
+- [Upgrading from LDAP 2.4.57-23.3 (or lower) with externalized DB](#upgrading-from-ldap-2457-233-or-lower-with-externalized-db)
+- [Upgrading from LDAP 2.4.57-24.0 (or higher) with externalized DB](#upgrading-from-ldap-2457-240-or-higher-with-externalized-db)
+
 ### Upgrading from LDAP 2.4.57-23.3 (or lower)
 
 - Initialize account for default _admin_ user.
