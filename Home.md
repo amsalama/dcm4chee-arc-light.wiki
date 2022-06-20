@@ -5,6 +5,7 @@
 - Installing archive using Docker
   - [[Running on Docker]]
   - [[Upgrade on Docker]]
+    - [[Upgrade Keycloak on Docker]]
   - [[Deploy Docker Images to Kubernetes]]
 
 - Archive Conformance 
