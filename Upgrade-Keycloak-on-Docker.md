@@ -177,12 +177,14 @@ Creating keycloak_1 ... done
 
 **Note**: Replace _vrinda-pc_ with hostnames of your archive / keycloak.
 
+### Upgrade Steps based on previous LDAP version / DB backend
+
 - [Upgrading from LDAP 2.4.57-23.3 (or lower)](#upgrading-from-ldap-2457-233-or-lower)
 - [Upgrading from LDAP 2.4.57-24.0 (or higher)](#upgrading-from-ldap-2457-240-or-higher)
 - [Upgrading from LDAP 2.4.57-23.3 (or lower) with externalized DB](#upgrading-from-ldap-2457-233-or-lower-with-externalized-db)
 - [Upgrading from LDAP 2.4.57-24.0 (or higher) with externalized DB](#upgrading-from-ldap-2457-240-or-higher-with-externalized-db)
 
-### Upgrading from LDAP 2.4.57-23.3 (or lower)
+#### Upgrading from LDAP 2.4.57-23.3 (or lower)
 
 - Initialize account for default _admin_ user.
     ````
@@ -233,7 +235,7 @@ Creating keycloak_1 ... done
 - Login to account console at `http[s]://<KC_HOSTNAME>:<KC_HTTP[S]_PORT>/<KC_RELATIVE_PATH>/realms/dcm4che/account`. 
   User should be able to login and navigate to Personal Info section to edit account details.
 
-### Upgrading from LDAP 2.4.57-24.0 (or higher)
+#### Upgrading from LDAP 2.4.57-24.0 (or higher)
 
 - Initializing account for default users is not required, as the ldap images starting from _2.4.57-24.0_ already enables 
   it at startup. 
@@ -270,7 +272,7 @@ Creating keycloak_1 ... done
 - Login to account console at `http[s]://<KC_HOSTNAME>:<KC_HTTP[S]_PORT>/<KC_RELATIVE_PATH>/realms/dcm4che/account`.
   User should be able to login and navigate to Personal Info section to edit account details.
 
-### Upgrading from LDAP 2.4.57-23.3 (or lower) with externalized DB
+#### Upgrading from LDAP 2.4.57-23.3 (or lower) with externalized DB
 
 - Initialize account for default _admin_ user.
     ````
@@ -345,7 +347,7 @@ Creating keycloak_1 ... done
 - Login to account console at `http[s]://<KC_HOSTNAME>:<KC_HTTP[S]_PORT>/<KC_RELATIVE_PATH>/realms/dcm4che/account`.
   User should be able to login and navigate to Personal Info section to edit account details.
 
-### Upgrading from LDAP 2.4.57-24.0 (or higher) with externalized DB
+#### Upgrading from LDAP 2.4.57-24.0 (or higher) with externalized DB
 
 - Initializing account for default users is not required, as the ldap images starting from _2.4.57-24.0_ already enables
   it at startup.
