@@ -13,7 +13,7 @@ environment variables](https://github.com/dcm4che/dcm4chee-arc-light/issues/3658
 new Keycloak image can be found [here](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 
 Upgrade steps differ slightly depending upon which LDAP version one is upgrading from, as well as the type of DB backend 
-used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:18.0.0_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.2-26.1_)
+used for Keycloak. Ensure to upgrade to latest Keycloak (_dcm4che/keycloak:18.0.1_) and LDAP (_dcm4che/slapd-dcm4chee:2.6.2-26.1_)
 images.
 **Note: These upgrade steps are effective only for Keycloak setups with LDAP User Federation**
 
@@ -90,7 +90,7 @@ E.g.:
 ```
 $ docker run --network=default --name ldap \
            -p 389:389 \
-           -e ARCHIVE_HOST=<archive-host> \
+           -e ARCHIVE_HOST=vrinda-pc \
            -v /etc/localtime:/etc/localtime:ro \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data \
@@ -100,8 +100,8 @@ $ docker run --network=default --name ldap \
 $ docker run --network=default --name keycloak \
            -p 8880:8880 \
            -p 8843:8843 \
-           -e ARCHIVE_HOST=<archive-host> \
-           -e KC_HOSTNAME=<keycloak-host> \
+           -e ARCHIVE_HOST=vrinda-pc \
+           -e KC_HOSTNAME=vrinda-pc \
            -e KC_HTTP_PORT=8880 \
            -e KC_HTTPS_PORT=8843 \
            -e DEBUG=true \
@@ -116,7 +116,7 @@ $ docker run --network=default --name keycloak \
            -v /etc/timezone:/etc/timezone:ro \
            -v /var/local/dcm4chee-arc/keycloak/data:/opt/keycloak/data \
            -v /var/local/dcm4chee-arc/keycloak/themes:/opt/keycloak/themes \
-           -d dcm4che/slapd-dcm4chee:2.6.2-26.1
+           -d dcm4che/keycloak:18.0.1
 ```
 If using [Docker Compose](https://docs.docker.com/compose/) adjust the version tags of the images in `docker-compose.yaml` 
 and environment variables accordingly,
@@ -137,7 +137,7 @@ services:
       - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
       - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
   keycloak:
-    image: dcm4che/keycloak:18.0.0
+    image: dcm4che/keycloak:18.0.1
     logging:
       driver: json-file
       options:
@@ -163,8 +163,8 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-      - /var/local/keycloak-upgrade-wiki/keycloak/data:/opt/keycloak/data
-      - /var/local/keycloak-upgrade-wiki/keycloak/themes:/opt/keycloak/themes
+      - /var/local/dcm4chee-arc/keycloak/data:/opt/keycloak/data
+      - /var/local/dcm4chee-arc/keycloak/themes:/opt/keycloak/themes
 ```
 
 before starting the OpenLDAP and Keycloak servers by
@@ -174,6 +174,8 @@ Creating network "default" with the default driver
 Creating ldap_1 ... done
 Creating keycloak_1 ... done
 ```
+
+**Note**: Replace _vrinda-pc_ with hostnames of your archive / keycloak.
 
 ### Upgrading from LDAP 2.4.57-23.3 (or lower)
 
