@@ -22,42 +22,40 @@ Content
 
 Requirements
 ------------
-- Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net)
-  and [Oracle JDK](http://java.com/en/download)
-- [Wildfly 24.0.1](https://download.jboss.org/wildfly/24.0.1.Final/wildfly-24.0.1.Final.zip) - archive version (5.16.1 or higher) **can be run with Wildfly version 14 onwards!**
+- Java SE 8 or later - tested with [OpenJDK](http://openjdk.java.net) and [Oracle JDK](http://java.com/en/download)
+- [Wildfly 26.1.1](https://github.com/wildfly/wildfly/releases/download/26.1.1.Final/wildfly-26.1.1.Final.zip)
 - Supported SQL Database:
   - [H2](http://www.h2database.com) embedded in Wildfly (Not for production use!)
-  - [PostgreSQL 10.4](http://www.postgresql.org/download)
-  - [MariaDB 10.0](https://downloads.mariadb.org)
-  - [MySQL 5.7.9](http://dev.mysql.com/downloads/mysql)
-  - [Firebird 2.5.4](http://www.firebirdsql.org/en/firebird-2-5)
+  - [PostgreSQL 14.3](http://www.postgresql.org/download)
+  - [MariaDB 10.6.8](https://downloads.mariadb.org)
+  - [MySQL 8.0.29](http://dev.mysql.com/downloads/mysql)
+  - [Firebird 3.0.10](http://www.firebirdsql.org/en/firebird-3-0-10/)
   - [Oracle 11g](http://www.oracle.com/technetwork/products/express-edition/downloads)
   - [DB2 10.5](http://www-01.ibm.com/software/data/db2/express/download.html)
   - [MS SQL Server](https://go.microsoft.com/fwlink/?linkid=866662)
     (not yet tested!)
 - Supported LDAP Servers:
-  - [OpenLDAP 2.4.45](http://www.openldap.org/software/download)
+  - [OpenLDAP 2.5.11](http://www.openldap.org/software/download)
   - [OpenDJ 2.6.0](https://backstage.forgerock.com/#/downloads/enterprise/OpenDJ)
   - [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
-- LDAP Browser: [Apache Directory Studio 2.0.0-M9](https://directory.apache.org/studio/downloads.html)
+- LDAP Browser: [Apache Directory Studio 2.0.0-M17](https://directory.apache.org/studio/downloads.html)
 
 Download and extract binary distribution package
 ------------------------------------------------
-DCM4CHEE Archive 5.x binary distributions for different databases can be obtained
-from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5).
-Extract (unzip) one's chosen download to the directory of one's choice.
+DCM4CHEE Archive 5.x binary distributions for different databases can be obtained from [Sourceforge](https://sourceforge.net/projects/dcm4che/files/dcm4chee-arc-light5).
+Extract (unzip) release package version as required.
 
 Secured versions are provided for PostgreSQL, MySQL, SQLServer and Oracle.
 
 Initialize Database
 -------------------
-*Note*: DCM4CHEE Archive 5.x does not provide SQL scripts and utilities to
-migrate DCM4CHEE Archive 2.x database schema to DCM4CHEE Archive 5.x.
+*Note*: DCM4CHEE Archive 5.x does not provide SQL scripts and utilities to migrate database schema from DCM4CHEE Archive 
+2.x to DCM4CHEE Archive 5.x.
 
 ### H2
 
-There is no need to initialize the database before starting Wildfly. But one will need
-to [create tables and indexes using H2 Console](#h2-create-tables) before deploying the archive.
+There is no need to initialize the database before starting Wildfly. But [create tables and indexes using H2 Console](#h2-create-tables) 
+before deploying the archive.
 
 ### PostgreSQL
 1. Create user with permission to create databases:
@@ -167,21 +165,17 @@ Setup LDAP Server
 -----------------
 ### OpenLDAP
 
-OpenLDAP binary distributions are available for most Linux distributions and
-for [Windows](http://www.userbooster.de/en/download/openldap-for-windows.aspx).
+OpenLDAP binary distributions are available for most Linux distributions as well as for [Windows](http://www.userbooster.de/en/download/openldap-for-windows.aspx).
 
-OpenLDAP can be alternatively configured by
+Alternatively, configure OpenLDAP by
 
 - [slapd.conf configuration file](http://www.openldap.org/doc/admin24/slapdconfig.html)
 - [dynamic runtime configuration](http://www.openldap.org/doc/admin24/slapdconf2.html)
 
-See also [Converting old style slapd.conf file to cn=config format][1]
-
-[1]: http://www.openldap.org/doc/admin24/slapdconf2.html#Converting%20old%20style%20{{slapd.conf}}%285%29%20file%20to%20{{cn=config}}%20format
+See also [Converting old style slapd.conf file to cn=config format](http://www.openldap.org/doc/admin24/slapdconf2.html#Converting%20old%20style%20{{slapd.conf}}%285%29%20file%20to%20{{cn=config}}%20format)
 
 #### OpenLDAP with slapd.conf configuration file
-1.  Copy LDAP schema files for OpenLDAP from DCM4CHEE Archive distribution to
-    OpenLDAP schema configuration directory:
+1.  Copy LDAP schema files for OpenLDAP from DCM4CHEE Archive distribution to OpenLDAP schema configuration directory:
 
         > cp $DCM4CHEE_ARC/ldap/schema/* /etc/openldap/schema/ [UNIX]
         > copy %DCM4CHEE_ARC%\ldap\schema\* \Program Files\OpenLDAP\schema\ [Windows]
@@ -208,7 +202,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
 
 #### OpenLDAP with dynamic runtime configuration
-1.  Import LDAP schema files for OpenLDAP runtime configuration, using OpenLDAP CL utility `ldapadd`, e.g.:
+1. Import LDAP schema files for OpenLDAP runtime configuration, using OpenLDAP CL utility `ldapadd`, e.g.:
 
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
         > sudo ldapadd -Y EXTERNAL -H ldapi:/// -f $DCM4CHEE_ARC/ldap/slapd/dcm4che.ldif
@@ -222,7 +216,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
          > ldapadd -xw secret -H ldap://localhost -D "cn=admin,dc=dcm4che,dc=org" -f $DCM4CHEE_ARC/ldap/slapd/dicom.ldif
 
-2.  Directory Base DN and Root User DN can be modified by changing the values of
+2. Directory Base DN and Root User DN can be modified by changing the values of
     attributes
 
         olcSuffix: dc=nodomain
@@ -278,20 +272,19 @@ See also [Converting old style slapd.conf file to cn=config format][1]
         description: LDAP administrator
         userPassword:
 
-    To create these objects, you have to use the databases root account and
-    to enter your LDAP admin password as specified during installation
+    To create these objects, you have to use the databases root account and to enter your LDAP admin password as specified 
+    during installation
 
         > ldapmodify -x -W -D cn=admin,dc=dcm4che,dc=org -H ldapi:/// -f slapd_setup_basic.ldif
 
 
 ### OpenDJ
-1.  Copy LDAP schema files for OpenDJ from DCM4CHEE Archive distribution to
-    OpenDJ schema configuration directory:
+1. Copy LDAP schema files for OpenDJ from DCM4CHEE Archive distribution to OpenDJ schema configuration directory:
 
         > cp $DCM4CHEE_ARC/ldap/opendj/* $OPENDJ_HOME/config/schema/ [UNIX]
         > copy %DCM4CHEE_ARC%\ldap\opendj\* %OPENDJ_HOME%\config\schema\ [Windows]
 
-2.  Run OpenDJ GUI based setup utility
+2. Run OpenDJ GUI based setup utility
 
         > $OPENDJ_HOME/setup
     
@@ -303,17 +296,16 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     needed for the LDAP connection configuration of DCM4CHEE Archive.
 
-4. After initial setup, one may start and stop OpenDJ by
+3. After initial setup, one may start and stop OpenDJ by
 
         > $OPENDJ_HOME/bin/start-ds
         > $OPENDJ_HOME/bin/stopt-ds
 
 ### Apache DS 2.0.0
-1.  Install [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html)
-    on the system and start Apache DS.
+1. Install [Apache DS 2.0.0-M20](http://directory.apache.org/apacheds/downloads.html) on the system and start Apache DS.
 
-2.  Install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html) and
-    create a new LDAP Connection with:
+2. Install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html) and create a new LDAP 
+   Connection with:
 
         Network Parameter:
             Hostname: localhost
@@ -322,7 +314,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
             Bind DN or user: uid=admin,ou=system
             Bind password:   secret
 
-3.  Import LDAP schema files for Apache DS:
+3. Import LDAP schema files for Apache DS:
 
         $DCM4CHEE_ARC/ldap/apacheds/dicom.ldif
         $DCM4CHEE_ARC/ldap/apacheds/dcm4che.ldif
@@ -331,7 +323,7 @@ See also [Converting old style slapd.conf file to cn=config format][1]
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
-4.  One may modify the default Directory Base DN `dc=example,dc=com` by changing
+4. One may modify the default Directory Base DN `dc=example,dc=com` by changing
     the value of attribute 
 
         ads-partitionsuffix: dc=dcm4che,dc=org`
@@ -347,15 +339,14 @@ See also [Converting old style slapd.conf file to cn=config format][1]
     
     using Apache Directory Studio LDAP Browser.
 
-Note : One may need to restart the Apache DS service to effect the above changes.
+Note : Restart the Apache DS service to effect the above changes.
 
-Alternatively, one may also run [ApacheDS using docker](Running-ApacheDS-on-Docker)
+Alternatively, run [ApacheDS using docker](Running-ApacheDS-on-Docker)
 
 Import default configuration into LDAP Server
 ---------------------------------------------
-1.  If not already done, install
-    [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html)
-    and create a new LDAP Connection corresponding to one's LDAP Server configuration, e.g:
+1.  If not already done, install [Apache Directory Studio 2.0.0-M9](http://directory.apache.org/studio/downloads.html)
+    and create a new LDAP Connection corresponding to your LDAP Server configuration, e.g:
 
         Network Parameter:
             Hostname: localhost
@@ -366,16 +357,16 @@ Import default configuration into LDAP Server
         Browser Options:
             Base DN: dc=dcm4che,dc=org
 
-2.  If one configured a different Directory Base DN than`dc=dcm4che,dc=org`,
-    one has to replace all occurrences of `dc=dcm4che,dc=org` in LDIF files
- 
+2.  If configured Directory Base DN is other than`dc=dcm4che,dc=org`, replace all occurrences of `dc=dcm4che,dc=org` in
+    LDIF files
+
         $DCM4CHEE_ARC/ldap/init-baseDN.ldif
         $DCM4CHEE_ARC/ldap/init-config.ldif
         $DCM4CHEE_ARC/ldap/default-config.ldif
         $DCM4CHEE_ARC/ldap/default-ui-config.ldif
         $DCM4CHEE_ARC/ldap/add-vendor-data.ldif
 
-    by one's Directory Base DN, e.g.:
+    by your Directory Base DN, e.g.:
 
         > cd $DCM4CHEE_ARC/ldap
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ init-baseDN.ldif
@@ -384,13 +375,11 @@ Import default configuration into LDAP Server
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ default-ui-config.ldif
         > sed -i s/dc=dcm4che,dc=org/dc=my-domain,dc=com/ add-vendor-data.ldif
 
-3.  If there is not already a base entry in the directory database, import
-    `$DCM4CHEE_ARC/ldap/init-baseDN.ldif` using the LDIF import function of
-    Apache Directory Studio LDAP Browser.
+3.  If there is no base entry in the directory database, import `$DCM4CHEE_ARC/ldap/init-baseDN.ldif` using the LDIF
+    import function of Apache Directory Studio LDAP Browser.
 
-4.  If there are not already DICOM configuration root entries in the directory
-    database, import `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import
-    function of Apache Directory Studio LDAP Browser.  
+4.  If DICOM configuration root entries are not present in the directory database, import
+    `$DCM4CHEE_ARC/ldap/init-config.ldif` using the LDIF import function of Apache Directory Studio LDAP Browser.
 
 5.  Import
     - `$DCM4CHEE_ARC/ldap/default-config.ldif`
@@ -398,10 +387,10 @@ Import default configuration into LDAP Server
 
     using the LDIF import function of Apache Directory Studio LDAP Browser.
 
-6.  a. Using [Apache Directory Studio](https://directory.apache.org/studio/) : On dcm4chee-arc device level, one may add
-       new attribute _dicomVendorData_ using the New Attribute function (or Ctrl+Shift++) and in its value one can load the 
-       data by selecting `$DCM4CHEE_ARC/ldap/vendor-data.zip` file which contains XSLT stylesheets specifying attribute coercion   
-       in incoming or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages.
+6.  a. Using [Apache Directory Studio](https://directory.apache.org/studio/) : On dcm4chee-arc device level, add
+       new attribute _dicomVendorData_ using the New Attribute function (or Ctrl+Shift++) and in its value, load the 
+       data by selecting `$DCM4CHEE_ARC/ldap/vendor-data.zip` file. This zip file contains XSLT stylesheets required for    
+       attribute coercions of incoming or outgoing DICOM messages and mapping of HL7 fields in incoming / outgoing HL7 messages.
     
     b. Using command line : Import vendor data, directly using `$DCM4CHEE_ARC/ldap/add-vendor-data.ldif` script. 
        ````
@@ -424,21 +413,45 @@ Import default configuration into LDAP Server
        VPer1eNrLqpdPT9CWN8CynyvEsd21DsAzhYqBZa8feJ/Tt4WcJd/M38dDANREEKxNZSwG9ifDw20R
        ````
 
-7. As required by one's application setup needs,
+7. As required by your application setup needs,
    - Change the default [AE Title(s) of the Archive](AE-Title(s)-of-the-Archive):
-    `AS_RECEIVED`, `DCM4CHEE`, `IOCM_REGULAR_USE`, `IOCM_EXPIRED`, `IOCM_QUALITY`, `IOCM_PAT_SAFETY` and `IOCM_WRONG_MWL`.
+       ````
+       AS_RECEIVED
+       DCM4CHEE 
+       IOCM_REGULAR_USE
+       IOCM_EXPIRED
+       IOCM_QUALITY
+       IOCM_PAT_SAFETY
+       IOCM_WRONG_MWL
+       ````
    - If one or more of the above default application entities are changed, ensure to also update the associated `AE Title` 
-    and AET value in `Web Service Path` in the corresponding [[Web Application(s)]] i.e. `AS_RECEIVED`, `AS_RECEIVED-WADO`, 
-     `DCM4CHEE`, `DCM4CHEE-WADO`, `IOCM_REGULAR_USE`, `IOCM_REGULAR_USE-WADO`, `IOCM_EXPIRED`, `IOCM_EXPIRED-WADO`, 
-     `IOCM_QUALITY`, `IOCM_QUALITY-WADO`, `IOCM_PAT_SAFETY`, `IOCM_PAT_SAFETY-WADO`, `IOCM_WRONG_MWL`, `IOCM_WRONG_MWL-WADO`.
+    and AET value in `Web Service Path` in the corresponding [[Web Application(s)]]  
+       ````
+       AS_RECEIVED
+       AS_RECEIVED-WADO
+       DCM4CHEE
+       DCM4CHEE-WADO
+       IOCM_REGULAR_USE
+       IOCM_REGULAR_USE-WADO
+       IOCM_EXPIRED
+       IOCM_EXPIRED-WADO
+       IOCM_QUALITY
+       IOCM_QUALITY-WADO
+       IOCM_PAT_SAFETY
+       IOCM_PAT_SAFETY-WADO
+       IOCM_WRONG_MWL
+       IOCM_WRONG_MWL-WADO
+       ````
    - Change the default [Storage Directory](Generic-Storage)
    - Configure [AE Title(s) of external DICOM Applications](Remote-Application-Entity) to which the Archive shall be able 
-    to connect when acting as a [Service Class User](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#glossentry_ServiceClassUser).
+     to connect to when acting as a [Service Class User](http://dicom.nema.org/medical/dicom/current/output/html/part04.html#glossentry_ServiceClassUser).
    - Configure [external HL7 receivers](https://github.com/dcm4che/dcm4chee-arc-light/wiki/HL7-Receiver) to which archive 
-     shall send HL7 messages.
+     shall send HL7 messages / NOTIFICATIONS.
 
 Setup WildFly
 -------------
+
+Latest released archive version is 5.26.1
 
 NOTE : _**Below configurations for Wildfly can be done only with archive versions 5.16.1 onwards. Older archive versions
 rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly versions 13.0.0 onwards.**_
@@ -524,22 +537,26 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 
         JBoss Bootstrap Environment
 
-        JBOSS_HOME: /home/vrinda/work/Dcm4chee-Archive/unsecure/wildfly-25.0.1.Final
+        JBOSS_HOME: /home/vrinda/work/unsecure/wildfly-26.1.1.Final
 
         JAVA: /usr/lib/jvm/java-13-oracle/bin/java
 
-        JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED
+        JAVA_OPTS:  -server -Xms64m -Xmx512m -XX:MetaspaceSize=96M -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true -agentlib:jdwp=transport=dt_socket,address=8787,server=y,suspend=n  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
 
         =========================================================================
 
         Listening for transport dt_socket at address: 8787
-        17:48:40,092 INFO  [org.jboss.modules] (main) JBoss Modules version 1.12.0.Final
-        17:48:40,693 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.13.Final
-        17:48:40,702 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
-        17:48:40,803 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 25.0.1.Final (WildFly Core 17.0.3.Final) starting
-        17:48:41,665 INFO  [org.wildfly.security] (ServerService Thread Pool -- 20) ELY00001: WildFly Elytron version 1.17.1.Final
+        15:05:03,809 INFO  [org.jboss.modules] (main) JBoss Modules version 2.0.2.Final
+        15:05:04,278 INFO  [org.jboss.msc] (main) JBoss MSC version 1.4.13.Final
+        15:05:04,284 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+        15:05:04,377 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) starting
+        15:05:04,982 INFO  [org.wildfly.security] (ServerService Thread Pool -- 14) ELY00001: WildFly Elytron version 1.19.0.Final
         :
-        17:48:47,423 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 25.0.1.Final (WildFly Core 17.0.3.Final) started in 22863ms - Started 2890 of 3102 services (445 services are lazy, passive or on-demand)
+        15:05:06,873 INFO  [org.jboss.ws.common.management] (MSC service thread 1-7) JBWS022052: Starting JBossWS 5.4.4.Final (Apache CXF 3.4.5) 
+        15:05:07,031 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+        15:05:07,033 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly Full 26.1.1.Final (WildFly Core 18.1.1.Final) started in 3485ms - Started 382 of 622 services (348 services are lazy, passive or on-demand) - Server configuration file in use: dcm4chee-arc.xml
+        15:05:07,036 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://127.0.0.1:9990/management
+        15:05:07,036 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://127.0.0.1:9990
 
     Running JBoss in domain mode should work, but was not yet tested.
 
@@ -628,8 +645,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         [standalone@localhost:9890 /] jms-queue add --queue-address=Retrieve12 --entries=java:/jms/queue/Retrieve12
         [standalone@localhost:9890 /] jms-queue add --queue-address=Retrieve13 --entries=java:/jms/queue/Retrieve13
 
-    There is also a CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli` provided, containing these commands, which one
-    may just execute:
+    Alternatively, execute same commands using provided CLI script `$DCM4CHEE_ARC/cli/add-jms-queues.cli`
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/add-jms-queues.cli
 
@@ -638,7 +654,7 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
 14. Enable property replacement in deployment descriptors by setting attribute `spec-descriptor-property-replacement`
     of the `ee` subsystem to `true`, and adjust the `managed-executor-services` and the
     `managed-scheduled-executor-service` configuration of the `ee` subsystem to avoid thread-pool related issues on
-    long running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
+    long-running tasks or heavy load using JBoss CLI - you may configure a larger maximal number of threads than 100
     according your needs:
     
         [standalone@localhost:9990 /] /subsystem=ee:write-attribute(name=spec-descriptor-property-replacement,value=true)
@@ -650,72 +666,67 @@ rely on Query DSL which is incompatible with Hibernate 5.x included in Wildfly v
         [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:undefine-attribute(name=hung-task-threshold)
         [standalone@localhost:9990 /] /subsystem=ee/managed-scheduled-executor-service=default:write-attribute(name=long-running-tasks,value=true)
 
-    There is also a CLI script `$DCM4CHEE_ARC/cli/adjust-managed-executor.cli` provided, containing these commands,
-    which one may execute:
+    Alternatively, execute same commands using provided CLI script `$DCM4CHEE_ARC/cli/adjust-managed-executor.cli`
 
         > $WILDFLY_HOME/bin/jboss-cli.sh -c --file=$DCM4CHEE_ARC/cli/adjust-managed-executor.cli
 
-    You have to reload the configuration - or restart Wildfly - to make the changes effective:
+    Reload the configuration or restart Wildfly to effect the changes
     
         [standalone@localhost:9990 /] :reload
 
-15. At default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its Device Name, used to find its
-    configuration in the LDAP Server. One may specify a different Device Name by system property
-    `dcm4chee-arc.DeviceName` using JBoss CLI:
+15. By default, DCM4CHEE Archive 5.x will assume `dcm4chee-arc` as its device name, used to find its
+    configuration in the LDAP Server. Specify a different device name by system property
+    `dcm4chee-arc.DeviceName` (if required) using JBoss CLI:
 
         [standalone@localhost:9990 /] /system-property=dcm4chee-arc.DeviceName:add(value=<device-name>)
         
-16. At default, the Wildfly supports maximum size of POST requests only as 10MB, one may change this to a higher value 
-as shown below
+16. By default, Wildfly supports only 10MB as maximum size of HTTP POST requests. Change this to a higher value as shown below
 
         [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/http-listener=default:write-attribute(name=max-post-size,value=10000000000) 
         [standalone@localhost:9990 /] /subsystem=undertow/server=default-server/https-listener=https:write-attribute(name=max-post-size,value=10000000000) 
 
-    You have to reload the configuration - or restart Wildfly - to make the changes effective:
+    Reload the configuration or restart Wildfly to effect the changes
     
         [standalone@localhost:9990 /] :reload
 
 17. Upto version 5.23.2, deploy DCM4CHEE Archive 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.23.2-psql.ear
 
     Verify that DCM4CHEE Archive was deployed and started successfully, e.g.:
 
-        11:00:38,511 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
+        2022-06-21 15:16:23,128 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.23.2-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.26.1-psql.ear")
         :
-        11:00:42,742 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:11112
-        11:00:42,811 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:2762
-        11:00:42,811 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:2575
-        11:00:42,813 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:12575
-        11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
-        11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc
-        11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 23) WFLYUT0021: Registered web context: /dcm4chee-arc/ui2
-        11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
+        2022-06-21 15:16:32,426 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:11112
+        2022-06-21 15:16:32,426 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:2577
+        2022-06-21 15:16:32,664 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Start TCP Listener on /0.0.0.0:12575
+        2022-06-21 15:16:32,664 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:2762
+        2022-06-21 15:16:32,928 INFO  [org.jboss.as.server] (management-handler-thread - 1) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.23.2-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.26.1-psql.ear")
 
-    Verify that the Web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`
+    Verify that the archive web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`
 
-    One may undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
+    Undeploy DCM4CHEE Archive at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.23.2-psql.ear
 
-        11:05:23,905 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0022: Unregistered web context: /dcm4chee-arc
-        11:05:23,906 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 80) WFLYUT0022: Unregistered web context: /dcm4chee-arc/ui
-        11:05:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Stop TCP Listener on /0.0.0.0:11112
-        11:05:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Stop TCP Listener on /0.0.0.0:2762
-        11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on /0.0.0.0:12575
-        11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
+        2022-06-21 15:26:23,905 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0022: Unregistered web context: /dcm4chee-arc
+        2022-06-21 15:26:23,906 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 80) WFLYUT0022: Unregistered web context: /dcm4chee-arc/ui
+        2022-06-21 15:26:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Stop TCP Listener on /0.0.0.0:11112
+        2022-06-21 15:26:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Stop TCP Listener on /0.0.0.0:2762
+        2022-06-21 15:26:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on /0.0.0.0:12575
+        2022-06-21 15:26:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
-        11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-psql.ear")
+        2022-06-21 15:26:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.23.2-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.23.2-psql.ear")
 
 18. Version 5.23.3 onwards, archive UI and archive backend are independent of each other and shall be deployed separately. 
     Deploy DCM4CHEE Archive Backend 5.x and DCM4CHEE Archive UI 5.x using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.x.x-psql.ear
-        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.x.x.war
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ear-5.26.1-psql.ear
+        [standalone@localhost:9990 /] deploy $DCM4CHEE_ARC/deploy/dcm4chee-arc-ui2-5.26.1.war
 
     Verify that DCM4CHEE Archive Backend and UI was deployed and started successfully, e.g.:
 
-        11:00:38,511 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
+        11:00:38,511 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.26.1-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
         :
         11:00:42,742 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Start TCP Listener on /0.0.0.0:11112
         11:00:42,811 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-2) Start TCP Listener on /0.0.0.0:2762
@@ -723,21 +734,21 @@ as shown below
         11:00:42,813 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Start TCP Listener on /0.0.0.0:12575
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc/xdsi
         11:00:43,095 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 20) WFLYUT0021: Registered web context: /dcm4chee-arc
-        11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
+        11:00:43,157 INFO  [org.jboss.as.server] (management-handler-thread - 3) WFLYSRV0010: Deployed "dcm4chee-arc-ear-5.26.1-psql.ear" (runtime-name : "dcm4chee-arc-ear-5.26.1-psql.ear")
         :
-        11:00:43,177 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.x-SNAPSHOT.war" (runtime-name: "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
-        11:00:43,277 INFO  [org.jboss.weld.deployer] (MSC service thread 1-6) WFLYWELD0003: Processing weld deployment dcm4chee-arc-ui2-5.x-SNAPSHOT.war
+        11:00:43,177 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.26.1.war" (runtime-name: "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
+        11:00:43,277 INFO  [org.jboss.weld.deployer] (MSC service thread 1-6) WFLYWELD0003: Processing weld deployment dcm4chee-arc-ui2-5.26.1.war
         11:00:33,639 INFO  [io.jaegertracing.internal.JaegerTracer] (MSC service thread 1-6) No shutdown hook registered: Please call close() manually on application shutdown.
         11:00:33,735 INFO  [io.smallrye.metrics] (MSC service thread 1-5) MicroProfile: Metrics activated (SmallRye Metrics version: 2.4.0)
         11:00:34,043 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 211) WFLYUT0021: Registered web context: '/dcm4chee-arc/ui2' for server 'default-server'
-        11:00:34,062 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.x-SNAPSHOT.war" (runtime-name : "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
+        11:00:34,062 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0010: Deployed "dcm4chee-arc-ui2-5.26.1.war" (runtime-name : "dcm4chee-arc-ui2-5.26.1.war")
 
-    Verify that the Web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`.
+    Verify that the archive web UI is accessible at `http://localhost:8080/dcm4chee-arc/ui2`.
 
-    One may undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
+    Undeploy DCM4CHEE Archive Backend and UI at any time using JBoss CLI, e.g.:
 
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear
-        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.x-SNAPSHOT.war
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ear-5.26.1-psql.ear
+        [standalone@localhost:9990 /] undeploy dcm4chee-arc-ui2-5.26.1.war
 
         11:05:23,905 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0022: Unregistered web context: /dcm4chee-arc
         11:05:23,912 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-1) Stop TCP Listener on /0.0.0.0:11112
@@ -745,11 +756,11 @@ as shown below
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-4) Stop TCP Listener on /0.0.0.0:12575
         11:05:23,915 INFO  [org.dcm4che3.net.Connection] (EE-ManagedExecutorService-default-Thread-3) Stop TCP Listener on /0.0.0.0:2575
         :
-        11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.x-SNAPSHOT-psql.ear")
+        11:05:24,023 INFO  [org.jboss.as.server] (management-handler-thread - 8) WFLYSRV0009: Undeployed "dcm4chee-arc-ear-5.26.1-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.26.1-psql.ear")
         :
         11:06:28,919 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 183) WFLYUT0022: Unregistered web context: '/dcm4chee-arc/ui2' from server 'default-server'
         11:06:28,978 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-4) WFLYSRV0028: Stopped deployment dcm4chee-arc-ui2-5.x-SNAPSHOT.war (runtime-name: dcm4chee-arc-ui2-5.x-SNAPSHOT.war) in 61ms
-        11:06:28,990 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.x-SNAPSHOT.war" (runtime-name: "dcm4chee-arc-ui2-5.x-SNAPSHOT.war")
+        11:06:28,990 INFO  [org.jboss.as.server] (management-handler-thread - 2) WFLYSRV0009: Undeployed "dcm4chee-arc-ui2-5.26.1.war" (runtime-name: "dcm4chee-arc-ui2-5.26.1.war")
 
 Refer [Secured Archive Installation](Secure-Archive-UI-and-RESTful-Services-using-Keycloak), for : 
 - Use / test of [secured DICOM Upper Layer services](https://github.com/dcm4che/dcm4chee-arc-light/issues/2703), optionally 
