@@ -37,6 +37,7 @@ services:
     image: dcm4che/oauth2-proxy:6.1.1
     ports:
       - "8643:8643"
+    restart: on-failure
     environment:
       OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
       OAUTH2_PROXY_PROVIDER: keycloak-oidc
@@ -59,6 +60,9 @@ services:
       OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
       OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
       OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
+    depends_on:
+      - keycloak:
+         condition: service_started
 ````
 
   - `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
