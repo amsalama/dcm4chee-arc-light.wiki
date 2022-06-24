@@ -512,6 +512,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
         image: dcm4che/oauth2-proxy:7.3.0
         ports:
           - "8643:8643"
+        restart: on-failure
         environment:
           OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
           OAUTH2_PROXY_PROVIDER: keycloak-oidc
@@ -533,6 +534,9 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
           OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+        depends_on:
+          - keycloak:
+             condition: service_started
       db:
         image: dcm4che/postgres-dcm4chee:14.2-26
         logging:
