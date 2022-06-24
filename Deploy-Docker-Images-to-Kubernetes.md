@@ -408,7 +408,7 @@ to the hostname of the node running Kibana and invoke:
 microk8s kubectl apply -f kibana-deployment.yaml
 ```
 
-To expose the Kibana endpoint to other deployed applications - particular to Keycloak Gatekeeper - create [`kibana-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-service.yaml):
+To expose the Kibana endpoint to other deployed applications - particular to OAuth2 Proxy - create [`kibana-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-service.yaml):
 ```yaml
 apiVersion: v1
 kind: Service
@@ -760,8 +760,8 @@ spec:
               value: "true"
             - name: LOGSTASH_HOST
               value: logstash
-            - name: KIBANA_ROOT_URL
-              value: "https://test-ng:8643"
+            - name: KIBANA_REDIRECT_URL
+              value: "https://test-ng:8643/auth2/callback/*"
             - name: KEYCLOAK_WAIT_FOR
               value: ldap:636 mariadb:3306 logstash:8514
           envFrom:
@@ -813,10 +813,10 @@ to the hostname of the node running Keycloak,
 ```
 to the hostname of the node running the archive and
 ```yaml
-        - name: KIBANA_ROOT_URL
-          value: "https://test-ng:8643"
+        - name: KIBANA_REDIRECT_URL
+          value: "https://test-ng:8643/auth2/callback/*"
 ```
-to the hostname of the node running Keycloak Gatekeeper for securing Kibana.
+to the hostname of the node running OAuth2 Proxy for securing Kibana.
 
 To connect to the LDAP server via TLS, replace
 ```yaml
@@ -833,7 +833,7 @@ before invoking:
 microk8s kubectl apply -f keycloak-deployment.yaml
 ```
 
-To expose the Keycloak endpoint to external Web Browsers and other deployed applications - particular to Keycloak Gatekeeper and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
+To expose the Keycloak endpoint to external Web Browsers and other deployed applications - particular to OAuth2 Proxy and to the Archive - create [`keycloak-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/keycloak-service.yaml):
 ```yaml
 apiVersion: v1
 kind: Service
@@ -860,7 +860,7 @@ to the IP address(es) of the node(s) on which the endpoints shall be exposed and
 microk8s kubectl apply -f keycloak-service.yaml
 ```
 
-##### Verify OIDC client for Keycloak Gatekeeper in Keycloak
+##### Verify OIDC client for OAuth2 Proxy in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
 `https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
@@ -868,11 +868,11 @@ the node exposing Keycloak endpoint(s). If you changed the default realm name: `
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
 the URL.
 
-Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for Keycloak Gatekeeper for
-securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
+Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for OAuth2 Proxy for securing Kibana
+on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
 [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
 [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_client_secret) and
-[`KIBANA_ROOT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_root_url):
+[`KIBANA_REDIRECT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_redirect_url):
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
 
@@ -884,60 +884,51 @@ and Client Credential `changeit`:
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-secret.png)
 
-which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
-`PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
+which you can/should `Regenerate Secret` and copy the new value for passing it by option `--client-secret` or
+environment variable `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
 
-### Deploy Keycloak Gatekeeper securing Kibana
+### Deploy OAuth2 Proxy securing Kibana
 
-Create [`kibana-gatekeeper-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-gatekeeper-deployment.yaml):
+Create [`kibana-oauth2proxy-deployment.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-oauth2-proxy-deployment.yaml):
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: kibana-gatekeeper
+  name: kibana-oauth2proxy
   labels:
-    app: kibana-gatekeeper
+    app: kibana-oauth2proxy
 spec:
   selector:
     matchLabels:
-      app: kibana-gatekeeper
+      app: kibana-oauth2proxy
   strategy:
     type: Recreate
   template:
     metadata:
       labels:
-        app: kibana-gatekeeper
+        app: kibana-oauth2proxy
     spec:
       nodeSelector:
         kubernetes.io/hostname: test-ng
       containers:
-        - name: kibana-gatekeeper
-          image: dcm4che/keycloak-gatekeeper:10.0.1
-          env:
-            - name: PROXY_LISTEN
-              value: :8643
-            - name: PROXY_REDIRECTION_URL
-              value: https://test-ng:8643
-            - name: PROXY_UPSTREAM_URL
-              value: http://kibana:5601
-            - name: PROXY_DISCOVERY_URL
-              value: https://test-ng:8843/realms/dcm4che
-            - name: PROXY_CLIENT_ID
-              value: kibana
-            - name: PROXY_CLIENT_SECRET
-              value: oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
-            - name: PROXY_ENCRYPTION_KEY
-              value: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-          args:
-            - --openid-provider-timeout=120s
-            - --tls-cert=/etc/certs/cert.pem
-            - --tls-private-key=/etc/certs/key.pem
-            - --skip-openid-provider-tls-verify=true
-            - --enable-refresh-tokens=true
-            - --enable-token-header=false
-            - --enable-authorization-header=false
-            - --enable-authorization-cookies=false
-            - --resources=uri=/*|roles=auditlog
+        - name: kibana-oauth2proxy
+          image: dcm4che/oauth2-proxy:7.3.0
+           args:
+            - --https-address=:8643
+            - --tls-cert-file=/etc/certs/cert.pem
+            - --tls-key-file=/etc/certs/key.pem
+            - --ssl-insecure-skip-verify
+            - --provider=keycloak-oidc
+            - --oidc-issuer-url=https://test-ng:8843/realms/dcm4che
+            - --redirect-url=https://test-ng:8643/auth2/callback
+            - --upstream=http://kibana:5601
+            - --client-id=kibana
+            - --client-secret=oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
+            - --allowed-role=auditlog
+            - --email-domain=*
+            - --oidc-email-claim=stub
+            - --insecure-oidc-allow-unverified-email
+            - --skip-provider-button
           ports:
             - containerPort: 8643
 ```
@@ -948,41 +939,38 @@ Adjust
 ```
 and
 ```yaml
-            - name: PROXY_REDIRECTION_URL
-              value: https://test-ng:8643
+            - --redirect-url=https://test-ng:8643/auth2/callback/*
 ```
-to the hostname of the node running Keycloak Gatekeeper.
+to the hostname of the node running OAuth2 Proxy.
 
 Adjust
 ```yaml
-            - name: PROXY_DISCOVERY_URL
-              value: https://test-ng:8843/realms/dcm4che
+            - --oidc-issuer-url=https://test-ng:8843/realms/dcm4che
 ```
 to the hostname of the node running Keycloak.
 
 Adjust
 ```yaml
-            - name: PROXY_CLIENT_SECRET
-              value: oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
+            - --client-secret=oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
 ```
-to the value copied from `Credentials` tab of the OIDC client for Keycloak Gatekeeper in Keycloak as described [above](#verify-oidc-client-for-keycloak-gatekeeper-in-keycloak).
+to the value copied from `Credentials` tab of the OIDC client for OAuth2 Proxy in Keycloak as described [above](#verify-oidc-client-for-keycloak-oauth2proxy-in-keycloak).
 
 Invoke:
 ```
-microk8s kubectl apply -f kibana-gatekeeper-deployment.yaml
+microk8s kubectl apply -f kibana-oauth2proxy-deployment.yaml
 ```
 
-To expose the Keycloak Gatekeeper endpoint to external Web Browsers create [`kibana-gatekeeper-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-gatekeeper-service.yaml):
+To expose the OAuth2 Proxy endpoint to external Web Browsers create [`kibana-oauth2proxy-service.yaml`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/k8s/kibana-oauth2proxy-service.yaml):
 ```yaml
 apiVersion: v1
 kind: Service
 metadata:
-  name: kibana-gatekeeper
+  name: kibana-oauth2proxy
   labels:
-    app: kibana-gatekeeper
+    app: kibana-oauth2proxy
 spec:
   selector:
-    app: kibana-gatekeeper
+    app: kibana-oauth2proxy
   externalIPs:
     - 192.168.2.145
   ports:
@@ -996,7 +984,7 @@ Adjust
 ```
 to the IP address(es) of the node(s) on which the endpoint shall be exposed and invoke:
 ```
-microk8s kubectl apply -f kibana-gatekeeper-service.yaml
+microk8s kubectl apply -f kibana-oauth2proxy-service.yaml
 ```
 
 ### Deploy the Archive
@@ -1219,7 +1207,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.2-26         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:18.0.0                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
-    kibana-gatekeeper   1/1     1            1           9m56s   kibana-gatekeeper   dcm4che/keycloak-gatekeeper:10.0.1        app=kibana-gatekeeper
+    kibana-oauth2proxy   1/1     1            1           9m56s   kibana-oauth2proxy   dcm4che/keycloak-oauth2proxy:10.0.1        app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.26.1-secure   app=arc
     ```
 
@@ -1236,7 +1224,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     kibana-7ffbb4d769-hqb9w            1/1     Running   0             131m    10.1.180.199   test-ng   <none>           <none>
     logstash-6bdc9b5c9c-znqm4          1/1     Running   0             132m    10.1.180.198   test-ng   <none>           <none>
     ldap-55444979cb-cmrl9              1/1     Running   0             129m    10.1.180.200   test-ng   <none>           <none>
-    kibana-gatekeeper-77546fbb-gh9ds   1/1     Running   0             12m     10.1.180.204   test-ng   <none>           <none>
+    kibana-oauth2proxy-77546fbb-gh9ds   1/1     Running   0             12m     10.1.180.204   test-ng   <none>           <none>
     arc-845fdc847-b28qk                1/1     Running   0             8m34s   10.1.180.205   test-ng   <none>           <none>
     ```
 
@@ -1254,7 +1242,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     mariadb             ClusterIP   None             <none>          3306/TCP                                                                    128m    app=mariadb
     logstash            ClusterIP   None             <none>          12201/UDP,8514/UDP,8514/TCP,6514/TCP                                        57m     app=logstash
     keycloak            ClusterIP   10.152.183.115   192.168.2.145   8843/TCP                                                                    45m     app=keycloak
-    kibana-gatekeeper   ClusterIP   10.152.183.5     192.168.2.145   8643/TCP                                                                    13m     app=kibana-gatekeeper
+    kibana-oauth2proxy   ClusterIP   10.152.183.5     192.168.2.145   8643/TCP                                                                    13m     app=kibana-oauth2proxy
     arc                 ClusterIP   10.152.183.238   192.168.2.145   8080/TCP,8443/TCP,9990/TCP,9993/TCP,11112/TCP,2762/TCP,2575/TCP,12575/TCP   9m48s   app=arc
     ```
 

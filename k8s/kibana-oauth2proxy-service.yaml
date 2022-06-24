@@ -1,12 +1,12 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: kibana-gatekeeper
+  name: kibana-oauth2proxy
   labels:
-    app: kibana-gatekeeper
+    app: kibana-oauth2proxy
 spec:
   selector:
-    app: kibana-gatekeeper
+    app: kibana-oauth2proxy
   externalIPs:
     - 192.168.2.145
   ports:
