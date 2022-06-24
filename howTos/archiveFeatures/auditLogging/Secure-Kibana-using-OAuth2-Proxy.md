@@ -5,12 +5,10 @@ Content
 
 ## Overview
 
-Refer [[Run secured archive services and Elastic Stack on a single host]] prior to securing access to Kibana using 
+[[Run secured archive services and Elastic Stack on a single host]] explains securing access to Kibana using 
 [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview) which shall allow only authorized 
-users to access the audit messages and system logs.
-
-This feature and below configurations is a replacement for Keycloak-Gatekeeper (which is specified in the above link and 
-is currently being used to secure access to Kibana).
+users to access the audit messages and system logs with complete stack. Below configurations just highlight the OAuth2 Proxy 
+specific part for independent tests.
 
 ## Configuration
 
@@ -23,13 +21,9 @@ configuration.
   
   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/confidential-client-secret.png)
 
-  Also, create a `User Realm Role` mapper for it as shown below.
+  Create a `Group Membership` mapper for it as shown below.
   
-  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/userRealmRoleMapper.png)
-
-- Go to the desired user in `Users` which shall be allowed access to Kibana. Add an (dummy) email to the user. 
-
-  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/add-email-to-user.png)
+  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper-groups.png)
 
 
 ### OAuth2 Proxy
@@ -42,56 +36,29 @@ services:
   kibana-oauth:
     image: dcm4che/oauth2-proxy:6.1.1
     ports:
-      - "8743:8743"
+      - "8643:8643"
     environment:
-      OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8743
-      OAUTH2_PROXY_PROVIDER: keycloak
-      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
-      OAUTH2_PROXY_REQUEST_LOGGING: "true"
-      OAUTH2_PROXY_AUTH_LOGGING: "true"
-      OAUTH2_PROXY_SCOPE: openid
-      OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-      OAUTH2_PROXY_LOGIN_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/auth"
-      OAUTH2_PROXY_REDEEM_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/token"
-      OAUTH2_PROXY_VALIDATE_URL: "https://<docker-host>:8843/realms/dcm4che/protocol/openid-connect/userinfo"
-      OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8743/oauth2/callback"
-      OAUTH2_PROXY_CLIENT_ID: oauth2proxy-kibana
-      OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d
-      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
-      OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
-      OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
-      OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
-      OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
-      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /etc/templates
-````
-
-#### Configuring proxy for http
-
-````
-version: "3"
-services:
-  kibana-oauth:
-    image: dcm4che/oauth2-proxy:6.1.1
-    ports:
-      - "4180:4180"
-    environment:
-      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
-      OAUTH2_PROXY_PROVIDER: keycloak
+      OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
+      OAUTH2_PROXY_PROVIDER: keycloak-oidc
       OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
       OAUTH2_PROXY_COOKIE_SECURE: "false"
       OAUTH2_PROXY_REQUEST_LOGGING: "true"
       OAUTH2_PROXY_AUTH_LOGGING: "true"
       OAUTH2_PROXY_SCOPE: openid
       OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-      OAUTH2_PROXY_LOGIN_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/auth"
-      OAUTH2_PROXY_REDEEM_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/token"
-      OAUTH2_PROXY_VALIDATE_URL: "http://<docker-host>:8880/auth/realms/dcm4che/protocol/openid-connect/userinfo"
-      OAUTH2_PROXY_REDIRECT_URL: "http://<docker-host>:4180/oauth2/callback"
-      OAUTH2_PROXY_CLIENT_ID: oauth2proxy-kibana
-      OAUTH2_PROXY_CLIENT_SECRET: e95b57fc-ff4e-4ebc-8db3-94650b3fa67d
+      OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"
+      OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
+      OAUTH2_PROXY_ALLOWED_ROLE: auditlog
+      OAUTH2_PROXY_CLIENT_ID: kibana
+      OAUTH2_PROXY_CLIENT_SECRET: changeit
       OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_OIDC_EMAIL_CLAIM: "preferred_username"
+      OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL:
       OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
-      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /etc/templates
+      OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
+      OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
+      OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+      OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
 ````
 
   - `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in 
@@ -104,23 +71,27 @@ To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Pr
 trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
 `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
   - `OAUTH2_PROXY_PROVIDER` specifies the OAuth provider.
-  - `OAUTH2_PROXY_CLIENT_ID` specifies the Client ID used to authenticate to the Keycloak Server.
-  - `OAUTH2_PROXY_CLIENT_SECRET` specifies the Client Secret used to authenticate to the Keycloak Authentication Server.
+  - `OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
+  - `OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret>` - specifies the Client Secret used to authenticate
+    to the Keycloak Authentication Server for _Confidential_ type _kibana_ client. The value should match with that used
+    during _keycloak_ container startup.
   - `OAUTH2_PROXY_UPSTREAMS` specifies Kibana http URL `http://kibana:5601` as upstream endpoint.
   - `OAUTH2_PROXY_REDIRECT_URL` specifies the redirection URL for the Keycloak Authentication Server callback URL. 
-  - `OAUTH2_PROXY_LOGIN_URL` specifies the Authentication endpoint. 
-  - `OAUTH2_PROXY_REDEEM_URL` specifies the Token redemption endpoint. 
-  - `OAUTH2_PROXY_VALIDATE_URL` specifies the Access token validation endpoint. 
+  - `OAUTH2_PROXY_OIDC_ISSUER_URL` specifies OpenID Connect issuer URL,
+     wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
+  - `OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
   - `OAUTH2_PROXY_EMAIL_DOMAINS` as `*` specifies to authenticate any email. 
+  - `OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
+  - `OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL=` specifies to not fail if an email address in an id_token is not verified
   - `OAUTH2_PROXY_COOKIE_SECRET` specifies the seed string for secure cookies (optionally base64 encoded). 
   - `OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification. 
   - `OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY` as `true` skip validation of certificates presented when using HTTPS 
-  providers. Alternatively, one may set `OAUTH2_PROXY_PROVIDER_CA_FILES: /etc/certs/cacert.pem` if certificate is to be 
-  validated using an authorized CA.
+     providers. Alternatively, one may set `OAUTH2_PROXY_PROVIDER_CA_FILES: /etc/certs/cacert.pem` if certificate is to be 
+     validated using an authorized CA.
   - `OAUTH2_PROXY_COOKIE_SECURE` environment variable is by default set to `true`. In order to use OAuth2 proxy over 
-  http, explicitly set this flag to `false`.
+     http, explicitly set this flag to `false`.
   - `OAUTH2_PROXY_AUTH_LOGGING` and `OAUTH2_PROXY_REQUEST_LOGGING` are optional and may be set to `true` to log 
-  authentication attempts and requests (for debugging purposes).
+     authentication attempts and requests (for debugging purposes).
   - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
   `Sign-on with Keycloak` and directly show the Keycloak login page.
   - `OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized 
@@ -132,8 +103,8 @@ Note : Replace _\<docker-host>_ by the hostname of the docker host, which must b
   
 ## Verification
 
-- Access `https://<docker-host>:8743`. After accepting and proceeding with the certificate security warnings, this should 
-redirect to Keycloak login page. Alternatively, if OAuth2 Proxy is configured to be used over http, access `http://<docker-host>:4180`.
+- Access `https://<docker-host>:8643`. After accepting and proceeding with the certificate security warnings, this should 
+redirect to Keycloak login page. 
 - Login with the desired user credentials.
 - On successful authentication the Kibana home page is displayed.
 
