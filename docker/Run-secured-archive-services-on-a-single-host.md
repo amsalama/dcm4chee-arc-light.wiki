@@ -44,7 +44,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -v /etc/localtime:/etc/localtime:ro \
                -v /etc/timezone:/etc/timezone:ro \
                -v /var/local/dcm4chee-arc/keycloak:/opt/keycloak/data \
-               -d dcm4che/keycloak:18.0.0
+               -d dcm4che/keycloak:18.0.1
     ```
 
     ```
@@ -135,7 +135,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     2022-06-09 16:06:19,935 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
     2022-06-09 16:06:22,169 INFO  [org.keycloak.services] (main) KC-SERVICES0004: Imported realm dcm4che from file /opt/keycloak/bin/../data/import/dcm4che-realm.json.
     2022-06-09 16:06:22,405 INFO  [org.keycloak.services] (main) KC-SERVICES0009: Added user 'admin' to realm 'master'
-    2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Keycloak 18.0.0 on JVM (powered by Quarkus 2.7.5.Final) started in 8.238s. Listening on: https://0.0.0.0:8843
+    2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Keycloak 18.0.1 on JVM (powered by Quarkus 2.7.5.Final) started in 8.238s. Listening on: https://0.0.0.0:8843
     2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Profile prod activated. 
     2022-06-09 16:06:22,719 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, jdbc-mariadb, jdbc-mssql, jdbc-mysql, jdbc-oracle, jdbc-postgresql, keycloak, logging-gelf, narayana-jta, reactive-routes, resteasy, resteasy-jackson, smallrye-context-propagation, smallrye-health, smallrye-metrics, vault, vertx]
     ```  
@@ -187,7 +187,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for the Archive UI on first
+    Keycloak docker image `dcm4che/keycloak:18.0.1` and newer creates an OIDC client for the Archive UI on first
     startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
@@ -217,7 +217,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
 
     Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates also another OIDC client for the Wildfly Administration
+    Keycloak docker image `dcm4che/keycloak:18.0.1` and newer creates also another OIDC client for the Wildfly Administration
     Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
@@ -358,7 +358,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
           - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
       keycloak:
-        image: dcm4che/keycloak:18.0.0
+        image: dcm4che/keycloak:18.0.1
         logging:
           driver: json-file
           options:

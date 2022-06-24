@@ -137,7 +137,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/elasticsearch,dst=/usr/share/elasticsearch/data \
-               -d docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+               -d docker.elastic.co/elasticsearch/elasticsearch:8.2.3 
     ```
 
     You have to replace `<elk-node>`  by the hostname of the Elastic Stack node.
@@ -182,7 +182,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                --constraint 'node.hostname == <elk-node>' \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
-               -d docker.elastic.co/kibana/kibana:7.17.0
+               -d docker.elastic.co/kibana/kibana:8.2.3 
     ```
 
     You have to replace `<elk-node>` by the hostname of the Elastic Stack node.
@@ -324,12 +324,14 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e ARCHIVE_HOST=<arc-node> \
                -e GELF_ENABLED=true \
                -e LOGSTASH_HOST=logstash \
+               -e KIBANA_CLIENT_ID=kibana \
+               -e KIBANA_CLIENT_SECRET=changeit \
                -e KIBANA_ROOT_URL=https://<elk-node>:8643 \
                -e KEYCLOAK_WAIT_FOR="ldap:389 logstash:8514" \
                --mount type=bind,src=/etc/localtime,dst=/etc/localtime,readonly \
                --mount type=bind,src=/etc/timezone,dst=/etc/timezone,readonly \
                --mount type=bind,src=/var/local/dcm4chee-arc/keycloak,dst=/opt/keycloak/data \
-               -d dcm4che/keycloak:18.0.0
+               -d dcm4che/keycloak:18.0.1
     ```
 
     You have to replace `<arc-node>`  and `<elk-node>` by the hostnames of the Archive and the Elastic Stack node.
@@ -553,7 +555,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     the Archive Node. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
     Keycloak and the Archive Container, you also have to replace `dcm4che` by the that value in the URL.
 
-    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for the Archive UI on first
+    Keycloak docker image `dcm4che/keycloak:18.0.1` and newer creates an OIDC client for the Archive UI on first
     startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`UI_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#ui_client_id),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host),
@@ -567,7 +569,7 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     Access to the [Wildfly Administration Console is also protected with Keycloak](https://docs.jboss.org/author/display/WFLY/Protecting%20Wildfly%20Adminstration%20Console%20With%20Keycloak.html).
 
-    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates also another OIDC client for the Wildfly Administration
+    Keycloak docker image `dcm4che/keycloak:18.0.1` and newer creates also another OIDC client for the Wildfly Administration
     Console on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`WILDFLY_CONSOLE`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#wildfly_console),
     [`ARCHIVE_HOST`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#archive_host) and
@@ -581,105 +583,114 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     `https://<arc-node>:9993` will redirect you to the Login page of Keycloak. You may sign in with User/Password
     `root`/`changeit`.
 
-11. ##### Verify OIDC client for Keycloak Gatekeeper in Keycloak
+11. ##### Verify OIDC client for OAuth2-Proxy securing Kibana in Keycloak
 
-    Keycloak docker image `dcm4che/keycloak:18.0.0` and newer creates an OIDC client for Keycloak Gatekeeper for
+    Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
+    `https://<docker-host>:8843/admin/dcm4che/console` - you have to replace _\<docker-host>_ by the hostname of
+    the docker host. If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
+    Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
+    the URL.
+    
+    Keycloak docker image `dcm4che/keycloak:18.0.1` and newer creates an OIDC client for OAuth2-Proxy for
     securing Kibana on first startup, customizable by [environment variables](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#environment-variables)
     [`KIBANA_CLIENT_ID`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_id),
-    [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_client_secret) and
-    [`KIBANA_ROOT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#elastic_root_url):
-
+    [`KIBANA_CLIENT_SECRET`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_client_secret) and
+    [`KIBANA_REDIRECT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_redirect_url):
+    
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana.png)
-
+    
     with Audience Token Mapper `audience`:
-
+    
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
-
+    
     and Client Credential `changeit`:
-
+    
     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-secret.png)
-
+    
     which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
-    `PROXY_CLIENT_SECRET` to Keycloak Gatekeeper container in the next step.
+    `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
+    
+    Add `groups` Groups Membership Token Mapper:
+    
+    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper-groups.png)
 
-12. ##### Deploy Keycloak Gatekeeper securing Kibana to the swarm
+    1. ##### Start OAuth2 Proxy securing Kibana
 
-   Create a Swarm Service running Keycloak Gatekeeper securing Kibana into the created network, e.g:
-   ```
-   $ docker run service create \
-              --network dcm4chee_default \
-              --name keycloak-gatekeeper \
-              --constraint 'node.hostname == <arc-node>' \
-              --log-driver gelf \
-              --log-opt gelf-address=udp://<elk-node>:12201 \
-              --log-opt tag=keycloak-gatekeaper \
-              -p published=8643,target=8643,mode=host \
-              --endpoint-mode dnsrr \
-              -e PROXY_LISTEN=:8643
-              -e PROXY_REDIRECTION_URL=https://<arc-node>:8643
-              -e PROXY_UPSTREAM_URL=http://kibana:5601
-              -e PROXY_DISCOVERY_URL=https://keycloak:8843/realms/dcm4che
-              -e PROXY_CLIENT_ID=kibana
-              -e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35
-              -e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-              -d dcm4che/keycloak-gatekeeper:10.0.1 \
-              --openid-provider-timeout=120s \
-              --tls-cert=/etc/certs/cert.pem \
-              --tls-private-key=/etc/certs/key.pem \
-              --skip-openid-provider-tls-verify=true \
-              --enable-refresh-tokens=true \
-              --resources=uri=/*|roles=auditlog
-   ```
-   You have to replace `<arc-node>` and `<elk-node>` by the hostnames of the Archive and the Elastic Stack node.
+       Launch a container providing OAuth2 Proxy securing Kibana into the created network, e.g:
+       ```
+       $ docker run --network=dcm4chee_default --name oauth2-proxy \
+               -p 8643:8643 \
+               -e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643 \
+               -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
+               -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
+               -e OAUTH2_PROXY_COOKIE_SECURE="false" \
+               -e OAUTH2_PROXY_REQUEST_LOGGING="true" \
+               -e OAUTH2_PROXY_AUTH_LOGGING="true" \
+               -e OAUTH2_PROXY_SCOPE=openid \
+               -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
+               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che \
+               -e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback \
+               -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
+               -e OAUTH2_PROXY_CLIENT_ID=kibana \
+               -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
+               -e OAUTH2_PROXY_EMAIL_DOMAINS="*" \
+               -e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username" \
+               -e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL= \
+               -e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw== \
+               -e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY="true" \
+               -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
+               -e OAUTH2_PROXY_TLS_KEY_FILE=/etc/certs/key.pem \
+               -e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR=/templates \
+               -d dcm4che/oauth2-proxy:7.3.0 \
+       ```
 
-   ```
-   --log-driver gelf \
-   --log-opt gelf-address=udp://<docker-host>:12201 \
-   --log-opt tag=keycloak-gatekeeper \
-   ```
-   configures the [GELF Logging Driver](https://docs.docker.com/engine/admin/logging/gelf/) for the container.
+       - `-p 8643:8643` - publishes the https (`8643`) port of the OAuth2-Proxy from the container to the host to
+         enable connections from external https clients to the OAuth2-Proxy, which have to match with
+       - `-e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643` - the port to be listening, and with the port of
+       - `-e OAUTH2_PROXY_PROVIDER=kibana-oidc` - specifies the OAuth provider.
+       - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
+         `Sign-on with Keycloak` and directly show the Keycloak login page.
+       - `-e OAUTH2_PROXY_COOKIE_SECURE="false"` environment variable is by default set to `true`. In order to use OAuth2 proxy over
+         http, explicitly set this flag to `false`.
+       - `-e OAUTH2_PROXY_REQUEST_LOGGING="true"` logs HTTP requests (default true)
+       - `-e OAUTH2_PROXY_AUTH_LOGGING="true"` logs authentication attempts (default true)
+       - `-e OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification.
+       - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
+       - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che` - specifies OpenID Connect issuer URL,
+         wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
+       - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
+         Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
+         resolvable by your DNS server.
+       - `-e OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
+       - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
+       - `-e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret>` - specifies the Client Secret used to authenticate
+         to the Keycloak Authentication Server for _Confidential_ type _kibana_ client. The value should match with that used
+         during _keycloak_ container startup.
+       - `-e OAUTH2_PROXY_EMAIL_DOMAINS="*"` as `*` specifies to authenticate any email.
+       - `-e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
+       - `-e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL=` specifies to not fail if an email address in an id_token is not verified
+       - `-e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw==` - specifies the seed string for secure cookies (optionally base64 encoded)
+       - `-e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY=true` as `true` skips validation of certificates presented when using HTTPS
+       - `-e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized
+         forbidden error page shown to unauthorized users on authentication. Note : OAuth2 proxy does not yet have a mechanism
+         to only customize one of the templates (i.e. sign_in or error). Hence, if one wants to customize only one, both templates
+         need to be still provided.
+       - `-e OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in
+         [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to use for TLS support.
+         To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Proxy, replace the certificate provided in
+         `/etc/certs/cert.pem` of the docker image:
+         ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
 
-   ```
-   -p published=8643,target=8643,mode=host \
-   --endpoint-mode dnsrr \
-   ```
-   publishes the https (`8643`) port of the Keycloak Gatekeeper from the container to the host, [bypassing the routing mesh](https://docs.docker.com/engine/swarm/ingress/#bypass-the-routing-mesh),
-   to enable connections from external https clients to the Keycloak Gatekeeper, which have to match with
-   - `-e PROXY_LISTEN=:8643` - the port to be listening, and with the port of 
-   - `-e PROXY_REDIRECTION_URL=https://<docker-host>:8643` - the redirection URL for the Keycloak Authentication
-     Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
-     resolvable by your DNS server.
-   - `-e PROXY_UPSTREAM_URL=http://kibana:5601` - specifies Kibana https URL as upstream endpoint,
-   - `-e PROXY_DISCOVERY_URL=https://<docker-host>:8843/realms/dcm4che` - specifies the discovery URL to
-     retrieve the OpenID configuration from the Keycloak Authentication Server,
-   - `-e PROXY_CLIENT_ID=<client-id>` - specifies the Client ID (e.g. `kibana`) used to authenticate to the Keycloak
-     Authentication Server,
-   - `-e PROXY_CLIENT_SECRET=968956a3-582b-4f8c-9d09-249fc9f74c35` - specifies the Client Secret used to authenticate
-     to the Keycloak Authentication Server. If you configured the client with `Access Type: confidential`, the value
-     must match with the value from the `Credentials` tab for the OIDC client in the Realm Admin Console of Keycloak.
-     If you configured the client with `Access Type: public`, you can (and have to) specify an arbitrary value.,
-   - `-e PROXY_ENCRYPTION_KEY=AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j` - specifies an arbitrary encryption key used to
-     encrypt the session state,
-   - `--openid-provider-timeout=120s` - specifies timeout for retrieve of the OpenID configuration from Keycloak
-     Authentication Server (which may takes significantly longer to startup than the Keycloak Gatekeeper),
-   - `--tls-cert=/etc/certs/cert.pem`, `--tls-private-key=/etc/certs/key.pem` - specifies path to TLS certificate
-     and private key to use for TLS support - you may replace the included sample certificate/key:  
-     ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
-     by a (mapped in) certificate/key which Common Name and/or Subject Alt Name matches the host name and which is
-     signed by a trusted issuer to avoid the security warning of Web Browsers connecting to Keycloak Gatekeeper.
-   - `--skip-openid-provider-tls-verify=true` - to skip the verification of the TLS communication with the Keycloak
-     Authentication Server - which is necessary, if the certificate used by the Keycloak Authentication Server (also)
-     does not match the host name or is not signed by a trusted issuer.
-   - `--enable-refresh-tokens=true` - to enable refresh tokens
-   - `--resources=uri=/*|roles=auditlog` - to require users must be authenticated and have the role `auditlog`
-     assigned for all http methods on any URL of Kibana.
+         by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
+         trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
+         `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
-   ```
-   $ docker run --rm dcm4che/keycloak-gatekeeper:10.0.1 help
-   ```
-   will show all available environment variables and command options. See also [Keycloak Gatekeeper](https://www.keycloak.org/docs/latest/securing_apps/index.html#_keycloak_generic_adapter)
-   in the [Securing Applications and Services Guide](https://www.keycloak.org/docs/latest/securing_apps/index.html) of
-   [Keycloak](https://www.keycloak.org) for more information about configuration options of Keycloak Gatekeeper.
+       ```
+       $ docker run --rm dcm4che/oauth2-proxy:7.3.0 help
+       ```
+   will show all available environment variables and command options. See also [OAuth2 Proxy](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
+   as well as [Keycloak OIDC Auth Provider](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/oauth_provider#keycloak-oidc-auth-provider) of
+   [Keycloak](https://www.keycloak.org) for more information about configuration options of OAuth2 Proxy.
 
 13. ##### List services and containers
 
@@ -687,40 +698,40 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
    $ docker service ls
    ID                  NAME                     MODE                REPLICAS            IMAGE                                                 PORTS
    26xg4sn0vb0q        arc                      replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.26.1-secure               *:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:11112->11112/tcp,*:2575->2575/tcp
-   dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:18.0.0                               *:8843->8843/tcp
+   dtksw5sv18xt        keycloak                 replicated          1/1                 dcm4che/keycloak:18.0.1                               *:8843->8843/tcp
    jt50ort8c7qw        ldap                     replicated          1/1                 dcm4che/slapd-dcm4chee:2.6.2-26.1                     *:389->389/tcp
-   ku6wx87ap9y9        keycloak-gatekeeper      replicated          1/1                 dcm4che/keycloak-gatekeeper:10.0.1                    *:8643->8643/tcp
+   ku6wx87ap9y9        oauth2-proxy             replicated          1/1                 dcm4che/oauth2-proxy:7.3.0                            *:8643->8643/tcp
    pkkqh4zvvop0        logstash                 replicated          1/1                 dcm4che/logstash-dcm4chee:7.17.0-14                   *:12201->12201/udp,*:8514->8514/udp,*:8514->8514/tcp
    rn7n79g36u30        db                       replicated          1/1                 dcm4che/postgres-dcm4chee:14.2-26                     *:5432->5432/tcp
-   v991z4viy2cn        elasticsearch            replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:7.17.0  *:9200->9200/tcp,*:9300->9300/tcp
-   xubeh4sbhm8n        kibana                   replicated          1/1                 docker.elastic.co/kibana/kibana:7.17.0                *:5601->5601/tcp
+   v991z4viy2cn        elasticsearch            replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:8.2.3   *:9200->9200/tcp,*:9300->9300/tcp
+   xubeh4sbhm8n        kibana                   replicated          1/1                 docker.elastic.co/kibana/kibana:8.2.3                 *:5601->5601/tcp
    ```
 
    ```console
-   $ docker service ps elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
+   $ docker service ps elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
    ID                  NAME                       IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE                   ERROR                       PORTS
-   76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch:7.17.0  elk-node            Running             Running 4 minutes ago                                
+   76janjrnoca8        elasticsearch.1            docker.elastic.co/elasticsearch/elasticsearch:8.2.3   elk-node            Running             Running 4 minutes ago                                
    nqfj2jw1zosw        arc.1                      dcm4che/dcm4chee-arc-psql:5.26.1-secure               arc-node            Running             Running 4 minutes ago                                       
    9w2osm5k7dqy        db.1                       dcm4che/postgres-dcm4chee:14.2-26                     db-node             Running             Running about a minute ago                                  
-   829g3b2jtm5m        keycloak-gatekeeper.1      dcm4che/keycloak-gatekeeper:10.0.1                    arc-node            Running             Running about a minute ago                                  
-   117jw1w92pjr        keycloak.1                 dcm4che/keycloak:18.0.0                               arc-node            Running             Running 4 minutes ago                                       
+   829g3b2jtm5m        oauth2-proxy.1             dcm4che/oauth2-proxy:7.3.0                            arc-node            Running             Running about a minute ago                                  
+   117jw1w92pjr        keycloak.1                 dcm4che/keycloak:18.0.1                               arc-node            Running             Running 4 minutes ago                                       
    x0f08a5i4x4q        ldap.1                     dcm4che/slapd-dcm4chee:2.6.2-26.1                     db-node             Running             Running about a minute ago                                  
    mxbin0wv2h7s        logstash.1                 dcm4che/logstash-dcm4chee:7.17.0-14                   elk-node            Running             Running about a minute ago                                  
-   qfj2x7ny6p0d        kibana.1                   docker.elastic.co/kibana/kibana:7.17.0                elk-node            Running             Running about a minute ago                                  
+   qfj2x7ny6p0d        kibana.1                   docker.elastic.co/kibana/kibana:8.2.3                 elk-node            Running             Running about a minute ago                                  
    ```
 
 14. ##### You may stop services by
     ```
-    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 keycloak=0 keycloak-gatekeeper=0 db=0 arc=0
+    $ docker service scale elasticsearch=0 kibana=0 logstash=0 ldap=0 keycloak=0 oauth2-proxy=0 db=0 arc=0
     ```
     and re-start services by
     ```
-    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 keycloak=1 keycloak-gatekeeper=1 db=1 arc=1
+    $ docker service scale elasticsearch=1 kibana=1 logstash=1 ldap=1 keycloak=1 oauth2-proxy=1 db=1 arc=1
     ```
 
 15. ##### You may delete services from the swarm by
     ```
-    $ docker service rm elasticsearch kibana logstash ldap keycloak keycloak-gatekeeper db arc
+    $ docker service rm elasticsearch kibana logstash ldap keycloak oauth2-proxy db arc
     ```
 
     You may delete the created overlay network by
@@ -752,7 +763,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     version: "3.5"
     services:
       elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.0
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.2.3
         environment:
           ES_JAVA_OPTS: -Xms1024m -Xmx1024m
           TAKE_FILE_OWNERSHIP: 1
@@ -779,7 +790,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <elk-node>]
       kibana:
-        image: docker.elastic.co/kibana/kibana:7.17.0
+        image: docker.elastic.co/kibana/kibana:8.2.3
         logging:
           driver: json-file
           options:
@@ -844,7 +855,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           placement:
             constraints: [node.hostname == <db-node>]
       keycloak:
-        image: dcm4che/keycloak:18.0.0
+        image: dcm4che/keycloak:18.0.1
         logging:
           driver: gelf
           options:
@@ -865,7 +876,9 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           KC_SPI_LOGIN_PROTOCOL_OPENID_CONNECT_LEGACY_LOGOUT_REDIRECT_URI: "true"
           GELF_ENABLED: "true"
           LOGSTASH_HOST: logstash
-          KIBANA_ROOT_URL: "https://<arc-node>:8643"
+          KIBANA_CLIENT_ID: kibana
+          KIBANA_CLIENT_SECRET: changeit
+          KIBANA_REDIRECT_URL: "https://<arc-node>:8643"
           KEYCLOAK_WAIT_FOR: <db-node>:389 <elk-node>:8514
         volumes:
           - /etc/localtime:/etc/localtime:ro
@@ -875,33 +888,31 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           endpoint_mode: dnsrr
           placement:
             constraints: [node.hostname == <arc-node>]
-      keycloak-gatekeeper:
-        image: dcm4che/keycloak-gatekeeper:10.0.1
-        logging:
-          driver: gelf
-          options:
-            gelf-address: "udp://<elk-node>:12201"
-            tag: keycloak-gatekeeper
+      oauth2-proxy:
+        image: dcm4che/oauth2-proxy:7.3.0
         ports:
-          - target: 8643
-            published: 8643
-            protocol: tcp
-            mode: host
+          - "8643:8643"
         environment:
-          PROXY_LISTEN: :8643
-          PROXY_REDIRECTION_URL: https://<arc-node>:8643
-          PROXY_UPSTREAM_URL: http://kibana:5601
-          PROXY_DISCOVERY_URL: https://keycloak:8843/realms/dcm4che
-          PROXY_CLIENT_ID: kibana
-          PROXY_CLIENT_SECRET: 968956a3-582b-4f8c-9d09-249fc9f74c35
-          PROXY_ENCRYPTION_KEY: AgXa7xRcoClDEU0ZDSH4X0XhL5Qy2Z2j
-        command:
-          - "--openid-provider-timeout=120s"
-          - "--tls-cert=/etc/certs/cert.pem"
-          - "--tls-private-key=/etc/certs/key.pem"
-          - "--skip-openid-provider-tls-verify=true"
-          - "--enable-refresh-tokens=true"
-          - "--resources=uri=/*|roles=auditlog"
+          OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
+          OAUTH2_PROXY_PROVIDER: keycloak-oidc
+          OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+          OAUTH2_PROXY_COOKIE_SECURE: "false"
+          OAUTH2_PROXY_REQUEST_LOGGING: "true"
+          OAUTH2_PROXY_AUTH_LOGGING: "true"
+          OAUTH2_PROXY_SCOPE: openid
+          OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
+          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"
+          OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
+          OAUTH2_PROXY_ALLOWED_ROLE: auditlog
+          OAUTH2_PROXY_CLIENT_ID: kibana
+          OAUTH2_PROXY_CLIENT_SECRET: changeit
+          OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+          OAUTH2_PROXY_OIDC_EMAIL_CLAIM: "sub"
+          OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL:
+          OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
+          OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
+          OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
+          OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
         deploy:
           endpoint_mode: dnsrr
           placement:
@@ -1010,7 +1021,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     Creating service dcm4chee_logstash
     Creating service dcm4chee_ldap
     Creating service dcm4chee_keycloak
-    Creating service dcm4chee_keycloak-gatekeeper
+    Creating service dcm4chee_oauth2-proxy
     Creating service dcm4chee_db
     Creating service dcm4chee_arc
     ```
@@ -1021,25 +1032,25 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     ```console
     $ docker stack services dcm4chee
     ID                  NAME                           MODE                REPLICAS            IMAGE                                                    PORTS
-    0nlodmc3exg4        dcm4chee_keycloak-gatekeeper   replicated          1/1                 dcm4che/keycloak-gatekeeper:10.0.1                       *:8643->8643/tcp
-    7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:7.17.0     *:9200->9200/tcp,*:9300->9300/tcp
-    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:18.0.0                                  *:8843->8843/tcp
+    0nlodmc3exg4        dcm4chee_oauth2-proxy          replicated          1/1                 dcm4che/oauth2-proxy:7.3.0                               *:8643->8643/tcp
+    7jr7svjz7vur        dcm4chee_elasticsearch         replicated          1/1                 docker.elastic.co/elasticsearch/elasticsearch:8.2.3      *:9200->9200/tcp,*:9300->9300/tcp
+    7xqwpuddf36m        dcm4chee_keycloak              replicated          1/1                 dcm4che/keycloak:18.0.1                                  *:8843->8843/tcp
     a308pzkzyeut        dcm4chee_arc                   replicated          1/1                 dcm4che/dcm4chee-arc-psql:5.26.1-secure                  *:2575->2575/tcp,*:8080->8080/tcp,*:8443->8443/tcp,*:9990->9990/tcp,*:9993->9993/tcp,*:11112->11112/tcp
     d59jgiu9ummi        dcm4chee_ldap                  replicated          1/1                 dcm4che/slapd-dcm4chee:2.6.2-26.1                        *:389->389/tcp
     lxh9h2oaoe9a        dcm4chee_logstash              replicated          1/1                 dcm4che/logstash-dcm4chee:7.17.0-14                      *:8514->8514/udp,*:8514->8514/tcp,*:12201->12201/udp
-    o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana:7.17.0                   *:5601->5601/tcp
+    o5m1k5jn5od9        dcm4chee_kibana                replicated          1/1                 docker.elastic.co/kibana/kibana:8.2.3                    *:5601->5601/tcp
     vu5ufiv4cixx        dcm4chee_db                    replicated          1/1                 dcm4che/postgres-dcm4chee:14.2-26                        *:5432->5432/tcp
     ```
     
     ```console
     $ docker stack ps dcm4chee
     ID                  NAME                             IMAGE                                                 NODE                DESIRED STATE       CURRENT STATE           ERROR               PORTS
-    lq3sahd5akg0        dcm4chee_keycloak-gatekeeper.1   dcm4che/keycloak-gatekeeper:10.0.1                    arc-node            Running             Running 6 minutes ago                       
-    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:18.0.0                               arc-node            Running             Running 3 minutes ago                       
+    lq3sahd5akg0        dcm4chee_oauth2-proxy.1          dcm4che/oauth2-proxy:7.3.0                            arc-node            Running             Running 6 minutes ago                       
+    6w9sacdo2ik7        dcm4chee_keycloak.1              dcm4che/keycloak:18.0.1                               arc-node            Running             Running 3 minutes ago                       
     wzuwieytbjjt        dcm4chee_ldap.1                  dcm4che/slapd-dcm4chee:2.6.2-26.1                     db-node             Running             Running 3 minutes ago                       
     odxv7xanq173        dcm4chee_logstash.1              dcm4che/logstash-dcm4chee:7.17.0-14                   elk-node            Running             Running 6 minutes ago                       
-    x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana:7.17.0                elk-node            Running             Running 6 minutes ago                       
-    bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch:7.17.0  elk-node            Running             Running 6 minutes ago                       
+    x6mphxjcp6fd        dcm4chee_kibana.1                docker.elastic.co/kibana/kibana:8.2.3                 elk-node            Running             Running 6 minutes ago                       
+    bx5wr396bvhh        dcm4chee_elasticsearch.1         docker.elastic.co/elasticsearch/elasticsearch:8.2.3   elk-node            Running             Running 6 minutes ago                       
     589p3yv4vlus        dcm4chee_arc.1                   dcm4che/dcm4chee-arc-psql:5.26.1-secure               arc-node            Running             Running 4 minutes ago                       
     xeh6u4zg205u        dcm4chee_db.1                    dcm4che/postgres-dcm4chee:14.2-26                     db-node             Running             Running 4 minutes ago                       
     ```
@@ -1050,7 +1061,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
 
 7. ##### (Conditional) Update Keycloak Gatekeeper service with adjusted Client Secret
     If you configured the OCID client for Keycloak Gatekeeper with `Access Type: confidential`, you have to adjust the
-    value for the environment variable `PROXY_CLIENT_SECRET` of the `keycloak-gatekeeper` service in
+    value for the environment variable `PROXY_CLIENT_SECRET` of the `oauth2-proxy` service in
     `docker-compose.yml` to match with the actual value from the `Credentials` tab for the OIDC client in the Realm
     Admin Console of Keycloak and update the Keycloak Gatekeeper service by invoking
     ```console
@@ -1061,7 +1072,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     Updating service dcm4chee_logstash (id: v90zk4kouotqnxt2o2bpl5hma)
     Updating service dcm4chee_ldap (id: t5e2fe622zvbizfdjy6so3j90)
     Updating service dcm4chee_keycloak (id: s9729xyqozqjrru6qz2izbbfi)
-    Updating service dcm4chee_keycloak-gatekeeper (id: 21mgvpigzi51l4w8wwv215yqj)
+    Updating service dcm4chee_oauth2-proxy (id: 21mgvpigzi51l4w8wwv215yqj)
     Updating service dcm4chee_db (id: 06ug78g6se1mpqpkr28vggtqs)
     ```
     in the directory containing `docker-compose.yml` and `docker-compose.env` again.
@@ -1078,7 +1089,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     Removing service dcm4chee_logstash
     Removing service dcm4chee_keycloak
     Removing service dcm4chee_ldap
-    Removing service dcm4chee_keycloak-gatekeeper
+    Removing service dcm4chee_oauth2-proxy
     Removing network dcm4chee_default
     ```
 

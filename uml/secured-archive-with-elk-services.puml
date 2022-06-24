@@ -6,7 +6,7 @@ node "Docker Host" {
 [Archive] --> [Logstash]
 [Keycloak] --> [OpenLDAP]
 [Keycloak] --> [Logstash]
-[Keycloak] <--> [Keycloak\nGatekeeper]
+[Keycloak] <--> [OAuth2\nProxy]
 [Keycloak\nGatekeeper] --> [Kibana]
 [Logstash] --> [Elasticsearch]
 [Kibana] --> [Elasticsearch]

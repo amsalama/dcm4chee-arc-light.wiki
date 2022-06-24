@@ -3,7 +3,7 @@
 node "Archive Node" {
 [Archive]
 [Keycloak]
-[Keycloak\nGatekeeper]
+[OAuth2\nProxy]
 }
 
 node "Database Node" {
@@ -23,8 +23,8 @@ Archive <-> Keycloak
 Archive --> Logstash
 Keycloak --> OpenLDAP
 Keycloak --> Logstash
-Keycloak <-> [Keycloak\nGatekeeper]
-[Keycloak\nGatekeeper] -> Kibana
+Keycloak <-> [OAuth2\nProxy]
+[OAuth2\nProxy] -> Kibana
 Logstash --> Elasticsearch
 Kibana --> Elasticsearch
 
@@ -35,5 +35,5 @@ HL7 -- Archive
 DICOM -- Archive
 HTTP1 -- Archive
 HTTP2 -- Keycloak
-HTTP3 -- [Keycloak\nGatekeeper]
+HTTP3 -- [OAuth2\nProxy]
 @enduml
