@@ -609,10 +609,6 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
     
     which you can/should `Regenerate Secret` and copy the new value for passing it as environment variable
     `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
-    
-    Add `groups` Groups Membership Token Mapper:
-    
-    ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper-groups.png)
 
     1. ##### Start OAuth2 Proxy securing Kibana
 
