@@ -21,11 +21,6 @@ configuration.
   
   ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/confidential-client-secret.png)
 
-  Create a `Group Membership` mapper for it as shown below.
-  
-  ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper-groups.png)
-
-
 ### OAuth2 Proxy
 
 #### Configuring proxy for secured http
