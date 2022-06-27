@@ -7,7 +7,7 @@ node "Docker Host" {
 [Keycloak] --> [OpenLDAP]
 [Keycloak] --> [Logstash]
 [Keycloak] <--> [OAuth2\nProxy]
-[Keycloak\nGatekeeper] --> [Kibana]
+[OAuth2\nProxy] --> [Kibana]
 [Logstash] --> [Elasticsearch]
 [Kibana] --> [Elasticsearch]
 }
@@ -19,5 +19,5 @@ HL7 -- Archive
 DICOM -- Archive
 HTTP1 -- Archive
 HTTP2 -- Keycloak
-HTTP3 -- [Keycloak\nGatekeeper]
+HTTP3 -- [OAuth2\nProxy]
 @enduml
