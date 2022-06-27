@@ -43,8 +43,6 @@ services:
       OAUTH2_PROXY_PROVIDER: keycloak-oidc
       OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
       OAUTH2_PROXY_COOKIE_SECURE: "false"
-      OAUTH2_PROXY_REQUEST_LOGGING: "true"
-      OAUTH2_PROXY_AUTH_LOGGING: "true"
       OAUTH2_PROXY_SCOPE: openid
       OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
       OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"
@@ -94,8 +92,6 @@ trusted issuer; bind mount the PEM files with the certificate and corresponding 
      validated using an authorized CA.
   - `OAUTH2_PROXY_COOKIE_SECURE` environment variable is by default set to `true`. In order to use OAuth2 proxy over 
      http, explicitly set this flag to `false`.
-  - `OAUTH2_PROXY_AUTH_LOGGING` and `OAUTH2_PROXY_REQUEST_LOGGING` are optional and may be set to `true` to log 
-     authentication attempts and requests (for debugging purposes).
   - `OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying 
   `Sign-on with Keycloak` and directly show the Keycloak login page.
   - `OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized 

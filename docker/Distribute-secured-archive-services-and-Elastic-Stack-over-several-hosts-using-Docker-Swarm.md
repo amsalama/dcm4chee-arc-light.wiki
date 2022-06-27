@@ -620,8 +620,6 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
                -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
                -e OAUTH2_PROXY_COOKIE_SECURE="false" \
-               -e OAUTH2_PROXY_REQUEST_LOGGING="true" \
-               -e OAUTH2_PROXY_AUTH_LOGGING="true" \
                -e OAUTH2_PROXY_SCOPE=openid \
                -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
                -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che \
@@ -648,8 +646,6 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
          `Sign-on with Keycloak` and directly show the Keycloak login page.
        - `-e OAUTH2_PROXY_COOKIE_SECURE="false"` environment variable is by default set to `true`. In order to use OAuth2 proxy over
          http, explicitly set this flag to `false`.
-       - `-e OAUTH2_PROXY_REQUEST_LOGGING="true"` logs HTTP requests (default true)
-       - `-e OAUTH2_PROXY_AUTH_LOGGING="true"` logs authentication attempts (default true)
        - `-e OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification.
        - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
        - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che` - specifies OpenID Connect issuer URL,
