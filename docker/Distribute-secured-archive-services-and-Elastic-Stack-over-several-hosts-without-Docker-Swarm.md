@@ -277,17 +277,15 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643 \
                -e OAUTH2_PROXY_PROVIDER=keycloak-oidc \
                -e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON="true" \
-               -e OAUTH2_PROXY_COOKIE_SECURE="false" \
-               -e OAUTH2_PROXY_SCOPE=openid \
                -e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601 \
-               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che \
+               -e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che \
                -e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback \
                -e OAUTH2_PROXY_ALLOWED_ROLE=auditlog \
                -e OAUTH2_PROXY_CLIENT_ID=kibana \
                -e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret> \
                -e OAUTH2_PROXY_EMAIL_DOMAINS="*" \
                -e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username" \
-               -e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL= \
+               -e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true" \
                -e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw== \
                -e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY="true" \
                -e OAUTH2_PROXY_TLS_CERT_FILE=/etc/certs/cert.pem \
@@ -302,11 +300,8 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
     - `-e OAUTH2_PROXY_PROVIDER=kibana-oidc` - specifies the OAuth provider.
     - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
       `Sign-on with Keycloak` and directly show the Keycloak login page.
-    - `-e OAUTH2_PROXY_COOKIE_SECURE="false"` environment variable is by default set to `true`. In order to use OAuth2 proxy over
-      http, explicitly set this flag to `false`.
-    - `-e OAUTH2_PROXY_SCOPE` specifies the OAuth scope specification.
     - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
-    - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/auth/realms/dcm4che` - specifies OpenID Connect issuer URL,
+    - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
       wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
     - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
       Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
@@ -318,7 +313,7 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
       during _keycloak_ container startup.
     - `-e OAUTH2_PROXY_EMAIL_DOMAINS="*"` as `*` specifies to authenticate any email.
     - `-e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
-    - `-e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL=` specifies to not fail if an email address in an id_token is not verified
+    - `-e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true"` specifies to not fail if an email address in an id_token is not verified
     - `-e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw==` - specifies the seed string for secure cookies (optionally base64 encoded)
     - `-e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY=true` as `true` skips validation of certificates presented when using HTTPS
     - `-e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized
@@ -510,19 +505,15 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_HTTPS_ADDRESS: 0.0.0.0:8643
           OAUTH2_PROXY_PROVIDER: keycloak-oidc
           OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
-          OAUTH2_PROXY_COOKIE_SECURE: "false"
-          OAUTH2_PROXY_REQUEST_LOGGING: "true"
-          OAUTH2_PROXY_AUTH_LOGGING: "true"
-          OAUTH2_PROXY_SCOPE: openid
           OAUTH2_PROXY_UPSTREAMS: "http://kibana:5601"
-          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"
+          OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"
           OAUTH2_PROXY_REDIRECT_URL: "https://<docker-host>:8643/oauth2/callback"
           OAUTH2_PROXY_ALLOWED_ROLE: auditlog
           OAUTH2_PROXY_CLIENT_ID: kibana
           OAUTH2_PROXY_CLIENT_SECRET: changeit
           OAUTH2_PROXY_EMAIL_DOMAINS: "*"
           OAUTH2_PROXY_OIDC_EMAIL_CLAIM: "sub"
-          OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL:
+          OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL: "true"
           OAUTH2_PROXY_COOKIE_SECRET: T0F1dGhLaWJhbmFUZXN0cw==
           OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
           OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
