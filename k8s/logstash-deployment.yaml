@@ -17,7 +17,7 @@ spec:
     spec:
       subdomain: logstash
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: logstash
           image: dcm4che/logstash-dcm4chee:7.17.0-14

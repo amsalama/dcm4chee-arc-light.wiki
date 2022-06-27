@@ -17,7 +17,7 @@ spec:
     spec:
       subdomain: db
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: db
           image: dcm4che/postgres-dcm4chee:14.2-26

@@ -16,19 +16,19 @@ spec:
         app: keycloak
     spec:
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:18.0.0
+          image: dcm4che/keycloak:18.0.1
           env:
             - name: ARCHIVE_HOST
-              value: "test-ng"
+              value: "gunter-nb"
             - name: LDAP_URL
               value: "ldap://ldap:389"
             - name: KC_HTTPS_PORT
               value: "8843"
             - name: KC_HOSTNAME
-              value: "test-ng"
+              value: "gunter-nb"
             - name: KC_DB
               value: mariadb
             - name: KC_DB_URL_HOST
@@ -56,8 +56,8 @@ spec:
               value: "true"
             - name: LOGSTASH_HOST
               value: logstash
-            - name: KIBANA_ROOT_URL
-              value: "https://test-ng:8643"
+            - name: KIBANA_REDIRECT_URL
+              value: "https://gunter-nb:8643/oauth2/callback/*"
             - name: KEYCLOAK_WAIT_FOR
               value: ldap:636 mariadb:3306 logstash:8514
           envFrom:

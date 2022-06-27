@@ -87,7 +87,9 @@ microk8s join 192.168.2.145:25000/e27a206f7347358adb9719b1588694b8
   ```
   microk8s kubectl create secret generic keycloak-secret \
     --from-literal=KEYCLOAK_ADMIN=admin \
-    --from-literal=KEYCLOAK_ADMIN_PASSWORD=changeit
+    --from-literal=KEYCLOAK_ADMIN_PASSWORD=changeit \
+    --from-literal=KIBANA_CLIENT_ID=kibana \
+    --from-literal=KIBANA_CLIENT_SECRET=changeit
   ```
 
 ### Deploy Elasticsearch
@@ -128,7 +130,7 @@ spec:
     spec:
       subdomain: elasticsearch
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <elk-node>
       containers:
         - name: elasticsearch
           image: elasticsearch:7.17.0
@@ -171,20 +173,18 @@ spec:
             path: /var/local/microk8s/elasticsearch
             type: DirectoryOrCreate
 ```
-
-Adjust [Heap size settings](https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html#heap-size-settings)
+adjusting
+```yaml
+      nodeSelector:
+        kubernetes.io/hostname: <elk-node>
+```
+to the hostname of the node running Elasticsearch and
+[Heap size settings](https://www.elastic.co/guide/en/elasticsearch/reference/current/important-settings.html#heap-size-settings)
 ```yaml
             - name: ES_JAVA_OPTS
               value: -Xms1024m -Xmx1024m
 ```
-according your needs and the amount of RAM available on your server.
-
-Adjust
-```yaml
-      nodeSelector:
-        kubernetes.io/hostname: test-ng
-```
-to the hostname of the node running Elasticsearch and invoke:
+according your needs and the amount of RAM available on your server and invoke:
 ```
 microk8s kubectl apply -f elasticsearch-deployment.yaml
 ```
@@ -250,7 +250,7 @@ spec:
     spec:
       subdomain: logstash
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <elk-node>
       containers:
         - name: logstash
           image: dcm4che/logstash-dcm4chee:7.17.0-14
@@ -286,6 +286,13 @@ spec:
             path: /var/local/microk8s/logstash/filter-hashtree
             type: File
 ```
+adjusting
+```yaml
+      nodeSelector:
+        kubernetes.io/hostname: <elk-node>
+```
+to the hostname of the node running Elasticsearch.
+
 For mapping the parent directory, replace
 ```yaml
           - name: filter-hashtree
@@ -311,12 +318,7 @@ by
             type: Directory
 ```
 
-Adjust
-```yaml
-      nodeSelector:
-        kubernetes.io/hostname: test-ng
-```
-to the hostname of the node running Logstash and invoke:
+Invoke:
 ```
 microk8s kubectl apply -f logstash-deployment.yaml
 ```
@@ -375,7 +377,7 @@ spec:
     spec:
       subdomain: kibana
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <elk-node>
       containers:
         - name: kibana
           image: kibana:7.17.0
@@ -398,12 +400,12 @@ spec:
             path: /etc/timezone
             type: File
 ```
-Adjust
+with
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <elk-node>
 ```
-to the hostname of the node running Kibana and invoke:
+adjusted to the hostname of the node running Kibana and invoke:
 ```
 microk8s kubectl apply -f kibana-deployment.yaml
 ```
@@ -452,7 +454,7 @@ spec:
     spec:
       subdomain: ldap
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <db-node>
       containers:
         - name: ldap
           image: dcm4che/slapd-dcm4chee:2.6.2-26.1
@@ -462,7 +464,7 @@ spec:
             - name: STORAGE_DIR
               value: /storage/fs1
             - name: ARCHIVE_HOST
-              value: test-ng
+              value: <arc-node>
             - name: SYSLOG_HOST
               value: logstash
             - name: SYSLOG_PORT
@@ -490,15 +492,15 @@ spec:
             path: /var/local/microk8s/slapd.d
             type: DirectoryOrCreate
 ```
-Adjust
+with
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <db-node>
 ```
-to the hostname of the node running LDAP and
+adjusted to the hostname of the node running LDAP and `<arc-node>` and
 ```yaml
             - name: ARCHIVE_HOST
-              value: test-ng
+              value: <arc-node>
 ```
 to the hostname of the/a node exposing the Archive endpoints and invoke:
 ```
@@ -551,7 +553,7 @@ spec:
     spec:
       subdomain: db
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: `<db-node>`
       containers:
         - name: db
           image: dcm4che/postgres-dcm4chee:14.2-26
@@ -583,10 +585,10 @@ spec:
             path: /var/local/microk8s/db
             type: DirectoryOrCreate
 ```
-Adjust
+adjusting
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <db-node>
 ```
 to the hostname of the node running PostgreSQL and invoke:
 ```
@@ -636,7 +638,7 @@ spec:
     spec:
       subdomain: mariadb
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <db-node>
       containers:
         - name: mariadb
           image: mariadb:10.7.3
@@ -668,10 +670,10 @@ spec:
             path: /var/local/microk8s/mariadb
             type: DirectoryOrCreate
 ```
-Adjust
+adjusting
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <db-node>
 ```
 to the hostname of the node running MariaDB and invoke:
 ```
@@ -720,17 +722,17 @@ spec:
         app: keycloak
     spec:
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
       containers:
         - name: keycloak
-          image: dcm4che/keycloak:18.0.0
+          image: dcm4che/keycloak:18.0.1
           env:
             - name: LDAP_URL
               value: "ldap://ldap:389"
             - name: ARCHIVE_HOST
-              value: "test-ng"
+              value: "<arc-node>"
             - name: KC_HOSTNAME
-              value: "test-ng"
+              value: "<arc-node>"
             - name: KC_HTTPS_PORT
               value: "8843"
             - name: KC_DB
@@ -761,7 +763,7 @@ spec:
             - name: LOGSTASH_HOST
               value: logstash
             - name: KIBANA_REDIRECT_URL
-              value: "https://test-ng:8643/auth2/callback/*"
+              value: "https://<arc-node>:8643/auth2/callback/*"
             - name: KEYCLOAK_WAIT_FOR
               value: ldap:636 mariadb:3306 logstash:8514
           envFrom:
@@ -794,27 +796,27 @@ spec:
             path: /var/local/microk8s/keycloak
             type: DirectoryOrCreate
 ```
-Adjust
+adjusting
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
 ```
 and
 ```yaml
       env:
         - name: KC_HOSTNAME
-          value: "test-ng"
+          value: "<arc-node>"
 ```
 to the hostname of the node running Keycloak,
 ```yaml
       env:
         - name: ARCHIVE_HOST
-          value: "test-ng"
+          value: "<arc-node>"
 ```
 to the hostname of the node running the archive and
 ```yaml
         - name: KIBANA_REDIRECT_URL
-          value: "https://test-ng:8643/auth2/callback/*"
+          value: "https://<arc-node>:8643/auth2/callback/*"
 ```
 to the hostname of the node running OAuth2 Proxy for securing Kibana.
 
@@ -845,7 +847,7 @@ spec:
   selector:
     app: keycloak
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
   ports:
     - name: https
       port: 8843
@@ -853,7 +855,7 @@ spec:
 Adjust
 ```yaml
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
 ```
 to the IP address(es) of the node(s) on which the endpoints shall be exposed and invoke:
 ```
@@ -863,7 +865,7 @@ microk8s kubectl apply -f keycloak-service.yaml
 ##### Verify OIDC client for OAuth2 Proxy in Keycloak
 
 Sign in with User/Password `root`/`changeit` at the Realm Admin Console of Keycloak at
-`https://test-ng:8843/admin/dcm4che/console` - you have to replace `test-ng` by the hostname of
+`https://<arc-node>:8843/dcm4che/console` - you have to replace `<arc-node>` by the hostname of
 the node exposing Keycloak endpoint(s). If you changed the default realm name: `dcm4che` by environment variable `REALM_NAME` for the
 Keycloak, the Keycloak Proxy and the Archive Container, you also have to replace `dcm4che` by the that value in
 the URL.
@@ -878,14 +880,16 @@ on first startup, customizable by [environment variables](https://github.com/dcm
 
 with Audience Token Mapper `audience`:
 
-[](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-mapper.png)
 
-and Client Credential `changeit`:
+and with the Client Credential:
 
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-kibana-secret.png)
 
-which you can/should `Regenerate Secret` and copy the new value for passing it by option `--client-secret` or
-environment variable `OAUTH2_PROXY_CLIENT_SECRET` to OAuth2 Proxy container in the next step.
+as you specified on creating Opaque Secrets `keycloak-secret` [above](#create-opaque-secrets-for-accessing).
+
+If you `Regenerate Secret` you have to update also the value in the Opaque Secrets `keycloak-secret`, which will
+get passed by environment variable `OAUTH2_PROXY_CLIENT_SECRET` to the OAuth2 Proxy container in the next step.
 
 ### Deploy OAuth2 Proxy securing Kibana
 
@@ -909,51 +913,56 @@ spec:
         app: kibana-oauth2proxy
     spec:
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
       containers:
         - name: kibana-oauth2proxy
           image: dcm4che/oauth2-proxy:7.3.0
-           args:
+          env:
+            - name: OAUTH2_PROXY_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KIBANA_CLIENT_ID
+            - name: OAUTH2_PROXY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KIBANA_CLIENT_SECRET
+          args:
             - --https-address=:8643
             - --tls-cert-file=/etc/certs/cert.pem
             - --tls-key-file=/etc/certs/key.pem
             - --ssl-insecure-skip-verify
             - --provider=keycloak-oidc
-            - --oidc-issuer-url=https://test-ng:8843/realms/dcm4che
-            - --redirect-url=https://test-ng:8643/auth2/callback
+            - --oidc-issuer-url=https://<arc-node>:8843/realms/dcm4che
+            - --redirect-url=https://<arc-node>:8643/oauth2/callback
             - --upstream=http://kibana:5601
-            - --client-id=kibana
-            - --client-secret=oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
             - --allowed-role=auditlog
             - --email-domain=*
-            - --oidc-email-claim=stub
+            - --oidc-email-claim=sub
             - --insecure-oidc-allow-unverified-email
+            - --cookie-secret=T0F1dGhLaWJhbmFUZXN0cw==
             - --skip-provider-button
+            - --custom-templates-dir=/templates
           ports:
             - containerPort: 8643
 ```
 Adjust
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
 ```
 and
 ```yaml
-            - --redirect-url=https://test-ng:8643/auth2/callback/*
+            - --redirect-url=https://<arc-node>:8643/auth2/callback
 ```
 to the hostname of the node running OAuth2 Proxy.
 
 Adjust
 ```yaml
-            - --oidc-issuer-url=https://test-ng:8843/realms/dcm4che
+            - --oidc-issuer-url=https://<arc-node>:8843/realms/dcm4che
 ```
 to the hostname of the node running Keycloak.
-
-Adjust
-```yaml
-            - --client-secret=oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
-```
-to the value copied from `Credentials` tab of the OIDC client for OAuth2 Proxy in Keycloak as described [above](#verify-oidc-client-for-keycloak-oauth2proxy-in-keycloak).
 
 Invoke:
 ```
@@ -972,7 +981,7 @@ spec:
   selector:
     app: kibana-oauth2proxy
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
   ports:
     - name: https
       port: 8643
@@ -980,7 +989,7 @@ spec:
 Adjust
 ```yaml
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
 ```
 to the IP address(es) of the node(s) on which the endpoint shall be exposed and invoke:
 ```
@@ -1009,7 +1018,7 @@ spec:
         app: arc
     spec:
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
       containers:
         - name: arc
           image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
@@ -1025,7 +1034,7 @@ spec:
             - name: LDAP_URL
               value: ldap://ldap:389
             - name: AUTH_SERVER_URL
-              value: https://test-ng:8843
+              value: https://<arc-node>:8843
             - name: WILDFLY_CHOWN
               value: /opt/wildfly/standalone /storage
             - name: WILDFLY_WAIT_FOR
@@ -1083,14 +1092,14 @@ spec:
 Adjust
 ```yaml
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: <arc-node>
 ```
 to the hostname of the node running the archive.
 
 Adjust
 ```yaml
             - name: AUTH_SERVER_URL
-              value: https://test-ng:8843
+              value: https://<arc-node>:8843
 ```
 to the hostname of the node running Keycloak.
 
@@ -1128,7 +1137,7 @@ spec:
   selector:
     app: arc
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
   ports:
     - name: http
       port: 8080
@@ -1150,7 +1159,7 @@ spec:
 Adjust
 ```yaml
   externalIPs:
-    - 192.168.2.145
+    - <external-ip>
 ```
 to the IP address(es) of the node(s) on which the endpoints shall be exposed and invoke:
 ```
@@ -1188,8 +1197,8 @@ Console on first startup, customizable by [environment variables](https://github
 
 Only users with role `ADMINISTRATOR` are permitted to access the WildFly Administration Console.
 
-Sign out, before verifying that accessing the WildFly Administration Console at `http://test-ng:9990` or
-`https://test-ng:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
+Sign out, before verifying that accessing the WildFly Administration Console at `http://<arc-node>:9990` or
+`https://<arc-node:9993` will redirect you to the Log in page of Keycloak. You may sign in with User/Password
 `root`/`changeit`.
 
 ### Verify status of deployments and services
@@ -1207,7 +1216,7 @@ Sign out, before verifying that accessing the WildFly Administration Console at 
     db                  1/1     1            1           126m    db                  dcm4che/postgres-dcm4chee:14.2-26         app=db
     keycloak            1/1     1            1           71m     keycloak            dcm4che/keycloak:18.0.0                   app=keycloak
     mariadb             1/1     1            1           54m     mariadb             mariadb:10.7.3                            app=mariadb
-    kibana-oauth2proxy   1/1     1            1           9m56s   kibana-oauth2proxy   dcm4che/keycloak-oauth2proxy:10.0.1        app=kibana-oauth2proxy
+    kibana-oauth2proxy  1/1     1            1           9m56s   kibana-oauth2proxy  dcm4che/keycloak-oauth2proxy:10.0.1       app=kibana-oauth2proxy
     arc                 1/1     1            1           6m25s   arc                 dcm4che/dcm4chee-arc-psql:5.26.1-secure   app=arc
     ```
 
