@@ -612,6 +612,9 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
 
     1. ##### Start OAuth2 Proxy securing Kibana
 
+      [Oauth2-proxy can be configured via command line options, environment variables or config file (in decreasing order of precedence,
+    i.e. command line options will overwrite environment variables and environment variables will overwrite configuration file settings).](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
+
        Launch a container providing OAuth2 Proxy securing Kibana into the created network, e.g:
        ```
        $ docker run --network=dcm4chee_default --name oauth2-proxy \

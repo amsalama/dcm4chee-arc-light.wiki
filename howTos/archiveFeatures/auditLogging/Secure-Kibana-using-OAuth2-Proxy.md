@@ -12,6 +12,9 @@ specific part for independent tests.
 
 ## Configuration
 
+[Oauth2-proxy can be configured via command line options, environment variables or config file (in decreasing order of precedence, 
+i.e. command line options will overwrite environment variables and environment variables will overwrite configuration file settings).](https://oauth2-proxy.github.io/oauth2-proxy/docs/configuration/overview/)
+
 ### Keycloak  
 
 - Create a `Confidential` client in Keycloak and note down its `Secret` which shall be used below in OAuth2 Proxy docker 
