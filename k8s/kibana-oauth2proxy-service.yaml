@@ -8,7 +8,7 @@ spec:
   selector:
     app: kibana-oauth2proxy
   externalIPs:
-    - 192.168.2.145
+    - 192.168.2.183
   ports:
     - name: https
       port: 8643

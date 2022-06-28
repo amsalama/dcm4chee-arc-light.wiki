@@ -17,7 +17,7 @@ spec:
     spec:
       subdomain: elasticsearch
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: elasticsearch
           image: elasticsearch:7.17.0

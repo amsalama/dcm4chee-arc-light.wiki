@@ -17,7 +17,7 @@ spec:
     spec:
       subdomain: mariadb
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: mariadb
           image: mariadb:10.7.3

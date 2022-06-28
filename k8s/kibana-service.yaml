@@ -10,4 +10,4 @@ spec:
   clusterIP: None
   ports:
     - name: http
-      port: 3100
+      port: 5601

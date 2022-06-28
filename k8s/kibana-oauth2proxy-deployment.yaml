@@ -16,25 +16,36 @@ spec:
         app: kibana-oauth2proxy
     spec:
       nodeSelector:
-        kubernetes.io/hostname: test-ng
+        kubernetes.io/hostname: gunter-nb
       containers:
         - name: kibana-oauth2proxy
           image: dcm4che/oauth2-proxy:7.3.0
+          env:
+            - name: OAUTH2_PROXY_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KIBANA_CLIENT_ID
+            - name: OAUTH2_PROXY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-secret
+                  key: KIBANA_CLIENT_SECRET
           args:
             - --https-address=:8643
             - --tls-cert-file=/etc/certs/cert.pem
             - --tls-key-file=/etc/certs/key.pem
             - --ssl-insecure-skip-verify
             - --provider=keycloak-oidc
-            - --oidc-issuer-url=https://test-ng:8843/realms/dcm4che
-            - --redirect-url=https://test-ng:8643/auth2/callback
+            - --oidc-issuer-url=https://gunter-nb:8843/realms/dcm4che
+            - --redirect-url=https://gunter-nb:8643/oauth2/callback
             - --upstream=http://kibana:5601
-            - --client-id=kibana
-            - --client-secret=oPIS7miAQKrw9kDe24KX0WoSH9ogTObg
             - --allowed-role=auditlog
             - --email-domain=*
-            - --oidc-email-claim=stub
+            - --oidc-email-claim=sub
             - --insecure-oidc-allow-unverified-email
+            - --cookie-secret=T0F1dGhLaWJhbmFUZXN0cw==
             - --skip-provider-button
+            - --custom-templates-dir=/templates
           ports:
             - containerPort: 8643

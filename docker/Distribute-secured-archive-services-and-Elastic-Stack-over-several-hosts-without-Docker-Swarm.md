@@ -521,6 +521,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
           OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+          OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
       arc:
         image: dcm4che/dcm4chee-arc-psql:5.26.1-secure
         logging:
