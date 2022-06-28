@@ -517,6 +517,7 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
           OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+          OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
         depends_on:
           - keycloak:
              condition: service_started

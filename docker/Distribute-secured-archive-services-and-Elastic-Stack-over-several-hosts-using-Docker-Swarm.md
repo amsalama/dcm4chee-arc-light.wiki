@@ -896,6 +896,7 @@ Alternatively to [Docker Service](#use-docker-service) one may use
           OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY: "true"
           OAUTH2_PROXY_TLS_CERT_FILE: /etc/certs/cert.pem
           OAUTH2_PROXY_TLS_KEY_FILE: /etc/certs/key.pem
+          OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR: /templates
         deploy:
           endpoint_mode: dnsrr
           placement:
