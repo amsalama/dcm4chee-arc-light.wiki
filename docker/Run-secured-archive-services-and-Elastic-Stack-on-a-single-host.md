@@ -337,6 +337,13 @@ Continue using [Docker Command Line](#use-docker-command-line) or [Docker Compos
                -d dcm4che/oauth2-proxy:7.3.0 \
     ```
 
+Note :
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+  **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is used.
+- If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
+
     - `-p 8643:8643` - publishes the https (`8643`) port of the OAuth2-Proxy from the container to the host to
       enable connections from external https clients to the OAuth2-Proxy, which have to match with
     - `-e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643` - the port to be listening, and with the port of 
@@ -572,6 +579,13 @@ Alternatively to [Docker Command Line](#use-docker-command-line) one may use
           - /var/local/dcm4chee-arc/storage:/storage
     ```
     you have to replace _\<docker-host>_ by the hostname of the docker host, which must be resolvable by your DNS server.
+
+Note :
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+  **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is used.
+- If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
 
 2. ##### Specify the environment variables in the referenced file `docker-compose.env` (e.g.):
     ```INI

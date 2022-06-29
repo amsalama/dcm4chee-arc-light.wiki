@@ -639,41 +639,47 @@ Continue using [Docker Service](#use-docker-service) or [Docker Stack](#use-dock
                -d dcm4che/oauth2-proxy:7.3.0 \
        ```
 
-       - `-p 8643:8643` - publishes the https (`8643`) port of the OAuth2-Proxy from the container to the host to
-         enable connections from external https clients to the OAuth2-Proxy, which have to match with
-       - `-e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643` - the port to be listening, and with the port of
-       - `-e OAUTH2_PROXY_PROVIDER=kibana-oidc` - specifies the OAuth provider.
-       - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
-         `Sign-on with Keycloak` and directly show the Keycloak login page.
-       - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
-       - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
-         wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
-       - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
-         Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
-         resolvable by your DNS server.
-       - `-e OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
-       - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
-       - `-e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret>` - specifies the Client Secret used to authenticate
-         to the Keycloak Authentication Server for _Confidential_ type _kibana_ client. The value should match with that used
-         during _keycloak_ container startup.
-       - `-e OAUTH2_PROXY_EMAIL_DOMAINS="*"` as `*` specifies to authenticate any email.
-       - `-e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
-       - `-e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true"` specifies to not fail if an email address in an id_token is not verified
-       - `-e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw==` - specifies the seed string for secure cookies (optionally base64 encoded)
-       - `-e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY=true` as `true` skips validation of certificates presented when using HTTPS
-       - `-e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized
-         forbidden error page shown to unauthorized users on authentication. Note : OAuth2 proxy does not yet have a mechanism
-         to only customize one of the templates (i.e. sign_in or error). Hence, if one wants to customize only one, both templates
-         need to be still provided.
-       - `-e OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in
-         [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to use for TLS support.
-         To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Proxy, replace the certificate provided in
-         `/etc/certs/cert.pem` of the docker image:
-         ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
+Note :
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+  **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is used.
+- If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
 
-         by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
-         trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
-         `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
+     - `-p 8643:8643` - publishes the https (`8643`) port of the OAuth2-Proxy from the container to the host to
+       enable connections from external https clients to the OAuth2-Proxy, which have to match with
+     - `-e OAUTH2_PROXY_HTTPS_ADDRESS=0.0.0.0:8643` - the port to be listening, and with the port of
+     - `-e OAUTH2_PROXY_PROVIDER=kibana-oidc` - specifies the OAuth provider.
+     - `-e OAUTH2_PROXY_SKIP_PROVIDER_BUTTON` is optional. If set to `true`, it will skip sign-in-page specifying
+       `Sign-on with Keycloak` and directly show the Keycloak login page.
+     - `-e OAUTH2_PROXY_UPSTREAMS=http://kibana:5601` - specifies Kibana https URL as upstream endpoint
+     - `-e OAUTH2_PROXY_OIDC_ISSUER_URL=https://<docker-host>:8843/realms/dcm4che` - specifies OpenID Connect issuer URL,
+       wherein (`8843`) port refers `KC_HTTPS_PORT` used on Keycloak container startup
+     - `-e OAUTH2_PROXY_REDIRECT_URL=https://<docker-host>:8643/oauth2/callback` - the redirection URL for the Keycloak Authentication
+       Server callback URL - you have to replace _\<docker-host>_ by the hostname of the docker host, which must be
+       resolvable by your DNS server.
+     - `-e OAUTH2_PROXY_ALLOWED_ROLE=auditlog` - (keycloak-oidc) restrict logins to members of these roles (may be given multiple times)
+     - `-e OAUTH2_PROXY_CLIENT_ID=kibana` - specifies the Client ID used to authenticate to the Keycloak Server,
+     - `-e OAUTH2_PROXY_CLIENT_SECRET=<kibana-client-secret>` - specifies the Client Secret used to authenticate
+       to the Keycloak Authentication Server for _Confidential_ type _kibana_ client. The value should match with that used
+       during _keycloak_ container startup.
+     - `-e OAUTH2_PROXY_EMAIL_DOMAINS="*"` as `*` specifies to authenticate any email.
+     - `-e OAUTH2_PROXY_OIDC_EMAIL_CLAIM="preferred_username"` which OIDC claim contains the user's email (default "email")
+     - `-e OAUTH2_PROXY_INSECURE_OIDC_ALLOW_UNVERIFIED_EMAIL="true"` specifies to not fail if an email address in an id_token is not verified
+     - `-e OAUTH2_PROXY_COOKIE_SECRET=T0F1dGhLaWJhbmFUZXN0cw==` - specifies the seed string for secure cookies (optionally base64 encoded)
+     - `-e OAUTH2_PROXY_SSL_INSECURE_SKIP_VERIFY=true` as `true` skips validation of certificates presented when using HTTPS
+     - `-e OAUTH2_PROXY_CUSTOM_TEMPLATES_DIR` specifies the custom templates' directory location which contains the customized
+       forbidden error page shown to unauthorized users on authentication. Note : OAuth2 proxy does not yet have a mechanism
+       to only customize one of the templates (i.e. sign_in or error). Hence, if one wants to customize only one, both templates
+       need to be still provided.
+     - `-e OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` specifies path to TLS certificate and private key in
+       [Privacy-Enhanced Mail (PEM)](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) format to use for TLS support.
+       To avoid the security warning of Web Browsers connecting to Kibana via OAuth2 Proxy, replace the certificate provided in
+       `/etc/certs/cert.pem` of the docker image:
+       ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/cert.png)
+       by a certificate whose _Common Name_ and/or _Subject Alt Name_ matches the host name and which is signed by a
+       trusted issuer; bind mount the PEM files with the certificate and corresponding private key and adjust
+       `OAUTH2_PROXY_TLS_CERT_FILE` and `OAUTH2_PROXY_TLS_KEY_FILE` to refer their paths inside of the container.
 
        ```
        $ docker run --rm dcm4che/oauth2-proxy:7.3.0 help
@@ -984,6 +990,12 @@ Alternatively to [Docker Service](#use-docker-service) one may use
     You have to replace `<arc-node>`, `<db-node>` and `<elk-node>`  by the hostnames of the Archive, Database
     and Elastic Stack node.
 
+Note :
+- `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/realms/dcm4che"` applies **only for** Keycloak v18.0+
+  **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is used.
+- If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
+  is set to `/auth` for Keycloak v18.0+, then `OAUTH2_PROXY_OIDC_ISSUER_URL: "https://<docker-host>:8843/auth/realms/dcm4che"`
 
 2. ##### Specify the environment variables in the referenced file [`docker-compose.env`](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/docker/docker-compose.env) (e.g.):
     ```INI
