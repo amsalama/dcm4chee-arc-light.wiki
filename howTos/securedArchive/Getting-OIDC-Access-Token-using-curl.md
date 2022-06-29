@@ -11,9 +11,12 @@ Note :
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is set to `/auth` for Keycloak v18.0+, then `https://<host>:<port>/auth/admin/<realm>/console`
 
-[Create an OIDC client](https://www.keycloak.org/docs/3.4/server_admin/index.html#oidc-clients) with `curl` as `Client ID` and change the default values for `Access Type`, `Standard Flow Enabled` and `Service Accounts Enabled` in the client `Settings` tab:
+[Create an OIDC client](https://www.keycloak.org/docs/3.4/server_admin/index.html#oidc-clients) with `curl` as `Client ID` 
+and change the default values for `Access Type` and `Service Accounts Enabled` in the client `Settings` tab:
  
 ![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-curl.png)
+
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/keycloak-client-curl-settings-continued.png)
 
 You have to `Save` the changes before adding the Role `user` in the `Service Account Roles` tab:
 
