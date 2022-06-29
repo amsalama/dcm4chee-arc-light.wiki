@@ -5,7 +5,7 @@ Sign in with User/Password `admin`/`admin` at the Realm Admin Console of Keycloa
 the https port of the keycloak server and `<realm>` by the realm name.
 
 Note :
-- `https://<host>:<port>/admin/<realm>/console"` applies **only for** Keycloak v18.0+
+- `https://<host>:<port>/admin/<realm>/console` applies **only for** Keycloak v18.0+
   **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is used.
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
@@ -42,7 +42,7 @@ $ echo $RESULT | python -m json.tool
 ```
 
 Note :
-- `https://test-ng:8843/realms/dcm4che/protocol/openid-connect/token"` applies **only for** Keycloak v18.0+
+- `https://test-ng:8843/realms/dcm4che/protocol/openid-connect/token` applies **only for** Keycloak v18.0+
   **and if** default [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
   is used.
 - If lower versions of Keycloak are used **or** if [KC_HTTP_RELATIVE_PATH](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_http_relative_path)
