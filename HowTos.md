@@ -178,7 +178,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Run MESA Report Repository Tests]]
 - [[Storage Verification]]
 - [[Test IHE SWF using dcm4che-tools]]
-- [[Tests with Genozip files]]
+- [[Tests with Genozip files using Dcm4che toolkit]]
 - [[TLS Handshake Tests]]
 
 ## Troubleshooting

@@ -1,5 +1,5 @@
-Tests with Genozip files
-========================
+Tests with Genozip files using Dcm4che toolkit
+==============================================
 
 Content
 - [Overview](#overview)
