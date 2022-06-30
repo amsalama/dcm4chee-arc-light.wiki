@@ -233,7 +233,7 @@ Sent 1 objects (=51.243MB) in 6.214s (=8.246MB/s) in this http request and TCP c
 
 #### Verify stored Genozip files in unsecured archive
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-files-unsecured-arc.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-tests/genozip-files-unsecured-arc.png)
 
 ### stowrs tool usage with secured archive
 
@@ -416,7 +416,7 @@ Sent 1 objects (=51.243MB) in 8.829s (=5.804MB/s) in this http request and TCP c
 
 #### Verify stored Genozip files in secured archive
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-files-secured-arc.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-tests/genozip-files-secured-arc.png)
 
 ## wadors - retrieve Genozip compressed genomic files
 
@@ -450,7 +450,7 @@ wadors -a "multipart/related;type=application/vnd.genozip" http://vrinda-pc:8880
 {content-id=[<b21cc4f3-b3d8-48c2-ae58-cc07e20a5377@resteasy-multipart>], content-location=[http://vrinda-pc:8880/dcm4chee-arc/aets/DCM4CHEE/rs/studies/2.25.337043629461919538245638433579886581471/series/2.25.143109697747059420524831034753236954806/instances/2.25.186551570298816588499500709614053149408], content-type=[application/vnd.genozip]}
 ````
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-files-retrieved-bulkdata-unsecured-arc.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-tests/genozip-files-retrieved-bulkdata-unsecured-arc.png)
 
 ### Retrieve Genozip file as DICOM Data
 
@@ -475,7 +475,7 @@ wadors  http://vrinda-pc:8880/dcm4chee-arc/aets/DCM4CHEE/rs/studies/2.25.3370436
 {content-id=[<47b70549-d7d2-49fe-9221-146977679410@resteasy-multipart>], content-type=[application/dicom;transfer-syntax=1.2.840.10008.1.2]}
 ````
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-files-retrieved-dicomdata-unsecured-arc.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-tests/genozip-files-retrieved-dicomdata-unsecured-arc.png)
 
 ## dcm2pdf - decapsulate DICOM objects into Genozip compressed genomic files 
 
@@ -489,4 +489,4 @@ dcm2pdf 2.25.337043629461919538245638433579886581471-001.dicom decapsulate.genoz
 
 Decapsulates encapsulated Genozip compressed genomic DICOM object into Genozip compressed genomic files.
 
-![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-files-decapsulated.png)
+![](https://raw.githubusercontent.com/wiki/dcm4che/dcm4chee-arc-light/images/genozip-tests/genozip-files-decapsulated.png)
