@@ -92,17 +92,7 @@ proxy and the port on the proxy configured to forward requests to the OAuth2 Pro
 Or adjust the environment variables [`KIBANA_REDIRECT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_redirect_url)
 accordingly **before** the first start of the keycloak container.
 
-#### Adjust configured AUTH_SERVER_URL of the Archive
-
-Adjust configured [`AUTH_SERVER_URL`](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#auth_server_url) of the
-Archive reflecting the hostname of the proxy and the port on the proxy configured to forward requests to Keycloak.
-
-#### Adjust configured OpenID Connect issuer URL and OAuth Redirect URL of the OAuth2 Proxy
-
-Adjust configured OpenID Connect issuer URL (option `--oidc-issuer-url` or environment variable `OAUTH2_PROXY_OIDC_ISSUER_URL`)
-of the OAuth2 Proxy reflecting the hostname of the proxy and the port on the proxy configured to forward requests to Keycloak.
+#### Adjust configured OAuth Redirect URL of the OAuth2 Proxy
 
 Adjust configured OAuth Redirect URL (option `redirect-url` or environment variable `OAUTH2_PROXY_REDIRECT_URL`)
 of the OAuth2 Proxy reflecting the hostname of the proxy and the port on the proxy configured to forward requests to OAuth2 Proxy.
-
-
