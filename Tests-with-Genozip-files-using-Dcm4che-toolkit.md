@@ -1,6 +1,3 @@
-Tests with Genozip files using Dcm4che toolkit
-==============================================
-
 Content
 - [Overview](#overview)
 - [Dcm4che tools' usage for Genozip compressed genomic files](#dcm4che-tools-usage-for-genozip-compressed-genomic-files)
