@@ -1,0 +1,42 @@
+@startuml
+
+node "Proxy Node" {
+[Reverse Proxy]
+}
+
+node "Archive Node" {
+[Archive]
+[Keycloak]
+[OAuth2\nProxy]
+}
+
+node "Database Node" {
+[PostgreSQL]
+[OpenLDAP]
+}
+
+node "Elastic Stack Node" {
+[Elasticsearch]
+[Logstash]
+[Kibana]
+}
+
+[Reverse Proxy] --> Archive
+[Reverse Proxy] --> Keycloak
+[Reverse Proxy] --> [OAuth2\nProxy]
+
+Archive --> PostgreSQL
+Archive --> OpenLDAP
+Archive <-> Keycloak
+Archive --> Logstash
+Keycloak --> OpenLDAP
+Keycloak --> Logstash
+Keycloak <-> [OAuth2\nProxy]
+[OAuth2\nProxy] -> Kibana
+Logstash --> Elasticsearch
+Kibana --> Elasticsearch
+
+HL7 -- [Reverse Proxy]
+DICOM -- [Reverse Proxy]
+HTTPs -- [Reverse Proxy]
+@enduml

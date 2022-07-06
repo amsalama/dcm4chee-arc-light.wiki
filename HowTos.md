@@ -167,7 +167,7 @@ One can also refer to the [complete list of RESTful services supported by the ar
 - [[Secure Archive Users and Roles]]
 - [[Secure Archive UI and RESTful Services using Keycloak]]
 - [[Upgrade Secured]]
-- [[Passthrough Reverse Proxy in front of Keycloak and the Archive]]
+- [[Reverse Proxy in front of Keycloak and the Archive]]
 
 ## Tests
 - [[Archive UI Testplan]]
