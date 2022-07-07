@@ -67,7 +67,7 @@ stream {
 Specify proxy mode as `passthrough` by commandline option [`--proxy`](https://www.keycloak.org/server/reverseproxy#_configure_the_proxy_mode_in_keycloak)
 or environment variable [`KC_PROXY`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_proxy).
 
-Adjust configured frontend endpoint by commandline options [`--hostname` and `-h-ostname-port`](https://www.keycloak.org/server/hostname)
+Adjust configured frontend endpoint by commandline options [`--hostname` and `--hostname-port`](https://www.keycloak.org/server/hostname)
 or environment variables [`KC_HOSTNAME`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_hostname) and
 [`KC_HOSTNAME_PORT`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kc_hostname_port) to the hostname of
 the proxy and the port on the proxy configured to forward requests to Keycloak.
@@ -91,6 +91,12 @@ Add/Change _Valid Redirect URI_ of configured Keycloak OIDC client `kibana` for 
 proxy and the port on the proxy configured to forward requests to the OAuth2 Proxy in front of Kibana.
 Or adjust the environment variables [`KIBANA_REDIRECT_URL`](https://github.com/dcm4che-dockerfiles/keycloak-quarkus#kibana_redirect_url)
 accordingly **before** the first start of the keycloak container.
+
+#### Configure Keycloak Frontend URL for accessing Keycloak by the Archive UI from Web Browsers
+
+Configure the Keycloak Frontend URL reflecting the hostname of the proxy and the port on the proxy configured to forward
+requests to Keycloak by environment variable [`UI_AUTH_SERVER_URL`](https://github.com/dcm4che-dockerfiles/dcm4chee-arc-psql#ui_auth_server_url)
+of the archive container.
 
 #### Adjust configured OAuth Redirect URL of the OAuth2 Proxy
 
