@@ -408,6 +408,17 @@
         <td colspan="2"></td>
     </tr>
     <tr>
+        <td rowspan="3">Results Distribution (RD)</td>
+        <td rowspan="3">Report Consumer</td>
+        <td colspan="2">Basic Text SR</td>
+    </tr>
+    <tr>
+        <td colspan="2">PDF Option</td>
+    </tr>
+    <tr>
+        <td colspan="2">CDA Level 3 Option</td>
+    </tr>
+    <tr>
         <td rowspan="3">Scheduled Workflow (SWF)</td>
         <td rowspan="2">Image Manager/Image Archive</td>
         <td colspan="2">HL7 v2.5.1</td>
